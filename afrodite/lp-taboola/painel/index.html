@@ -182,7 +182,7 @@ dialog::backdrop{background:rgba(10,6,16,.45)}
   <div class="tablebox"><table id="tbl"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
 
   <section class="roasbox" id="roasbox" aria-label="ROAS real por dia">
-    <div class="rb-head"><h2>ROAS real por dia · últimos 14 dias</h2><span class="rb-sub" id="rb-sub"></span></div>
+    <div class="rb-head"><h2>ROAS por dia · últimos 14 dias (venda real ou pixel Meta, o maior)</h2><span class="rb-sub" id="rb-sub"></span></div>
     <div id="rb-chart" class="rb-chart"><span class="dim">Carregando…</span></div>
     <div class="rb-leg"><span><i class="g"></i>ROAS ≥ 1 (lucro)</span><span><i class="r"></i>ROAS &lt; 1 (prejuízo)</span><span><i class="l"></i>linha do empate (1,0)</span></div>
   </section>
@@ -472,9 +472,10 @@ const MET=[
 ];
 const MAPMET=new Map(MET.map(x=>[x.k,x]));
 function metDef(k){if(MAPMET.has(k))return MAPMET.get(k);if(k.startsWith('ev:')){const t=k.slice(3);return{k,t:'Evento: '+t,g:'Todos os outros eventos da Meta',f:'int',v:m=>A_(m,t)};}return null;}
-const COLS_PADRAO=['conta','orc','bid','gasto','imp','clk','ctr','cpc','conv','leads','vendas','cpa','fat','roas','roasPix'];
+const COLS_PADRAO=['conta','orc','bid','gasto','imp','clk','ctr','cpc','conv','leads','vendas','cpa','fat','roas','pixC','pixV','roasPix'];
 st.cols=COLS_PADRAO.slice();
-try{const c=JSON.parse(localStorage.getItem('painel-cols-v1')||'null');if(Array.isArray(c)&&c.length)st.cols=c.filter(k=>MAPMET.has(k)||String(k).startsWith('ev:'));}catch(e){}
+try{const c=JSON.parse(localStorage.getItem('painel-cols-v1')||'null');if(Array.isArray(c)&&c.length)st.cols=c.filter(k=>MAPMET.has(k)||String(k).startsWith('ev:'));
+  if(!localStorage.getItem('painel-cols-pix1')){for(const k of ['pixC','pixV','roasPix'])if(!st.cols.includes(k))st.cols.push(k);localStorage.setItem('painel-cols-pix1','1');localStorage.setItem('painel-cols-v1',JSON.stringify(st.cols));}}catch(e){}
 const salvaCols=()=>{try{localStorage.setItem('painel-cols-v1',JSON.stringify(st.cols))}catch(e){}};
 function calc(r){const m=r.m;const o={nome:r.name,conta:nomeConta(r.acc),orc:r.budget,bid:r.lvl==='s'?r.bid:r.lvl==='c'&&r.bids&&r.bids.length?Math.min(...r.bids):null};
   for(const d of MET)if(d.v)o[d.k]=d.v(m);
@@ -531,17 +532,22 @@ function render(){
   if(geral){
     const gMeta=[...data.C.values()].reduce((s,c)=>s+c.m.gasto,0), gTT=+cf.tt_gasto||0, g=gMeta+gTT;
     const leads=[...data.C.values()].reduce((s,c)=>s+c.m.leads,0);
+    // Vendas: o maior entre Mercado Pago (Jacira) e compras do pixel da Meta (LPs com Pix na página, ex.: Estrela Guia). Não soma: a Jacira também manda Compra ao pixel.
+    const pN=[...data.C.values()].reduce((s,c)=>s+c.m.pixC,0), pV=[...data.C.values()].reduce((s,c)=>s+c.m.pixV,0);
+    const usaPix=pV>cf.mp_v, fV=usaPix?pV:cf.mp_v, fN=usaPix?pN:cf.mp_n;
+    const fonte='Mercado Pago '+brl(cf.mp_v)+' · pixel Meta '+brl(pV)+(usaPix?' (usando pixel)':'');
     $('t-gasto').textContent=brl(g);D_('t-gasto','Meta '+brl(gMeta)+(gTT?' + TikTok '+brl(gTT):'')+' · Taboola fora');
-    $('t-fat').textContent=brl(cf.mp_v);D_('t-fat','Mercado Pago · todas as origens');
-    $('t-roas').textContent=x2(g?cf.mp_v/g:null);$('t-roas').className='v '+(g&&cf.mp_v/g>=1?'good':g?'bad':'');D_('t-roas','faturamento ÷ gasto total · anúncios Meta: '+x2(T.gasto?T.fat/T.gasto:null));
-    $('t-vendas').textContent=int(cf.mp_n);D_('t-vendas',int(data.rN)+' vieram de anúncios Meta');
-    $('t-cpa').textContent=brl(cf.mp_n?g/cf.mp_n:null);D_('t-cpa','gasto total ÷ vendas');
+    $('t-fat').textContent=brl(fV);D_('t-fat',fonte);
+    $('t-roas').textContent=x2(g?fV/g:null);$('t-roas').className='v '+(g&&fV/g>=1?'good':g?'bad':'');D_('t-roas','faturamento ÷ gasto total · ROAS pixel Meta: '+x2(T.gasto?pV/T.gasto:null));
+    $('t-vendas').textContent=int(fN);D_('t-vendas',usaPix?'compras pelo pixel · Mercado Pago/Jacira: '+int(cf.mp_n):int(data.rN)+' vieram de anúncios Meta · pixel: '+int(pN));
+    $('t-cpa').textContent=brl(fN?g/fN:null);D_('t-cpa','gasto total ÷ vendas');
     $('t-leads').textContent=int(leads);D_('t-leads','primeira mensagem vinda de anúncio');
   } else {
     $('t-gasto').textContent=brl(T.gasto);D_('t-gasto',st.conta||st.sel.c.size||st.sel.s.size||st.busca.trim()?'só o filtrado':'');
-    $('t-fat').textContent=st.produto==='tarot'?brl(T.fat):'—';D_('t-fat',st.produto==='tarot'?'vendas ligadas a estes anúncios':'');
-    $('t-roas').textContent=st.produto==='tarot'?x2(T.roas):'—';$('t-roas').className='v';D_('t-roas','');
-    $('t-vendas').textContent=st.produto==='tarot'?int(T.vendas):'—';D_('t-vendas','');$('t-cpa').textContent=st.produto==='tarot'?brl(T.cpa):'—';D_('t-cpa','');$('t-leads').textContent=st.produto==='tarot'?int(T.leads):'—';D_('t-leads','');
+    const tm=tot.m, up=tm.pixV>tm.fat, fV=up?tm.pixV:tm.fat, fN=up?tm.pixC:tm.vendas;
+    $('t-fat').textContent=st.produto==='tarot'?brl(fV):'—';D_('t-fat',st.produto==='tarot'?(up?'compras pelo pixel Meta destes anúncios':'vendas ligadas a estes anúncios'):'');
+    $('t-roas').textContent=st.produto==='tarot'?x2(tm.gasto?fV/tm.gasto:null):'—';$('t-roas').className='v';D_('t-roas',up?'pelo pixel Meta':'');
+    $('t-vendas').textContent=st.produto==='tarot'?int(fN):'—';D_('t-vendas',up?'pelo pixel Meta':'');$('t-cpa').textContent=st.produto==='tarot'?brl(fN?tm.gasto/fN:null):'—';D_('t-cpa','');$('t-leads').textContent=st.produto==='tarot'?int(T.leads):'—';D_('t-leads','');
   }
   renderConf();
   const avisos=[...data.erros]; if(data.realErr)avisos.push('Vendas reais: '+data.realErr);
@@ -556,13 +562,15 @@ async function carregaRoas(accs){
   const box=$('roasbox'); if(st.produto!=='tarot'){box.hidden=true;return;} box.hidden=false;
   const seq=++roasSeq; const h=hojeSP(); const dias=[]; for(let i=13;i>=0;i--)dias.push(addDias(h,-i));
   const tr=JSON.stringify({since:dias[0],until:h});
-  const gastos=new Map(dias.map(d=>[d,0]));
-  const pg=accs.map(async a=>{const fx=a.cur==='USD'?FX:1;const rows=await graphAll('act_'+a.id+'/insights',{level:'account',fields:'spend',time_increment:'1',time_range:tr,limit:100},1);for(const r of rows){if(gastos.has(r.date_start))gastos.set(r.date_start,gastos.get(r.date_start)+(+r.spend||0)*fx);}});
+  const gastos=new Map(dias.map(d=>[d,0])), pixF=new Map(dias.map(d=>[d,0])), pixN=new Map(dias.map(d=>[d,0]));
+  const ompr=(l)=>{for(const x of l||[])if(x.action_type==='omni_purchase')return +x.value||0;return 0;};
+  const pg=accs.map(async a=>{const fx=a.cur==='USD'?FX:1;const rows=await graphAll('act_'+a.id+'/insights',{level:'account',fields:'spend,actions,action_values',time_increment:'1',time_range:tr,limit:100},1);for(const r of rows){const d=r.date_start;if(gastos.has(d)){gastos.set(d,gastos.get(d)+(+r.spend||0)*fx);pixF.set(d,pixF.get(d)+ompr(r.action_values)*fx);pixN.set(d,pixN.get(d)+ompr(r.actions));}}});
   const ads=new Set(); if(data)for(const id of data.A.keys())ads.add(String(id)); const temLP=!!data&&[...data.C.values()].some(c=>/LP\s*taro/i.test(c.name));
   const pv=dias.map(d=>vendasReais(d,d).then(m=>{let f=0,v=0;for(const [ad,x] of m){if(ads.has(ad)||(ad==='lp'&&temLP)){f+=x.fat;v+=x.vendas;}}return [d,f,v];}));
   const [ ,vend]=await Promise.all([Promise.all(pg),Promise.all(pv)]);
   if(seq!==roasSeq)return;
-  const pts=vend.map(([d,f,v])=>{const g=gastos.get(d)||0;return{d,g,f,v,roas:g>0?f/g:null};});
+  // por dia: o maior entre venda real (Jacira/Mercado Pago) e compra do pixel Meta
+  const pts=vend.map(([d,f,v])=>{const g=gastos.get(d)||0,pf=pixF.get(d)||0;if(pf>f){f=pf;v=pixN.get(d)||0;}return{d,g,f,v,roas:g>0?f/g:null};});
   desenhaRoas(pts);
 }
 function desenhaRoas(pts){
