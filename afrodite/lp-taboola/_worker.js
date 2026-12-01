@@ -125,7 +125,9 @@ export default {
     }
     const ping = await edge(auth, { tipo: 'ping' });
     if (ping.status !== 200) return pedeLogin();
-    const page = await env.ASSETS.fetch(new Request(new URL('/painel/', url), { method: 'GET' }));
+    // (01/12) /painel/canais: Meta × TikTok por dia e por criativo (mesmo login, mesma API).
+    const alvo = url.pathname.startsWith('/painel/canais') ? '/painel/canais/' : '/painel/';
+    const page = await env.ASSETS.fetch(new Request(new URL(alvo, url), { method: 'GET' }));
     const h = new Headers(page.headers); h.set('cache-control', 'no-store'); h.set('x-robots-tag', 'noindex'); h.delete('etag');
     return new Response(page.body, { status: page.status, headers: h });
   },
