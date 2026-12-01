@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Canais · Meta × TikTok · Painel Tarô</title>
+<style>
+/* (01/12/2026) Canais: gasto da Meta e do TikTok × venda real (direto_pedidos), por dia e por campanha/criativo. Dados: edge painel-tarot, tipo "canais". */
+:root{
+  --bg:#f7f5fa; --panel:#ffffff; --ink:#1d1726; --muted:#6b6378; --line:#e3dfea;
+  --accent:#5b3a91; --accent-soft:#efe8f8; --ok:#1f7a4d; --ok-soft:#e3f4ea; --bad:#b4232c; --bad-soft:#fbe7e8;
+  --meta:#3f5bd8; --tt:#d6336c;
+  --font-display:"Fraunces",Georgia,serif; --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141019; --panel:#1d1824; --ink:#efeaf6; --muted:#a49cb3; --line:#332c3e;
+  --accent:#b99be9; --accent-soft:#2c2340; --ok:#5fcf93; --ok-soft:#173326; --bad:#f2777e; --bad-soft:#3a1a1e;
+  --meta:#8ea2ff; --tt:#ff7aa8; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;line-height:1.4}
+.wrap{max-width:1180px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px)) 48px;display:flex;flex-direction:column;gap:14px}
+h1{font-family:var(--font-display);font-weight:600;font-size:22px;margin:0}
+h2{font-size:15px;margin:0 0 8px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.sub{color:var(--muted);font-size:12.5px}
+a{color:var(--accent)}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:13px;padding:7px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13px;padding:7px 12px;border-radius:8px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.card .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.card .v{font-size:22px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.card .d{font-size:12px;color:var(--muted);margin-top:2px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em;position:sticky;top:0;background:var(--panel)}
+th:first-child,td:first-child{text-align:left}
+td.nm{white-space:normal;min-width:220px;max-width:420px}
+tr.tot td{font-weight:600}
+.roas{display:inline-block;min-width:52px;padding:2px 6px;border-radius:6px;font-weight:600}
+.roas.ok{background:var(--ok-soft);color:var(--ok)} .roas.bad{background:var(--bad-soft);color:var(--bad)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;margin-right:6px;color:#fff;vertical-align:1px}
+.tag.meta{background:var(--meta)} .tag.tiktok{background:var(--tt)} .tag.outros{background:var(--muted)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding:6px 0 0}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.bars{display:flex;align-items:flex-end;gap:2px;height:110px;width:100%;justify-content:center}
+.bars i{display:block;width:40%;max-width:18px;border-radius:3px 3px 0 0}
+.bars i.g{background:var(--muted);opacity:.55} .bars i.r{background:var(--accent)}
+.col .lb{font-size:11px;color:var(--muted)} .col .rs{font-size:11px;font-weight:600}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.leg .g::before{background:var(--muted);opacity:.55} .leg .r::before{background:var(--accent)}
+.note{font-size:12px;color:var(--muted)}
+.err{color:var(--bad)}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Canais · Meta × TikTok</h1>
+    <span class="sub"><a href="/painel/">← Painel Tarô</a> · <span id="at">carregando…</span></span>
+  </div>
+
+  <div class="filters">
+    <div class="seg" id="fc" role="group" aria-label="Canal">
+      <button data-c="todos" aria-pressed="true">Meta + TikTok</button>
+      <button data-c="meta" aria-pressed="false">Só Meta</button>
+      <button data-c="tiktok" aria-pressed="false">Só TikTok</button>
+    </div>
+    <div class="seg" id="fp" role="group" aria-label="Período">
+      <button data-p="0" aria-pressed="false">Hoje</button>
+      <button data-p="1" aria-pressed="false">Ontem</button>
+      <button data-p="7" aria-pressed="true">7 dias</button>
+      <button data-p="14" aria-pressed="false">14 dias</button>
+      <button data-p="30" aria-pressed="false">30 dias</button>
+    </div>
+    <button class="btn" id="up">Atualizar</button>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="box">
+    <h2>Por dia</h2>
+    <div class="chart" id="chart"></div>
+    <div class="leg"><span class="g">Gasto</span><span class="r">Venda real</span><span>ROAS em verde (lucro) ou vermelho (prejuízo)</span></div>
+  </div>
+
+  <div class="box">
+    <h2>Por dia · detalhe</h2>
+    <table id="tdias"></table>
+  </div>
+
+  <div class="box">
+    <h2 id="titens">Campanhas (Meta) e criativos (TikTok)</h2>
+    <table id="titems"></table>
+  </div>
+
+  <p class="note">
+    Venda real = Pix pago da Estrela Guia e do F3X (tabela direto_pedidos), ligada ao canal pelo <b>utm_source</b> do link (facebook/ig = Meta, tiktok = TikTok) e à campanha/criativo pelo <b>utm_id</b> (Meta) ou <b>utm_content</b> (TikTok). Vendas sem origem entram só em "Meta + TikTok" como "outros".
+    Gasto da Meta atualiza a cada 30 min; do TikTok, a cada hora. Valores em R$ (conta do sócio convertida pelo câmbio do sync).
+  </p>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const st={canal:'todos',per:7,rows:null};
+const brl=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const int=v=>(v||0).toLocaleString('pt-BR');
+const roasTxt=(r,g)=>g>0?(r/g).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'×':'—';
+const roasCls=(r,g)=>g>0?(r/g>=1?'ok':'bad'):'';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hojeSP(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());}
+function addDias(d,n){const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10);}
+function periodo(){const h=hojeSP();if(st.per===0)return[h,h];if(st.per===1){const o=addDias(h,-1);return[o,o];}return[addDias(h,-(st.per-1)),h];}
+async function post(b){const r=await fetch('/painel/api/d',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),credentials:'include'});if(r.status===401)throw new Error('Login expirado. Recarregue a página.');const j=await r.json().catch(()=>({erro:'resposta inválida'}));if(j.erro)throw new Error(j.erro);return j;}
+const noCanal=c=>st.canal==='todos'?true:c===st.canal;
+
+async function carrega(){
+  const [d1,d2]=periodo();
+  $('at').textContent='carregando '+d1.split('-').reverse().join('/')+(d1!==d2?' a '+d2.split('-').reverse().join('/'):'')+'…';
+  try{const j=await post({tipo:'canais',d1,d2});st.rows=j.rows||[];st.d1=d1;st.d2=d2;desenha();
+    $('at').textContent='atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
+  catch(e){$('at').innerHTML='<span class="err">'+esc(e.message||e)+'</span>';}
+}
+
+function desenha(){
+  const R=st.rows||[];
+  const dias=R.filter(r=>r.tipo==='dia'&&noCanal(r.canal));
+  const itens=R.filter(r=>r.tipo==='item'&&noCanal(r.canal));
+  // totais
+  let g=0,r=0,v=0; const por={meta:{g:0,r:0,v:0},tiktok:{g:0,r:0,v:0},outros:{g:0,r:0,v:0}};
+  for(const x of dias){g+=x.gasto;r+=x.receita;v+=x.vendas;const p=por[x.canal]||por.outros;p.g+=x.gasto;p.r+=x.receita;p.v+=x.vendas;}
+  const sub=(k)=>st.canal==='todos'?'Meta '+brl(por.meta[k])+' · TikTok '+brl(por.tiktok[k])+(k==='r'&&por.outros.r?' · outros '+brl(por.outros.r):''):'';
+  $('cards').innerHTML=[
+    ['Gasto',brl(g),sub('g')],
+    ['Venda real',brl(r),sub('r')],
+    ['ROAS real','<span class="roas '+roasCls(r,g)+'">'+roasTxt(r,g)+'</span>',st.canal==='todos'?'Meta '+roasTxt(por.meta.r,por.meta.g)+' · TikTok '+roasTxt(por.tiktok.r,por.tiktok.g):''],
+    ['Vendas',int(v),st.canal==='todos'?'Meta '+int(por.meta.v)+' · TikTok '+int(por.tiktok.v):''],
+    ['CPA',v?brl(g/v):'—','gasto ÷ vendas'],
+    ['Resultado',brl(r-g),'venda real − gasto (sem taxas e IA)'],
+  ].map(c=>'<div class="card"><div class="k">'+c[0]+'</div><div class="v">'+c[1]+'</div><div class="d">'+(c[2]||'&nbsp;')+'</div></div>').join('');
+  // por dia
+  const D=new Map();
+  for(let d=st.d1;d<=st.d2;d=addDias(d,1))D.set(d,{gm:0,gt:0,rm:0,rt:0,ro:0,vm:0,vt:0,vo:0});
+  for(const x of dias){const o=D.get(x.dia);if(!o)continue;if(x.canal==='meta'){o.gm+=x.gasto;o.rm+=x.receita;o.vm+=x.vendas;}else if(x.canal==='tiktok'){o.gt+=x.gasto;o.rt+=x.receita;o.vt+=x.vendas;}else{o.ro+=x.receita;o.vo+=x.vendas;}}
+  const L=[...D.entries()];
+  const tot=o=>({g:o.gm+o.gt,r:o.rm+o.rt+o.ro,v:o.vm+o.vt+o.vo});
+  const sel=o=>st.canal==='meta'?{g:o.gm,r:o.rm,v:o.vm}:st.canal==='tiktok'?{g:o.gt,r:o.rt,v:o.vt}:tot(o);
+  const mx=Math.max(1,...L.map(([,o])=>{const s=sel(o);return Math.max(s.g,s.r);}));
+  const lb=d=>d.slice(8,10)+'/'+d.slice(5,7);
+  $('chart').innerHTML=L.slice(-30).map(([d,o])=>{const s=sel(o);return '<div class="col" title="'+lb(d)+': gasto '+brl(s.g)+', venda '+brl(s.r)+'"><div class="bars"><i class="g" style="height:'+(s.g/mx*100)+'%"></i><i class="r" style="height:'+(s.r/mx*100)+'%"></i></div><div class="rs roas '+roasCls(s.r,s.g)+'">'+roasTxt(s.r,s.g)+'</div><div class="lb">'+lb(d)+'</div></div>';}).join('');
+  const cab=st.canal==='todos'
+    ?'<tr><th>Dia</th><th>Gasto Meta</th><th>Gasto TikTok</th><th>Gasto total</th><th>Venda Meta</th><th>Venda TikTok</th><th>Venda total</th><th>Vendas</th><th>ROAS Meta</th><th>ROAS TikTok</th><th>ROAS total</th></tr>'
+    :'<tr><th>Dia</th><th>Gasto</th><th>Venda real</th><th>Vendas</th><th>CPA</th><th>ROAS</th></tr>';
+  const linha=(d,o,cls)=>{const s=sel(o);return st.canal==='todos'
+    ?'<tr class="'+(cls||'')+'"><td>'+d+'</td><td>'+brl(o.gm)+'</td><td>'+brl(o.gt)+'</td><td>'+brl(s.g)+'</td><td>'+brl(o.rm)+'</td><td>'+brl(o.rt)+'</td><td>'+brl(s.r)+'</td><td>'+int(s.v)+'</td><td><span class="roas '+roasCls(o.rm,o.gm)+'">'+roasTxt(o.rm,o.gm)+'</span></td><td><span class="roas '+roasCls(o.rt,o.gt)+'">'+roasTxt(o.rt,o.gt)+'</span></td><td><span class="roas '+roasCls(s.r,s.g)+'">'+roasTxt(s.r,s.g)+'</span></td></tr>'
+    :'<tr class="'+(cls||'')+'"><td>'+d+'</td><td>'+brl(s.g)+'</td><td>'+brl(s.r)+'</td><td>'+int(s.v)+'</td><td>'+(s.v?brl(s.g/s.v):'—')+'</td><td><span class="roas '+roasCls(s.r,s.g)+'">'+roasTxt(s.r,s.g)+'</span></td></tr>';};
+  const T={gm:0,gt:0,rm:0,rt:0,ro:0,vm:0,vt:0,vo:0};for(const [,o] of L)for(const k in T)T[k]+=o[k];
+  $('tdias').innerHTML=cab+L.slice().reverse().map(([d,o])=>linha(lb(d),o)).join('')+linha('Total',T,'tot');
+  // itens
+  $('titens').textContent=st.canal==='meta'?'Campanhas da Meta':st.canal==='tiktok'?'Criativos do TikTok':'Campanhas (Meta) e criativos (TikTok)';
+  const it=itens.slice().sort((a,b)=>(b.gasto-a.gasto)||(b.receita-a.receita));
+  const temVis=it.some(x=>x.canal==='tiktok');
+  $('titems').innerHTML='<tr><th>Campanha / criativo</th><th>Gasto</th><th>Venda real</th><th>Vendas</th><th>CPA</th><th>ROAS</th>'+(temVis?'<th>Visitas</th>':'')+'</tr>'+
+    (it.length?it.map(x=>'<tr><td class="nm"><span class="tag '+x.canal+'">'+(x.canal==='meta'?'Meta':x.canal==='tiktok'?'TikTok':'?')+'</span>'+esc(x.nome||x.chave)+'</td><td>'+brl(x.gasto)+'</td><td>'+brl(x.receita)+'</td><td>'+int(x.vendas)+'</td><td>'+(x.vendas?brl(x.gasto/x.vendas):'—')+'</td><td><span class="roas '+roasCls(x.receita,x.gasto)+'">'+roasTxt(x.receita,x.gasto)+'</span></td>'+(temVis?'<td>'+(x.visitas==null?'<span class="muted">—</span>':int(x.visitas))+'</td>':'')+'</tr>').join('')
+    :'<tr><td colspan="7" class="muted">Nada neste período.</td></tr>');
+}
+
+function liga(id,attr,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));fn(b.getAttribute(attr));});}
+liga('fc','data-c',v=>{st.canal=v;desenha();});
+liga('fp','data-p',v=>{st.per=+v;carrega();});
+$('up').addEventListener('click',carrega);
+carrega();
+setInterval(carrega,5*60e3);
+})();
+</script>
+</body>
+</html>
