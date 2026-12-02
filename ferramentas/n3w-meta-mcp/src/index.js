@@ -13,7 +13,7 @@
 // Tudo nasce PAUSADO. Ativar ou aumentar orçamento exige o campo `autorizacao_humana`
 // com a frase de autorização do Othon, que fica registrada no log da resposta.
 
-const SERVER_INFO = { name: "n3w-meta", version: "0.3.1" };
+const SERVER_INFO = { name: "n3w-meta", version: "0.3.2" };
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 // ---------------------------------------------------------------- Graph API
@@ -122,6 +122,67 @@ function exigeAutorizacao(args, oque) {
     throw new Error(`Bloqueado: ${oque} exige autorização humana. Peça ao Othon e repita a chamada com "autorizacao_humana" contendo a frase exata dele.`);
   }
   return a;
+}
+
+
+// ---------------------------------------------------------------- Trava de aumento de orçamento (02/12/2026)
+// Incidente: C1 tarô 138 -> 898 sem ordem do Othon. Regras:
+//  - objeto que nunca gastou (montagem de CBO nova): livre (só exige autorizacao_humana, como antes);
+//  - aumento acima de 20% (+0,5% de folga para arredondamento) ou 2º aumento no mesmo dia de Brasília:
+//    recusado, salvo aumento_brusco_confirmado com frase que cite o valor novo ou o nome/id do objeto.
+//  - se a consulta de histórico falhar, NÃO trava a operação: segue e anota.
+const LIMITE_AUMENTO = 1.205;
+
+async function nivelDe(env, id) {
+  try { const r = await graph(env, "GET", id, { metadata: 1, fields: "id" }); return (r.metadata && r.metadata.type) || ""; } catch { return ""; }
+}
+
+function inicioDiaBrasilia() {
+  const agora = Date.now(), off = 3 * 3600 * 1000;
+  const d = new Date(agora - off); d.setUTCHours(0, 0, 0, 0);
+  return Math.floor((d.getTime() + off) / 1000);
+}
+
+function confirmacaoValida(a, atual, novo) {
+  const f = String(a.aumento_brusco_confirmado || "").trim();
+  if (f.length < 8) return false;
+  const low = f.toLowerCase(), nome = String(atual.name || "").toLowerCase();
+  const valor = novo / 100, vs = [String(valor), String(valor).replace(".", ","), String(Math.round(valor))];
+  return f.includes(String(a.id)) || (nome && low.includes(nome.slice(0, 20))) || vs.some((v) => v.length >= 2 && f.includes(v));
+}
+
+async function travaAumento(env, a, atual, de, novo) {
+  // objeto que nunca gastou: livre
+  let gasto = null;
+  try { const r = await graph(env, "GET", `${a.id}/insights`, { date_preset: "maximum", fields: "spend" }); gasto = Number((r.data && r.data[0] && r.data[0].spend) || 0); }
+  catch (e) { gasto = null; }
+  if (gasto === 0) return { nota: "objeto sem gasto (montagem): trava não se aplica" };
+  const confirmado = confirmacaoValida(a, atual, novo);
+  if (de && novo > de * LIMITE_AUMENTO && !confirmado) return { bloqueio: `aumento de ${(((novo / de) - 1) * 100).toFixed(0)}% (de ${de / 100} para ${novo / 100}) passa do limite de 20%.` };
+  // 2º aumento no mesmo dia de Brasília (histórico oficial da Meta)
+  if (atual.account_id) {
+    try {
+      const ev = await graph(env, "GET", `act_${atual.account_id}/activities`, { oid: a.id, since: inicioDiaBrasilia(), fields: "event_type,extra_data", limit: 50 });
+      const subidas = (ev.data || []).filter((x) => /budget/.test(x.event_type || "")).filter((x) => {
+        try { const d = JSON.parse(x.extra_data || "{}"); return Number(d.new_value && d.new_value.new_value) > Number(d.old_value && d.old_value.old_value); } catch { return false; }
+      }).length;
+      if (subidas >= 1 && !confirmado) return { bloqueio: `este objeto já teve ${subidas} aumento(s) hoje (dia de Brasília).` };
+    } catch (e) { return { nota: "histórico do dia indisponível; aumento dentro de 20% liberado" + (confirmado ? " (confirmado)" : "") }; }
+  }
+  if (gasto === null) return { nota: "gasto não lido; aumento dentro de 20% liberado" + (confirmado ? " (confirmado)" : "") };
+  return { nota: confirmado ? "aumento brusco confirmado pelo Othon" : "aumento dentro de 20%, 1º do dia" };
+}
+
+async function auditar(env, linha) {
+  if (!env.SUPABASE_URL || !env.SUPABASE_ANON) return { aviso: "auditoria não configurada" };
+  try {
+    const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/conector_registrar_orcamento`, {
+      method: "POST", headers: { apikey: env.SUPABASE_ANON, Authorization: `Bearer ${env.SUPABASE_ANON}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p: linha }),
+    });
+    if (!r.ok) return { aviso: `auditoria falhou (HTTP ${r.status})` };
+    return { registro: await r.json() };
+  } catch (e) { return { aviso: "auditoria falhou: " + String(e.message || e) }; }
 }
 
 // ---------------------------------------------------------------- Ferramentas
@@ -368,15 +429,30 @@ const TOOLS = [
   },
   {
     name: "alterar_orcamento",
-    description: "Altera orçamento diário (reais) de campanha CBO ou conjunto. Reduzir é livre; AUMENTAR exige autorizacao_humana.",
-    inputSchema: S({ id: str("campanha ou conjunto"), orcamento_diario_reais: num("novo valor"), autorizacao_humana: AUT }, ["id", "orcamento_diario_reais"]),
+    description: "Altera orçamento diário de campanha CBO ou conjunto. ATENÇÃO: o valor vai na MOEDA DA CONTA (conta gringa = DÓLAR, apesar do nome do campo). Reduzir é livre. AUMENTAR exige autorizacao_humana. TRAVA (02/12): em objeto que já gastou, aumento acima de 20% ou 2º aumento no mesmo dia é RECUSADO, a menos que venha aumento_brusco_confirmado com a frase do Othon citando o valor novo ou o nome/id do objeto. Toda mudança fica registrada em orcamento_auditoria.",
+    inputSchema: S({ id: str("campanha ou conjunto"), orcamento_diario_reais: num("novo valor diário NA MOEDA DA CONTA (gringa = dólar)"), autorizacao_humana: AUT, aumento_brusco_confirmado: str("Só para aumento acima de 20% ou 2º aumento no dia: frase exata do Othon que cite o valor novo ou o nome/id deste objeto.") }, ["id", "orcamento_diario_reais"]),
     run: async (env, a) => {
-      const atual = await graph(env, "GET", a.id, { fields: "daily_budget,name" });
+      const atual = await graph(env, "GET", a.id, { fields: "daily_budget,name,account_id,effective_status" });
       const novo = Math.round(a.orcamento_diario_reais * 100);
-      let aut = null;
-      if (!atual.daily_budget || novo > Number(atual.daily_budget)) aut = exigeAutorizacao(a, "aumentar orçamento");
+      const de = atual.daily_budget ? Number(atual.daily_budget) : 0;
+      const nivel = /campaign/i.test(String(await nivelDe(env, a.id))) ? "campanha" : "conjunto";
+      const base = { objeto_id: a.id, objeto_nome: atual.name, nivel, de: de / 100, para: novo / 100, variacao_pct: de ? +((novo / de - 1) * 100).toFixed(1) : null, ferramenta: "conector:alterar_orcamento", frase: a.autorizacao_humana || null };
+      if (!de || novo > de) {
+        let aut;
+        try { aut = exigeAutorizacao(a, "aumentar orçamento"); }
+        catch (e) { await auditar(env, { ...base, status: "RECUSADO", nota: "sem autorizacao_humana" }); throw e; }
+        const trava = await travaAumento(env, a, atual, de, novo);
+        if (trava.bloqueio) {
+          await auditar(env, { ...base, status: "RECUSADO", nota: trava.bloqueio });
+          throw new Error(`Bloqueado pela trava de aumento: ${trava.bloqueio} Para seguir, o Othon precisa confirmar este aumento específico; repita com "aumento_brusco_confirmado" contendo a frase dele com o valor novo (${novo / 100}) ou o nome/id do objeto.`);
+        }
+        const r = await graph(env, "POST", a.id, { daily_budget: novo });
+        const log = await auditar(env, { ...base, status: "ACEITO", nota: trava.nota });
+        return { nome: atual.name, de: de / 100, para: novo / 100, moeda: "da conta", autorizacao_registrada: aut, trava: trava.nota, auditoria: log, ...r };
+      }
       const r = await graph(env, "POST", a.id, { daily_budget: novo });
-      return { nome: atual.name, de_reais: atual.daily_budget ? Number(atual.daily_budget) / 100 : null, para_reais: novo / 100, autorizacao_registrada: aut, ...r };
+      const log = await auditar(env, { ...base, status: "ACEITO", nota: "redução" });
+      return { nome: atual.name, de: de / 100, para: novo / 100, moeda: "da conta", autorizacao_registrada: null, auditoria: log, ...r };
     },
   },
   {
