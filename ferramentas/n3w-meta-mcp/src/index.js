@@ -13,7 +13,7 @@
 // Tudo nasce PAUSADO. Ativar ou aumentar orçamento exige o campo `autorizacao_humana`
 // com a frase de autorização do Othon, que fica registrada no log da resposta.
 
-const SERVER_INFO = { name: "n3w-meta", version: "0.3.2" };
+const SERVER_INFO = { name: "n3w-meta", version: "0.4.0" };
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 // ---------------------------------------------------------------- Graph API
@@ -808,11 +808,85 @@ function arrayBufferToBase64(buf) {
   return btoa(s);
 }
 
+
+// ---------------------------------------------------------------- ORDEM FECHADA (02/12/2026, Othon 12h05)
+// Toda escrita que muda dinheiro ou estado de objeto existente precisa de ordem_id de uma ordem aberta em
+// ordens_meta (Supabase) que mande EXATAMENTE aquilo (mesmo id, mesma ação, mesmo valor e "de" = valor atual na Meta).
+// Ordem é criada só pela sessão principal ou por rotina em código (ordem_criar); agente nunca cria a própria.
+// Modo (automacao_config.ordem_fechada.modo): "registrar" = executa e registra se bateria; "bloquear" = recusa o que não bate
+// (pausar e reduzir sem ordem seguem permitidos; com ordem divergente, não). Cada chamada fica em conector_chamadas.
+const ORDEM_TOOLS = new Set(["alterar_orcamento", "ativar", "pausar", "alterar_lance", "editar_conjunto", "ligar_regra", "criar_regra"]);
+const LIVRE_LOG = new Set(["criar_campanha", "criar_conjunto", "criar_criativo", "criar_anuncio", "criar_semelhante", "duplicar_campanha", "duplicar_conjunto", "renomear", "trocar_criativo"]);
+let ultimoModo = null;
+
+async function sbRpc(env, fn, p) {
+  if (!env.SUPABASE_URL || !env.SUPABASE_ANON) return null;
+  try {
+    const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+      method: "POST", headers: { apikey: env.SUPABASE_ANON, Authorization: `Bearer ${env.SUPABASE_ANON}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p }), signal: AbortSignal.timeout(6000),
+    });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch { return null; }
+}
+
+function resumirArgs(a) {
+  const c = { ...a }; delete c.targeting_json; delete c.ordem_id;
+  let t = JSON.stringify(c); if (t.length > 2000) t = t.slice(0, 2000);
+  try { return JSON.parse(t); } catch { return { texto: t }; }
+}
+
+async function itensDaChamada(env, nome, a) {
+  const lista = (v) => (Array.isArray(v) ? v : typeof v === "string" ? v.split(",").map((x) => x.trim()).filter(Boolean) : []);
+  if (LIVRE_LOG.has(nome) || (nome === "editar_conjunto" && a.lance_reais == null) || (nome === "criar_regra" && !a.ligada)) return { livre: true, itens: [] };
+  if (nome === "alterar_orcamento") {
+    let de = null;
+    try { const at = await graph(env, "GET", a.id, { fields: "daily_budget" }); de = at.daily_budget ? Number(at.daily_budget) / 100 : null; } catch {}
+    const para = Math.round(Number(a.orcamento_diario_reais) * 100) / 100;
+    return { itens: [{ objeto_id: String(a.id), acao: "orcamento", de, para }], so_reduz: de != null && para <= de };
+  }
+  if (nome === "ativar") return { itens: lista(a.ids).map((id) => ({ objeto_id: String(id), acao: "ativar" })) };
+  if (nome === "pausar") return { itens: [{ objeto_id: String(a.id), acao: "pausar" }], so_reduz: true };
+  if (nome === "alterar_lance" || nome === "editar_conjunto") {
+    const ids = [...lista(a.conjunto_ids), ...lista(a.campanha_ids)];
+    if (!ids.length && a.conjunto_id) ids.push(a.conjunto_id);
+    return { itens: ids.map((id) => ({ objeto_id: String(id), acao: "lance", para: Number(a.lance_reais) })) };
+  }
+  if (nome === "ligar_regra") return { itens: [{ objeto_id: String(a.id), acao: a.ligada ? "ligar_regra" : "desligar_regra" }], so_reduz: !a.ligada };
+  if (nome === "criar_regra") return { itens: [{ objeto_id: "0", acao: "ligar_regra" }] };
+  return { livre: true, itens: [] };
+}
+
+async function checarOrdem(env, nome, a, quem) {
+  if (!ORDEM_TOOLS.has(nome) && !LIVRE_LOG.has(nome)) return { seguir: true };
+  let info;
+  try { info = await itensDaChamada(env, nome, a); } catch { info = { itens: [] }; }
+  const chk = await sbRpc(env, "conector_ordem_checar", {
+    ferramenta: nome, chave: quem, ordem_id: a.ordem_id || null, itens: info.itens, livre: !!info.livre, so_reduz: !!info.so_reduz, args: resumirArgs(a),
+  });
+  if (chk && chk.modo) ultimoModo = chk.modo;
+  if (!chk) {
+    // Supabase fora: no modo bloquear só passa o que não gasta (pausar/reduzir) e o que é livre.
+    if (ultimoModo === "bloquear" && !info.livre && !info.so_reduz) return { seguir: false, erro: "Bloqueado pela ORDEM FECHADA: não foi possível conferir a ordem (banco indisponível). Só pausar/reduzir seguem liberados. Tente de novo em 1 min." };
+    return { seguir: true, chk: null };
+  }
+  if (chk.permitido === false) {
+    return { seguir: false, chk, erro: `Bloqueado pela ORDEM FECHADA (${chk.veredito}). ${chk.detalhe || ""} Só dá para executar exatamente o que está numa ordem aberta (tabela ordens_meta): mesmo id, mesma ação, mesmo valor. Peça a ordem à sessão principal com o valor calculado; agente nunca cria a própria ordem. Não tente outro caminho.` };
+  }
+  return { seguir: true, chk };
+}
+
 // ---------------------------------------------------------------- MCP (JSON-RPC)
 
+for (const t of TOOLS) {
+  if (!ORDEM_TOOLS.has(t.name)) continue;
+  t.inputSchema.properties.ordem_id = str("ORDEM FECHADA: id da ordem aberta (ordens_meta) que manda exatamente esta ação/valor. Sem ordem certa a chamada é registrada como fora de ordem (e recusada no modo bloquear).");
+  t.description += " ORDEM FECHADA (02/12): passe ordem_id da ordem que manda exatamente isto; agente nunca inventa valor nem amplia a ordem.";
+}
 const TOOL_MAP = Object.fromEntries(TOOLS.map((t) => [t.name, t]));
 
-async function handleRpc(env, msg) {
+async function handleRpc(env, msg, quem = "?") {
   const { id, method, params } = msg;
   const ok = (result) => ({ jsonrpc: "2.0", id, result });
   const fail = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
@@ -822,7 +896,7 @@ async function handleRpc(env, msg) {
       const v = PROTOCOL_VERSIONS.includes(params && params.protocolVersion) ? params.protocolVersion : PROTOCOL_VERSIONS[0];
       return ok({
         protocolVersion: v, serverInfo: SERVER_INFO, capabilities: { tools: { listChanged: false } },
-        instructions: "Conector Meta Ads da N3w. Tudo é criado PAUSADO. Ativar e aumentar orçamento exigem autorizacao_humana com a frase do Othon. Valores em reais. Identidade dos anúncios: só a Página do Facebook, nunca vincular conta do Instagram.",
+        instructions: "Conector Meta Ads da N3w. ORDEM FECHADA: orçamento, ativar, pausar, lance e regras só com ordem_id de uma ordem exata (ordens_meta); nada fora dela. Tudo é criado PAUSADO. Ativar e aumentar orçamento exigem autorizacao_humana com a frase do Othon. Valores em reais. Identidade dos anúncios: só a Página do Facebook, nunca vincular conta do Instagram.",
       });
     }
     case "ping": return ok({});
@@ -832,11 +906,22 @@ async function handleRpc(env, msg) {
       const t = TOOL_MAP[params && params.name];
       if (!t) return fail(-32602, `Ferramenta desconhecida: ${params && params.name}`);
       const ctx = {};
+      const args = (params && params.arguments) || {};
+      const ord = await checarOrdem(env, t.name, args, quem);
+      if (!ord.seguir) {
+        if (ord.chk && ord.chk.chamada_id) await sbRpc(env, "conector_chamada_fim", { chamada_id: ord.chk.chamada_id, executado: false, resultado: "recusado pela ordem fechada" });
+        return ok({ isError: true, content: [{ type: "text", text: JSON.stringify({ erro: ord.erro, ordem_fechada: ord.chk || null }, null, 1) }] });
+      }
+      const fim = (executado, resultado) => (ord.chk && ord.chk.chamada_id ? sbRpc(env, "conector_chamada_fim", { chamada_id: ord.chk.chamada_id, executado, resultado: String(resultado).slice(0, 1500), usados: ord.chk.usados || [] }) : null);
       try {
-        const data = await t.run(env, (params && params.arguments) || {}, ctx);
-        return ok({ content: [{ type: "text", text: JSON.stringify(data, null, 1) }] });
+        const run_args = { ...args }; delete run_args.ordem_id;
+        const data = await t.run(env, run_args, ctx);
+        await fim(true, JSON.stringify(data).slice(0, 600));
+        const extra = ord.chk && !["livre"].includes(ord.chk.veredito) ? { ordem_fechada: { veredito: ord.chk.veredito, modo: ord.chk.modo, detalhe: ord.chk.detalhe } } : {};
+        return ok({ content: [{ type: "text", text: JSON.stringify(Object.keys(extra).length ? { ...(typeof data === "object" && data ? data : { resultado: data }), ...extra } : data, null, 1) }] });
       } catch (e) {
         const info = e instanceof MetaError ? e.toJSON() : { erro: String(e.message || e) };
+        await fim(false, JSON.stringify(info).slice(0, 600));
         return ok({ isError: true, content: [{ type: "text", text: JSON.stringify(info, null, 1) }] });
       }
     }
@@ -880,7 +965,9 @@ export default {
     const bearer = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
     // Uma chave por conta Claude: CONNECTOR_KEY (conta 1) e CONNECTOR_KEY_2 (conta 2). Revogar uma = apagar o secret.
     const chaves = [env.CONNECTOR_KEY, env.CONNECTOR_KEY_2].filter(Boolean);
-    if (!chaves.length || !chaves.some((k) => safeEqual(m[1] || "", k) || safeEqual(bearer, k))) {
+    const quem = env.CONNECTOR_KEY && (safeEqual(m[1] || "", env.CONNECTOR_KEY) || safeEqual(bearer, env.CONNECTOR_KEY)) ? "conta1"
+      : env.CONNECTOR_KEY_2 && (safeEqual(m[1] || "", env.CONNECTOR_KEY_2) || safeEqual(bearer, env.CONNECTOR_KEY_2)) ? "conta2" : null;
+    if (!chaves.length || !quem) {
       return new Response("unauthorized", { status: 401, headers: CORS });
     }
     if (request.method === "GET") return new Response("method not allowed", { status: 405, headers: { ...CORS, Allow: "POST" } });
@@ -892,7 +979,7 @@ export default {
     try { body = await request.json(); } catch { return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "JSON inválido" } }, { status: 400, headers: CORS }); }
 
     const batch = Array.isArray(body);
-    const results = (await Promise.all((batch ? body : [body]).map((msg) => handleRpc(env, msg)))).filter(Boolean);
+    const results = (await Promise.all((batch ? body : [body]).map((msg) => handleRpc(env, msg, quem)))).filter(Boolean);
     if (!results.length) return new Response(null, { status: 202, headers: CORS });
     return Response.json(batch ? results : results[0], { headers: { ...CORS, "Content-Type": "application/json" } });
   },

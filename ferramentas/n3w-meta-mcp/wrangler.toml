@@ -12,6 +12,10 @@ GRAPH_VERSION = "v26.0"
 AD_ACCOUNT_ID = "1805973277429998"
 PAGE_ID = "1358861377303862"
 PUBLIC_BASE = "https://n3w-meta.othon-rdss.workers.dev"
+# Supabase reflex: URL e chave PÚBLICA (anon), as mesmas que as páginas usam. Só chama as funções
+# conector_ordem_checar / conector_chamada_fim / conector_registrar_orcamento (ordem fechada e auditoria).
+SUPABASE_URL = "https://cdtfglylekiyxdmrgbne.supabase.co"
+SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNkdGZnbHlsZWtpeXhkbXJnYm5lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEzMjg2NzUsImV4cCI6MjEwNjkwNDY3NX0.HsFxQeQ6svAgTkF_UwRgBwuQikOdcCMCEcRprqXUkhs"
 
 [[r2_buckets]]
 binding = "MIDIA"
