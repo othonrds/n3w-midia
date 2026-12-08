@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Madame Estela · Leitura das 3 perguntas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FDF5EA;--topo:#FBFAF5;--roxo:#4A1260;--roxo2:#6B2C80;--rosa:#F50799;--rosa2:#FCE3F3;--linha:#E9DED3;--txt:#2E2A30;--verde:#22A06B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 Archivo,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.marca{background:var(--topo);border-bottom:1px solid #EFE7DD;text-align:center;padding:10px 0 8px;font:400 27px/1 Fraunces,Georgia,serif;letter-spacing:.04em;color:#2b2030}
+.barra{max-width:422px;height:5px;margin:14px auto 0;background:#EBE6E3;border-radius:9px;overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#E00D98,#C7218D);border-radius:9px;transition:width .3s}
+.tela{display:none;min-height:calc(100svh - 52px);flex-direction:column}
+.tela.on{display:flex}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:0 18px;display:flex;flex-direction:column;flex:1}
+h1,h2{font-family:Fraunces,Georgia,serif;color:var(--roxo);font-weight:700;text-align:center;margin:26px 0 12px;line-height:1.12}
+h1{font-size:31px}h2{font-size:29px}
+.pilula{display:block;width:max-content;max-width:100%;margin:2px auto 16px;background:var(--rosa);color:#fff;font-weight:700;font-size:16px;letter-spacing:.02em;padding:7px 11px;text-transform:uppercase;text-align:center}
+.sub{text-align:center;color:var(--roxo);font-size:15px;margin:0 0 14px}
+.txt{text-align:center;font-size:15.5px;color:#2b2b2b;margin:0 8px 16px}
+.ops{display:flex;flex-direction:column;gap:7px;margin-top:22px}
+.op{background:var(--bg);border:1px solid #E3D9CE;padding:17px 12px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--roxo);font-size:15.5px;text-align:center}
+.op b{font-size:23px;font-weight:400;line-height:1}
+.op.sel,.op:active{background:#FBE9EE;border-color:var(--rosa)}
+.rod{margin-top:auto;padding:16px 0 18px;text-align:center}
+.voltar{width:46px;height:46px;border:1px solid var(--roxo2);background:transparent;color:var(--roxo);font-size:20px;flex:none}
+.priv{text-align:center;font-size:12.5px;color:var(--roxo);margin:8px 0 0}
+.lin{display:flex;gap:8px;justify-content:center}
+.cta{display:block;width:100%;max-width:330px;margin:0 auto;background:var(--rosa);color:#fff;border:0;font-weight:700;font-size:17px;padding:15px}
+.lin .cta{margin:0}
+.cta:disabled{opacity:.55}
+.campo{width:100%;max-width:422px;margin:0 auto;display:block}
+.campo label{display:block;font-weight:700;color:var(--roxo);font-size:14px;margin:4px 0 8px}
+.campo input,.campo select,.campo textarea{width:100%;border:1px solid #8E7F99;background:#fff;padding:14px;font:inherit;font-size:16px;color:var(--txt);border-radius:9px}
+/* cartas */
+.leque{display:flex;justify-content:center;margin:10px 0 4px;height:250px;align-items:center}
+.verso{width:118px;height:196px;border-radius:9px;border:0;padding:0;background:radial-gradient(circle at 50% 45%,#FFD36E 0 9%,#FF7A3D 10% 16%,transparent 17%),conic-gradient(from 0deg,#FF3FA4,#A23BE0,#5B2AD6,#FF3FA4,#FF8A3D,#FF3FA4);box-shadow:0 6px 16px rgba(74,18,96,.25),inset 0 0 0 5px rgba(255,255,255,.18),inset 0 0 0 7px rgba(74,18,96,.55);position:relative;transition:transform .25s}
+.verso::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:30px;text-shadow:0 0 8px #FF3FA4}
+.verso:nth-child(1){transform:rotate(-9deg) translate(22px,8px)}
+.verso:nth-child(3){transform:rotate(9deg) translate(-22px,8px)}
+.verso:nth-child(2){z-index:2}
+.verso:hover{transform:translateY(-8px)}
+.face{width:150px;height:248px;margin:6px auto 0;border-radius:11px;background:linear-gradient(165deg,#7A1FA2,#B5179E 55%,#F06A3B);padding:7px;box-shadow:0 0 26px rgba(245,7,153,.45);display:flex}
+.face div{flex:1;border:2px solid rgba(255,255,255,.65);border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 4px;color:#fff;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.28),transparent 60%)}
+.face .n{font:700 17px Fraunces,serif}
+.face .s{font-size:58px;line-height:1;filter:drop-shadow(0 0 8px rgba(255,255,255,.6))}
+.face .t{font:700 11px Archivo;letter-spacing:.08em;text-transform:uppercase;background:rgba(74,18,96,.55);padding:4px 8px;border-radius:20px;text-align:center}
+.face.p{width:118px;height:196px}.face.p .s{font-size:44px}
+.dupla{display:flex;gap:16px;justify-content:center;margin:8px 0 6px}
+.cnome{font:700 20px Fraunces,serif;color:var(--roxo);text-align:center;margin:12px 0 2px}
+.csent{text-align:center;font-size:15px;margin:0 10px 10px}
+.estrelas{text-align:center;font-size:13.5px;color:var(--roxo);font-weight:700;margin:6px 0 2px}
+.estrelas span{color:#22A06B;letter-spacing:1px}
+/* depoimentos */
+.deps{display:flex;flex-direction:column;gap:10px;margin:6px auto 14px;width:100%;max-width:400px}
+.dep{border:1.5px dashed #C9B4D6;background:#fff;padding:14px;text-align:center;color:#7a6b8a;font-size:13px;border-radius:6px}
+.dep b{display:block;color:var(--roxo);font-size:13px;margin-bottom:2px}
+.dep i{display:block;width:34px;height:34px;border-radius:50%;background:#EEE3F3;margin:0 auto 6px}
+.ilus{width:180px;height:180px;margin:6px auto 12px;border-radius:50%;background:radial-gradient(circle,#FCE3F3,#F3E5FA 60%,transparent 61%);display:grid;place-items:center;font-size:76px}
+/* signo-like resumo */
+.selo{width:150px;height:150px;border-radius:50%;margin:6px auto 4px;border:2px solid var(--rosa);background:radial-gradient(circle,#fff,#F8E7F7);display:grid;place-items:center;font-size:62px;box-shadow:0 0 22px rgba(245,7,153,.25)}
+.nota{max-width:290px;margin:6px auto 0;background:#F2E6F7;border-radius:8px;padding:9px 12px;font-size:13px;color:var(--roxo);display:flex;gap:8px}
+/* mockup */
+.cel{width:112px;height:190px;border-radius:20px;border:5px solid #1d1424;background:#fff;margin:18px auto 14px;padding:12px 8px;position:relative;box-shadow:0 0 0 22px #F9DDF0}
+.cel::before{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:34px;height:7px;border-radius:9px;background:#1d1424}
+.cel b{display:block;font:700 9px Fraunces,serif;color:var(--rosa);margin-top:6px}
+.cel p{margin:5px 0 0;height:5px;background:#E8DFEA;border-radius:4px}
+.cel h5{margin:6px 0 2px;font:700 10px Fraunces,serif;color:var(--roxo)}
+/* loader */
+.roda{width:170px;height:170px;margin:12px auto 0;border-radius:50%;background:radial-gradient(circle,#fff 0 32%,#F7E4F4 33% 34%,#fff 35% 60%,#F3D9EF 61% 62%,#FCEAF6 63%);box-shadow:0 0 40px rgba(245,7,153,.25);position:relative;animation:gira 6s linear infinite}
+.roda::after{content:"☀";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#F2B230;animation:gira 6s linear infinite reverse}
+.roda i{position:absolute;width:14px;height:14px;border-radius:50%}
+@keyframes gira{to{transform:rotate(360deg)}}
+.pct{font:700 26px Archivo;color:var(--rosa);text-align:center;margin:14px 0 0}
+.etapas{max-width:440px;margin:18px auto 0;width:100%}
+.etapa{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#333;margin-top:12px}
+.etapa small{font-weight:600}
+.etapa small.feito::after{content:" ●";color:var(--verde)}
+.pb{height:4px;background:#EEDDEA;border-radius:9px;margin-top:6px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--rosa);transition:width .4s}
+/* oferta */
+.caixa{border:1px solid var(--linha);background:#fff;padding:8px 12px;max-width:422px;margin:0 auto 12px;width:100%;border-radius:6px}
+.caixa h4{margin:0 0 6px;font-size:13.5px;color:var(--roxo)}
+.caixa ol{margin:0;padding:0;list-style:none}.caixa li{display:flex;gap:8px;align-items:center;font-size:13.5px;margin:2px 0}
+.caixa li em{flex:none;width:18px;height:18px;border-radius:50%;background:var(--rosa);color:#fff;font:700 11px Archivo;font-style:normal;display:grid;place-items:center}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;max-width:360px;margin:0 auto 10px;font-size:12.5px}
+.checks div::before{content:"✓";display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--verde);color:#fff;font-size:10px;margin-right:6px}
+.item{display:flex;align-items:center;gap:10px;border:1px solid var(--linha);background:#fff;padding:6px 10px;max-width:422px;width:100%;margin:0 auto 7px;border-radius:6px;position:relative;text-align:left}
+.item.base{border:1.5px solid var(--rosa)}
+.item .ic{flex:none;width:34px;height:40px;border-radius:5px;background:linear-gradient(160deg,#EADCF5,#FAD8EC);display:grid;place-items:center;font-size:18px}
+.item b{display:block;color:var(--roxo);font-size:14px}.item small{display:block;color:var(--roxo2);font-size:11.5px;line-height:1.25}.item strong{display:block;color:var(--roxo);font-size:12.5px}
+.chave{margin-left:auto;width:42px;height:24px;border-radius:20px;background:#E5E0EA;position:relative;border:0;flex:none}
+.chave::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.chave.on{background:var(--rosa)}.chave.on::after{left:21px}
+.tot{display:flex;justify-content:space-between;max-width:422px;width:100%;margin:4px auto 12px;font-weight:700;color:var(--roxo);font-size:16px;padding:0 4px}
+.sinto{max-width:480px;width:100%;margin:0 auto 12px;background:#F2E6F7;border-radius:6px;padding:10px 12px;color:var(--roxo);font-size:13.5px}
+.sinto b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.carta-e{max-width:480px;width:100%;margin:0 auto 18px;background:#fff;border:1px solid var(--linha);border-radius:8px;padding:12px;display:flex;gap:12px;align-items:center;font-size:14.5px}
+.carta-e img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--rosa);flex:none}
+.carta-e i{display:block;color:var(--roxo2);margin-top:3px}
+.selos2{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:422px;width:100%;margin:4px auto 14px}
+.selos2 div{border:1px solid var(--linha);background:#fff;border-radius:6px;text-align:center;padding:10px 6px;font-size:12.5px;font-weight:700;color:var(--roxo)}
+.selos2 div::before{display:block;font-size:18px;margin-bottom:2px;color:var(--rosa)}
+.selos2 .a::before{content:"⏱"}.selos2 .b::before{content:"♡"}
+.mini{font-size:12px;color:#7a6f80;text-align:center;margin:10px 0}
+/* pix */
+.veu{position:fixed;inset:0;background:rgba(43,10,60,.45);display:none;z-index:9}.veu.on{display:block}
+.folha{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--topo);z-index:10;border-radius:16px 16px 0 0;padding:16px 18px 22px;transform:translateY(105%);transition:transform .25s;max-height:92svh;overflow:auto}
+.folha.on{transform:none}
+.folha h3{margin:0 0 4px;font:700 22px Fraunces,serif;color:var(--roxo)}
+.folha .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:24px;color:var(--roxo)}
+.resumo{border:1px solid var(--linha);background:#fff;border-radius:6px;padding:10px 12px;margin:10px 0}
+.resumo div{display:flex;justify-content:space-between;font-size:14px;color:var(--roxo);margin:3px 0}
+.resumo .t{border-top:1px dashed var(--linha);margin-top:6px;padding-top:6px;font-weight:700;font-size:16px}
+.qr{text-align:center}.qr img{width:200px;height:200px;margin:8px auto;display:block;border:1px solid var(--linha);background:#fff}
+.qr textarea{width:100%;font-size:12px;min-height:60px;border:1px solid var(--linha);border-radius:6px}
+.giro{width:30px;height:30px;border-radius:50%;border:4px solid var(--rosa2);border-top-color:var(--rosa);animation:gira 1s linear infinite;margin:8px auto}
+.mp{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#555;margin-top:8px}
+/* form pós-pix */
+.ok{width:64px;height:64px;border-radius:50%;background:var(--verde);color:#fff;font-size:34px;display:grid;place-items:center;margin:22px auto 0}
+.tres{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.q{position:relative;margin-bottom:9px}.q input{padding-right:84px}
+.q button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:1px solid var(--verde);background:#F1FAF5;color:#13284a;border-radius:20px;font-size:12px;font-weight:700;padding:5px 10px}
+.link{display:block;text-align:center;color:var(--roxo);font-size:13.5px;text-decoration:underline;background:none;border:0;margin:2px auto 10px}
+.linha-t{max-width:400px;margin:16px auto;width:100%}
+.linha-t div{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14.5px}
+.linha-t span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--rosa2);color:var(--rosa);font-weight:700;display:grid;place-items:center;font-size:13px}
+.linha-t .f span{background:var(--verde);color:#fff}
+.leit{max-width:520px;margin:0 auto;padding:6px 18px 40px}
+.leit h3{font:700 20px Fraunces,serif;color:var(--roxo);margin:20px 0 6px}.leit .qq{font-weight:700;color:var(--roxo2);margin-top:14px}
+.aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--roxo);color:#fff;padding:10px 16px;font-size:14px;z-index:20;display:none;max-width:90vw;text-align:center;border-radius:6px}
+.previa{position:fixed;top:0;right:0;background:#111;color:#ff0;font:700 10px Archivo;padding:2px 6px;z-index:30;opacity:.75}
+
+/* carrossel de prints reais */
+.car{width:100%;max-width:400px;margin:8px auto 14px}
+.car .rot{font-size:11.5px;color:#7a6b8a;text-align:center;margin:0 0 6px}
+.car .vp{position:relative}
+.car .trilho{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 4px}
+.car .trilho::-webkit-scrollbar{display:none}
+.car .sl{flex:0 0 86%;scroll-snap-align:center;margin:0}
+.car .sl img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 2px 10px rgba(74,18,96,.15)}
+.car .se{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#4A1260;font:700 18px/1 Archivo,sans-serif;box-shadow:0 1px 6px rgba(0,0,0,.2);cursor:pointer;z-index:2}
+.car .se.a{left:-6px}.car .se.p{right:-6px}.car .se[disabled]{opacity:.3}
+.car .pts{display:flex;justify-content:center;gap:7px;margin-top:6px}
+.car .pts button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:#D9C6E4;cursor:pointer}
+.car .pts button.on{background:#F50799}
+
+/* carrossel de prints v2 */
+.car2{width:100%;max-width:400px;margin:6px auto 10px;display:flex;flex-direction:column;min-height:0}
+.car2 .vp{position:relative;height:var(--car-h,320px);min-height:0}
+.car2 .trilho{height:100%;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 7%;overscroll-behavior-x:contain}
+.car2 .trilho::-webkit-scrollbar{display:none}
+.car2 .sl{flex:0 0 86%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;margin:0;display:flex;align-items:center;justify-content:center}
+.car2 .sl img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;border-radius:14px;box-shadow:0 3px 14px rgba(74,18,96,.18)}
+.car2 .se{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.96);color:#4A1260;font:700 20px/1 Archivo,sans-serif;box-shadow:0 1px 6px rgba(0,0,0,.22);cursor:pointer;z-index:2;padding:0}
+.car2 .se.a{left:0}.car2 .se.p{right:0}.car2 .se[disabled]{opacity:0;pointer-events:none}
+.car2 .pts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:8px}
+.car2 .pts button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:#D9C6E4;cursor:pointer;transition:width .2s}
+.car2 .pts button.on{background:#F50799;width:18px;border-radius:5px}
+.car2 .aviso{font-size:11px;color:#8a7c94;text-align:center;margin:7px 0 0;line-height:1.3}
+.car2{--car-h:min(300px,42svh)}
+</style>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');if(!/teste-interno/.test(location.search)){fbq('init','1825115638683940');fbq('track','PageView')}</script>
+</head>
+<body>
+<div class="marca">madame estela</div>
+<div class="barra" id="barra"><i></i></div>
+<div class="previa" id="selo-previa">PRÉVIA</div>
+
+<!-- 1 · Escolha uma carta -->
+<section class="tela" id="t1" data-p="2"><div class="wrap">
+  <h1>Tenha clareza sobre seu ex, sua alma gêmea ou sua relação atual</h1>
+  <span class="pilula">Quiz de 1 minuto</span>
+  <p class="sub">Escolha uma carta para começar a sua leitura do amor</p>
+  <div class="leque"><button class="verso" data-c aria-label="Carta 1"></button><button class="verso" data-c aria-label="Carta 2"></button><button class="verso" data-c aria-label="Carta 3"></button></div>
+  <p class="sub" style="font-weight:700;margin:6px 0 4px">Toque numa carta</p>
+  <p class="estrelas"><span>★★★★★</span> +6.700 leituras de tarô já entregues pela nossa casa</p>
+  <p class="priv" style="margin-top:2px">Madame Estela é uma taróloga virtual.</p>
+</div></section>
+
+<!-- 2 · Carta revelada -->
+<section class="tela" id="t2" data-p="3"><div class="wrap">
+  <h1>Tenha clareza sobre seu ex, sua alma gêmea ou sua relação atual</h1>
+  <span class="pilula">Quiz de 1 minuto</span>
+  <p class="sub">Esta é a sua carta</p>
+  <div class="face" id="c1face"></div>
+  <p class="cnome" id="c1nome"></p>
+  <p class="csent" id="c1sent"></p>
+  <div class="rod"><button class="cta" data-ir="3">Continuar</button></div>
+</div></section>
+
+<!-- 3 · Tema -->
+<section class="tela" id="t3" data-p="6"><div class="wrap">
+  <h2>Em que você precisa de orientação?</h2>
+  <div class="ops">
+    <button class="op" data-r="tema=ex"><b>💔</b>Voltar com meu ex</button>
+    <button class="op" data-r="tema=alma"><b>💖</b>Encontrar minha alma gêmea</button>
+    <button class="op" data-r="tema=dinheiro"><b>💸</b>Carreira e dinheiro</button>
+    <button class="op" data-r="tema=outro"><b>🤔</b>Outro assunto</button>
+  </div>
+  <div class="rod"><button class="voltar" aria-label="Voltar">←</button><p class="priv">Suas respostas são 100% privadas e sigilosas.</p></div>
+</div></section>
+
+<!-- 4 · Prova do tema -->
+<section class="tela" id="t4" data-p="9"><div class="wrap">
+  <h2 id="t4h">Pare de tentar adivinhar o que seu ex sente</h2>
+  <span class="pilula">Suas perguntas sobre o amor, respondidas</span>
+  <p class="txt" id="t4t"></p>
+  <div class="car2"><div class="vp"><button class="se a" aria-label="Anterior">‹</button><div class="trilho"><figure class="sl"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/dep/d01.webp" width="300" height="322" alt="Print de mensagem real de cliente: Nossa kkkk nunca é confortável ouvir a verdade né hahaha, mais eu prefiro isso sinceramente e achei que bateu muito com a minha realidade"></figure><figure class="sl"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/dep/d02.webp" width="300" height="264" alt="Print de mensagem real de cliente: Parece que vc sabe exatamente tudo pq está se passando" loading="lazy"></figure><figure class="sl"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/dep/d03.webp" width="300" height="171" alt="Print de mensagem real de cliente: Muito obrigado 🙌 era tudo que eu precisava ouvir" loading="lazy"></figure></div><button class="se p" aria-label="Próximo">›</button></div><div class="pts"></div><p class="aviso">Mensagens reais de clientes · nomes e fotos alterados para preservar a privacidade</p></div>
+  <div class="rod"><button class="cta" data-ir="5">Continuar</button><p class="priv">Madame Estela é uma taróloga virtual especialista em relacionamentos.</p></div>
+</div></section>
+
+<!-- 5 · Sexo -->
+<section class="tela" id="t5" data-p="14"><div class="wrap">
+  <h2>Me conte um pouco sobre você</h2>
+  <p class="sub" style="color:#333">Eu sou…</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+    <button class="op" data-r="sexo=h" style="flex-direction:column;padding:0;gap:0;background:#fff"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/homem.jpg" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><span style="padding:11px 0;font-weight:700">Homem</span></button>
+    <button class="op" data-r="sexo=m" style="flex-direction:column;padding:0;gap:0;background:#fff"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/mulher.jpg" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><span style="padding:11px 0;font-weight:700">Mulher</span></button>
+  </div>
+  <div class="rod"><button class="voltar" aria-label="Voltar">←</button><p class="priv">Leituras personalizadas para a sua energia.</p></div>
+</div></section>
+
+<!-- 6 · Nome -->
+<section class="tela" id="t6" data-p="18"><div class="wrap">
+  <h2 style="margin-top:18px">Qual é o seu primeiro nome?</h2>
+  <p class="sub" style="font-size:17px">Gosto de saber para quem estou lendo.</p>
+  <div class="campo"><label for="nome">Seu primeiro nome</label><input id="nome" autocomplete="given-name" placeholder="ex.: Ana" maxlength="40"></div>
+  <div class="lin" style="margin-top:26px"><button class="voltar" aria-label="Voltar">←</button><button class="cta" id="nomeok" style="max-width:316px">Continuar</button></div>
+  <p class="priv">Suas respostas são 100% privadas e sigilosas.</p>
+</div></section>
+
+<!-- 7 · Familiaridade -->
+<section class="tela" id="t7" data-p="30"><div class="wrap">
+  <h2>Quanto você conhece de leituras de tarô?</h2>
+  <div class="ops">
+    <button class="op" data-r="fam=cetica"><b>🤔</b>Sou cética, mas curiosa</button>
+    <button class="op" data-r="fam=uma"><b>👍</b>Já fiz uma leitura antes</button>
+    <button class="op" data-r="fam=varias"><b>🔮</b>Já fiz várias leituras</button>
+  </div>
+  <div class="rod"><button class="voltar" aria-label="Voltar">←</button><p class="priv">Suas respostas são 100% privadas e sigilosas.</p></div>
+</div></section>
+
+<!-- 8 · Prova para a cética -->
+<section class="tela" id="t8" data-p="40"><div class="wrap">
+  <h2 id="t8h">Tudo bem ser cética</h2>
+  <span class="pilula">+6.700 leituras já entregues</span>
+  <p class="txt" id="t8t">A minha leitura parte das suas perguntas, da sua situação e das cartas que saírem para você. Nada de horóscopo genérico.</p>
+  <div class="car2"><div class="vp"><button class="se a" aria-label="Anterior">‹</button><div class="trilho"><figure class="sl"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/dep/d04.webp" width="300" height="273" alt="Print de mensagem real de cliente: Muito bom esse é meu momento hoje estou curado do antigo relacionamento / Glória a Deus / Muito bom sabia as cartas me resomiu certo"></figure><figure class="sl"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/dep/d05.webp" width="300" height="243" alt="Print de mensagem real de cliente: Fiquei alivia pois é exatamente o que penso" loading="lazy"></figure><figure class="sl"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/dep/d06.webp" width="300" height="243" alt="Print de mensagem real de cliente: Tudo que vc falo faz sentido" loading="lazy"></figure></div><button class="se p" aria-label="Próximo">›</button></div><div class="pts"></div><p class="aviso">Mensagens reais de clientes · nomes e fotos alterados para preservar a privacidade</p></div>
+  <div class="rod"><button class="cta" data-ir="9">Continuar</button><p class="priv">Número real: leituras de tarô pagas e entregues pelos nossos funis.</p></div>
+</div></section>
+
+<!-- 9 · Status -->
+<section class="tela" id="t9" data-p="52"><div class="wrap">
+  <h2>Qual é a sua situação no amor?</h2>
+  <div class="ops">
+    <button class="op" data-r="status=solteira"><b>☺️</b>Solteira</button>
+    <button class="op" data-r="status=namorando"><b>💑</b>Namorando</button>
+    <button class="op" data-r="status=casada"><b>💍</b>Casada</button>
+    <button class="op" data-r="status=complicado"><b>❤️‍🩹</b>É complicado</button>
+    <button class="op" data-r="status=outro"><b>🖤</b>Outra</button>
+  </div>
+  <div class="rod"><button class="voltar" aria-label="Voltar">←</button><p class="priv">Suas respostas são 100% privadas e sigilosas.</p></div>
+</div></section>
+
+<!-- 10 · Tempo -->
+<section class="tela" id="t10" data-p="55"><div class="wrap">
+  <h2>Há quanto tempo isso está na sua cabeça?</h2>
+  <div class="ops">
+    <button class="op" data-r="tempo=dias"><b>💔</b>Bem recente</button>
+    <button class="op" data-r="tempo=semanas"><b>💖</b>Algumas semanas</button>
+    <button class="op" data-r="tempo=meses"><b>🗓️</b>Alguns meses</button>
+    <button class="op" data-r="tempo=ano"><b>🤔</b>Um ano ou mais</button>
+  </div>
+  <div class="rod"><button class="voltar" aria-label="Voltar">←</button><p class="priv">Suas respostas são 100% privadas e sigilosas.</p></div>
+</div></section>
+
+<!-- 11 · Prova do tempo -->
+<section class="tela" id="t11" data-p="64"><div class="wrap">
+  <h2 id="t11h">Você já esperou bastante por respostas</h2>
+  <span class="pilula">No seu e-mail em até 24 horas</span>
+  <p class="txt" id="t11t"></p>
+  <div class="ilus">🌧️</div>
+  <div class="rod"><button class="cta" data-ir="12">Continuar</button><p class="priv">Madame Estela é uma taróloga virtual especialista em relacionamentos.</p></div>
+</div></section>
+
+<!-- 12 · O que faria valer a pena -->
+<section class="tela" id="t12" data-p="70"><div class="wrap">
+  <h2>O que faria esta leitura valer a pena para você?</h2>
+  <p class="sub" style="font-size:15px">Vou focar no que você mais quer.</p>
+  <div class="ops" style="margin-top:12px">
+    <button class="op" data-r="quer=ex"><b>💔</b>Clareza sobre meu ex voltar</button>
+    <button class="op" data-r="quer=alma"><b>💖</b>Orientação para encontrar minha alma gêmea</button>
+    <button class="op" data-r="quer=agora"><b>💡</b>Respostas sobre a minha situação atual</button>
+    <button class="op" data-r="quer=passo"><b>✅</b>Segurança sobre o meu próximo passo</button>
+  </div>
+  <div class="rod"><button class="voltar" aria-label="Voltar">←</button><p class="priv">Suas respostas são 100% privadas e sigilosas.</p></div>
+</div></section>
+
+<!-- 13 · Confirmação + prova -->
+<section class="tela" id="t13" data-p="78"><div class="wrap">
+  <h2 id="t13h" style="margin-top:14px;font-size:27px">Entendi. O seu foco é ter clareza sobre o seu ex.</h2>
+  <div class="cel"><b>LEITURA DA MADAME ESTELA</b><p></p><p style="width:70%"></p><h5 id="celh">Ele vai voltar?</h5><p></p><p></p><p style="width:80%"></p><p></p><p style="width:60%"></p></div>
+  <p class="txt" style="margin-top:22px">Vou focar a sua leitura nisso. A nossa casa já entregou mais de 6.700 leituras de tarô.</p>
+  <div class="car2"><div class="vp"><button class="se a" aria-label="Anterior">‹</button><div class="trilho"><figure class="sl"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/dep/d07.webp" width="300" height="262" alt="Print de mensagem real de cliente: Gostei muito 
+Muito Obgd 
+Vou tentar manter a calma"></figure><figure class="sl"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/dep/d08.webp" width="300" height="222" alt="Print de mensagem real de cliente: Obrigada por ter feito a leitura para mim me ajudou / Muito a ter tirado minha dúvidas" loading="lazy"></figure><figure class="sl"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/dep/d09.webp" width="300" height="224" alt="Print de mensagem real de cliente: Gratidão Gratidão e Gratidão" loading="lazy"></figure></div><button class="se p" aria-label="Próximo">›</button></div><div class="pts"></div><p class="aviso">Mensagens reais de clientes · nomes e fotos alterados para preservar a privacidade</p></div>
+  <div class="lin"><button class="voltar" aria-label="Voltar">←</button><button class="cta" data-ir="14" style="max-width:316px">Continuar</button></div>
+</div></section>
+
+<!-- 14 · Preparando -->
+<section class="tela" id="t14" data-p="86"><div class="wrap">
+  <div class="roda"><i style="background:#F50799;left:16px;top:44px"></i><i style="background:#8B3FD9;right:22px;top:30px;width:10px;height:10px"></i><i style="background:#F2B230;left:60px;bottom:10px;width:10px;height:10px"></i><i style="background:#4A1260;right:34px;bottom:30px;width:12px;height:12px"></i></div>
+  <p class="pct" id="pct">0%</p>
+  <h2 id="t14h" style="margin:4px 0 4px;font-size:25px;color:#2b2030">Lendo a energia da sua carta…</h2>
+  <p class="sub" id="t14s" style="color:#333;font-size:14px">Juntando as suas respostas com a carta que você escolheu.</p>
+  <div class="etapas">
+    <div class="etapa"><span>1. Sintonizando a sua carta</span><small>Aguardando</small></div><div class="pb"><i></i></div>
+    <div class="etapa"><span id="e2">2. Lendo a sua situação no amor</span><small>Aguardando</small></div><div class="pb"><i></i></div>
+    <div class="etapa"><span>3. Separando a segunda carta</span><small>Aguardando</small></div><div class="pb"><i></i></div>
+    <div class="etapa"><span id="e4">4. Preparando a sua leitura</span><small>Aguardando</small></div><div class="pb"><i></i></div>
+  </div>
+  <div class="rod"><button class="cta" id="t14ok" hidden>Continuar</button></div>
+</div></section>
+
+<!-- 15 · Puxei 2 cartas -->
+<section class="tela" id="t15" data-p="92"><div class="wrap">
+  <h2 id="t15h">Separei 2 cartas para você</h2>
+  <span class="pilula">Cartas sorteadas agora</span>
+  <div class="dupla"><div><div class="face p" id="fa"></div><p class="cnome" style="font-size:16px" id="na"></p></div><div><div class="face p" id="fb"></div><p class="cnome" style="font-size:16px" id="nb"></p></div></div>
+  <p class="txt" id="t15t">A primeira é a carta que você tocou. A segunda eu tirei agora para a sua situação. Na leitura completa eu explico o que as duas dizem sobre cada uma das suas 3 perguntas.</p>
+  <div class="rod"><button class="cta" data-ir="16">Ver a minha leitura</button><p class="priv">Madame Estela é uma taróloga virtual.</p></div>
+</div></section>
+
+<!-- 16 · Oferta -->
+<section class="tela" id="t16" data-p="96"><div class="wrap" style="padding-top:0">
+  <div style="max-width:422px;width:100%;margin:0 auto;background:var(--roxo);color:#fff;text-align:center;font-size:12px;font-weight:700;padding:5px 8px;border-radius:0 0 6px 6px">Suas 2 cartas já estão separadas</div>
+  <h2 id="t16h" style="font-size:22px;margin:12px 0 10px">Estou pronta para ler para você</h2>
+  <div class="caixa"><h4>Na sua leitura eu respondo:</h4><ol><li><em>1</em>Sua 1ª pergunta</li><li><em>2</em>Sua 2ª pergunta</li><li><em>3</em>Sua 3ª pergunta</li></ol><p style="margin:6px 0 0;font-size:12.5px;color:var(--roxo2)">Você escreve as 3 perguntas logo depois do pagamento.</p></div>
+  <div class="checks"><div>3 perguntas respondidas</div><div>No e-mail em até 24 h</div><div>1 pergunta extra grátis</div><div>Garantia de satisfação</div></div>
+  <div class="item base"><div class="ic">🔮</div><div><b>Sua leitura pessoal com a Estela</b><strong id="pbase">R$ 37,00</strong></div></div>
+  <div class="item"><div class="ic">🃏</div><div><b>Leitura aprofundada</b><small>3ª carta de conselho, respostas 2x maiores e 30 dias de passos</small><strong id="papr">+ R$ 18,50</strong></div><button class="chave" data-x="aprofundada" aria-label="Adicionar leitura aprofundada"></button></div>
+  <div class="tot"><span>Total hoje</span><span id="total">R$ 37,00</span></div>
+  <div class="sinto"><b>O que você me contou</b><span id="sinto"></span></div>
+  <div class="carta-e"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/estela-av.jpg" alt="Madame Estela"><div><span id="msgE">Já tenho as suas respostas e as suas 2 cartas. Vou olhar com calma cada pergunta e te dizer o que vejo.</span><i>Com carinho, Estela · taróloga virtual</i></div></div>
+  <p class="cnome" style="font-size:17px;margin:0 0 8px">O que dizem</p>
+  <div class="car2"><div class="vp"><button class="se a" aria-label="Anterior">‹</button><div class="trilho"><figure class="sl"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/dep/d10.webp" width="300" height="226" alt="Print de mensagem real de cliente: A senhora tem um dom verdadeiro"></figure><figure class="sl"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/dep/d11.webp" width="300" height="262" alt="Print de mensagem real de cliente: Nossa moça, eu achei incrível sua leitura" loading="lazy"></figure><figure class="sl"><img src="https://n3w-meta.othon-rdss.workers.dev/m/estrela-guia/samira-site/img/dep/d12.webp" width="300" height="281" alt="Print de mensagem real de cliente: Nossa que emocionante que é ler as cartas / Era exatamente isso que eu senti" loading="lazy"></figure></div><button class="se p" aria-label="Próximo">›</button></div><div class="pts"></div><p class="aviso">Mensagens reais de clientes · nomes e fotos alterados para preservar a privacidade</p></div>
+  <div class="selos2"><div class="a">Em até 24 horas</div><div class="b">Garantia de satisfação</div></div>
+  <div class="lin"><button class="voltar" aria-label="Voltar">←</button><button class="cta" id="comprar" style="max-width:316px">Quero a minha leitura</button></div>
+  <p class="priv" style="margin-bottom:18px">Pagamento seguro com Pix · Mercado Pago</p>
+</div></section>
+
+<!-- 18 · Formulário pós-Pix -->
+<section class="tela" id="t18" data-p="98"><div class="wrap">
+  <div class="ok">✓</div>
+  <h2 style="margin-top:12px">Pagamento confirmado! Agora me conte</h2>
+  <p class="sub">Com isso eu começo a sua leitura.</p>
+  <div class="campo"><label>Sua data de nascimento</label>
+    <div class="tres"><select id="dia" aria-label="Dia"><option value="">Dia</option></select><select id="mes" aria-label="Mês"><option value="">Mês</option></select><input id="ano" inputmode="numeric" maxlength="4" placeholder="Ano" aria-label="Ano"></div>
+    <label style="margin-top:14px">Nome da pessoa (opcional)</label><input id="pessoa" placeholder="ex.: Pedro" maxlength="60">
+    <p style="font-size:12.5px;color:var(--roxo2);margin:4px 0 0">Pode ser seu ex, seu amor atual ou alguém de quem você gosta.</p>
+    <div id="q3"><label style="margin-top:14px">Escreva as suas 3 perguntas</label>
+      <div class="q"><input class="qq" placeholder="ex.: Ele ainda pensa em mim?"><button type="button" data-ex>Usar esta</button></div>
+      <div class="q"><input class="qq" placeholder="ex.: Vamos voltar a ficar juntos?"><button type="button" data-ex>Usar esta</button></div>
+      <div class="q"><input class="qq" placeholder="ex.: O que eu faço agora?"><button type="button" data-ex>Usar esta</button></div>
+    </div>
+    <button type="button" class="link" id="aberta">ou prefiro uma leitura aberta (sem perguntas)</button>
+    <label>Algum detalhe? (opcional)</label><textarea id="det" rows="2" placeholder="ex.: Terminamos há 3 meses e ainda conversamos"></textarea>
+  </div>
+  <div class="rod"><button class="cta" id="enviar">Enviar as minhas perguntas</button><p class="priv">Suas perguntas são 100% privadas e sigilosas.</p></div>
+</div></section>
+
+<!-- 19 · Recebido -->
+<section class="tela" id="t19" data-p="100"><div class="wrap">
+  <div class="ok">✓</div>
+  <h2 style="margin-top:12px" id="t19h">Recebi as suas perguntas</h2>
+  <p class="txt" id="t19t">A sua leitura chega no seu e-mail em até 24 horas.</p>
+  <div class="linha-t"><div class="f"><span>✓</span>Pagamento confirmado</div><div class="f"><span>✓</span>Perguntas recebidas e cartas separadas</div><div><span>3</span><div id="t19p">Leitura no seu e-mail</div></div><div><span>4</span>Depois: 1 pergunta de acompanhamento grátis</div></div>
+  <p class="mini">Guarde este link: ele abre a sua leitura quando ela ficar pronta.</p>
+  <p class="mini">Madame Estela é uma taróloga virtual (inteligência artificial), para entretenimento e autoconhecimento.</p>
+</div></section>
+
+<!-- 20 · Leitura (link do e-mail) -->
+<section class="tela" id="t20" data-p="100"><div class="leit" id="leit"><div class="giro"></div></div></section>
+
+<!-- Pix -->
+<div class="veu" id="veu"></div>
+<aside class="folha" id="folha" aria-label="Pagamento">
+  <button class="x" id="fechar" aria-label="Fechar">✕</button>
+  <h3>Pagamento com Pix</h3>
+  <div class="resumo" id="resumo"></div>
+  <div id="pagar">
+    <div class="campo"><label for="email">Seu e-mail (a leitura chega aqui)</label><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"></div>
+    <button class="cta" id="gerar" style="margin-top:12px;max-width:none">Gerar Pix</button>
+    <div class="mp">🔒 Pagamento seguro · Mercado Pago</div>
+  </div>
+  <div class="qr" id="qr" hidden>
+    <p class="txt" style="margin:6px 0">Abra o app do seu banco e pague com Pix. Esta tela continua sozinha quando o pagamento cair.</p>
+    <img id="qrimg" alt="QR Code do Pix"><textarea id="qrcod" readonly></textarea>
+    <button class="cta" id="copiar" style="max-width:none;margin-top:8px">Copiar código Pix</button>
+    <div class="giro"></div><p class="priv">Aguardando o pagamento…</p>
+  </div>
+</aside>
+<div class="aviso" id="aviso"></div>
+
+<script>
+(function(){
+var API='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/samira';
+var PREVIA=false;
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+var R={},NOME='',REF=null,CARTAS=null,EXTRAS={aprofundada:false,prioridade:false},hist=[];
+var PRECO={base:37,aprofundada:18.5,prioridade:0};
+var brl=function(v){return 'R$ '+v.toFixed(2).replace('.',',')};
+var ARC=[["0","O Louco","🌬️","Um começo sem medo: o coração pede leveza para dar o próximo passo."],["I","O Mago","✨","Você tem mais poder sobre essa situação do que imagina."],["II","A Sacerdotisa","🌙","Há algo não dito entre vocês; a intuição já percebeu."],["III","A Imperatriz","🌸","Energia de cuidado e de amor que quer florescer."],["IV","O Imperador","🛡️","Pede limites claros e segurança no que você quer."],["V","O Hierofante","🔑","Um compromisso ou uma promessa está em jogo."],["VI","Os Enamorados","💞","Alguém está na sua cabeça. Vamos ver o que esse laço guarda."],["VII","O Carro","🏹","Movimento: algo começa a andar depois de um tempo parado."],["VIII","A Força","🦁","Calma e coragem valem mais do que pressa agora."],["IX","O Eremita","🕯️","Um tempo de reflexão antes de uma resposta importante."],["X","A Roda da Fortuna","☸️","Uma virada de ciclo se aproxima no seu caminho."],["XI","A Justiça","⚖️","A verdade da situação começa a aparecer."],["XII","O Enforcado","🌀","Olhar de outro ângulo pode mudar tudo."],["XIII","A Morte","🦋","Um fim que abre espaço para algo novo."],["XIV","A Temperança","🏺","Equilíbrio e paciência no ritmo de cada um."],["XV","O Diabo","🔗","Um apego forte, que pede atenção e cuidado."],["XVI","A Torre","⚡","Uma mudança que balança, mas liberta."],["XVII","A Estrela","⭐","Esperança e um recomeço que pede paciência."],["XVIII","A Lua","🌕","Dúvidas e sentimentos escondidos pedem clareza."],["XIX","O Sol","☀️","Alegria e transparência chegando ao seu coração."],["XX","O Julgamento","📯","Um chamado para decidir e virar a página."],["XXI","O Mundo","🌍","Um ciclo se completa e algo se encaixa."]];
+function face(el,i){el.innerHTML='<div><span class="n">'+ARC[i][0]+'</span><span class="s">'+ARC[i][2]+'</span><span class="t">'+ARC[i][1]+'</span></div>'}
+function rnd(n){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+var TEMA={ex:['Pare de tentar adivinhar o que seu ex sente','Quando ainda existe sentimento, tentar adivinhar faz a gente agir cedo demais ou esperar demais. Eu olho a energia entre vocês, o que ele pode estar sentindo e qual pode ser o seu próximo passo.'],
+  alma:['Descubra o que está travando o amor','Quando o amor demora, a gente começa a duvidar de si. Eu olho o seu momento, o que pode estar bloqueando os encontros e a energia do amor no seu caminho.'],
+  dinheiro:['Pare de adivinhar o seu próximo passo','Quando trabalho e dinheiro ficam incertos, é difícil saber o que fazer. Eu olho onde você pode estar travada e qual caminho traz mais clareza.'],
+  outro:['Seja o que for, eu leio para você','Nem toda situação cabe numa caixinha. Você me faz 3 perguntas sobre a sua situação e eu respondo cada uma.']};
+var TEMPO={dias:['Quando é recente, parece muita coisa','É normal se sentir insegura no começo. Eu olho o que está acontecendo de verdade e te digo o que vejo.'],
+  semanas:['Você carrega isso há semanas','Pensar nisso por semanas cansa. Eu olho a energia em volta e te respondo com palavras simples.'],
+  meses:['Você já esperou bastante por respostas','Meses de dúvida pesam. Eu olho a sua situação com calma e respondo as suas 3 perguntas em detalhe.'],
+  ano:['Você merece respostas de verdade','Carregar isso por um ano ou mais pede força. Eu leio a sua situação com cuidado e respondo as suas 3 perguntas em detalhe.']};
+var QUER={ex:'ter clareza sobre o seu ex',alma:'encontrar a sua alma gêmea',agora:'entender a sua situação atual',passo:'ter segurança sobre o seu próximo passo'};
+var CEL={ex:'Ele vai voltar?',alma:'Quando chega o amor?',agora:'O que está acontecendo?',passo:'Qual é o meu caminho?'};
+var TXT={tema:{ex:'clareza sobre o seu ex',alma:'encontrar a alma gêmea',dinheiro:'carreira e dinheiro',outro:'outro assunto'},status:{solteira:'solteira',namorando:'namorando',casada:'casada',complicado:'numa situação complicada',outro:'numa situação diferente'},tempo:{dias:'há pouco tempo',semanas:'há semanas',meses:'há meses',ano:'há mais de um ano'}};
+function ck(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):''}
+function fbc(){var c=new URLSearchParams(location.search).get('fbclid');return c?'fb.1.'+Date.now()+'.'+c:''}
+function px(e,d,o){try{if(window.fbq&&!/teste-interno/.test(location.search))fbq('track',e,d||{},o||{})}catch(x){}}
+function utm(){var u={};new URLSearchParams(location.search).forEach(function(v,k){if(/^utm_|fbadid/.test(k))u[k]=v});return u}
+function post(b){return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+var av=$('#aviso');function aviso(m){av.textContent=m;av.style.display='block';clearTimeout(aviso.t);aviso.t=setTimeout(function(){av.style.display='none'},3500)}
+function nm(){return NOME?NOME+', ':''}
+function vai(n,sem){
+  var at=$('.tela.on');if(at&&!sem)hist.push(+at.id.slice(1));
+  $$('.tela').forEach(function(t){t.classList.remove('on')});
+  var t=$('#t'+n);t.classList.add('on');$('#barra i').style.width=(t.getAttribute('data-p')||0)+'%';$('#barra').style.display=(n===16||n>=18)?'none':'';
+  if(n===4){var x=TEMA[R.tema]||TEMA.ex;$('#t4h').textContent=x[0];$('#t4t').textContent=x[1]}
+  if(n===8){var c=R.fam==='cetica';$('#t8h').textContent=c?'Tudo bem ser cética':(R.fam==='uma'?'Veja por que a minha leitura é diferente':'Você já fez leituras, mas não assim');$('#t8t').textContent=c?'A minha leitura parte das suas perguntas, da sua situação e das cartas que saírem para você. Nada de horóscopo genérico.':'Comigo você faz 3 perguntas pessoais e recebe uma resposta para cada uma, sobre a sua situação. E ainda ganha 1 pergunta de acompanhamento grátis.'}
+  if(n===11){var y=TEMPO[R.tempo]||TEMPO.meses;$('#t11h').textContent=y[0];$('#t11t').textContent=y[1]}
+  if(n===13){$('#t13h').textContent='Entendi, '+(NOME||'')+'. O seu foco é '+(QUER[R.quer]||QUER.agora)+'.';$('#celh').textContent=CEL[R.quer]||CEL.agora}
+  if(n===14)prepara();
+  if(n===15)mostraCartas();
+  if(n===16)oferta();
+  window.scrollTo(0,0);
+}
+// 1 · escolha da carta (sorteio real)
+$$('[data-c]').forEach(function(b){b.onclick=function(){R.c1=rnd(22);face($('#c1face'),R.c1);$('#c1nome').textContent=ARC[R.c1][1];$('#c1sent').textContent=ARC[R.c1][3];vai(2)}});
+var PROX={3:4,5:6,7:8,9:10,10:11,12:13};
+$$('[data-r]').forEach(function(b){b.addEventListener('click',function(){
+  var kv=b.getAttribute('data-r').split('=');R[kv[0]]=kv[1];
+  $$('.op',b.parentNode).forEach(function(o){o.classList.remove('sel')});b.classList.add('sel');
+  var at=+$('.tela.on').id.slice(1);setTimeout(function(){vai(PROX[at])},180);
+})});
+$$('[data-ir]').forEach(function(b){b.addEventListener('click',function(){vai(+b.getAttribute('data-ir'))})});
+$$('.voltar').forEach(function(b){b.addEventListener('click',function(){var v=hist.pop();if(v)vai(v,true)})});
+$('#nomeok').onclick=function(){var v=$('#nome').value.trim();if(v.length<2)return aviso('Escreva o seu primeiro nome.');NOME=v.split(' ')[0].slice(0,30);NOME=NOME.charAt(0).toUpperCase()+NOME.slice(1);vai(7)};
+$('#nome').addEventListener('keydown',function(e){if(e.key==='Enter')$('#nomeok').click()});
+// 14 · preparando + criar pedido (2ª carta sorteada no servidor)
+function prepara(){
+  var et=$$('#t14 .etapa small'),pb=$$('#t14 .pb i'),p=0,i=0;$('#t14ok').hidden=true;
+  $('#e4').textContent='4. Preparando a leitura para '+(NOME||'você');
+  var criado=post({acao:'criar',quiz:R,nome:NOME,c1:R.c1,utm:utm(),url:location.href,fbp:ck('_fbp'),fbc:ck('_fbc')||fbc()}).then(function(j){if(j.ref){REF=j.ref;CARTAS=j.cartas;if(j.precos)PRECO=j.precos;try{localStorage.setItem('sm_ref',REF)}catch(e){}}return j}).catch(function(){return {}});
+  var tits=['Lendo a energia da sua carta…','Lendo a sua situação…','Separando a segunda carta…','Preparando a sua leitura…'];
+  var tm=setInterval(function(){p+=2;if(p>100)p=100;$('#pct').textContent=p+'%';var k=Math.min(3,Math.floor(p/25.01));
+    for(var a=0;a<4;a++){var w=Math.max(0,Math.min(100,(p-a*25)*4));pb[a].style.width=w+'%';et[a].textContent=w>=100?'Pronto':(w>0?'Carregando…':'Aguardando');et[a].className=w>=100?'feito':''}
+    $('#t14h').textContent=p>=100?(NOME?NOME+', a':'A')+' sua leitura está pronta para começar':tits[k];
+    if(p>=100){clearInterval(tm);criado.then(function(){$('#t14s').textContent='Já tenho o que preciso. Agora vou te mostrar as suas 2 cartas.';$('#t14ok').hidden=false})}},120);
+}
+$('#t14ok').onclick=function(){if(!REF)return aviso('Sem conexão. Tente de novo.'),prepara();vai(15)};
+function mostraCartas(){var c=CARTAS||[R.c1||6,17];face($('#fa'),c[0]);face($('#fb'),c[1]);$('#na').textContent=ARC[c[0]][1];$('#nb').textContent=ARC[c[1]][1];$('#t15h').textContent=(NOME?NOME+', s':'S')+'eparei 2 cartas para você'}
+// 16 · oferta
+function total(){return PRECO.base+(EXTRAS.aprofundada?PRECO.aprofundada:0)+(EXTRAS.prioridade?PRECO.prioridade:0)}
+function oferta(){
+  $('#t16h').textContent=(NOME?NOME+', e':'E')+'stou pronta para ler para você';
+  $('#pbase').textContent=brl(PRECO.base);$('#papr').textContent='+ '+brl(PRECO.aprofundada);$('#total').textContent=brl(total());
+  var c=CARTAS||[R.c1||6,17];
+  $('#sinto').textContent='Você está '+(TXT.status[R.status]||'buscando respostas')+', pensa nisso '+(TXT.tempo[R.tempo]||'há um tempo')+' e quer '+(QUER[R.quer]||'clareza')+'. Saíram '+ARC[c[0]][1]+' e '+ARC[c[1]][1]+'. Vou levar tudo isso para a sua leitura.';
+}
+$$('[data-x]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-x');EXTRAS[k]=!EXTRAS[k];b.classList.toggle('on',EXTRAS[k]);$('#total').textContent=brl(total());$('.checks div:nth-child(2)').textContent=EXTRAS.prioridade?'No e-mail em até 12 h':'No e-mail em até 24 h'}});
+// Pix
+function abre(){var h='<div><span>Leitura das 3 perguntas</span><span>'+brl(PRECO.base)+'</span></div>';if(EXTRAS.aprofundada)h+='<div><span>Leitura aprofundada</span><span>'+brl(PRECO.aprofundada)+'</span></div>';if(EXTRAS.prioridade)h+='<div><span>Entrega prioritária (até 12 h)</span><span>'+brl(PRECO.prioridade)+'</span></div>';h+='<div><span>Pergunta de acompanhamento</span><span>grátis</span></div><div class="t"><span>Total</span><span>'+brl(total())+'</span></div>';$('#resumo').innerHTML=h;$('#veu').classList.add('on');$('#folha').classList.add('on')}
+function fecha(){$('#veu').classList.remove('on');$('#folha').classList.remove('on')}
+$('#comprar').onclick=function(){if(!REF)return aviso('Volte uma tela e tente de novo.');abre()};
+$('#fechar').onclick=fecha;$('#veu').onclick=fecha;
+$('#gerar').onclick=function(){var b=this,em=$('#email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em))return aviso('Confira o seu e-mail.');
+  b.disabled=true;b.textContent='Gerando o Pix…';
+  px('InitiateCheckout',{value:total(),currency:'BRL'});post({acao:'pix',ref:REF,email:em,extras:EXTRAS}).then(function(j){b.disabled=false;b.textContent='Gerar Pix';
+    if(j.pago)return pago();if(!j.qr)return aviso(j.msg||'Não consegui gerar o Pix. Tente de novo.');
+    $('#qrimg').src='data:image/png;base64,'+j.qr64;$('#qrcod').value=j.qr;$('#pagar').hidden=true;$('#qr').hidden=false;espera()}).catch(function(){b.disabled=false;b.textContent='Gerar Pix';aviso('Sem conexão.')})};
+$('#copiar').onclick=function(){var t=$('#qrcod');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}aviso('Código Pix copiado.')};
+var tEsp=null;function espera(){clearTimeout(tEsp);post({acao:'status',ref:REF}).then(function(j){if(j.pago)pago();else tEsp=setTimeout(espera,4000)}).catch(function(){tEsp=setTimeout(espera,6000)})}
+var _pg=0;function pago(){if(!_pg){_pg=1;px('Purchase',{value:total(),currency:'BRL'},{eventID:'direto-'+REF})}fecha();vai(18)}
+// 18 · formulário pós-Pix
+var dia=$('#dia'),mes=$('#mes');for(var i=1;i<=31;i++)dia.add(new Option(i,i));['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'].forEach(function(m,i){mes.add(new Option(m,i+1))});
+$$('[data-ex]').forEach(function(b){b.onclick=function(){var inp=b.previousElementSibling;inp.value=inp.placeholder.replace(/^ex\.:\s*/,'')}});
+$('#pessoa').addEventListener('change',function(){var p=this.value.trim().split(' ')[0];if(!p)return;var ph=['ex.: '+p+' ainda pensa em mim?','ex.: '+p+' e eu vamos voltar?','ex.: O que '+p+' sente por mim?'];$$('.qq').forEach(function(q,i){q.placeholder=ph[i]})});
+var ABERTA=false;$('#aberta').onclick=function(){ABERTA=!ABERTA;$('#q3').hidden=ABERTA;this.textContent=ABERTA?'voltar para as 3 perguntas':'ou prefiro uma leitura aberta (sem perguntas)'};
+$('#enviar').onclick=function(){var a=$('#ano').value;if(!dia.value||!mes.value||!/^(19|20)\d{2}$/.test(a))return aviso('Confira a sua data de nascimento.');
+  var qs=$$('.qq').map(function(q){return q.value.trim()});if(!ABERTA&&qs.filter(function(x){return x.length>2}).length<3)return aviso('Escreva as 3 perguntas (ou toque em "Usar esta").');
+  var b=this;b.disabled=true;b.textContent='Enviando…';
+  post({acao:'form',ref:REF,nasc:a+'-'+('0'+mes.value).slice(-2)+'-'+('0'+dia.value).slice(-2),pessoa:$('#pessoa').value,perguntas:qs,aberta:ABERTA,detalhes:$('#det').value}).then(function(j){b.disabled=false;b.textContent='Enviar as minhas perguntas';
+    if(!j.ok)return aviso(j.msg||'Não deu certo. Tente de novo.');recebido(j.entrega)}).catch(function(){b.disabled=false;b.textContent='Enviar as minhas perguntas';aviso('Sem conexão.')})};
+function quando(iso){try{return new Date(iso).toLocaleString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+function recebido(iso){$('#t19h').textContent='Recebi as suas perguntas'+(NOME?', '+NOME:'');$('#t19t').innerHTML='A sua leitura chega no seu e-mail até <b>'+quando(iso)+'</b>.';$('#t19p').textContent='Leitura no seu e-mail (até '+quando(iso)+')';vai(19)}
+// ?r=REF · link do e-mail
+function esc(t){return String(t||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function leitura(j){var L=$('#leit');
+  if(!j.pago){L.innerHTML='<p class="txt" style="margin-top:30px">Ainda não encontrei o pagamento deste pedido.</p>';return}
+  if(!j.form){NOME=j.nome||'';vai(18,true);return}
+  if(!j.leitura){L.innerHTML='<div class="ok" style="background:var(--rosa)">🔮</div><h2>Sua leitura está sendo preparada</h2><p class="txt">Ela chega no seu e-mail até <b>'+quando(j.entrega)+'</b>. Este link também vai abrir a leitura.</p>';return}
+  var c=j.leitura,h='<span class="pilula">🔮 Sua leitura</span><h2 style="margin-top:4px">A resposta da Madame Estela</h2><p>'+esc(c.abertura)+'</p>';
+  (c.cartas||[]).forEach(function(k){h+='<p><b>'+esc(k.nome)+'</b> · '+esc(k.sentido)+'</p>'});
+  (c.respostas||[]).forEach(function(r){h+='<p class="qq">'+esc(r.pergunta)+'</p><p>'+esc(r.resposta).replace(/\n/g,'<br>')+'</p>'});
+  h+='<h3>Conselho da Estela</h3><p>'+esc(c.conselho)+'</p>';
+  if(c.energia)h+='<h3>A energia entre vocês</h3><p>'+esc(c.energia)+'</p>';
+  if(c.passos)h+='<h3>Seus próximos 30 dias</h3><p>'+c.passos.map(esc).join('<br>')+'</p>';
+  h+='<h3>Sua pergunta de acompanhamento</h3>'+(j.seguir?'<p class="qq">'+esc(j.seguir.pergunta)+'</p><p>'+esc(j.seguir.resposta)+'</p>':'<div class="campo"><input id="seg" placeholder="Escreva a sua pergunta"></div><button class="cta" id="segbt" style="margin-top:10px">Enviar pergunta</button>');
+  h+='<p class="mini">Madame Estela é uma taróloga virtual (inteligência artificial), para entretenimento e autoconhecimento.</p>';L.innerHTML=h;
+  var sb=$('#segbt');if(sb)sb.onclick=function(){var p=$('#seg').value.trim();if(p.length<3)return;sb.disabled=true;sb.textContent='A Estela está respondendo…';post({acao:'seguir',ref:REF,pergunta:p}).then(function(r){j.seguir={pergunta:p,resposta:r.resposta||''};leitura(j)})};
+}
+var rr=location.search.match(/[?&]r=(SM[0-9A-F]{10})/);
+if(rr){REF=rr[1];vai(20,true);post({acao:'status',ref:REF}).then(leitura)}
+else{var m=location.search.match(/[?&]t=(\d+)/),tn=m?+m[1]:1;
+  if(m){NOME='Ana';R={c1:6,tema:'ex',sexo:'m',fam:'cetica',status:'complicado',tempo:'meses',quer:'ex'};if(tn===2){face($('#c1face'),6);$('#c1nome').textContent=ARC[6][1];$('#c1sent').textContent=ARC[6][3]}if(tn>=15)CARTAS=[6,17],REF='SM0000000000';if(tn===17){vai(16,true);abre()}else if(tn===19)recebido(new Date(Date.now()+864e5).toISOString());else vai(tn,true)}
+  else vai(1,true)}
+if(!PREVIA)$('#selo-previa').remove();
+})();
+</script>
+<script>
+document.querySelectorAll('.car2').forEach(function(c){var t=c.querySelector('.trilho'),s=[].slice.call(t.children),a=c.querySelector('.se.a'),p=c.querySelector('.se.p'),pts=c.querySelector('.pts');
+s.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','Print '+(i+1));b.onclick=function(){ir(i)};pts.appendChild(b)});
+function pos(e){return e.offsetLeft-(t.clientWidth-e.clientWidth)/2}
+function atual(){var x=t.scrollLeft,m=0,d=1e9;s.forEach(function(e,i){var k=Math.abs(pos(e)-x);if(k<d){d=k;m=i}});return m}
+function ir(i){i=Math.max(0,Math.min(s.length-1,i));t.scrollTo({left:pos(s[i])})}
+function upd(){var i=atual();[].forEach.call(pts.children,function(b,j){b.classList.toggle('on',j==i)});a.disabled=i==0;p.disabled=i==s.length-1}
+a.onclick=function(){ir(atual()-1)};p.onclick=function(){ir(atual()+1)};t.addEventListener('scroll',function(){clearTimeout(t._u);t._u=setTimeout(upd,60)},{passive:true});upd()});
+</script>
+</body>
+</html>
