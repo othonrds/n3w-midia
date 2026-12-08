@@ -13,7 +13,7 @@
 // Tudo nasce PAUSADO. Ativar ou aumentar orçamento exige o campo `autorizacao_humana`
 // com a frase de autorização do Othon, que fica registrada no log da resposta.
 
-const SERVER_INFO = { name: "n3w-meta", version: "0.5.1" };
+const SERVER_INFO = { name: "n3w-meta", version: "0.5.2" };
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 // ---------------------------------------------------------------- Graph API
@@ -164,15 +164,13 @@ async function gravarAtrib1d(env, adsetIds) {
   }
   return out;
 }
-// Fecha na falha: se não conseguir saber o tipo ou ler a atribuição, lança erro (a trava recusa a ativação).
+// Fecha na falha: descobre o tipo testando campos (a v26 não devolve metadata.type). Se nada der certo, lança erro e a trava recusa.
 async function conjuntosDe(env, id) {
-  const m = await graph(env, "GET", id, { metadata: 1, fields: "id" });
-  const t = String((m.metadata && m.metadata.type) || "").toLowerCase();
   const F = "id,name,created_time,attribution_spec";
-  if (t.includes("campaign")) return graphAll(env, `${id}/adsets`, { fields: F }, 500);
-  if (t.includes("adset")) return [await graph(env, "GET", id, { fields: F })];
-  if (t === "ad" || t.includes("adgroup")) { const ad = await graph(env, "GET", id, { fields: "adset_id" }); return [await graph(env, "GET", ad.adset_id, { fields: F })]; }
-  throw new Error(`tipo desconhecido (${t || "vazio"})`);
+  try { const c = await graph(env, "GET", id, { fields: F + ",campaign_id" }); if (c && c.campaign_id) return [c]; } catch {}
+  try { const ad = await graph(env, "GET", id, { fields: "adset_id" }); if (ad && ad.adset_id) return [await graph(env, "GET", ad.adset_id, { fields: F })]; } catch {}
+  try { const c = await graph(env, "GET", id, { fields: "objective" }); if (c && c.objective) return graphAll(env, `${id}/adsets`, { fields: F }, 500); } catch {}
+  throw new Error("não consegui identificar o objeto nem ler a atribuição (tente de novo em 1 min)");
 }
 // Trava: recusa ativar objeto que tenha conjunto novo (criado após o corte) com atribuição diferente de 1 dia de clique.
 async function travaAtribuicao(env, ids) {
