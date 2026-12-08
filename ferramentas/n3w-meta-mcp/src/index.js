@@ -13,7 +13,7 @@
 // Tudo nasce PAUSADO. Ativar ou aumentar orçamento exige o campo `autorizacao_humana`
 // com a frase de autorização do Othon, que fica registrada no log da resposta.
 
-const SERVER_INFO = { name: "n3w-meta", version: "0.4.0" };
+const SERVER_INFO = { name: "n3w-meta", version: "0.5.0" };
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 // ---------------------------------------------------------------- Graph API
@@ -135,6 +135,51 @@ const LIMITE_AUMENTO = 1.205;
 
 async function nivelDe(env, id) {
   try { const r = await graph(env, "GET", id, { metadata: 1, fields: "id" }); return (r.metadata && r.metadata.type) || ""; } catch { return ""; }
+}
+
+
+// ---------------------------------------------------------------- ATRIBUIÇÃO 1 DIA (regra fixa do Othon, 08/12/2026 20:28 BRT)
+// Todo conjunto NOVO nasce com janela de 1 dia após o clique. Conjuntos criados antes do corte são legado e não são tocados.
+const ATRIB_1D = [{ event_type: "CLICK_THROUGH", window_days: 1 }];
+const ATRIB_CORTE = Date.parse("2026-12-08T23:28:00Z");
+function atribuicaoOk(spec) {
+  const l = Array.isArray(spec) ? spec : [];
+  const clicks = l.filter((x) => x && x.event_type === "CLICK_THROUGH");
+  return clicks.length > 0 && clicks.every((x) => Number(x.window_days) === 1);
+}
+function descAtrib(spec) {
+  return (Array.isArray(spec) && spec.length ? spec.map((x) => `${x.event_type} ${x.window_days}d`).join(" + ") : "padrão da Meta (7 dias)");
+}
+async function gravarAtrib1d(env, adsetIds) {
+  const out = [];
+  for (const id of adsetIds) {
+    try {
+      await graph(env, "POST", id, { attribution_spec: ATRIB_1D });
+      const g = await graph(env, "GET", id, { fields: "attribution_spec" });
+      out.push({ conjunto: id, ok: atribuicaoOk(g.attribution_spec), atribuicao: descAtrib(g.attribution_spec) });
+    } catch (e) { out.push({ conjunto: id, ok: false, erro: e instanceof MetaError ? e.toJSON() : String(e.message) }); }
+  }
+  return out;
+}
+async function conjuntosDe(env, id) {
+  const t = String(await nivelDe(env, id)).toLowerCase();
+  const F = "id,name,created_time,attribution_spec";
+  if (t.includes("campaign")) return graphAll(env, `${id}/adsets`, { fields: F }, 500);
+  if (t.includes("adset")) return [await graph(env, "GET", id, { fields: F })];
+  if (t === "ad" || t.includes("adgroup")) { const ad = await graph(env, "GET", id, { fields: "adset_id" }); return [await graph(env, "GET", ad.adset_id, { fields: F })]; }
+  return [];
+}
+// Trava: recusa ativar objeto que tenha conjunto novo (criado após o corte) com atribuição diferente de 1 dia de clique.
+async function travaAtribuicao(env, ids) {
+  const ruins = [];
+  for (const id of ids) {
+    let cs = [];
+    try { cs = await conjuntosDe(env, id); } catch (e) { ruins.push({ objeto: id, erro: "não consegui ler a atribuição: " + String(e.message) }); continue; }
+    for (const c of cs) {
+      if (Date.parse(c.created_time) >= ATRIB_CORTE && !atribuicaoOk(c.attribution_spec)) ruins.push({ objeto: id, conjunto: c.id, nome: c.name, atribuicao: descAtrib(c.attribution_spec) });
+    }
+  }
+  return ruins;
 }
 
 function inicioDiaBrasilia() {
@@ -297,9 +342,10 @@ const TOOLS = [
       destino: str("opcional: destination_type do conjunto, ex.: WHATSAPP (clique para WhatsApp; use com otimizacao CONVERSATIONS)"),
       pagina_id: str("opcional: página no promoted_object (obrigatória com destino WHATSAPP)"),
       whatsapp: str("opcional: número do WhatsApp no promoted_object, só dígitos com DDI (ex.: 554888168343)"),
-      atribuicao_dias: num("opcional: janela de atribuição por clique em dias (1 ou 7). Campanha nova de conversas costuma aceitar só 1"),
+      atribuicao_dias: num("REGRA FIXA (08/12): sempre 1 dia após o clique. Omita (padrão 1). Qualquer outro valor é recusado."),
     }, ["campanha_id", "nome"]),
     run: async (env, a) => {
+      if (a.atribuicao_dias != null && Number(a.atribuicao_dias) !== 1) throw new Error("Recusado: regra fixa do Othon (08/12) — todo conjunto novo nasce com atribuição de 1 dia após o clique. Omita atribuicao_dias.");
       const adv = a.advantage_plus !== false;
       // v26+: targeting_automation.advantage_audience precisa ser explícito (erro ADS_TARGETING__REQUIRE_EXPLICIT_ADVANTAGE_AUDIENCE_FLAG).
       const tj = a.targeting_json && (a.targeting_json.targeting_automation || {}).advantage_audience == null
@@ -313,7 +359,7 @@ const TOOLS = [
         // Com Advantage+ ligado, públicos entram como SUGESTÃO; sem isto a Meta recusa (erro 100/1359202).
         targeting_relaxation_types: adv ? { lookalike: 1, custom_audience: 1 } : undefined,
       };
-      return graph(env, "POST", `${act(env, a.conta)}/adsets`, {
+      const criado = await graph(env, "POST", `${act(env, a.conta)}/adsets`, {
         campaign_id: a.campanha_id, name: a.nome, status: "PAUSED",
         optimization_goal: a.otimizacao || "OFFSITE_CONVERSIONS", billing_event: "IMPRESSIONS",
         promoted_object: (a.pixel_id || a.pagina_id || a.whatsapp) ? {
@@ -322,7 +368,7 @@ const TOOLS = [
           ...(a.whatsapp ? { whatsapp_phone_number: String(a.whatsapp).replace(/\D/g, "") } : {}),
         } : undefined,
         destination_type: a.destino || undefined,
-        attribution_spec: a.atribuicao_dias ? [{ event_type: "CLICK_THROUGH", window_days: Number(a.atribuicao_dias) }] : undefined,
+        attribution_spec: ATRIB_1D,
         daily_budget: a.orcamento_diario_reais && !a.orcamento_total_reais ? Math.round(a.orcamento_diario_reais * 100) : undefined,
         lifetime_budget: a.orcamento_total_reais ? Math.round(a.orcamento_total_reais * 100) : undefined,
         end_time: a.fim,
@@ -337,25 +383,40 @@ const TOOLS = [
         adset_schedule: programacaoMeta(a.programacao),
         targeting, start_time: a.inicio,
       });
+      try {
+        const g = await graph(env, "GET", criado.id, { fields: "attribution_spec" });
+        criado.atribuicao = descAtrib(g.attribution_spec);
+        if (!atribuicaoOk(g.attribution_spec)) { const fix = await gravarAtrib1d(env, [criado.id]); criado.atribuicao_corrigida = fix; }
+      } catch (e) { criado.atribuicao_aviso = "não consegui conferir a atribuição: " + String(e.message); }
+      return criado;
     },
   },
   {
     name: "duplicar_campanha",
-    description: "Duplica uma campanha (cópia PAUSADA). deep_copy=true copia conjuntos e anúncios.",
+    description: "Duplica uma campanha (cópia PAUSADA). deep_copy=true copia conjuntos e anúncios. Regra 08/12: os conjuntos copiados recebem atribuição de 1 dia após o clique e são conferidos por GET (campo atribuicao_1d). Se algum falhar (ok=false), NÃO use a cópia: crie o conjunto do zero com criar_conjunto.",
     inputSchema: S({ campanha_id: str("origem"), deep_copy: { type: "boolean" }, sufixo_nome: str("opcional") }, ["campanha_id"]),
-    run: async (env, a) => graph(env, "POST", `${a.campanha_id}/copies`, {
-      deep_copy: !!a.deep_copy, status_option: "PAUSED",
-      rename_options: a.sufixo_nome ? { rename_suffix: a.sufixo_nome } : undefined,
-    }),
+    run: async (env, a) => {
+      const r = await graph(env, "POST", `${a.campanha_id}/copies`, {
+        deep_copy: !!a.deep_copy, status_option: "PAUSED",
+        rename_options: a.sufixo_nome ? { rename_suffix: a.sufixo_nome } : undefined,
+      });
+      const nova = r.copied_campaign_id;
+      if (nova) { try { const cs = await graphAll(env, `${nova}/adsets`, { fields: "id" }, 500); r.atribuicao_1d = await gravarAtrib1d(env, cs.map((c) => c.id)); } catch (e) { r.atribuicao_1d = [{ ok: false, erro: String(e.message) }]; } }
+      return r;
+    },
   },
   {
     name: "duplicar_conjunto",
-    description: "Duplica um conjunto (cópia PAUSADA), opcionalmente para outra campanha. Se deep_copy falhar por criativo antigo, use deep_copy=false e crie o anúncio depois.",
+    description: "Duplica um conjunto (cópia PAUSADA), opcionalmente para outra campanha. Se deep_copy falhar por criativo antigo, use deep_copy=false e crie o anúncio depois. Regra 08/12: a cópia recebe atribuição de 1 dia após o clique, conferida por GET (atribuicao_1d). Se ok=false, NÃO use a cópia: crie do zero com criar_conjunto.",
     inputSchema: S({ conjunto_id: str("origem"), campanha_destino_id: str("opcional"), deep_copy: { type: "boolean" }, sufixo_nome: str("opcional") }, ["conjunto_id"]),
-    run: async (env, a) => graph(env, "POST", `${a.conjunto_id}/copies`, {
-      campaign_id: a.campanha_destino_id, deep_copy: !!a.deep_copy, status_option: "PAUSED",
-      rename_options: a.sufixo_nome ? { rename_suffix: a.sufixo_nome } : undefined,
-    }),
+    run: async (env, a) => {
+      const r = await graph(env, "POST", `${a.conjunto_id}/copies`, {
+        campaign_id: a.campanha_destino_id, deep_copy: !!a.deep_copy, status_option: "PAUSED",
+        rename_options: a.sufixo_nome ? { rename_suffix: a.sufixo_nome } : undefined,
+      });
+      if (r.copied_adset_id) r.atribuicao_1d = await gravarAtrib1d(env, [r.copied_adset_id]);
+      return r;
+    },
   },
   {
     name: "subir_video",
@@ -415,10 +476,12 @@ const TOOLS = [
   },
   {
     name: "ativar",
-    description: "ATIVA campanha/conjunto/anúncio. Bloqueado sem autorizacao_humana (regra inquebrável).",
+    description: "ATIVA campanha/conjunto/anúncio. Bloqueado sem autorizacao_humana (regra inquebrável). TRAVA (08/12): recusa se algum conjunto criado após 08/12 20:28 BRT não tiver atribuição de 1 dia após o clique.",
     inputSchema: S({ ids: { type: "array", items: { type: "string" } }, autorizacao_humana: AUT }, ["ids", "autorizacao_humana"]),
     run: async (env, a) => {
       const aut = exigeAutorizacao(a, "ativar");
+      const ruins = await travaAtribuicao(env, a.ids);
+      if (ruins.length) throw new Error("Recusado pela TRAVA DE ATRIBUIÇÃO (regra 08/12): conjunto novo sem janela de 1 dia após o clique. Nada foi ativado. Recrie o conjunto com criar_conjunto (nasce com 1 dia). Detalhe: " + JSON.stringify(ruins));
       const out = [];
       for (const id of a.ids) {
         try { out.push({ id, ok: await graph(env, "POST", id, { status: "ACTIVE" }) }); }
