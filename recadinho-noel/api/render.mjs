@@ -40,6 +40,8 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, seg: Math.round((Date.now() - t0) / 1000), duracao: v.duracao, nomeNaBiblioteca: v.nomeNaBiblioteca, fim: fim.j });
   } catch (e) {
     console.error('render', ref, e);
-    return res.status(500).json({ erro: String(e && e.message || e).slice(0, 300) });
+    let dbg = {};
+    try { dbg = { cwd: process.cwd(), ls: await fs.readdir(process.cwd()), dir: import.meta.dirname, lsDir: await fs.readdir(path.join(import.meta.dirname, '..')) }; } catch { /* */ }
+    return res.status(500).json({ erro: String(e && e.message || e).slice(0, 300), dbg });
   }
 }
