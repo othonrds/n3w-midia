@@ -16,17 +16,17 @@ export function roteiro(d,nomes){
   const org=(d.orgulho||[]).map(o=>ix(ORG,o,-1)).filter(i=>i>=0).slice(0,3);
   const gos=(d.gosto||[]).map(o=>ix(GOS,o,-1)).filter(i=>i>=0).slice(0,2);
   const seg=[];
-  seg.push({clip:'v/c1.ts'});
+  seg.push({clip:'v/c1.mpegts'});
   seg.push({img:'i/1.jpg',audio:[N(1)],texto:d.nome});
   seg.push({idle:'v/idle6.mp4',off:0,audio:[a('Q'+ix(QUEM,d.quem)),a('I'+idade)]});
-  seg.push({clip:'v/c2.ts'});
+  seg.push({clip:'v/c2.mpegts'});
   if(org.length) seg.push({img:'i/2.jpg',audio:org.map(i=>a('O'+i))});
-  seg.push({clip:'v/c3.ts'});
+  seg.push({clip:'v/c3.mpegts'});
   if(gos.length) seg.push({img:'i/3.jpg',audio:[...gos.map((i,k)=>a('G'+i+(k?'b':'a'))),a('GFIM')]});
   seg.push({idle:'v/idle6.mp4',off:4,audio:[a('T'+ix(TRA,d.travessura,5))]});
   seg.push({img:'i/4.jpg',audio:[a('M'+ix(MIS,d.missao)),N(2)]});
   seg.push({img:'i/5.jpg',audio:[a('J'+ix(JUN,d.juntos))]});
-  seg.push({clip:'v/c4.ts'});
+  seg.push({clip:'v/c4.mpegts'});
   seg.push({img:'i/0.jpg',audio:[N(3),a('HOHO')],texto:'Feliz Natal, '+d.nome+'!',fim:true});
   return {seg,nomeNaBiblioteca:tem};
 }
