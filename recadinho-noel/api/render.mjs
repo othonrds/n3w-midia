@@ -6,7 +6,7 @@ import { renderVideo } from '../lib/render.mjs';
 import { gerarPdfs } from '../lib/pdfs.mjs';
 
 const FN = 'https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/noel';
-const ROOT = path.join(process.cwd(), 'assets');
+const ROOT = path.join(import.meta.dirname, '..', 'assets');
 const chamar = async (corpo) => { const r = await fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch { /* */ } return { status: r.status, j, t }; };
 async function sobe(url, buf, tipo) {
   const f = new FormData(); f.append('cacheControl', '3600'); f.append('', new Blob([buf], { type: tipo }));
