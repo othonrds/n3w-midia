@@ -1,0 +1,2 @@
+{"functions":{"api/render.mjs":{"maxDuration":300,"memory":3009,"includeFiles":"{assets/**,node_modules/ffmpeg-static/ffmpeg}"}},
+ "headers":[{"source":"/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=0, must-revalidate"}]}]}

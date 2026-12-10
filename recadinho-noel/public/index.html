@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recadinho do Noel · vídeo do Papai Noel com o nome da sua criança</title>
+<style>
+:root{--r:#9e1b1e;--r2:#b8262a;--g:#e9b949;--cr:#fff8ee;--tx:#2b1a12}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--r);color:#fff}
+.top{background:#7e1416;text-align:center;padding:10px 0 8px;position:sticky;top:0;z-index:3}
+.top b{font-family:Georgia,serif;font-size:19px}.top b i{color:var(--g);font-style:italic}
+.top small{display:block;font-size:12px;opacity:.9;margin-top:2px}
+.luzes{height:14px;background:repeating-linear-gradient(90deg,#f5c542 0 6px,transparent 6px 22px,#3fb950 22px 28px,transparent 28px 44px,#4aa3ff 44px 50px,transparent 50px 66px,#ff5a5a 66px 72px,transparent 72px 88px)}
+.w{max-width:430px;margin:0 auto;padding:16px 18px 30px}
+h1{font-family:Georgia,serif;font-size:27px;line-height:1.15;text-align:center;margin:10px 0 14px}
+.vid{position:relative;margin:0 auto;width:72%;aspect-ratio:9/14;border-radius:18px;border:3px solid var(--g);overflow:hidden;background:#3b0b0b center/cover;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.vid .tag{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--r);font-size:10px;font-weight:800;padding:4px 10px;border-radius:99px}
+.vid .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:#fff;color:var(--r);display:grid;place-items:center;font-size:26px}
+.vid .cap{position:absolute;left:12%;right:12%;bottom:22%;background:rgba(90,10,12,.9);border:1px solid var(--g);border-radius:12px;padding:8px;text-align:center;font-weight:800;font-size:14px}
+label.q{display:block;text-align:center;font-weight:800;margin:16px 0 8px}
+input[type=text],input[type=email],input[type=tel]{width:100%;padding:14px 16px;border-radius:12px;border:2px solid #e8dcc4;font-size:16px;color:var(--tx);background:#fff}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:900;margin-top:14px;cursor:pointer;background:linear-gradient(#f2cd6a,#d9a632);color:#5a1a08;box-shadow:0 5px 0 #a67c1f}
+.btn.v{background:linear-gradient(#c9302c,#a81f1f);color:#fff;box-shadow:0 5px 0 #6e1313}
+p{line-height:1.5;font-size:15px}.c{text-align:center}.mini{font-size:12.5px;opacity:.9}
+.selos{display:flex;gap:8px;justify-content:center;margin:16px 0}.selos div{background:rgba(255,255,255,.1);border-radius:12px;padding:8px;font-size:12px;text-align:center;flex:1}
+.card{background:var(--cr);color:var(--tx);border-radius:18px;padding:16px;margin:16px 0}
+.card h3{font-family:Georgia,serif;color:var(--r);margin:0 0 10px;font-size:20px}
+.passo{display:flex;gap:10px;margin:10px 0}.passo span{flex:0 0 28px;height:28px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;font-weight:900}
+ul.ok{list-style:none;padding:0;margin:0}ul.ok li{padding:6px 0 6px 26px;position:relative}ul.ok li:before{content:"✓";position:absolute;left:4px;color:#1f8f4e;font-weight:900}
+.fala{font-style:italic;background:#fff;border-left:4px solid var(--g);padding:10px 12px;border-radius:8px}
+details{border-bottom:1px solid #eadfcb;padding:10px 0}summary{font-weight:800;cursor:pointer}
+#home{display:none}#home.on{display:block}
+/* quiz */
+.tela{display:none;min-height:100vh;background:var(--cr);color:var(--tx)}.tela.on{display:block}
+.qtop{background:var(--r);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.qtop button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:5px 10px;font-weight:800}
+.bar{flex:1;height:7px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.qtop small{font-weight:800;font-size:12px}
+.qw{max-width:430px;margin:0 auto;padding:18px}
+.qw h2{font-family:Georgia,serif;color:var(--r);font-size:24px;line-height:1.2;margin:6px 0 14px}
+.op{display:block;width:100%;text-align:left;background:#fffdf8;border:2px solid #efe0c4;border-radius:12px;padding:13px 14px;margin:8px 0;font-size:15.5px;color:var(--tx);cursor:pointer}
+.op.sel{border-color:var(--r);background:#fff1ee;font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2 .op{text-align:center;padding:20px 8px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chips .op{width:auto;display:inline-block;margin:0;border-radius:99px;padding:8px 14px}
+.preco{font-size:42px;font-weight:900;color:var(--r);text-align:center;margin:4px 0}
+.bump{display:flex;gap:10px;border:2px dashed var(--g);border-radius:12px;padding:12px;margin:10px 0;background:#fffaf0}
+.pix{background:#fff;border-radius:14px;padding:14px;text-align:center;border:1px solid #eadfcb}
+.qr{width:170px;height:170px;margin:10px auto;background:repeating-linear-gradient(0deg,#111 0 6px,#fff 6px 12px),repeating-linear-gradient(90deg,#111 0 6px,#fff 6px 12px);background-blend-mode:difference;border:8px solid #fff;outline:1px solid #ddd}
+.demo{background:#ffe9a8;color:#5a3b00;border-radius:8px;padding:6px 8px;font-size:12px;text-align:center;margin:8px 0}
+.audio{display:flex;align-items:center;gap:12px;background:var(--r);color:#fff;border-radius:14px;padding:14px}
+.audio b{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--r);display:grid;place-items:center;font-size:20px}
+.cena{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed #eadfcb;font-size:14px}.cena b{color:var(--r);min-width:44px}
+
+.err{background:#ffe0dc;color:#7a1010;border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0;display:none}
+.pix img.qrimg{width:200px;height:200px;margin:10px auto;display:block;background:#fff}
+.code{width:100%;font-size:10px;padding:8px;border-radius:8px;border:1px solid #ddd;color:#333;word-break:break-all;max-height:56px;overflow:hidden;margin-top:6px;text-align:left;background:#fafafa}
+.aviso{background:#fff3cd;color:#5a3b00;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:12px 0;line-height:1.4}
+.ok2{background:#e6f6ea;color:#14532d;border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0}
+video.fin{width:100%;border-radius:14px;background:#000;margin:10px 0}
+a.lk{display:block;text-align:center;background:#fff;border:2px solid var(--r);color:var(--r);border-radius:12px;padding:12px;font-weight:800;text-decoration:none;margin:8px 0}
+.spin{width:38px;height:38px;border:5px solid #eadfcb;border-top-color:var(--r);border-radius:50%;animation:g 1s linear infinite;margin:14px auto}@keyframes g{to{transform:rotate(360deg)}}
+</style></head><body>
+
+<!-- HOME -->
+<div id="home" class="on">
+<div class="top"><b>Recadinho <i>do</i> Noel</b><small>🎄 Faltam <span class="dias">15</span> dias pro Natal</small></div>
+<div class="luzes"></div>
+<div class="w">
+<h1>O Papai Noel chama sua criança pelo nome, num vídeo só dela</h1>
+<div class="vid" style="background-image:url(img/poster.jpg)" id="vbox" onclick="playAmostra()"><span class="tag">LIGUE O SOM</span><div class="play">▶</div><div class="cap">Toque para ver um exemplo</div><video id="vamo" src="amostra.mp4" playsinline preload="none" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover" controls></video></div>
+<label class="q" for="nome0">Qual é o nome da sua criança?</label>
+<input id="nome0" type="text" placeholder="Digite o primeiro nome">
+<p class="c">Em cerca de 1 minuto e meio de vídeo, ele fala o nome dela, a idade, o que ela conquistou este ano e até a travessura que só a família conhece.</p>
+<p class="c mini">Pra mandar no WhatsApp da família ou passar na TV na noite de Natal. Para crianças de 1 a 12 anos.</p>
+<button class="btn" onclick="go(1)">Fazer o vídeo com o nome dela</button>
+<p class="c mini">Leva 2 minutos. Você ouve o Papai Noel antes de pagar.</p>
+<div class="selos"><div>🎬<br>Vídeo de ~1min30</div><div>📲<br>WhatsApp e TV</div><div>🛡️<br>Garantia de 7 dias</div></div>
+<div class="card"><h3>Como funciona</h3>
+<div class="passo"><span>1</span><div>Você conta como foi o ano dela, só tocando nas respostas.</div></div>
+<div class="passo"><span>2</span><div>Você ouve uma prévia do Papai Noel antes de pagar.</div></div>
+<div class="passo"><span>3</span><div>O vídeo chega no seu e-mail, pronto pra mandar no WhatsApp.</div></div></div>
+<div class="card"><h3>O que o Papai Noel fala</h3><ul class="ok"><li>O nome dela</li><li>A idade</li><li>Quem mandou o recado</li><li>O que ela conquistou este ano</li><li>O que ela mais gosta</li><li>Uma travessura, contada rindo</li><li>Uma missão de Natal pra ela</li></ul>
+<p class="fala">“Ho, ho, ho! Olá, Miguel! Chegou uma cartinha muito especial aqui no Polo Norte…”</p><p class="mini" style="color:#7a6550">Exemplo com o nome Miguel. Cada frase sai das suas respostas.</p></div>
+<div class="card"><h3>O que você recebe</h3><ul class="ok"><li>O vídeo de ~1min30 com o nome dela</li><li>Carta do Papai Noel com o nome dela, pra imprimir</li><li>Certificado de criança do bem, pra imprimir</li></ul></div>
+<div class="card"><h3>Perguntas</h3>
+<details><summary>É vídeo ou só áudio?</summary><p>É vídeo: o Papai Noel na casa dele, com a voz falando o nome da sua criança.</p></details>
+<details><summary>Funciona com qualquer nome?</summary><p>O nome aparece escrito no vídeo, na carta e no certificado, seja qual for. Nos nomes mais comuns o Papai Noel também fala o nome em voz alta. Antes de pagar, a prévia avisa se o nome da sua criança será falado.</p></details>
+<details><summary>Em quanto tempo chega?</summary><p>Normalmente em poucos minutos, no seu e-mail.</p></details>
+<details><summary>Que dados vocês pedem da criança?</summary><p>Só o primeiro nome e as respostas do questionário. Não pedimos foto. Usamos só pra fazer o vídeo.</p></details>
+<details><summary>E se eu não gostar?</summary><p>Garantia de 7 dias: devolvemos o valor.</p></details></div>
+<button class="btn" onclick="go(1)">Fazer o vídeo com o nome dela</button>
+<p class="c mini" style="margin-top:20px">Recadinho do Noel · Produto digital · Dúvidas: responda o e-mail do pedido</p>
+</div></div>
+
+
+<!-- QUIZ -->
+<div id="quiz" class="tela"><div class="qtop"><button onclick="back()">‹ Voltar</button><div class="bar"><i id="bar"></i></div><small id="cont">1/10</small></div><div class="qw" id="qw"></div></div>
+
+<!-- PREVIA -->
+<div id="previa" class="tela"><div class="qtop"><button onclick="back()">‹ Voltar</button><div class="bar"><i style="width:100%"></i></div><small>pronto</small></div>
+<div class="qw"><h2>Ouça o Papai Noel falando com <span class="nm">Miguel</span></h2>
+<div class="audio" onclick="tocar()" style="cursor:pointer"><b id="pbtn">▶</b><div><div style="font-weight:800">Prévia do vídeo</div><div class="mini" id="ptxt"></div></div></div>
+<audio id="aud" preload="none"></audio>
+<div class="aviso" id="avnome" style="display:none"></div>
+<p style="margin-top:16px;font-weight:800">O que acontece em cada cena:</p>
+<div id="cenas"></div>
+<button class="btn v" onclick="show('oferta')">Ver o vídeo completo</button></div></div>
+
+<!-- OFERTA -->
+<div id="oferta" class="tela"><div class="qtop"><button onclick="back()">‹ Voltar</button><div class="bar"><i style="width:100%"></i></div><small>último passo</small></div>
+<div class="qw"><h2 class="c">O vídeo de <span class="nm">Miguel</span> está pronto pra ser feito</h2>
+<div id="ofpreco"><div class="preco">R$ 29,90</div><p class="c mini" style="color:#7a6550">Pagamento único, no Pix. Sem mensalidade.</p></div>
+<div class="card" style="background:#fff"><ul class="ok"><li>Vídeo de ~1min30 com <span class="nm">Miguel</span> no centro da história</li><li>Carta e certificado pra imprimir</li><li>Chega no seu e-mail em poucos minutos</li><li>Garantia de 7 dias</li></ul></div>
+<label class="bump" id="bumpbox"><input type="checkbox" id="b1" onchange="tot()"><div><b>+ R$ 9,90 · Vídeo de outra criança</b><br><span class="mini" style="color:#7a6550">Você recebe um vale pra fazer o vídeo de um irmão, primo ou afilhado, quando quiser.</span></div></label>
+<p class="c" style="font-weight:900">Total: R$ <span id="tot">29,90</span></p>
+<div class="err" id="err1"></div>
+<button class="btn v" id="bpix" onclick="gerarPix()">Gerar o Pix</button>
+<p class="c mini" style="color:#7a6550">Produto digital. Não tem frete nem entrega pelo correio.</p></div></div>
+
+<!-- PIX -->
+<div id="pix" class="tela"><div class="qtop"><button onclick="back()">‹ Voltar</button><div class="bar"><i style="width:100%"></i></div><small>Pix</small></div>
+<div class="qw"><h2 class="c">Pague com Pix</h2>
+<div class="pix"><img class="qrimg" id="qrimg" alt="QR Code Pix"><div class="code" id="qrcode"></div><button class="btn" onclick="copiar()" id="bcop">Copiar código Pix</button><p class="mini" style="color:#7a6550">Abra o app do banco, escolha Pix copia e cola e cole o código.</p></div>
+<div class="spin"></div><p class="c mini" style="color:#7a6550">Esperando o pagamento. Assim que cair, o Papai Noel começa a gravar.</p></div></div>
+
+<!-- PRONTO -->
+<div id="pronto" class="tela"><div class="qtop"><div class="bar"><i style="width:100%"></i></div><small id="pst">gravando</small></div>
+<div class="qw" id="pw"></div></div>
+<script>
+const P=new URLSearchParams(location.search);
+const UTM={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{if(P.get(k))UTM[k]=P.get(k)});
+const TESTE=UTM.utm_source==='teste-interno';
+const API='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/noel';
+const PIXEL='1825115638683940';
+const VALE=(P.get('vale')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+if(!TESTE){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView');}
+const ev=(n,d,o)=>{try{if(window.fbq)fbq('track',n,d||{},o||{})}catch(e){}};
+const ck=n=>{const m=document.cookie.match('(^|;)\\s*'+n+'=([^;]*)');return m?decodeURIComponent(m[2]):''};
+const slug=n=>(n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+let NOMES={};fetch('nomes.json').then(r=>r.json()).then(j=>NOMES=j).catch(()=>{});
+const dias=Math.max(0,Math.ceil((new Date(new Date().getFullYear(),11,25)-new Date())/864e5));document.querySelectorAll('.dias').forEach(e=>e.textContent=dias);
+let nome='',idx=0,hist=['home'],D={},CT={resp:'',email:''},REF=null,extra=false;
+const Q=[
+{t:'Qual é o nome da criança?',tipo:'nome'},
+{t:n=>n+' é menino ou menina?',ops:['👦 Menino','👧 Menina'],g:1,k:'genero'},
+{t:n=>'Quem está mandando este recado pra '+n+'?',ops:['Mamãe','Papai','Mamãe e Papai','Vovó','Vovô','Vovó e Vovô','Dinda','Dindo','Titia','Titio','A família toda'],k:'quem'},
+{t:n=>'Quantos anos '+n+' tem?',ops:['1','2','3','4','5','6','7','8','9','10','11','12'],chips:1,k:'idade'},
+{t:n=>'Do que você mais se orgulhou em '+n+' este ano?',sub:'Escolha até 3',ops:['Aprendeu a ler','Escreve o próprio nome','Andou de bicicleta','Largou a fralda','Deu tchau pra chupeta','Dormiu no próprio quarto','Foi bem na escola','Ajudou em casa','Dividiu os brinquedos','Fez novos amigos'],multi:3,k:'orgulho'},
+{t:n=>'Do que '+n+' mais gosta?',sub:'Escolha até 2',ops:['Desenhar e pintar','Jogar bola','Dançar','Cantar','Bichinhos','Dinossauros','Carrinhos','Bonecas','Super-heróis','Ouvir histórias'],multi:2,k:'gosto'},
+{t:'E uma travessura que o Papai Noel pode comentar, rindo?',ops:['Enrola pra ir pra cama','Deixa o quarto bagunçado','Foge do banho','Faz careta pra comida','Esquece de escovar os dentes','Não tem travessura este ano'],k:'travessura'},
+{t:n=>'Qual a missão de Natal que o Papai Noel dá pra '+n+'?',ops:['Ouvir a mamãe e o papai','Escovar os dentes sem reclamar','Comer frutas e verduras','Arrumar o quarto','Dormir na hora certa','Guardar os brinquedos'],k:'missao'},
+{t:'Vocês vão passar o Natal juntos?',ops:['Sim, juntinhos','Este ano a gente está longe'],k:'juntos'},
+{t:'Pra onde o Papai Noel manda o vídeo?',tipo:'contato'}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(id){document.querySelectorAll('body>div[id]').forEach(d=>d.classList.remove('on'));$(id).classList.add('on');if(hist[hist.length-1]!==id)hist.push(id);document.querySelectorAll('.nm').forEach(e=>e.textContent=nome);scrollTo(0,0);if(id==='previa')previa();if(id==='oferta')oferta()}
+function go(i){const v=$('nome0').value.trim();if(v)nome=v.replace(/[<>{}"]/g,'').slice(0,24);if(!nome){$('nome0').focus();$('nome0').style.borderColor='#f2cd6a';return}idx=i-1;ev('ViewContent',{content_name:'quiz'});show('quiz');render()}
+function back(){if($('quiz').classList.contains('on')&&idx>0){idx--;render();return}hist.pop();show(hist.pop()||'home')}
+function render(){const q=Q[idx];$('bar').style.width=((idx+1)/Q.length*100)+'%';$('cont').textContent=(idx+1)+'/'+Q.length;
+const t=typeof q.t==='function'?q.t(nome):q.t;let h='<h2>'+esc(t)+'</h2>'+(q.sub?'<p class="mini" style="margin-top:-8px">'+q.sub+'</p>':'');
+if(q.tipo==='nome')h+='<input type="text" id="qn" maxlength="24" value="'+esc(nome)+'"><button class="btn v" onclick="const v=$(\'qn\').value.trim();if(!v)return;nome=v.replace(/[<>{}\\"]/g,\'\').slice(0,24);nx()">Continuar</button>';
+else if(q.tipo==='contato')h+='<p class="mini" style="color:#7a6550">Seu nome</p><input type="text" id="cn" maxlength="40" value="'+esc(CT.resp)+'"><p class="mini" style="color:#7a6550">Seu e-mail (o vídeo chega nele)</p><input type="email" id="ce" maxlength="120" value="'+esc(CT.email)+'" autocapitalize="off"><label style="display:flex;gap:8px;margin:14px 0;font-size:13.5px"><input type="checkbox" id="cc"> <span>Sou responsável por '+esc(nome)+' e autorizo usar o primeiro nome e as respostas só pra fazer este vídeo.</span></label><div class="err" id="err0"></div><button class="btn" onclick="contato()">Ouvir o Papai Noel</button>';
+else{const cls=q.g?'grid2':(q.chips?'chips':'');const sel=D[q.k]||(q.multi?[]:'');h+='<div class="'+cls+'">'+q.ops.map((o,i)=>'<button class="op'+((q.multi?sel.includes(o):sel===o)?' sel':'')+'" data-i="'+i+'" onclick="pick(this)">'+esc(o)+'</button>').join('')+'</div>';if(q.multi)h+='<button class="btn v" onclick="nx()">Continuar</button>'}
+$('qw').innerHTML=h;scrollTo(0,0)}
+function pick(b){const q=Q[idx],o=q.ops[+b.dataset.i];if(q.multi){const a=D[q.k]=D[q.k]||[];const i=a.indexOf(o);if(i>=0){a.splice(i,1);b.classList.remove('sel')}else{if(a.length>=q.multi){a.shift();document.querySelectorAll('.op.sel').forEach(x=>{if(!a.includes(q.ops[+x.dataset.i]))x.classList.remove('sel')})}a.push(o);b.classList.add('sel')}return}
+D[q.k]=o;document.querySelectorAll('.op').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');setTimeout(nx,250)}
+function nx(){if(idx<Q.length-1){idx++;render()}}
+function contato(){const r=$('cn').value.trim(),e=$('ce').value.trim().toLowerCase(),er=$('err0');er.style.display='block';
+if(r.length<2){er.textContent='Escreva o seu nome.';return}if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(e)){er.textContent='Confira o seu e-mail: o vídeo chega nele.';return}if(!$('cc').checked){er.textContent='Marque a autorização do responsável para continuar.';return}
+CT={resp:r,email:e};er.style.display='none';ev('Lead',{content_name:'previa'});show('previa')}
+function falado(){return !!NOMES[slug(nome)]}
+function previa(){const f=falado();$('ptxt').innerHTML='“Ho, ho, ho! Feliz Natal!… '+(f?'E ela é pra você, '+esc(nome)+'!':'')+'”';
+const av=$('avnome');if(f){av.style.display='none'}else{av.style.display='block';av.innerHTML='O nome <b>'+esc(nome)+'</b> não está na nossa lista de falas do Papai Noel. O vídeo todo é falado normalmente, mas o nome aparece <b>escrito</b> na tela, na carta e no certificado, e não em voz alta.'}
+const c=['O Papai Noel abre a cartinha e chama '+nome+' pelo nome','Conta quem mandou o recado e fala a idade','Lembra o que '+nome+' conquistou este ano','Comenta o que '+nome+' mais gosta','Ri da travessura, com carinho','Dá a missão de Natal e se despede'];
+$('cenas').innerHTML=c.map((x,i)=>'<div class="cena"><b>'+(i+1)+'</b><span>'+esc(x)+'</span></div>').join('')}
+function tocar(){const a=$('aud');if(!a.src||a.dataset.n!==nome){a.src='pv/'+(falado()?slug(nome):'_')+'.mp3';a.dataset.n=nome}if(a.paused){a.play();$('pbtn').textContent='❚❚'}else{a.pause();$('pbtn').textContent='▶'}a.onended=()=>$('pbtn').textContent='▶'}
+function playAmostra(){const v=$('vamo');v.style.display='block';v.play();document.querySelectorAll('#vbox .tag,#vbox .play,#vbox .cap').forEach(e=>e.style.display='none')}
+function oferta(){const a=$('aud');if(a)a.pause();if(VALE){$('ofpreco').innerHTML='<div class="preco" style="font-size:30px">Vale de outra criança</div><p class="c mini" style="color:#7a6550">Seu vale já cobre este vídeo. Não tem nada a pagar.</p>';$('bumpbox').style.display='none';$('tot').parentNode.style.display='none';$('bpix').textContent='Fazer o vídeo com o vale'}}
+function tot(){extra=$('b1').checked;$('tot').textContent=extra?'39,80':'29,90'}
+function envio(){return {acao:'pix',dados:{nome,genero:D.genero,quem:D.quem,idade:D.idade,orgulho:D.orgulho||[],gosto:D.gosto||[],travessura:D.travessura,missao:D.missao,juntos:D.juntos},resp:CT.resp,email:CT.email,extra:VALE?false:extra,vale:VALE||undefined,utm:UTM,fbp:ck('_fbp'),fbc:ck('_fbc'),url:location.href.slice(0,300)}}
+async function api(b){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});let j={};try{j=await r.json()}catch(e){}j._s=r.status;return j}
+async function gerarPix(){const er=$('err1'),bt=$('bpix');er.style.display='none';bt.disabled=true;const t0=bt.textContent;bt.textContent='Gerando…';
+try{const j=await api(envio());
+if(j.erro){er.style.display='block';er.textContent=j.msg||'Não consegui agora. Tente de novo.';return}
+REF=j.ref;try{localStorage.setItem('noel_ref',REF)}catch(e){}
+if(j.vale||j.pago){show('pronto');aguardaPronto();return}
+ev('InitiateCheckout',{value:j.valor,currency:'BRL'});
+$('qrimg').src='data:image/png;base64,'+j.qr64;$('qrcode').textContent=j.qr;window._qr=j.qr;show('pix');aguardaPago()}
+catch(e){er.style.display='block';er.textContent='Sem conexão. Tente de novo.'}finally{bt.disabled=false;bt.textContent=t0}}
+function copiar(){navigator.clipboard.writeText(window._qr||'').then(()=>{$('bcop').textContent='Código copiado!';setTimeout(()=>$('bcop').textContent='Copiar código Pix',2500)}).catch(()=>{const r=document.createRange();r.selectNode($('qrcode'));getSelection().removeAllRanges();getSelection().addRange(r)})}
+let tp=null;
+function aguardaPago(){clearInterval(tp);tp=setInterval(async()=>{const j=await api({acao:'status',ref:REF}).catch(()=>({}));if(j.pago){clearInterval(tp);ev('Purchase',{value:j.valor,currency:'BRL'},{eventID:'direto-'+REF});show('pronto');aguardaPronto(j)}},4000)}
+let t1=null,t00=0;
+function aguardaPronto(j0){t00=Date.now();pintaPronto(j0||{});clearInterval(t1);t1=setInterval(async()=>{const j=await api({acao:'status',ref:REF}).catch(()=>({}));if(j.pago)pintaPronto(j);if(j.pronto)clearInterval(t1)},5000)}
+function pintaPronto(j){const w=$('pw');if(j.pronto&&j.links){$('pst').textContent='pronto';const l=j.links;w.innerHTML='<h2 class="c">O vídeo de '+esc(nome||'')+' ficou pronto!</h2><video class="fin" src="'+l.video+'" controls playsinline></video><a class="lk" href="'+l.video+'" download>Baixar o vídeo</a><a class="lk" href="'+l.carta+'" target="_blank">Carta do Papai Noel (PDF)</a><a class="lk" href="'+l.cert+'" target="_blank">Certificado de criança do bem (PDF)</a>'+(l.vale?'<div class="ok2">Seu vale para outra criança: <a href="'+l.vale+'">abrir o vale</a> (uso único).</div>':'')+'<p class="c mini" style="color:#7a6550">Também enviamos tudo para '+esc(j.email||CT.email)+'.</p>';return}
+$('pst').textContent='gravando';const dem=(Date.now()-t00)>240000;w.innerHTML='<h2 class="c">Pagamento confirmado!</h2><div class="spin"></div><p class="c">O Papai Noel está gravando o recado'+(nome?' de '+esc(nome):'')+'. Leva poucos minutos.</p>'+(dem?'<div class="aviso">Está demorando um pouco mais que o normal. Pode fechar esta página: o vídeo vai chegar no seu e-mail.</div>':'<p class="c mini" style="color:#7a6550">Não feche esta página. O vídeo também vai para o seu e-mail.</p>')}
+// retoma pedido (volta pela mesma aba)
+(function(){const r=P.get('ref')||'';if(/^NO[0-9A-F]{10}$/.test(r)){REF=r;show('pronto');aguardaPronto()}})();
+if(VALE){const h=document.querySelector('#home h1');if(h)h.textContent='Seu vale: o Papai Noel faz o vídeo de outra criança'}
+
+</script></body></html>
