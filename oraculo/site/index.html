@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estrela Guia · Pergunte às cartas</title>
+<meta name="description" content="Pense na sua pergunta e toque na carta. Leitura de tarô com a Madame Estela, taróloga virtual da Estrela Guia.">
+<meta name="theme-color" content="#16123a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#241c5c;--bg2:#120f33;--bg3:#0d0b25;--op:#1c1750;--opb:#2f2a6e;--rosa:#c23a8a;--rosa2:#d65fae;--ouro:#e6b45e;--verde:#3fcf8e;--txt:#f3f0ff;--sub:#b9b3dc;--mut:#8e88b8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--txt);background:radial-gradient(120% 60% at 50% 0%,var(--bg1) 0%,var(--bg2) 45%,var(--bg3) 100%) fixed;font-size:14px;line-height:1.45}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 20%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 80% 12%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 65% 45%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 30% 70%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 90% 80%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 45% 90%,#fff4 50%,transparent 51%),radial-gradient(1px 1px at 8% 55%,#fff5 50%,transparent 51%);opacity:.8}
+body:after{content:"";position:fixed;left:-20%;right:-20%;bottom:-30%;height:60%;pointer-events:none;background:radial-gradient(50% 50% at 70% 60%,#5a1d5c55,transparent 70%)}
+.app{position:relative;z-index:1;max-width:400px;margin:0 auto;padding:0 20px 120px;min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea{font:inherit;color:var(--txt)}
+.top{display:flex;align-items:center;justify-content:center;height:52px;position:relative}
+.logo{font-family:Caveat,cursive;font-size:30px;font-weight:700;letter-spacing:.3px}
+.voltar{position:absolute;left:0;top:9px;width:36px;height:36px;border-radius:10px;background:#2a2466;border:1px solid #3a3480;display:none;align-items:center;justify-content:center}
+.voltar svg{width:16px;height:16px}
+.mini{position:absolute;right:0;top:8px;width:24px;height:38px;border-radius:4px;border:1px solid var(--ouro);background:linear-gradient(160deg,#5b1f63,#2a1b5e);display:none;box-shadow:0 0 12px #c23a8a66}
+.mini:after{content:"☾";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ouro);font-size:12px}
+.prog{display:none;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:-2px}
+.prog div{font-size:9px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);text-align:center}
+.prog div:before{content:"";display:block;height:3px;border-radius:2px;margin-bottom:6px;background:linear-gradient(90deg,var(--rosa) var(--p,0%),#2d2862 var(--p,0%))}
+.prog div.on{color:var(--txt)}
+.com .voltar,.com .mini{display:flex}.com .prog{display:grid}
+.tela{display:none;padding-top:16px;animation:entra .35s ease}
+.tela.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pilula{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:5px 10px;border-radius:20px;background:#4a1d55;border:1px solid #8a3a86;color:#f4d3ec;margin-bottom:14px}
+h1{font-size:20px;font-weight:600;line-height:1.3;margin-bottom:6px}
+h1.c{text-align:center}
+.sub{color:var(--sub);font-size:12.5px;margin-bottom:16px}
+.rot{font-size:10px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:var(--sub);margin-bottom:10px}
+.ops{display:flex;flex-direction:column;gap:8px}
+.op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 12px;min-height:50px;border-radius:10px;background:var(--op);border:1px solid var(--opb);font-size:13.5px;font-weight:500;transition:.15s}
+.op:active,.op.sel{border-color:var(--rosa2);background:#2b1d5e}
+.op .ic{flex:none;width:30px;height:30px;border-radius:50%;background:#2c2768;display:flex;align-items:center;justify-content:center;color:var(--ouro);font-size:15px}
+.op.s{min-height:46px;padding:12px 12px}
+.cta{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:400px;padding:22px 20px 16px;z-index:5;display:none;background:linear-gradient(180deg,#0d0b2500,#0d0b25 38%)}
+.cta.on{display:block}
+.btn{display:block;width:100%;height:46px;border-radius:24px;background:linear-gradient(90deg,#b22d7f,#d15aa9);font-weight:600;font-size:14px;box-shadow:0 6px 24px #c23a8a55}
+.btn:disabled{opacity:.45}
+.pular{display:block;margin:10px auto 0;font-size:12px;text-decoration:underline;color:var(--sub)}
+.centro{min-height:calc(100vh - 220px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6px}
+.centro .ico{font-size:40px;color:var(--ouro);margin-bottom:12px;line-height:1}
+.centro h1{font-size:20px}
+.centro p{color:#ddd8f5;font-size:13px;max-width:300px}
+.conf{font-size:10px;color:var(--sub);margin-bottom:16px}
+.cartas{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:14px}
+.cb{width:70px;height:118px;border-radius:7px;border:1.5px solid var(--ouro);background:radial-gradient(circle at 50% 42%,#6b2a73 0,#3b1c62 55%,#291a55 100%);position:relative;box-shadow:0 4px 18px #0007;transition:.2s}
+.cb:before{content:"";position:absolute;inset:4px;border:1px solid #e6b45e66;border-radius:4px}
+.cb:after{content:"☾";position:absolute;left:0;right:0;top:34px;text-align:center;color:var(--ouro);font-size:22px;text-shadow:0 0 10px #e6b45e88}
+.cb span{position:absolute;left:6px;right:6px;bottom:7px;height:15px;border-radius:3px;background:#2a1b5e;border:1px solid #e6b45e66;font-family:Caveat,cursive;font-size:10px;line-height:13px;text-align:center;color:#f3e1b8}
+.cb:nth-child(odd){transform:rotate(-1.5deg)}.cb:nth-child(even){transform:rotate(1.5deg)}
+.cb:active{transform:scale(.95)}
+h1.g{font-size:21px;text-align:center;margin-top:16px}
+.rodape{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:10.5px;color:var(--mut);z-index:0}
+.checks{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:10px;background:#1b1a3e;border:1px solid #2f2d62;font-size:13px}
+.chk i{flex:none;width:18px;height:18px;border-radius:50%;background:#1f4a45;color:#7ff0bf;font-size:10px;font-style:normal;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.branco{background:#f7f5ff;color:#2b2840;border-radius:12px;padding:14px;font-size:12.5px;box-shadow:0 8px 26px #0006}
+.branco .est{color:#14b37d;letter-spacing:1px;font-size:13px;margin-bottom:6px}
+.branco small{display:block;color:#6a6688;margin-top:8px;font-size:10.5px}
+.campo{width:100%;height:46px;border-radius:10px;background:#1d1858;border:1px solid #3b3590;padding:0 14px;font-size:14px;outline:none}
+.campo::placeholder{color:#8b85c2}
+textarea.campo{height:92px;padding:12px 14px;resize:none}
+.data{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px}
+.data label{font-size:9.5px;font-weight:600;color:var(--sub);letter-spacing:.6px}
+.data input{text-align:center;margin-top:5px}
+.nota{font-size:10.5px;color:var(--mut);margin-top:8px}
+.erro{color:#ff8fb0;font-size:12px;margin-top:8px;display:none}
+.signo{border-radius:14px;padding:18px 16px;text-align:center;background:linear-gradient(180deg,#2f2775,#1d1852);border:1px solid #3d3690}
+.signo .s{font-size:28px;color:var(--ouro)}
+.signo h2{font-size:17px;margin:6px 0 4px}
+.signo .el{font-size:9.5px;font-weight:700;letter-spacing:1px;color:var(--ouro);margin-bottom:8px}
+.signo p{font-size:12.5px;color:#e2ddf7}
+.escala .fr{border-left:3px solid var(--rosa2);padding:2px 0 2px 12px;font-size:15px;font-weight:500;margin-bottom:18px}
+.esc{display:flex;justify-content:space-between}
+.esc button{width:46px;height:46px;border-radius:50%;background:#221d5e;border:1px solid #3d3690;font-weight:600}
+.esc button.sel{background:var(--rosa);border-color:var(--rosa2)}
+.escl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--sub);margin-top:8px}
+.foto{width:100%;height:162px;object-fit:cover;border-radius:12px;margin:14px 0 8px}
+.leg{font-size:11px;color:var(--sub);text-align:center}
+.ouro{color:var(--ouro);font-weight:600;text-align:center;font-size:13px;margin-top:10px}
+.chips{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-bottom:12px}
+.chip{padding:8px 12px;border-radius:18px;background:#26214f;border:1px solid #3d3874;font-size:11.5px;font-weight:500}
+.chip.sel{border-color:var(--rosa2);background:#3a1f5e}
+.signos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.signos button{height:38px;border-radius:8px;background:#1d1b45;border:1px solid #34306a;font-size:11.5px}
+.signos button.sel{border-color:var(--rosa2);background:#3a1f5e}
+.naosei{grid-column:1/-1;text-align:left;padding-left:8px}
+.carta-g{width:132px;height:224px;margin:8px auto 18px;border-radius:12px;border:2px solid var(--ouro);perspective:800px;position:relative;box-shadow:0 0 30px #e6b45e44}
+.carta-g .f,.carta-g .v{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;transition:transform .8s}
+.carta-g .f{background:radial-gradient(circle at 50% 42%,#6b2a73 0,#3b1c62 55%,#291a55 100%)}
+.carta-g .f:before{content:"";position:absolute;inset:7px;border:1px solid #e6b45e88;border-radius:7px}
+.carta-g .f:after{content:"☾";position:absolute;left:0;right:0;top:72px;text-align:center;color:var(--ouro);font-size:46px;text-shadow:0 0 18px #e6b45e}
+.carta-g .f span{position:absolute;left:12px;right:12px;bottom:14px;height:26px;border-radius:5px;background:#2a1b5e;border:1px solid #e6b45e88;font-family:Caveat,cursive;font-size:18px;line-height:24px;text-align:center;color:#f3e1b8}
+.carta-g .v{transform:rotateY(180deg);background:radial-gradient(circle at 50% 38%,#8a3d8f 0,#4b2272 50%,#23174e 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 8px 14px}
+.carta-g .v b{color:var(--ouro);letter-spacing:2px;font-size:14px}
+.carta-g .v em{font-style:normal;font-size:62px;filter:drop-shadow(0 0 12px #f4c97a)}
+.carta-g .v span{font-size:12.5px;font-weight:600}
+.carta-g .v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px}
+.carta-g.virada .f{transform:rotateY(180deg)}.carta-g.virada .v{transform:rotateY(360deg)}
+.lista .it{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;background:#15142f;border:1px solid #29284e;margin-bottom:8px;opacity:.45;transition:.4s}
+.lista .it.ok{opacity:1}
+.lista .it i{width:20px;height:20px;border-radius:50%;border:1.5px solid #5c5a86;flex:none;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center;color:#7ff0bf}
+.lista .it.ok i{border-color:#3fcf8e}
+.lista .it small{display:block;color:var(--mut);font-size:10.5px}
+.folha{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:400px;background:#221c5e;border-radius:18px 18px 0 0;border:1px solid #3d3690;padding:18px 16px 26px;z-index:20;display:none}
+.folha.on{display:block;animation:sobe .3s}
+@keyframes sobe{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+.folha h3{font-size:15px;font-weight:600;margin-bottom:12px}
+.folha .op{min-height:46px;background:#29226a}
+.veu{position:fixed;inset:0;background:#0007;z-index:15;display:none}.veu.on{display:block}
+.pers{border-radius:14px;padding:16px;background:linear-gradient(180deg,#2f2775,#1d1852);border:1px solid #3d3690;text-align:center}
+.pers img{width:84px;height:84px;border-radius:50%;border:3px solid var(--rosa2);object-fit:cover}
+.pers hr{border:0;border-top:1px solid #3d3690;margin:14px 0}
+.pers h3{font-size:13.5px;text-align:left;margin-bottom:6px}
+.pers p{font-size:12px;text-align:left;color:#e2ddf7}
+.disp{font-size:12px;color:#7ff0bf;text-align:center;margin-top:12px}
+.disp:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3fcf8e;margin-right:6px;box-shadow:0 0 6px #3fcf8e}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:11.5px;color:#d8d3f2;margin:14px 0}
+.aceite input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--rosa)}
+.aceite a{color:#fff}
+.caixa{border-radius:10px;background:#1e1b2e;border:1px solid #3a3550;padding:12px;font-size:12px;color:#c9c4e0}
+.caixa b{color:#fff;font-size:13.5px;font-weight:600}
+.resumo{border-radius:12px;background:#1b1a3c;border:1px solid #302e60;padding:12px}
+.resumo .r1{font-size:9.5px;letter-spacing:.7px;color:var(--sub);font-weight:600}
+.resumo .q{font-size:14.5px;font-weight:500;margin:3px 0 2px}
+.resumo .sobre{font-size:11px;color:var(--sub)}
+.resumo .pe{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #302e60;margin-top:12px;padding-top:10px;align-items:center}
+.resumo .pe div{display:flex;gap:9px;align-items:center;font-size:12.5px;font-weight:600}
+.resumo .pe small{display:block;font-size:8.5px;letter-spacing:.7px;color:var(--sub);font-weight:600}
+.resumo .mc{width:22px;height:36px;border-radius:3px;border:1px solid var(--ouro);background:linear-gradient(160deg,#8a3d8f,#2a1b5e);display:flex;align-items:center;justify-content:center;font-size:11px}
+.resumo .av{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid #fff}
+h2.sec{font-size:15px;font-weight:600;margin:20px 0 10px}
+.linha{position:relative;padding-left:22px}
+.linha:before{content:"";position:absolute;left:6px;top:8px;bottom:10px;width:2px;background:linear-gradient(var(--rosa),#2d2862)}
+.linha div{position:relative;margin-bottom:10px;font-size:13px}
+.linha div:before{content:"";position:absolute;left:-21px;top:3px;width:10px;height:10px;border-radius:50%;border:2px solid var(--rosa2);background:var(--bg2)}
+.linha b{display:block;font-size:11px}
+.preco{border-radius:12px;padding:14px;background:linear-gradient(135deg,#3a1c5c,#221a55);border:1px solid #5a2f7a;margin-top:18px}
+.preco b{display:block;font-size:17px;line-height:1.3}
+.preco span{font-size:12.5px;color:#e3dcf8}.preco b span{font-size:inherit;color:inherit}
+.planos{display:grid;gap:10px;margin-top:16px}
+.pl{position:relative;display:block;width:100%;text-align:left;border-radius:12px;padding:13px 14px 12px 44px;background:#1b1a3c;border:1.5px solid #302e60;transition:.15s}
+.pl:before{content:"";position:absolute;left:14px;top:15px;width:18px;height:18px;border-radius:50%;border:2px solid #6d66b0}
+.pl.sel{border-color:var(--rosa2);background:#2b1d5e}.pl.sel:before{border-color:var(--rosa2);background:radial-gradient(circle,var(--rosa2) 45%,transparent 50%)}
+.pl .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;font-size:14px}
+.pl .t s{color:var(--mut);font-weight:400;font-size:11.5px;margin-right:5px}
+.pl .t b{font-size:17px;white-space:nowrap}
+.pl small{display:block;color:var(--sub);font-size:11.5px;margin-top:3px}
+.pl .tag{position:absolute;top:-9px;right:12px;background:var(--ouro);color:#2a1b4e;font-size:9.5px;font-weight:700;letter-spacing:.5px;padding:2px 8px;border-radius:9px}
+.ob{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px;margin-top:14px;background:#2a2147;border:1.5px dashed var(--ouro);font-size:12.5px;cursor:pointer}
+.ob input{width:20px;height:20px;margin-top:2px;accent-color:#d15aa9;flex:none}
+.ob b{display:block;font-size:13.5px;color:#ffe2a6}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:92%;max-width:370px;background:#221c5e;border:1px solid var(--ouro);border-radius:16px;padding:20px 16px;z-index:25;display:none;text-align:center}
+.modal.on{display:block;animation:sobe .3s}
+.modal h3{font-size:17px;margin-bottom:6px}.modal p{font-size:13px;color:#e3dcf8}
+.modal .vp{font-size:26px;font-weight:700;margin:10px 0 4px}.modal .vp s{font-size:14px;color:var(--mut);font-weight:400;margin-right:6px}
+.modal .nao{display:block;width:100%;margin-top:10px;font-size:12px;color:var(--sub);background:none}
+.inc{margin-top:16px}
+.inc h4{font-size:13px;font-weight:600;margin-bottom:8px}
+.inc li{list-style:none;display:flex;gap:8px;font-size:12.5px;margin-bottom:6px}
+.inc li:before{content:"✓";color:var(--verde)}
+.opc{font-size:11px;color:var(--mut);margin-top:4px}
+.gar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.gar div{display:flex;gap:6px;padding:9px;border-radius:8px;background:#1b1a3e;border:1px solid #2f2d62;font-size:11px}
+.gar div:before{content:"✓";color:var(--verde)}
+.prova{display:flex;flex-direction:column;gap:10px}
+.faq details{border-bottom:1px solid #2f2d62;padding:11px 0}
+.faq summary{list-style:none;display:flex;justify-content:space-between;font-size:13px;font-weight:500;cursor:pointer}
+.faq summary:after{content:"+";font-size:16px}
+.faq details[open] summary:after{content:"−"}
+.faq p{font-size:12px;color:var(--sub);margin-top:8px}
+.aviso{font-size:10.5px;color:var(--mut);margin-top:16px}
+.ctasub{text-align:center;font-size:11px;color:var(--sub);margin-top:6px}
+.ck{border-radius:12px;background:#1b1a3c;border:1px solid #302e60;padding:12px;font-size:13px}
+.ck .l{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:500}
+.ck small{display:block;color:var(--sub);font-size:10.5px;margin-top:4px}
+.meio{display:flex;align-items:center;gap:10px;height:46px;border-radius:10px;background:#1e1a5c;border:1px solid var(--rosa2);padding:0 14px;margin-top:12px;font-size:13px}
+.meio i{font-style:normal;color:#32bcad}
+#qrbox{display:none;text-align:center;margin-top:14px}
+#qrbox img{width:200px;height:200px;background:#fff;border-radius:10px;padding:8px}
+#qrbox textarea{width:100%;height:64px;margin-top:10px;border-radius:8px;background:#1d1858;border:1px solid #3b3590;color:#cfc9f0;font-size:10.5px;padding:8px}
+.esper{font-size:12px;color:var(--sub);margin-top:8px}
+.esper:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--rosa2);border-top-color:transparent;animation:gira 1s linear infinite;margin-right:6px;vertical-align:-1px}
+@keyframes gira{to{transform:rotate(360deg)}}
+.leit{border-radius:12px;background:#1b1a3c;border:1px solid #302e60;padding:14px;margin-bottom:12px;font-size:13px}
+.leit h3{font-size:14px;margin-bottom:2px}
+.leit .cn{color:var(--ouro);font-weight:600;font-size:12.5px;margin-bottom:8px}
+.leit p{margin-bottom:8px;color:#e6e1fb;white-space:pre-line}
+.selo{font-size:10.5px;color:var(--mut);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="top"><button class="voltar" id="voltar" aria-label="Voltar"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button><div class="logo">Estrela Guia</div><div class="mini" id="mini"></div></div>
+  <div class="prog" id="prog"><div id="f1">Você</div><div id="f2">Sua pergunta</div><div id="f3">Sua leitura</div></div>
+
+  <!-- 1 · cartas -->
+  <section class="tela" data-s="1">
+    <h1 class="g">Pense na sua pergunta e<br>toque na carta que te chamar.</h1>
+    <div class="cartas" id="leque"></div>
+  </section>
+
+  <!-- 2 · tema -->
+  <section class="tela" data-s="2">
+    <h1>Sobre o que é a sua pergunta?</h1>
+    <div class="ops" style="margin-top:16px" data-k="tema">
+      <button class="op" data-v="amor"><span class="ic">♡</span>Amor e relacionamento</button>
+      <button class="op" data-v="trabalho"><span class="ic">✦</span>Trabalho e dinheiro</button>
+      <button class="op" data-v="familia"><span class="ic">⌂</span>Família e amizades</button>
+      <button class="op" data-v="caminho"><span class="ic">☾</span>Eu e o meu caminho</button>
+    </div>
+  </section>
+
+  <!-- 3 · momento -->
+  <section class="tela" data-s="3">
+    <h1>O que está acontecendo agora?</h1>
+    <p class="sub">Toque no que mais combina com o seu momento.</p>
+    <div class="ops" data-k="momento" id="opsMomento"></div>
+  </section>
+
+  <!-- 4 · efeito -->
+  <section class="tela" data-s="4">
+    <h1>E como isso tem mexido com você?</h1>
+    <div class="ops" style="margin-top:16px" data-k="efeito">
+      <button class="op s" data-v="pensa"><span class="ic">❝</span>Penso nisso o dia inteiro</button>
+      <button class="op s" data-v="celular"><span class="ic">▯</span>Fico esperando uma mensagem</button>
+      <button class="op s" data-v="sono"><span class="ic">☽</span>Perco o sono</button>
+      <button class="op s" data-v="guarda"><span class="ic">◌</span>Não conto pra ninguém</button>
+      <button class="op s" data-v="pesa"><span class="ic">◇</span>Sigo em frente, mas pesa</button>
+    </div>
+  </section>
+
+  <!-- 5 · acolhe -->
+  <section class="tela" data-s="5">
+    <div class="centro">
+      <div class="conf">🤍 O que você conta aqui fica só entre nós</div>
+      <div class="ico">♡</div>
+      <h1>Muita gente sente isso.</h1>
+      <p>Quando a pergunta fica rodando na cabeça, escrever ela já ajuda a respirar.</p>
+      <p style="margin-top:8px;font-weight:600;color:#fff">Aqui você pode perguntar sem vergonha.</p>
+    </div>
+  </section>
+
+  <!-- 6 · consulta -->
+  <section class="tela" data-s="6">
+    <h1>Você já fez uma leitura de tarô antes?</h1>
+    <div class="ops" style="margin-top:16px" data-k="consulta">
+      <button class="op s" data-v="nunca"><span class="ic">✧</span>Não, vai ser a primeira</button>
+      <button class="op s" data-v="pessoal"><span class="ic">♢</span>Sim, ao vivo</button>
+      <button class="op s" data-v="online"><span class="ic">✆</span>Sim, por app, site ou WhatsApp</button>
+      <button class="op s" data-v="sozinha"><span class="ic">▤</span>Eu mesma tiro as cartas</button>
+    </div>
+  </section>
+
+  <!-- 7 · diferença -->
+  <section class="tela" data-s="7">
+    <p style="font-size:12px">Do seu jeito e no seu tempo.</p>
+    <h1 style="font-size:22px">Aqui é diferente.</h1>
+    <p class="sub" style="color:#e2ddf7">Ninguém cobra por minuto. Você escreve a pergunta com calma e recebe a leitura por escrito.</p>
+    <div class="checks">
+      <div class="chk"><i>✓</i>Sem relógio correndo: a leitura chega escrita</div>
+      <div class="chk"><i>✓</i>Sempre a mesma taróloga virtual, que lembra da sua história</div>
+      <div class="chk"><i>✓</i>Preço único por 30 dias, perguntas sem limite</div>
+    </div>
+  </section>
+
+  <!-- 8 · prova -->
+  <section class="tela" data-s="8">
+    <div class="rot">A Estrela Guia em números</div>
+    <div class="branco"><div class="est">✦ ✦ ✦ ✦ ✦</div>Mais de 6.700 leituras de tarô já foram feitas pela Estrela Guia.<small>Dado dos nossos pedidos pagos</small></div>
+  </section>
+
+  <!-- 9 · nome -->
+  <section class="tela" data-s="9">
+    <span class="pilula">Seu perfil</span>
+    <h1>Qual é o seu nome?</h1>
+    <p class="sub">A Madame Estela vai começar a sua leitura com ele.</p>
+    <input class="campo" id="nome" placeholder="Seu primeiro nome" maxlength="30" autocomplete="given-name">
+  </section>
+
+  <!-- 10 · trato -->
+  <section class="tela" data-s="10">
+    <span class="pilula pnome">Seu perfil</span>
+    <h1><span class="oi">Oi!</span> Como prefere que a gente escreva pra você?</h1>
+    <p class="sub">Só pra acertar as palavras.</p>
+    <div class="ops" data-k="trato">
+      <button class="op" data-v="feminino">No feminino</button>
+      <button class="op" data-v="masculino">No masculino</button>
+      <button class="op" data-v="neutro">Tanto faz</button>
+    </div>
+  </section>
+
+  <!-- 11 · nascimento -->
+  <section class="tela" data-s="11">
+    <span class="pilula pnome">Seu perfil</span>
+    <h1>Qual a sua data de nascimento?</h1>
+    <p class="sub">Ela entra na sua leitura junto com o seu signo.</p>
+    <div class="data"><div><label>DIA</label><input class="campo" id="dd" inputmode="numeric" maxlength="2" placeholder="DD"></div><div><label>MÊS</label><input class="campo" id="mm" inputmode="numeric" maxlength="2" placeholder="MM"></div><div><label>ANO</label><input class="campo" id="aa" inputmode="numeric" maxlength="4" placeholder="AAAA"></div></div>
+    <p class="nota">Só para maiores de 18 anos.</p>
+    <p class="erro" id="errData">Confira a data (é preciso ter 18 anos ou mais).</p>
+  </section>
+
+  <!-- 12 · signo -->
+  <section class="tela" data-s="12">
+    <span class="pilula pnome">Seu perfil</span>
+    <div class="signo"><div class="s" id="sgS">♓</div><h2 id="sgT">Você é de Peixes</h2><div class="el" id="sgE">SIGNO DE ÁGUA</div><p id="sgP"></p></div>
+    <p style="text-align:center;margin-top:12px;font-size:12.5px">O seu signo também entra na leitura.</p>
+  </section>
+
+  <!-- 13 · frase 1 -->
+  <section class="tela escala" data-s="13">
+    <span class="pilula pnome">Seu perfil</span>
+    <div class="rot">Essa frase parece com você?</div>
+    <div class="fr">“Eu já sinto qual é a resposta. Só quero ter certeza.”</div>
+    <div class="esc" data-k="frase1"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    <div class="escl"><span>Nada a ver comigo</span><span>Muito eu</span></div>
+  </section>
+
+  <!-- 14 · intuição -->
+  <section class="tela" data-s="14">
+    <span class="pilula pnome">Seu perfil</span>
+    <div class="centro"><div class="ico">◉</div><h1>Você já escuta<br>a sua intuição.</h1><p>A carta não decide por você. Ela ajuda a colocar em palavras o que você já percebe.</p></div>
+  </section>
+
+  <!-- 15 · visão -->
+  <section class="tela" data-s="15">
+    <span class="pilula pnome">Seu perfil</span>
+    <h1>O que você acha do tarô hoje?</h1>
+    <div class="ops" style="margin-top:14px" data-k="visao">
+      <button class="op s" data-v="confia"><span class="ic">☉</span>Acredito muito</button>
+      <button class="op s" data-v="curiosa"><span class="ic">◎</span>Tenho curiosidade</button>
+      <button class="op s" data-v="duvida"><span class="ic">?</span>Tenho dúvidas, mas quero ver</button>
+      <button class="op s" data-v="receio"><span class="ic">◡</span>Tenho um pouco de medo</button>
+    </div>
+  </section>
+
+  <!-- 16 · jeito -->
+  <section class="tela" data-s="16">
+    <span class="pilula pnome">Seu perfil</span>
+    <h1>Então o nosso jeito de ler<br>vai fazer sentido pra você.</h1>
+    <p class="sub" style="color:#e2ddf7;margin-bottom:0">Sem rodeios: a Madame Estela olha a sua carta e responde a sua pergunta por escrito.</p>
+    <img class="foto" src="https://estrela-guia-mia.vercel.app/img/mesa.jpg" alt="Cartas de tarô na mesa">
+    <p class="leg">A Madame Estela é uma taróloga virtual (inteligência artificial) treinada no tarô de Marselha e Rider.</p>
+    <p class="ouro">Uma carta para cada pergunta: mais foco.</p>
+  </section>
+
+  <!-- 17 · ouvir -->
+  <section class="tela" data-s="17">
+    <span class="pilula pnome">Seu perfil</span>
+    <h1>Como você gosta de ouvir as coisas?</h1>
+    <p class="sub">A leitura vai ser escrita desse jeito.</p>
+    <div class="ops" data-k="jeito">
+      <button class="op s" data-v="delicadeza"><span class="ic">❦</span>Com bastante cuidado</button>
+      <button class="op s" data-v="direto"><span class="ic">◎</span>Direto, sem rodeios</button>
+      <button class="op s" data-v="meio"><span class="ic">⚖</span>Um pouco de cada</button>
+    </div>
+  </section>
+
+  <!-- 18 · frase 2 -->
+  <section class="tela escala" data-s="18">
+    <span class="pilula pnome">Seu perfil</span>
+    <div class="rot">E essa?</div>
+    <div class="fr">“Prefiro saber a verdade, mesmo que doa um pouco.”</div>
+    <div class="esc" data-k="frase2"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    <div class="escl"><span>Nada a ver comigo</span><span>Muito eu</span></div>
+  </section>
+
+  <!-- 19 · verdade -->
+  <section class="tela" data-s="19">
+    <span class="pilula pnome">Seu perfil</span>
+    <div class="rot">Sobre a verdade</div>
+    <h1>Você quer clareza.<br>É isso que a leitura busca.</h1>
+    <div class="branco" style="margin-top:12px"><div class="est">✦ ✦ ✦ ✦ ✦</div>A Madame Estela não fala só o que você quer ouvir. Ela mostra o que a sua carta aponta, com cuidado e sem julgar.<small>Como a leitura é escrita</small></div>
+  </section>
+
+  <!-- 20 · parte importante -->
+  <section class="tela" data-s="20">
+    <span class="pilula pperg">Sua pergunta</span>
+    <div class="centro"><div class="ico">✒</div><h1>Chegou a hora mais importante:<br>a sua pergunta.</h1><p>Escreva com calma. Ninguém está te apressando.</p><p style="font-size:11px;color:var(--sub);margin-top:10px">A sua carta está guardada esperando por ela.</p></div>
+  </section>
+
+  <!-- 21 · pergunta -->
+  <section class="tela" data-s="21">
+    <span class="pilula pperg">Sua pergunta</span>
+    <h1>O que você quer perguntar<br>às cartas?</h1>
+    <p class="sub">Toque numa sugestão ou escreva do seu jeito.</p>
+    <div class="chips" id="sugP"></div>
+    <textarea class="campo" id="perg" maxlength="300" placeholder="Ou escreva aqui com as suas palavras…"></textarea>
+    <p class="nota">Uma pergunta de cada vez deixa a leitura mais clara.</p>
+  </section>
+
+  <!-- 22 · pessoa -->
+  <section class="tela" data-s="22">
+    <span class="pilula pperg">Sua pergunta</span>
+    <h1>Tem alguém nessa pergunta?</h1>
+    <p class="sub">Se quiser, escreva o primeiro nome. Só a leitura usa.</p>
+    <input class="campo" id="pessoa" placeholder="Primeiro nome (opcional)" maxlength="30">
+    <div class="rot" style="margin-top:14px">Sabe o signo dessa pessoa?</div>
+    <div class="signos" id="sgP2"></div>
+  </section>
+
+  <!-- 23 · contexto -->
+  <section class="tela" data-s="23">
+    <span class="pilula pperg">Sua pergunta</span>
+    <h1>Quer contar um pouco mais?</h1>
+    <p class="sub">Quanto mais você contar, mais a leitura fala da sua história.</p>
+    <div class="chips" id="sugC"><button class="chip">A gente se conheceu…</button><button class="chip">A última vez que conversamos…</button><button class="chip">O que mais me dói é…</button></div>
+    <textarea class="campo" id="ctx" maxlength="800" placeholder="Conte do seu jeito…"></textarea>
+  </section>
+
+  <!-- 24 · sentir -->
+  <section class="tela" data-s="24">
+    <span class="pilula pperg">Sua pergunta</span>
+    <h1>Como você quer se sentir<br>depois da leitura?</h1>
+    <div class="ops" style="margin-top:14px" data-k="sentir">
+      <button class="op s" data-v="paz"><span class="ic">❦</span>Em paz</button>
+      <button class="op s" data-v="clareza"><span class="ic">✺</span>Com clareza pra decidir</button>
+      <button class="op s" data-v="esperanca"><span class="ic">✿</span>Com esperança</button>
+      <button class="op s" data-v="confianca"><span class="ic">✊</span>Confiando em mim</button>
+    </div>
+  </section>
+
+  <!-- 25-26 · carta -->
+  <section class="tela" data-s="25">
+    <span class="pilula pperg">Sua pergunta</span>
+    <div class="rot" style="text-align:center">A sua carta</div>
+    <button class="carta-g" id="cartaG" aria-label="Virar a carta"><div class="f"><span>Estrela Guia</span></div><div class="v"><b id="cvN">XXI</b><em id="cvE">🌍</em><span id="cvT">O Mundo</span></div></button>
+    <div id="antes" style="text-align:center"><h1 class="c" style="font-size:17px">A sua pergunta está pronta.</h1><p class="sub" style="text-align:center">Pense nela e toque na carta para virar.</p></div>
+    <div id="depois" style="text-align:center;display:none"><h1 class="c" id="cvT2" style="font-size:18px">O Mundo</h1><p style="font-size:13px;color:#e2ddf7" id="cvS"></p><p class="nota" style="text-align:center">O que ela responde sobre a sua pergunta é o que a Madame Estela vai ler pra você.</p></div>
+  </section>
+
+  <!-- 27 · preparando -->
+  <section class="tela" data-s="27">
+    <span class="pilula pperg">Sua pergunta</span>
+    <h1>Preparando a sua leitura…</h1>
+    <div class="lista" style="margin-top:12px">
+      <div class="it" id="l1"><i>✓</i><div>O seu tema<small id="l1s"></small></div></div>
+      <div class="it" id="l2"><i>✓</i><div>O seu jeito de ouvir<small id="l2s"></small></div></div>
+      <div class="it" id="l3"><i>✓</i><div>A sua carta<small id="l3s"></small></div></div>
+      <div class="it" id="l4"><i>✓</i><div>A sua taróloga virtual<small id="l4s"></small></div></div>
+    </div>
+  </section>
+
+  <!-- 29 · persona -->
+  <section class="tela" data-s="29">
+    <span class="pilula pperg">Sua pergunta</span>
+    <h1><span class="nm"></span>esta é a Madame Estela.</h1>
+    <div class="pers"><img src="img/estela-av.jpg" alt="Madame Estela, taróloga virtual"><hr><h3>Taróloga virtual · amor, escolhas e caminhos</h3><p>Sou a taróloga virtual da Estrela Guia: uma inteligência artificial que lê as cartas a partir do que você me conta. Leio cada pergunta com uma carta, falo de tendências, nunca de certezas, e lembro da sua história nas próximas perguntas.</p></div>
+    <p class="disp">Pronta para receber a sua pergunta.</p>
+  </section>
+
+  <!-- 30 · e-mail -->
+  <section class="tela" data-s="30">
+    <span class="pilula pperg">Sua pergunta</span>
+    <h1>Pra onde a Madame Estela<br>envia a sua leitura?</h1>
+    <input class="campo" id="email" type="email" inputmode="email" placeholder="seu@email.com" autocomplete="email" style="margin-top:6px">
+    <p class="nota">Usamos o e-mail só para mandar as suas leituras e o link da sua área.</p>
+    <label class="aceite"><input type="checkbox" id="aceito"><span>Li e aceito os <a href="#" class="vtermos">Termos de Uso</a> e a <a href="#" class="vtermos">Política de Privacidade</a>, e autorizo o uso do que eu contar só para as minhas leituras.</span></label>
+    <div class="caixa"><b>🔒 A sua pergunta e a sua carta ficam guardadas.</b><br>Sem spam. Dá para sair da lista quando quiser.</div>
+    <p class="erro" id="errMail">Confira o e-mail e marque o aceite.</p>
+  </section>
+
+  <!-- 31 · oferta -->
+  <section class="tela" data-s="31">
+    <h1 style="font-size:21px">Tudo pronto<span class="nm2"></span>.<br>Só falta enviar.</h1>
+    <p style="font-size:12.5px;margin-bottom:14px" id="ofSent">Para você ter clareza pra decidir.</p>
+    <div class="resumo"><div class="r1">A SUA PERGUNTA</div><div class="q" id="ofQ">“Essa pessoa vai voltar?”</div><div class="sobre" id="ofSobre"></div>
+      <div class="pe"><div><span class="mc" id="ofMc">🌍</span><span><small>A SUA CARTA</small><span id="ofC">O Mundo</span></span></div><div><img class="av" src="img/estela-av.jpg" alt=""><span><small>A SUA TARÓLOGA</small>Madame Estela</span></div></div></div>
+    <h2 class="sec">O que acontece quando você envia</h2>
+    <div class="linha"><div><b>Agora</b>A Madame Estela recebe a sua pergunta.</div><div><b>Em poucos minutos</b>Ela lê a sua carta e escreve a sua leitura. Chega aqui e no seu e-mail.</div><div><b>Depois</b>Nos planos de 7 e 30 dias, você pergunta de novo (até 3 por dia). Sempre com ela.</div></div>
+    <h2 class="sec">Escolha a sua leitura</h2>
+    <div class="planos" id="planos"></div>
+    <div class="inc"><h4>Em todos os planos</h4><ul><li>A leitura da sua carta, escrita para a sua pergunta</li><li>Sempre a mesma taróloga virtual</li><li>A sua área para reler quando quiser</li><li>Cópia da leitura no seu e-mail</li><li>Pix único, sem renovação automática</li></ul></div>
+    <div class="gar"><div>Sem cobrança recorrente</div><div>7 dias para desistir, com reembolso total</div><div>Pix seguro (Mercado Pago)</div><div>100% sigiloso</div></div>
+    <h2 class="sec">Como é a leitura</h2>
+    <div class="prova"><div class="branco"><div class="est">✦ Exemplo</div>“Ana, a carta que saiu para a sua pergunta foi O Mundo. Ela fala de um ciclo que se fecha…” A leitura segue com o que a carta mostra, um conselho prático e uma pergunta para você pensar.<small>Trecho de exemplo, não é depoimento</small></div></div>
+    <div class="caixa" style="margin-top:16px;color:#e6c77f">🔒 A sua pergunta e a sua carta já estão salvas.</div>
+    <h2 class="sec">Dúvidas frequentes</h2>
+    <div class="faq">
+      <details><summary>É uma pessoa de verdade?</summary><p>Não. A Madame Estela é uma taróloga virtual: uma inteligência artificial da Estrela Guia que lê as cartas a partir do que você conta. Falamos isso com todas as letras.</p></details>
+      <details><summary>Em quanto tempo chega?</summary><p>Em poucos minutos depois que o Pix é confirmado. Aparece aqui na página e vai para o seu e-mail.</p></details>
+      <details><summary>Por que uma carta só?</summary><p>Uma carta bem lida responde com foco. Nos planos de 7 e 30 dias você pode fazer outras perguntas, uma carta para cada.</p></details>
+      <details><summary>Vou ser cobrada todo mês?</summary><p>Não. É um Pix único. Se quiser continuar depois, você decide.</p></details>
+      <details><summary>E a minha fé?</summary><p>O tarô aqui é um momento de reflexão sobre a sua pergunta. Não substitui a sua fé nem as suas escolhas.</p></details>
+      <details><summary>Alguém vai saber?</summary><p>Não. A sua pergunta fica entre você e a Estrela Guia. No extrato aparece só o pagamento via Pix.</p></details>
+    </div>
+    <p class="aviso">As leituras são um momento de reflexão e entretenimento. Não substituem orientação médica, psicológica, jurídica ou financeira. A Madame Estela não prevê o futuro com certeza.</p>
+    <p class="aviso"><a href="#" class="vtermos" style="color:var(--sub)">Termos de Uso · Política de Privacidade</a></p>
+  </section>
+
+  <!-- 35 · checkout -->
+  <section class="tela" data-s="35">
+    <h1>Confirme o seu acesso</h1>
+    <div class="ck" style="margin-top:10px"><div class="l"><span id="ckNome">Leitura + 7 dias de perguntas</span><span>R$ <span id="pr2">37,00</span></span></div><div class="l" id="ckObL" style="display:none"><span>O Outro Lado</span><span>R$ 9,90</span></div><div class="l" style="margin:0;border-top:1px solid #302e60;padding-top:8px"><span>Total hoje</span><span>R$ <span id="pr3">37,00</span></span></div><small>Pagamento único. Não renova sozinho.</small><small>7 dias para desistir, com reembolso total.</small></div>
+    <label class="ob" id="obBox"><input type="checkbox" id="obChk"><span><b>Sim, quero O Outro Lado por + R$ 9,90</b>3 cartas a mais sobre a outra pessoa: o que ela pode estar sentindo, o que trava a relação e o melhor caminho para você. Chega junto com a sua leitura.</span></label>
+    <div class="meio"><i>◆</i>Pix</div>
+    <button class="btn" id="btnPix" style="margin-top:22px">Gerar o Pix</button>
+    <div id="qrbox"><img id="qrimg" alt="QR Code do Pix"><textarea id="qrtxt" readonly></textarea><button class="btn" id="copiar" style="margin-top:10px">Copiar código Pix</button><p class="esper">Esperando o pagamento. Pode deixar esta página aberta.</p></div>
+    <p class="erro" id="errPix"></p>
+    <p class="ctasub" style="margin-top:14px">Você paga uma vez pelo app do seu banco. A leitura aparece aqui assim que o Pix for confirmado.</p>
+  </section>
+
+  <!-- 40 · área -->
+  <section class="tela" data-s="40">
+    <h1>Sua leitura<span class="nm2"></span></h1>
+    <p class="sub" id="arSub">Acesso liberado por 30 dias.</p>
+    <div id="arGer" class="leit" style="display:none"><p class="esper">A Madame Estela está escrevendo a sua leitura…</p></div>
+    <div id="arLista"></div>
+    <div class="leit" id="arNova" style="display:none"><h3>Fazer outra pergunta</h3><p class="nota" id="arResta"></p><textarea class="campo" id="arPerg" maxlength="300" placeholder="Escreva a sua próxima pergunta…" style="margin-top:8px"></textarea><button class="btn" id="arEnviar" style="margin-top:10px">Tirar uma carta para esta pergunta</button><p class="erro" id="errAr"></p></div>
+    <p class="selo">Madame Estela é uma taróloga virtual (inteligência artificial). Para entretenimento e autoconhecimento.</p>
+  </section>
+
+  <section class="tela" data-s="90">
+    <h1>Termos de Uso e Privacidade</h1>
+    <p class="sub" style="color:#e2ddf7">A Estrela Guia oferece leituras de tarô feitas por uma taróloga virtual (inteligência artificial), para entretenimento e autoconhecimento. As leituras não são previsões certas e não substituem orientação profissional. Cada plano é um Pix único, sem renovação automática: 1 leitura, 7 dias ou 30 dias de perguntas, conforme o plano escolhido. Você pode desistir em até 7 dias e recebe o valor de volta. Usamos o seu nome, a sua data de nascimento, as suas respostas e o seu e-mail só para escrever e enviar as suas leituras. Não vendemos os seus dados. Para pedir reembolso ou apagar os seus dados, responda qualquer e-mail da Estrela Guia.</p>
+  </section>
+</div>
+<div class="rodape" id="rod">Apenas para fins de entretenimento.</div>
+<div class="cta" id="cta"><button class="btn" id="btn">Continuar</button><button class="pular" id="pular" style="display:none">Pular</button><p class="ctasub" id="ctasub" style="display:none"></p></div>
+<div class="veu" id="veu"></div>
+<div class="modal" id="mDesc"><h3>Espera<span class="nm2"></span>!</h3><p>A Madame Estela já tirou a sua carta. Para você não sair sem a sua resposta, ela liberou <b>50% de desconto</b> no plano de 7 dias:</p><div class="vp"><s>R$ 37</s>R$ 18,50</div><p style="font-size:11.5px">Leitura + 7 dias de perguntas. Vale só para este pedido, por 48 horas.</p><button class="btn" id="mSim" style="margin-top:14px">Quero com 50% de desconto</button><button class="nao" id="mNao">Não, obrigada</button></div>
+<div class="folha" id="folha"><h3 id="fH"></h3><div class="ops" id="fOps"></div></div>
+<script>
+(function(){
+var API='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/oraculo';
+var qs=new URLSearchParams(location.search);
+var TESTE=(qs.get('utm_source')==='teste-interno');
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var K='eg-oraculo-v1';
+var R={};try{R=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){R={}}
+var PLD={leitura:{valor:19.9,nome:'Sua pergunta respondida',dias:0},semana:{valor:37,nome:'Leitura + 7 dias de perguntas',dias:7},mes:{valor:97,nome:'30 dias com a Madame Estela',dias:30}};
+var PLX={leitura:'1 carta para a sua pergunta, com a leitura escrita.',semana:'A sua leitura agora + 7 dias para perguntar de novo (até 3 por dia).',mes:'A sua leitura agora + 30 dias para perguntar de novo (até 3 por dia).'};
+function brl(v){return Number(v).toFixed(2).replace('.',',')}
+function PL(){return R.planos||PLD}
+function plSel(){var p=PL();return p[R.plano]?R.plano:'semana'}
+function totalSel(){return +(PL()[plSel()].valor+(R.ob?9.9:0)).toFixed(2)}
+if(!R.sid){R.sid=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}}
+var TV={};
+function salva(){try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}}
+var utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){if(qs.get(k))utm[k]=qs.get(k)});
+if(Object.keys(utm).length){R.utm=utm;salva()}
+var ARC=[["0","O Louco","🌬️","Um começo sem medo. A carta pede leveza para dar o próximo passo."],["I","O Mago","✨","Você tem mais poder sobre essa situação do que imagina."],["II","A Sacerdotisa","🌙","Há algo não dito. A sua intuição já percebeu."],["III","A Imperatriz","🌸","Energia de cuidado e de afeto que quer florescer."],["IV","O Imperador","🛡️","Pede limites claros e segurança no que você quer."],["V","O Hierofante","🔑","Um compromisso ou uma promessa está em jogo."],["VI","Os Enamorados","💞","Uma escolha do coração está diante de você."],["VII","O Carro","🏹","Movimento: algo volta a andar depois de um tempo parado."],["VIII","A Força","🦁","Calma e coragem valem mais do que pressa agora."],["IX","O Eremita","🕯️","Um tempo de olhar para dentro antes de uma resposta."],["X","A Roda da Fortuna","☸️","Uma virada de ciclo se aproxima."],["XI","A Justiça","⚖️","A verdade da situação começa a aparecer."],["XII","O Enforcado","🌀","Olhar por outro ângulo pode mudar tudo."],["XIII","A Morte","🦋","Um fim que abre espaço para algo novo."],["XIV","A Temperança","🏺","Equilíbrio e paciência no ritmo de cada um."],["XV","O Diabo","🔗","Um apego forte, que pede atenção e cuidado."],["XVI","A Torre","⚡","Uma mudança que balança, mas liberta."],["XVII","A Estrela","⭐","Esperança e um recomeço que pede paciência."],["XVIII","A Lua","🌕","Dúvidas e sentimentos escondidos pedem clareza."],["XIX","O Sol","☀️","Alegria e transparência chegando."],["XX","O Julgamento","📯","Um chamado para decidir e virar a página."],["XXI","O Mundo","🌍","Um ciclo que se completa e algo que se encaixa."]];
+var SIG=[["Capricórnio","♑","TERRA",[1,19]],["Aquário","♒","AR",[2,18]],["Peixes","♓","ÁGUA",[3,20]],["Áries","♈","FOGO",[4,19]],["Touro","♉","TERRA",[5,20]],["Gêmeos","♊","AR",[6,20]],["Câncer","♋","ÁGUA",[7,22]],["Leão","♌","FOGO",[8,22]],["Virgem","♍","TERRA",[9,22]],["Libra","♎","AR",[10,22]],["Escorpião","♏","ÁGUA",[11,21]],["Sagitário","♐","FOGO",[12,21]]];
+var ELT={'FOGO':'Você age com o coração na frente. Quando algo te incomoda, quer resolver logo, e a resposta costuma vir quando você para um pouco.','TERRA':'Você precisa de coisas concretas para confiar. Quando a dúvida aparece, quer sinais claros, e a calma é a sua melhor aliada.','AR':'A sua cabeça não para. Você pensa em todos os lados da história, e a leitura ajuda a separar o que é medo do que é intuição.','ÁGUA':'Você sente antes de entender. As suas dúvidas passam pelo coração, e é por ele que as respostas costumam chegar.'};
+function signo(m,d){for(var i=0;i<12;i++){var c=SIG[i][3];if(m===c[0])return d<=c[1]?SIG[i]:SIG[(i+1)%12]}return SIG[0]}
+var MOM={amor:[['afastou','Alguém se afastou e não sai da minha cabeça','💔'],['mudou','Estou num relacionamento, mas algo mudou','↻'],['conhecendo','Estou conhecendo alguém e não sei o que esperar','🦋'],['sozinha','Estou sem ninguém e quero saber o que vem','☾'],['complicado','É complicado','◎']],trabalho:[['emprego','Penso em mudar de emprego','✦'],['dinheiro','O dinheiro anda apertado','◇'],['projeto','Tenho um projeto e não sei se vai dar certo','✧'],['chefe','Estou com problemas no trabalho','◎'],['complicado','É complicado','◌']],familia:[['briga','Briguei com alguém querido','💔'],['distante','Alguém da família está distante','↻'],['amizade','Uma amizade mudou','🦋'],['decisao','Tenho uma decisão que envolve a família','✦'],['complicado','É complicado','◎']],caminho:[['proposito','Quero entender o meu caminho','☾'],['decisao','Preciso tomar uma decisão','✦'],['recomeco','Quero recomeçar','🦋'],['ansiedade','Ando sem saber o que sinto','◌'],['complicado','É complicado','◎']]};
+var SUG={amor:['Essa pessoa vai voltar?','O que essa pessoa sente por mim?','Devo esperar ou seguir em frente?','Essa relação tem futuro?'],trabalho:['Devo mudar de emprego?','O dinheiro vai melhorar?','Esse projeto vai dar certo?','O que fazer no trabalho agora?'],familia:['Como fazer as pazes?','Essa pessoa vai se reaproximar?','O que fazer nessa situação?','Essa amizade tem volta?'],caminho:['Qual é o meu próximo passo?','Estou no caminho certo?','O que preciso deixar ir?','O que vem pra mim agora?']};
+var TEMA={amor:'Amor e relacionamento',trabalho:'Trabalho e dinheiro',familia:'Família e amizades',caminho:'Eu e o meu caminho'};
+var JEITO={delicadeza:'Com bastante cuidado',direto:'Direto, sem rodeios',meio:'Um pouco de cada'};
+var SENT={paz:'Para você sentir paz.',clareza:'Para você ter clareza pra decidir.',esperanca:'Para você ter esperança.',confianca:'Para você confiar em si.'};
+// fluxo: tela -> fase, progresso
+var ORDEM=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27,29,30,31,35,40];
+var atual=1,hist=[];
+function fase(s){return s<=19?1:s<=30?2:3}
+function prog(s){var i=ORDEM.indexOf(s),f=fase(s);var ini={1:3,2:20,3:31}[f],fim={1:19,2:30,3:40}[f];var p=Math.max(4,Math.round(100*(s-ini+1)/(fim-ini+1)));
+  ['f1','f2','f3'].forEach(function(id,k){var el=$('#'+id);el.style.setProperty('--p',(k+1<f?100:k+1===f?p:0)+'%');el.classList.toggle('on',k+1<=f)})}
+var CTA={5:'Continuar',7:'Quero ver como funciona',8:'Continuar',9:'Continuar',11:'Continuar',12:'Continuar',14:'Continuar',16:'Continuar',19:'Continuar',20:'Escrever a minha pergunta',21:'Continuar',22:'Continuar',23:'Continuar',26:'Continuar',29:'Continuar com a Madame Estela',30:'Guardar a minha pergunta',31:'Enviar a minha pergunta'};
+function nome(){return (R.nome||'').trim()}
+function marca(s){if(TESTE||TV[s])return;TV[s]=1;try{fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({acao:'tela',sid:R.sid,s:s,ref:R.ref||'',utm:R.utm||{}}),keepalive:true})}catch(e){}}
+function vai(s,semHist){if(!semHist&&atual!==s)hist.push(atual);atual=s;R.tela=s;salva();marca(s);if((s===31||s===35)&&!R.desc&&!R.comprou){try{history.pushState({t:s},'')}catch(e){}}
+  $$('.tela').forEach(function(t){t.classList.toggle('on',+t.dataset.s===s||(s===26&&+t.dataset.s===25))});
+  $('#app').classList.toggle('com',s>=3&&s!==90);$('#mini').style.display=(s>=2&&s<25)?'flex':'none';
+  if(s===2)$('#app').classList.remove('com');
+  prog(s);$('#rod').style.display=(s===1)?'block':'none';
+  var c=CTA[s];$('#cta').classList.toggle('on',!!c);if(c)$('#btn').textContent=c;
+  $('#pular').style.display=(s===9)?'block':(s===22?'block':(s===23?'block':'none'));$('#pular').textContent=s===22?'Não envolve ninguém':s===23?'Pular por enquanto':'Pular';
+  $('#ctasub').style.display=(s===31)?'block':'none';
+  window.scrollTo(0,0);prepara(s);valida()}
+function valida(){var s=atual,ok=true;
+  if(s===9)ok=nome().length>=2;
+  if(s===11)ok=$('#dd').value.length>0&&$('#mm').value.length>0&&$('#aa').value.length===4;
+  if(s===21)ok=$('#perg').value.trim().length>=3;
+  if(s===23)ok=$('#ctx').value.trim().length>=3;
+  if(s===26)ok=true;if(s===25)ok=false;
+  $('#btn').disabled=!ok;$('#cta').classList.toggle('on',!!CTA[s]&&(s!==25))}
+function pnome(){var n=nome();$$('.pnome').forEach(function(e){e.textContent=n?('O perfil de '+n):'Seu perfil'});$$('.pperg').forEach(function(e){e.textContent=n?('A pergunta de '+n):'Sua pergunta'});$$('.oi').forEach(function(e){e.textContent=n?('Prazer, '+n+'!'):'Oi!'});$$('.nm').forEach(function(e){e.textContent=n?(n+', '):''});$$('.nm2').forEach(function(e){e.textContent=n?(', '+n):''})}
+function prepara(s){pnome();
+  if(s===3){var o=MOM[R.tema||'amor'];$('#opsMomento').innerHTML=o.map(function(x){return '<button class="op" data-v="'+x[0]+'"><span class="ic">'+x[2]+'</span>'+x[1]+'</button>'}).join('');liga($('#opsMomento'))}
+  if(s===21){$('#sugP').innerHTML=SUG[R.tema||'amor'].map(function(x){return '<button class="chip">'+x+'</button>'}).join('');$$('#sugP .chip').forEach(function(c){c.onclick=function(){$$('#sugP .chip').forEach(function(x){x.classList.remove('sel')});c.classList.add('sel');$('#perg').value=c.textContent;R.perg=c.textContent;salva();valida()}});if(R.perg)$('#perg').value=R.perg}
+  if(s===12){var d=R.nasc.split('-'),g=signo(+d[1],+d[2]);R.signo=g[0];salva();$('#sgS').textContent=g[1]+'︎';$('#sgT').textContent=(nome()?nome()+', você':'Você')+' é de '+g[0];$('#sgE').textContent='SIGNO DE '+g[2];$('#sgP').textContent=ELT[g[2]]}
+  if(s===25){var c=$('#cartaG');c.classList.remove('virada');$('#antes').style.display='block';$('#depois').style.display='none';face()}
+  if(s===27)carrega();
+  if(s===31)oferta();
+  if(s===35)ck();
+  if(s===40)area();
+}
+var FACE={3:1,6:1,8:1,10:1,14:1,17:1,18:1,19:1},IMGB='https://estrela-guia-mia.vercel.app/img/';
+function face(){var i=R.c1||0,a=ARC[i];$('#cvN').textContent=a[0];$('#cvE').textContent=a[2];$('#cvT').textContent=a[1];$('#cvT2').textContent=a[1];$('#cvS').textContent=a[3];var v=$('#cartaG .v'),old=v.querySelector('img');if(old)old.remove();if(FACE[i]){var im=new Image();im.alt=a[1];im.onerror=function(){im.remove()};im.src=IMGB+'f'+('0'+i).slice(-2)+'.jpg';v.appendChild(im)}}
+function liga(box){var k=box.dataset.k||box.parentNode.dataset.k;$$('[data-v]',box);Array.prototype.forEach.call(box.querySelectorAll('[data-v]'),function(b){b.onclick=function(){Array.prototype.forEach.call(box.querySelectorAll('[data-v]'),function(x){x.classList.remove('sel')});b.classList.add('sel');R[box.dataset.k||k]=b.dataset.v;salva();setTimeout(function(){proxima()},260)}})}
+$$('[data-k]').forEach(function(b){if(b.id!=='opsMomento')liga(b)});$('#opsMomento').dataset.k='momento';
+function proxima(){var s=atual;
+  if(s===4){return vai(5)}
+  if(s===6){return vai(7)}
+  var i=ORDEM.indexOf(s);vai(ORDEM[i+1])}
+// leque
+var lq='';for(var i=0;i<7;i++)lq+='<button class="cb" aria-label="Carta '+(i+1)+'"><span>Estrela Guia</span></button>';$('#leque').innerHTML=lq;
+function rnd(n){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+$$('#leque .cb').forEach(function(b){b.onclick=function(){R.c1=rnd(22);salva();px('ViewContent');vai(2)}});
+// campos
+$('#nome').oninput=function(){R.nome=this.value.replace(/[^\p{L}\s'-]/gu,'').slice(0,30);salva();valida()};
+['#dd','#mm','#aa'].forEach(function(id){$(id).oninput=function(){this.value=this.value.replace(/\D/g,'');if(id==='#dd'&&this.value.length===2)$('#mm').focus();if(id==='#mm'&&this.value.length===2)$('#aa').focus();valida()}});
+$('#perg').oninput=function(){R.perg=this.value;salva();$$('#sugP .chip').forEach(function(x){x.classList.remove('sel')});valida()};
+$('#ctx').oninput=function(){R.ctx=this.value;salva();valida()};
+$$('#sugC .chip').forEach(function(c){c.onclick=function(){$('#ctx').value=c.textContent+' ';$('#ctx').focus();R.ctx=$('#ctx').value;salva();valida()}});
+$('#pessoa').oninput=function(){R.pessoa=this.value.slice(0,30);salva()};
+$('#sgP2').innerHTML=SIG.slice(3).concat(SIG.slice(0,3)).map(function(g){return '<button data-g="'+g[0]+'">'+g[1]+'︎ '+g[0]+'</button>'}).join('')+'<button class="naosei" data-g="">Não sei</button>';
+$$('#sgP2 button').forEach(function(b){b.onclick=function(){$$('#sgP2 button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');R.sgp=b.dataset.g;salva()}});
+$('#cartaG').onclick=function(){if(atual!==25)return;this.classList.add('virada');setTimeout(function(){$('#antes').style.display='none';$('#depois').style.display='block';atual=26;R.tela=26;salva();$('#cta').classList.add('on');$('#btn').textContent=CTA[26];$('#btn').disabled=false},650)};
+$$('.vtermos').forEach(function(a){a.onclick=function(e){e.preventDefault();vai(90)}});
+function saida(){if(R.desc||R.comprou||!R.ref||(atual!==31&&atual!==35)||(R.qr&&atual===35))return false;R.desc=1;salva();px('ViewContent',{content_name:'desconto-saida'});$('#mDesc').classList.add('on');$('#veu').classList.add('on');return true}
+window.addEventListener('popstate',function(){if(atual===31||atual===35){if(!saida()&&hist.length){var s=hist.pop();vai(s,true)}}});
+$('#mSim').onclick=function(){var b=this;b.disabled=true;b.textContent='Aplicando…';post({acao:'desconto',ref:R.ref}).then(function(j){if(j.planos)R.planos=j.planos;R.plano='semana';salva();$('#mDesc').classList.remove('on');$('#veu').classList.remove('on');R.qr=null;vai(35)}).catch(function(){$('#mDesc').classList.remove('on');$('#veu').classList.remove('on')})};
+$('#mNao').onclick=function(){$('#mDesc').classList.remove('on');$('#veu').classList.remove('on')};
+$('#voltar').onclick=function(){if((atual===31||atual===35)&&saida())return;if(hist.length){var s=hist.pop();if(s===26)s=25;vai(s,true)}};
+$('#pular').onclick=function(){if(atual===9){R.nome='';salva();vai(10)}else if(atual===22){R.pessoa='';R.sgp='';salva();vai(23)}else if(atual===23){R.ctx='';salva();vai(24)}};
+$('#btn').onclick=function(){var s=atual;
+  if(s===11){var d=+$('#dd').value,m=+$('#mm').value,a=+$('#aa').value,dt=new Date(a,m-1,d),hoje=new Date();var ok=d>=1&&d<=31&&m>=1&&m<=12&&dt.getMonth()===m-1&&a>1900&&(hoje.getFullYear()-a-((hoje.getMonth()<m-1||(hoje.getMonth()===m-1&&hoje.getDate()<d))?1:0))>=18;$('#errData').style.display=ok?'none':'block';if(!ok)return;R.nasc=a+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2);salva();return vai(12)}
+  if(s===26)return vai(27);
+  if(s===30){var em=$('#email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)||!$('#aceito').checked){$('#errMail').style.display='block';return}$('#errMail').style.display='none';R.email=em;salva();px('Lead');return criar()}
+  if(s===31){px('InitiateCheckout',{value:PL()[plSel()].valor,currency:'BRL'});return vai(35)}
+  
+  if(s===90)return vai(hist.pop()||1,true);
+  proxima()};
+// carregando + pop-ups
+function folha(t,ops,cb){$('#fH').textContent=t;$('#fOps').innerHTML=ops.map(function(o){return '<button class="op" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('');$('#folha').classList.add('on');$('#veu').classList.add('on');$$('#fOps .op').forEach(function(b){b.onclick=function(){b.classList.add('sel');setTimeout(function(){$('#folha').classList.remove('on');$('#veu').classList.remove('on');cb(b.dataset.v)},250)}})}
+function carrega(){['l1','l2','l3','l4'].forEach(function(id){$('#'+id).classList.remove('ok')});
+  $('#l1s').textContent=TEMA[R.tema||'amor'];$('#l2s').textContent=JEITO[R.jeito||'meio'];$('#l3s').textContent=ARC[R.c1||0][1];$('#l4s').textContent='Madame Estela';
+  setTimeout(function(){$('#l1').classList.add('ok')},500);setTimeout(function(){$('#l2').classList.add('ok')},1100);
+  setTimeout(function(){folha('Você prefere ler de manhã ou à noite?',[['manha','De manhã'],['noite','À noite'],['tanto','Tanto faz']],function(v){R.hora=v;salva();$('#l3').classList.add('ok');
+    setTimeout(function(){folha('Essa pergunta é urgente pra você?',[['muito','Sim, bastante'],['pouco','Posso esperar um pouco'],['sem','Sem pressa']],function(v2){R.urgencia=v2;salva();setTimeout(function(){$('#l4').classList.add('ok');setTimeout(function(){vai(29)},900)},500)})},700)})},1700)}
+function oferta(){$('#ofQ').textContent='“'+(R.perg||'').trim()+'”';$('#ofSobre').textContent=R.pessoa?('Sobre '+R.pessoa):'';var a=ARC[R.c1||0];$('#ofC').textContent=a[1];$('#ofMc').textContent=a[2];$('#ofSent').textContent=SENT[R.sentir||'clareza'];pintaPlanos()}
+function pintaPlanos(){var p=PL(),sel=plSel();R.plano=sel;salva();
+  $('#planos').innerHTML=['leitura','semana','mes'].filter(function(k){return p[k]}).map(function(k){var x=p[k];return '<button class="pl'+(k===sel?' sel':'')+'" data-p="'+k+'">'+(k==='semana'?'<span class="tag">'+(x.de?'50% OFF':'MAIS ESCOLHIDO')+'</span>':'')+'<span class="t"><span>'+x.nome+'</span><span>'+(x.de?'<s>R$ '+brl(x.de)+'</s>':'')+'<b>R$ '+brl(x.valor)+'</b></span></span><small>'+PLX[k]+'</small></button>'}).join('');
+  $$('#planos .pl').forEach(function(b){b.onclick=function(){R.plano=b.dataset.p;salva();pintaPlanos()}});
+  $('#ctasub').textContent=p[sel].nome+' · R$ '+brl(p[sel].valor)+' · Pix único'}
+function post(b){return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+function ck_(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):''}
+function criar(){$('#btn').disabled=true;$('#btn').textContent='Guardando…';
+  var b={acao:'criar',c1:R.c1,quiz:{tema:R.tema,momento:R.momento,efeito:R.efeito,consulta:R.consulta,visao:R.visao,jeito:R.jeito,frase1:R.frase1,frase2:R.frase2,sentir:R.sentir,hora:R.hora,urgencia:R.urgencia},perfil:{nome:nome(),trato:R.trato,nasc:R.nasc,signo:R.signo},pergunta:{texto:(R.perg||'').trim(),pessoa:R.pessoa||'',signo_pessoa:R.sgp||'',contexto:R.ctx||''},utm:R.utm||{},fbp:ck_('_fbp'),fbc:ck_('_fbc'),url:location.origin+location.pathname,email:R.email||''};
+  post(b).then(function(j){if(!j.ref){$('#errMail').textContent=j.msg||'Não consegui guardar agora. Tente de novo.';$('#errMail').style.display='block';$('#btn').disabled=false;$('#btn').textContent=CTA[30];return}R.ref=j.ref;if(j.planos)R.planos=j.planos;R.plano='semana';R.ob=false;R.desc=0;salva();vai(31)}).catch(function(){$('#errMail').textContent='Sem conexão. Tente de novo.';$('#errMail').style.display='block';$('#btn').disabled=false;$('#btn').textContent=CTA[30]})}
+function ck(){var p=PL()[plSel()];$('#ckNome').textContent=p.nome;$('#pr2').textContent=brl(p.valor);$('#ckObL').style.display=R.ob?'flex':'none';$('#obChk').checked=!!R.ob;$('#pr3').textContent=brl(totalSel());$('#btnPix').disabled=false;$('#btnPix').style.display='block';$('#btnPix').textContent='Gerar o Pix de R$ '+brl(totalSel());$('#qrbox').style.display='none';if(R.qr&&R.qrTotal===totalSel()&&R.qrPlano===plSel())mostraQr()}
+$('#obChk').onchange=function(){R.ob=this.checked;salva();if(R.ob)px('AddToCart',{value:9.9,currency:'BRL'});ck()};
+$('#btnPix').onclick=function(){gerarPix()};
+var poll=null;
+function gerarPix(){$('#btnPix').disabled=true;$('#btnPix').textContent='Gerando o Pix…';$('#errPix').style.display='none';
+  post({acao:'pix',ref:R.ref,email:R.email,plano:plSel(),ob:!!R.ob}).then(function(j){if(j.pago){return vai(40)}if(!j.qr){$('#errPix').textContent=j.msg||'Não consegui gerar o Pix agora.';$('#errPix').style.display='block';ck();return}R.qr=j.qr;R.qr64=j.qr64;R.qrTotal=j.valor;R.qrPlano=j.plano;R.valor=j.valor;salva();px('AddPaymentInfo',{value:j.valor,currency:'BRL'});mostraQr()}).catch(function(){$('#errPix').textContent='Sem conexão. Tente de novo.';$('#errPix').style.display='block';ck()})}
+function mostraQr(){$('#qrbox').style.display='block';$('#obBox').style.display='none';$('#qrimg').src='data:image/png;base64,'+R.qr64;$('#qrtxt').value=R.qr;$('#btnPix').style.display='none';if(!poll)poll=setInterval(checa,4000)}
+$('#copiar').onclick=function(){try{navigator.clipboard.writeText(R.qr)}catch(e){$('#qrtxt').select();document.execCommand('copy')}this.textContent='Código copiado!'};
+function checa(){if(!R.ref)return;post({acao:'status',ref:R.ref}).then(function(j){if(j.pago){clearInterval(poll);poll=null;if(!R.comprou){R.comprou=1;salva();px('Purchase',{value:R.valor||totalSel(),currency:'BRL'},{eventID:'direto-'+R.ref})}AREA=j;vai(40)}})}
+var AREA=null,apoll=null;
+function area(){$('#cta').classList.remove('on');if(AREA)pinta(AREA);post({acao:'status',ref:R.ref}).then(function(j){if(!j.pago){return vai(35)}AREA=j;pinta(j);if((!j.leituras||!j.leituras.length)&&!apoll)apoll=setInterval(function(){post({acao:'status',ref:R.ref}).then(function(k){if(k.leituras&&k.leituras.length){clearInterval(apoll);apoll=null}AREA=k;pinta(k)})},5000)})}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pinta(j){var L=j.leituras||[];$('#arGer').style.display=L.length?'none':'block';
+  $('#arSub').textContent=j.dias===0?'A sua leitura da Madame Estela.':(j.expira_em?('Acesso liberado até '+new Date(j.expira_em).toLocaleDateString('pt-BR')+'.'):'Acesso liberado.');
+  $('#arLista').innerHTML=L.slice().reverse().map(function(l){var a=ARC[l.carta]||['','',''];return '<div class="leit"><h3>“'+esc(l.pergunta)+'”</h3><div class="cn">'+a[2]+' '+esc(l.carta_nome)+'</div><p>'+esc(l.abertura)+'</p><p>'+esc(l.texto)+'</p><p><b>Conselho:</b> '+esc(l.conselho)+'</p><p><i>'+esc(l.reflexao)+'</i></p>'+(l.outro?'<h3 style="margin-top:14px">O Outro Lado</h3><p>'+esc(l.outro.abertura)+'</p>'+l.outro.cartas.map(function(c){return '<p><b>'+esc(c.nome)+'</b> · '+esc(c.posicao)+'<br>'+esc(c.texto)+'</p>'}).join('')+'<p>'+esc(l.outro.caminho)+'</p>':'')+'</div>'}).join('');
+  $('#arNova').style.display=(L.length&&j.dias!==0)?'block':'none';$('#arResta').textContent='Hoje você ainda pode fazer '+j.hoje_restam+' pergunta'+(j.hoje_restam===1?'':'s')+'.';$('#arEnviar').disabled=j.hoje_restam<=0}
+$('#arEnviar').onclick=function(){var p=$('#arPerg').value.trim();if(p.length<3)return;var b=this;b.disabled=true;b.textContent='Tirando a sua carta…';$('#errAr').style.display='none';
+  post({acao:'perguntar',ref:R.ref,pergunta:p}).then(function(j){b.textContent='Tirar uma carta para esta pergunta';if(!j.leitura){$('#errAr').textContent=j.msg||'Não consegui agora.';$('#errAr').style.display='block';b.disabled=false;return}$('#arPerg').value='';AREA.leituras=(AREA.leituras||[]).concat([j.leitura]);AREA.hoje_restam=j.hoje_restam;pinta(AREA);window.scrollTo(0,0)})};
+// pixel (gringa) — não dispara em teste-interno
+function px(n,p,o){if(TESTE||!window.fbq)return;try{fbq('track',n,p||{},o||{})}catch(e){}}
+if(!TESTE){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1825115638683940');fbq('track','PageView')}
+// início
+var rq=qs.get('r');if(rq&&/^OR[0-9A-F]{10}$/.test(rq)){R.ref=rq;salva();vai(40,true)}
+else{var t=+qs.get('t');if(t){vai(t,true)}else if(R.ref&&R.tela>=31){vai(R.tela===40?40:R.tela,true)}else{vai(1,true)}}
+if(R.nome)$('#nome').value=R.nome;if(R.ctx)$('#ctx').value=R.ctx;if(R.pessoa)$('#pessoa').value=R.pessoa;if(R.email)$('#email').value=R.email;
+})();
+</script>
+</body>
+</html>
