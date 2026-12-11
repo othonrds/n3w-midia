@@ -674,5 +674,20 @@ else{var t=+qs.get('t');if(t){vai(t,true)}else if(R.ref&&R.tela>=31){vai(R.tela=
 if(R.nome)$('#nome').value=R.nome;if(R.ctx)$('#ctx').value=R.ctx;if(R.pessoa)$('#pessoa').value=R.pessoa;if(R.email)$('#email').value=R.email;
 })();
 </script>
+<script>/* aviso-email v1: sugere corrigir e-mail digitado errado (gnail, gamil, .con). Nunca bloqueia. */(function(){try{
+var OK=['gmail.com','hotmail.com','hotmail.com.br','outlook.com','outlook.com.br','yahoo.com','yahoo.com.br','icloud.com','live.com','bol.com.br','uol.com.br','terra.com.br','me.com','msn.com','mail.com','email.com','ig.com.br','globo.com','r7.com','gmx.com','aol.com','ymail.com','proton.me','protonmail.com','oi.com.br','zipmail.com.br','live.com.pt','hotmail.pt','sapo.pt'];
+var ALVO=['gmail.com','hotmail.com','outlook.com','yahoo.com.br','yahoo.com','icloud.com','live.com','bol.com.br','uol.com.br','terra.com.br'];
+function dl(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=0;j<=n;j++){d[0][j]=j}for(i=1;i<=m;i++){for(j=1;j<=n;j++){var c=a.charAt(i-1)===b.charAt(j-1)?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a.charAt(i-1)===b.charAt(j-2)&&a.charAt(i-2)===b.charAt(j-1)){d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}}}return d[m][n]}
+function sug(v){var m=/^([^\s@]+)@([^\s@]+\.[a-z.]{2,})$/i.exec(String(v).replace(/^\s+|\s+$/g,''));if(!m)return null;var d=m[2].toLowerCase();if(OK.indexOf(d)>=0||d.length<6)return null;if(d==='gmail.com.br')return m[1]+'@gmail.com';var best=null,bd=3,k,x;for(k=0;k<ALVO.length;k++){x=dl(d,ALVO[k]);if(x<bd){bd=x;best=ALVO[k]}}return best&&bd<=2?m[1]+'@'+best:null}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ver(i){var s=sug(i.value||''),h=i._avh;if(h&&!h.parentNode){h=i._avh=null}if(!s){if(h)h.style.display='none';return}
+if(!h){h=document.createElement('div');h.setAttribute('role','button');h.setAttribute('tabindex','0');h.style.cssText='display:block;box-sizing:border-box;width:100%;margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#fff3cd;color:#4a3800;font:500 14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;text-align:left;cursor:pointer;word-break:break-word;-webkit-tap-highlight-color:transparent';
+var p=i.parentNode,fx=false;try{fx=/flex|grid/.test(getComputedStyle(p).display)}catch(e){}var ref=fx?p:i;ref.parentNode.insertBefore(h,ref.nextSibling);i._avh=h;
+h.onclick=function(){i.value=h._s;h.style.display='none';try{i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){try{if(i.oninput)i.oninput()}catch(e2){}}}}
+h._s=s;h.innerHTML='Você quis dizer <b>'+esc(s)+'</b>? <u>Toque para corrigir</u>';h.style.display='block'}
+function eh(t){return t&&t.tagName==='INPUT'&&(t.type==='email'||/mail/i.test((t.id||'')+' '+(t.name||'')+' '+(t.getAttribute('autocomplete')||'')))}
+var tm;function ouve(e){var t=e.target;if(!eh(t))return;clearTimeout(tm);if(e.type==='input'){if(t._avh)t._avh.style.display='none';tm=setTimeout(function(){ver(t)},700)}else{ver(t)}}
+document.addEventListener('input',ouve,true);document.addEventListener('focusin',ouve,true);document.addEventListener('focusout',ouve,true);
+}catch(e){}})();</script>
 </body>
 </html>
