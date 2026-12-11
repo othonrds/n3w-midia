@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minha Agenda da Bruxa 2027</title><meta name="robots" content="noindex, noai">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1825115638683940');fbq('track','PageView');</script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Lora,Georgia,serif;background:#fbf7ef;color:#1f1d24;line-height:1.6}
+.top{background:#1b2350;color:#f3ead6;text-align:center;padding:16px;font:600 14px Cinzel;letter-spacing:.2em}
+.w{max-width:600px;margin:0 auto;padding:24px 18px 60px}
+h1{font:700 24px Cinzel;color:#1b2350;text-align:center;margin-bottom:6px}.s{text-align:center;color:#5d5866;font-size:15px}
+.card{background:#fff;border:1px solid #eee3cc;border-radius:14px;padding:18px;margin-top:18px}
+.btn{display:block;width:100%;text-align:center;background:linear-gradient(#2fa36f,#23855a);color:#fff;font:700 16px Cinzel;padding:16px;border-radius:12px;border:0;text-decoration:none;cursor:pointer;margin-top:10px}
+.btn2{background:#1b2350}
+.row{display:flex;gap:14px;align-items:center}
+.cov{flex:0 0 120px;aspect-ratio:210/297;background:#1b2350;border:3px double #d9b56a;border-radius:5px;color:#e9d29a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:600 9px Cinzel;padding:6px}
+.cov b{font-size:16px}.cov i{font:italic 9px Lora;color:#d9c79c;margin-top:6px}.cov span{color:#f3ead6;font-size:10px}
+h2{font:600 16px Cinzel;color:#1b2350;margin:14px 0 6px}.ano p{margin:6px 0;font-size:15px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#23855a;animation:bl 1s infinite;margin-right:6px}@keyframes bl{50%{opacity:.2}}
+.mini{font-size:12.5px;color:#888;text-align:center;margin-top:10px}
+</style></head><body>
+<div class="top">☾ AGENDA DA BRUXA 2027</div>
+<div class="w" id="app"><p class="s"><span class="dot"></span>Carregando seu pedido…</p></div>
+<script>
+const API='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/agenda-bruxa';
+const PUB='@@PUB@@';
+const ref=new URLSearchParams(location.search).get('ref')||'';
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null;
+async function carregar(){
+  const r=await (await fetch(API,{method:'POST',body:JSON.stringify({acao:'status',ref})})).json().catch(()=>({}));
+  if(!r.ref){app.innerHTML='<h1>Pedido não encontrado</h1><p class="s">Abra o link do seu e-mail de novo ou responda o e-mail para falar com a gente.</p>';return;}
+  if(!r.pago){app.innerHTML='<h1>Aguardando o Pix</h1><p class="s"><span class="dot"></span>Assim que o pagamento cair, sua agenda aparece aqui. Pode deixar esta página aberta.</p>';setTimeout(carregar,5000);return;}
+  D=r;
+  if(!sessionStorage['ab-p-'+ref]){sessionStorage['ab-p-'+ref]=1;fbq('track','Purchase',{value:r.valor,currency:'BRL',content_name:'agenda-bruxa'},{eventID:'agenda-'+ref});}
+  let ano='';
+  if(r.plano==='2'){ if(r.ano){const a=r.ano;ano=`<div class="card ano"><h1 style="font-size:20px">Seu Ano 2027</h1><p class="s">Leitura para ${esc(r.signo)}</p><p>${esc(a.abertura)}</p>${(a.trimestres||[]).map(t=>`<h2>${esc(t.t)}</h2><p>${esc(t.h)}</p>`).join('')}<h2>Amor</h2><p>${esc(a.amor)}</p><h2>Trabalho e dinheiro</h2><p>${esc(a.dinheiro)}</p><h2>Espiritualidade</h2><p>${esc(a.espiritualidade)}</p><h2>5 rituais para o seu ano</h2><ul style="margin-left:18px">${(a.rituais||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="mini">Astrologia mostra tendências, não certezas.</p></div>`;}
+    else {ano='<div class="card"><p class="s"><span class="dot"></span>Sua leitura Seu Ano 2027 está sendo escrita. Atualize em 1 minuto.</p></div>';setTimeout(carregar,30000);} }
+  app.innerHTML=`<h1>Sua agenda está pronta, ${esc(r.nome)}!</h1><p class="s">Edição personalizada para ${esc(r.signo)}. Guarde o e-mail que enviamos: o link abre de novo quando quiser.</p>
+  <div class="card"><div class="row"><div class="cov">AGENDA DA BRUXA<b>2027</b><i>edição personalizada de</i><span>${esc(r.nome).toUpperCase()}</span><span style="color:#d9b56a;font-size:8px;margin-top:3px">✦ ${esc(r.signo).toUpperCase()} ✦</span></div>
+  <div><b style="font:600 15px Cinzel;color:#1b2350">Agenda da Bruxa 2027</b><p style="font-size:13.5px;color:#5d5866">170 páginas A4 com seu nome, seu signo e seu aniversário marcado.</p></div></div>
+  <button class="btn" id="bx">BAIXAR MINHA AGENDA (PDF)</button><p class="mini" id="bm"></p></div>
+  <div class="card"><b style="font:600 15px Cinzel;color:#1b2350">Bônus</b>
+  <a class="btn btn2" href="${r.arquivos.tarot}" target="_blank" rel="noopener">TARÔ SEM COMPLICAÇÃO (PDF)</a>
+  <a class="btn btn2" href="${r.arquivos.ervas}" target="_blank" rel="noopener">BOTICA DA BRUXA BRASILEIRA (PDF)</a>
+  <p class="mini">O Fechamento Mágico 2026, a Roda do Ano do Sul e os rituais das fases da Lua estão dentro da agenda (veja o índice).</p></div>${ano}
+  <p class="mini">Para imprimir: papel A4, frente e verso, e encaderne em espiral numa gráfica rápida. Garantia de 7 dias: responda o e-mail de entrega.</p>`;
+  bx.onclick=baixar;
+}
+async function baixar(){
+  bx.disabled=true;bx.textContent='PREPARANDO…';bm.textContent='Colocando seu nome e seu aniversário na agenda. Leva alguns segundos.';
+  try{
+    const [pdfB,fontB,pos]=await Promise.all([fetch(D.arquivos.agenda).then(r=>r.arrayBuffer()),fetch(PUB+'/cinzel.ttf').then(r=>r.arrayBuffer()),fetch(PUB+'/pos.json').then(r=>r.json())]);
+    const {PDFDocument,rgb}=PDFLib;const doc=await PDFDocument.load(pdfB);doc.registerFontkit(fontkit);const f=await doc.embedFont(fontB,{subset:true});
+    const pg=doc.getPages();const PW=pg[0].getWidth(),PH=pg[0].getHeight();const k=PW/pos.W;
+    const nome=D.nome.toUpperCase();
+    const centro=(p,txt,yTop,h,size,cor)=>{let s=size;while(f.widthOfTextAtSize(txt,s)>PW*0.8&&s>8)s-=1;const w=f.widthOfTextAtSize(txt,s);p.drawText(txt,{x:(PW-w)/2,y:PH-(yTop+h*0.72)*k,size:s,font:f,color:cor});};
+    centro(pg[pos.capa[0]],nome,pos.capa[2],pos.capa[4],24,rgb(.953,.918,.839));
+    centro(pg[pos.pert[0]],nome,pos.pert[2],pos.pert[4],21,rgb(.106,.137,.314));
+    const md=D.nasc.slice(5);const dia='2027-'+(md==='02-29'?'03-01':md);const ps=pos.dias[dia];
+    if(ps){const p=pg[ps[0]];const t='SEU ANIVERSÁRIO · RETORNO SOLAR';const s=7.5;const w=f.widthOfTextAtSize(t,s);const x=(ps[1]+ps[3])*k-w-8,y=PH-(ps[2]+12)*k;
+      p.drawRectangle({x:x-4,y:y-3,width:w+8,height:s+6,color:rgb(.722,.537,.227)});p.drawText(t,{x,y,size:s,font:f,color:rgb(1,1,1)});}
+    doc.setTitle('Agenda da Bruxa 2027 · '+D.nome);
+    const out=await doc.save();const blob=new Blob([out],{type:'application/pdf'});const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='Agenda-da-Bruxa-2027-'+D.nome.replace(/[^\wÀ-ú]+/g,'-')+'.pdf';document.body.appendChild(a);a.click();
+    bx.textContent='BAIXAR DE NOVO';bm.innerHTML='Pronto! Se o download não começou, <a href="'+url+'" target="_blank">toque aqui para abrir</a>.';
+  }catch(e){console.error(e);bm.innerHTML='Não consegui personalizar agora. <a href="'+D.arquivos.agenda+'" target="_blank">Baixe a versão do seu signo aqui</a> e tente de novo depois.';bx.textContent='TENTAR DE NOVO';}
+  bx.disabled=false;
+}
+carregar();
+</script></body></html>
