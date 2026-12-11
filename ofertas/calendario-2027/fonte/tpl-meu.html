@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu Calendário Encantado 2027</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ouro:#b8892f;--ouro2:#d9b25f;--vinho:#3a1f3f;--roxo:#241526;--papel:#f6ecd9;--tinta:#2c2130}
+*{box-sizing:border-box}
+body{margin:0;background:#1d1423;font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta)}
+.barra{position:sticky;top:0;z-index:9;background:#241526;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px;box-shadow:0 2px 10px #0006}
+.barra b{color:var(--ouro2)}
+.bt{background:linear-gradient(135deg,#31bd6d,#21a65a);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.bt.sec{background:#fff;color:#2c2130}
+.dica{max-width:820px;margin:14px auto;color:#d8cddd;font-size:14px;padding:0 14px;line-height:1.5}
+.folhas{display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 0 40px}
+.pg{width:210mm;height:297mm;background:var(--papel);position:relative;overflow:hidden;box-shadow:0 6px 30px #000a;padding:12mm 13mm;display:flex;flex-direction:column}
+.pg:before{content:"";position:absolute;inset:5mm;border:1.2px solid var(--ouro);border-radius:3mm;pointer-events:none}
+.pg:after{content:"";position:absolute;inset:6.6mm;border:.5px solid var(--ouro);border-radius:2mm;pointer-events:none}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.arte{width:100%;height:118mm;object-fit:cover;object-position:center 30%;border-radius:2mm;border:1px solid var(--ouro)}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;margin:4mm 0 2mm}
+.cab h2{margin:0;font-family:"Cormorant Garamond",serif;font-size:34pt;line-height:1;color:var(--vinho)}
+.cab .tema{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14pt;color:var(--ouro)}
+.cab .dono{text-align:right;font-size:8.5pt;color:#6b5a70}
+.cab .dono b{display:block;font-family:"Cormorant Garamond",serif;font-size:13pt;color:var(--vinho)}
+table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
+.cal th{font-size:7.5pt;letter-spacing:.12em;color:var(--ouro);font-weight:700;padding:1mm 0;border-bottom:1px solid var(--ouro)}
+.cal td{height:13.2mm;border:.5px solid #d6c3a0;vertical-align:top;padding:1mm 1.3mm;font-size:7pt;position:relative}
+.cal td .n{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:12pt;color:var(--vinho)}
+.cal td.fora{background:transparent;border-color:transparent}
+.cal td .ev{display:block;line-height:1.15;color:#5b4560;font-size:6.2pt;margin-top:.3mm}
+.cal td .lua{position:absolute;right:1.2mm;top:1mm;font-size:10pt}
+.cal td.sab{background:#efe0c2}
+.pe{display:grid;grid-template-columns:1.25fr 1fr;gap:4mm;margin-top:3mm;flex:1;min-height:0}
+.box{border:1px solid #dcc79c;border-radius:2mm;padding:2.5mm 3mm;font-size:8.2pt;line-height:1.38;background:#fbf4e6}
+.box h4{margin:0 0 1mm;font-family:"Cormorant Garamond",serif;font-size:12.5pt;color:var(--vinho)}
+.box p{margin:0 0 1.2mm}
+.box ul{margin:0;padding-left:4mm}
+.rod{font-size:6.5pt;color:#8b7a86;text-align:center;margin-top:2mm}
+/* grimório */
+.gri h2{font-family:"Cormorant Garamond",serif;font-size:30pt;margin:2mm 0 0;color:var(--vinho);text-align:center}
+.gri .sub{text-align:center;font-style:italic;font-family:"Cormorant Garamond",serif;color:var(--ouro);font-size:14pt;margin-bottom:4mm}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-bottom:4mm}
+.card{border:1px solid var(--ouro);border-radius:2mm;padding:3mm;text-align:center;background:#fbf4e6}
+.card .ic{font-size:18pt}.card small{display:block;font-size:7pt;letter-spacing:.12em;color:var(--ouro);font-weight:700;margin:1mm 0}
+.card b{font-family:"Cormorant Garamond",serif;font-size:12pt;color:var(--vinho)}
+.linhas{flex:1;background:repeating-linear-gradient(transparent 0 7.4mm,#d6c3a0 7.4mm 7.6mm);border-radius:1mm;min-height:20mm}
+.chk li{list-style:none;margin:0 0 1.4mm}.chk li:before{content:"☐ ";color:var(--ouro)}
+/* capa */
+.capa{background:radial-gradient(circle at 50% 30%,#4a2850,#1d1423 70%);color:#fff;justify-content:center;align-items:center;text-align:center}
+.capa:before,.capa:after{border-color:var(--ouro2)}
+.capa h1{font-family:"Cormorant Garamond",serif;font-size:46pt;margin:6mm 0 0;line-height:1;color:#f3dca0}
+.capa .ano{font-family:"Cormorant Garamond",serif;font-size:72pt;color:var(--ouro2);line-height:1}
+.capa .para{margin-top:10mm;font-size:11pt;color:#e6d8ea}
+.capa .nome{font-family:"Cormorant Garamond",serif;font-size:30pt;color:#fff}
+.roda{width:100mm;height:100mm;border-radius:50%;border:2px solid var(--ouro2);margin:7mm auto 4mm;object-fit:cover;display:block;box-shadow:0 0 30px #d9b25f55}
+.texto{font-size:10pt;line-height:1.55}
+.texto h3{font-family:"Cormorant Garamond",serif;font-size:17pt;color:var(--vinho);margin:4mm 0 1mm}
+.grade4{display:grid;grid-template-columns:repeat(2,1fr);gap:3mm}
+.wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:60pt;color:#7a2d2d33;transform:rotate(-30deg);pointer-events:none;z-index:5}
+.bloq{max-width:560px;margin:60px auto;color:#fff;text-align:center;padding:20px;line-height:1.6}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-width:820px;margin:0 auto;padding:0 14px}
+.wall canvas{width:100%;border-radius:10px;box-shadow:0 4px 14px #0008;cursor:pointer}
+@media screen and (max-width:820px){.folhas{zoom:.45}}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.barra,.dica,.nao-imp{display:none!important}.folhas{gap:0;padding:0;zoom:1!important}.pg{box-shadow:none;page-break-after:always;break-after:page}}
+</style>
+</head>
+<body>
+<div class="barra nao-imp"><span>✨ Calendário Encantado <b>2027</b> <span id="quem"></span></span><button class="bt" onclick="window.print()">Baixar PDF / Imprimir</button></div>
+<div id="app"><div class="bloq">Carregando o seu calendário…</div></div>
+<script>
+const CEU=__CEU__;
+const C=__CONT__;
+const API="__API__";
+const ARTE=i=>"https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte/m"+String(i).padStart(2,"0")+".png";
+const MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const SIG=["Áries","Touro","Gêmeos","Câncer","Leão","Virgem","Libra","Escorpião","Sagitário","Capricórnio","Aquário","Peixes"];
+const SIMB=Object.fromEntries(Object.entries({"Áries":"♈","Touro":"♉","Gêmeos":"♊","Câncer":"♋","Leão":"♌","Virgem":"♍","Libra":"♎","Escorpião":"♏","Sagitário":"♐","Capricórnio":"♑","Aquário":"♒","Peixes":"♓"}).map(([k,v])=>[k,v+"\uFE0E"]));
+const LUA=["🌑","🌓","🌕","🌗"];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function signoDe(d){ if(!/^\d{4}-\d{2}-\d{2}$/.test(d||""))return ""; const m=+d.slice(5,7),dd=+d.slice(8,10); const lim=[20,19,20,20,20,20,22,22,22,22,21,21];
+  // índice do signo que começa no mês m (Capricórnio em jan começa 22/12)
+  const ini=[9,10,11,0,1,2,3,4,5,6,7,8]; return dd>lim[m-1]? SIG[(ini[m-1]+1)%12] : SIG[ini[m-1]]; }
+const casa=(sLua,sDona)=>((SIG.indexOf(sLua)-SIG.indexOf(sDona)+12)%12)+1;
+const dm=s=>+s.slice(8,10)+"/"+s.slice(5,7);
+const hr=s=>s.slice(11,16).replace(":","h");
+function eventosDoMes(m){ const p=String(m).padStart(2,"0"); const ev={};
+  const add=(d,o)=>{(ev[d]=ev[d]||[]).push(o)};
+  CEU.fases.filter(f=>f.quando.slice(5,7)===p).forEach(f=>add(+f.quando.slice(8,10),{t:"lua",q:f.q,txt:f.fase+" "+hr(f.quando)}));
+  CEU.sabbats.filter(s=>s.data.slice(5,7)===p).forEach(s=>add(+s.data.slice(8,10),{t:"sab",txt:s.nome}));
+  CEU.ingressos_sol.filter(s=>s.quando.slice(5,7)===p).forEach(s=>add(+s.quando.slice(8,10),{t:"sol",txt:"☉ entra em "+s.signo}));
+  CEU.eclipses.filter(s=>s.quando.slice(5,7)===p).forEach(s=>add(+s.quando.slice(8,10),{t:"ecl",txt:s.tipo}));
+  CEU.retro_mercurio.forEach(r=>{ if(r.inicio.slice(5,7)===p) add(+r.inicio.slice(8,10),{t:"ret",txt:"☿ retrógrado"}); if(r.fim.slice(5,7)===p) add(+r.fim.slice(8,10),{t:"ret",txt:"☿ direto"}); });
+  return ev; }
+function previsao(m,signo,nasc){ const p=String(m).padStart(2,"0"); const out=[];
+  CEU.fases.filter(f=>f.quando.slice(5,7)===p&&(f.q===0||f.q===2)).forEach(f=>{ const h=casa(f.signo,signo); const c=C.casas[h];
+    out.push(f.q===0?`<p><b>${f.fase} em ${f.signo} (${dm(f.quando)})</b> na sua casa ${h}, ${c[0]}: plante intenções aqui, ${c[1]}.</p>`
+                    :`<p><b>${f.fase} em ${f.signo} (${dm(f.quando)})</b> ilumina a sua casa ${h}, ${c[0]}: hora de colher, agradecer e ajustar.</p>`); });
+  CEU.ingressos_sol.filter(s=>s.quando.slice(5,7)===p).forEach(s=>{ const h=casa(s.signo,signo);
+    out.push(s.signo===signo?`<p><b>${dm(s.quando)}: o Sol volta ao seu signo.</b> É o seu ano novo pessoal, ótimo para renovar promessas.</p>`:`<p>A partir de ${dm(s.quando)} o Sol passa pela sua casa ${h} (${C.casas[h][0]}).</p>`); });
+  CEU.eclipses.filter(s=>s.quando.slice(5,7)===p).forEach(s=>out.push(`<p><b>${s.tipo} em ${s.signo} (${dm(s.quando)})</b> mexe com a sua casa ${casa(s.signo,signo)}: evite decisões grandes no dia e observe o que se revela.</p>`));
+  CEU.retro_mercurio.filter(r=>r.inicio.slice(5,7)===p).forEach(r=>out.push(`<p>Mercúrio retrógrado de ${dm(r.inicio)} a ${dm(r.fim)}: revise contratos e mensagens antes de enviar.</p>`));
+  if(nasc&&+nasc.slice(5,7)===m) out.push(`<p><b>Mês do seu aniversário!</b> Reserve o dia ${+nasc.slice(8,10)} para o seu próprio ritual de intenções.</p>`);
+  return out.join(""); }
+function paginaMes(i,d){ const m=i+1,M=C.meses[i],ev=eventosDoMes(m);
+  const ini=(new Date(Date.UTC(2027,i,1)).getUTCDay()+6)%7; const dias=new Date(Date.UTC(2027,m,0)).getUTCDate();
+  let cel="",k=0; for(let x=0;x<ini;x++){cel+='<td class="fora"></td>';k++}
+  for(let dd=1;dd<=dias;dd++){ const e=ev[dd]||[]; const sab=e.some(z=>z.t==="sab"); const lua=e.find(z=>z.t==="lua");
+    cel+=`<td class="${sab?"sab":""}"><span class="n">${dd}</span>${lua?`<span class="lua">${LUA[lua.q]}</span>`:""}${e.map(z=>`<span class="ev">${esc(z.t==="sab"?"✦ "+z.txt:z.txt)}</span>`).join("")}</td>`; k++; if(k%7===0&&dd<dias)cel+="</tr><tr>"; }
+  while(k%7){cel+='<td class="fora"></td>';k++}
+  const lua0=CEU.lua_signo_dia;
+  return `<section class="pg">${d.demo?'<div class="wm">AMOSTRA</div>':""}
+  <img class="arte" src="${ARTE(m)}" alt="">
+  <div class="cab"><div><h2>${M.m} <span style="color:var(--ouro)">2027</span></h2><div class="tema">${esc(M.tema)} · ${esc(M.intencao)}</div></div>
+   <div class="dono"><b>${esc(d.nome)}</b>${SIMB[d.signo]||""} ${esc(d.signo)}</div></div>
+  <table class="cal"><tr><th>SEG</th><th>TER</th><th>QUA</th><th>QUI</th><th>SEX</th><th>SÁB</th><th>DOM</th></tr><tr>${cel}</tr></table>
+  <div class="pe"><div class="box"><h4>${SIMB[d.signo]||"✦"} O seu mês, ${esc(d.signo)}</h4>${previsao(m,d.signo,d.nasc)}</div>
+   <div class="box"><h4>🕯️ Ritual do mês</h4><p>${esc(M.ritual)}</p></div></div>
+  <div class="rod">Fases da Lua no horário de Brasília · Sabbats da Roda do Ano do Hemisfério Sul · casas por signo solar</div></section>`; }
+function paginaGrimorio(i,d){ const M=C.meses[i];
+  return `<section class="pg gri">${d.demo?'<div class="wm">AMOSTRA</div>':""}<img src="https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte/grimorio.png" alt="" style="width:100%;height:52mm;object-fit:cover;object-position:center 45%;border-radius:2mm;border:1px solid var(--ouro)"><h2>Grimório de ${M.m}</h2><div class="sub">${esc(M.tema)}</div>
+  <div class="cards"><div class="card"><div class="ic">👑</div><small>DEUSA</small><b>${esc(M.deusa)}</b></div><div class="card"><div class="ic">💎</div><small>CRISTAL</small><b>${esc(M.cristal)}</b></div>
+  <div class="card"><div class="ic">🌿</div><small>ERVA</small><b>${esc(M.erva)}</b></div><div class="card"><div class="ic">🎨</div><small>COR</small><b>${esc(M.cor)}</b></div></div>
+  <div class="grade4"><div class="box"><h4>🕯️ Ritual do mês</h4><p>${esc(M.ritual)}</p></div>
+   <div class="box"><h4>✅ Checklist espiritual</h4><ul class="chk">${M.pratica.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+  <div class="box" style="margin-top:3mm"><h4>💭 Perguntas para refletir</h4>${M.perguntas.map(x=>`<p>• ${esc(x)}</p>`).join("")}</div>
+  <h4 class="serif" style="font-size:13pt;color:var(--vinho);margin:4mm 0 1mm">📝 Notas do ciclo</h4><div class="linhas"></div>
+  <div class="rod">${esc(d.nome)} · Calendário Encantado 2027</div></section>`; }
+function capa(d){ return `<section class="pg capa">${d.demo?'<div class="wm">AMOSTRA</div>':""}<div style="letter-spacing:.3em;font-size:9pt;color:var(--ouro2)">CALENDÁRIO + GRIMÓRIO</div>
+  <h1>Calendário Encantado</h1><div class="ano">2027</div><img class="roda" src="https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte/capa.png" alt="">
+  <div class="para">feito para</div><div class="nome">${esc(d.nome)}</div><div style="color:var(--ouro2);margin-top:2mm">${esc(d.signo)} ${SIMB[d.signo]||""}</div>
+  <div style="margin-top:12mm;font-size:8.5pt;color:#cbb9cf;max-width:120mm">12 meses com as fases da Lua no horário de Brasília, os 8 Sabbats do Hemisfério Sul, um ritual por mês e o que cada Lua mostra para o seu signo.</div></section>`; }
+function comoUsar(d){ return `<section class="pg"><div class="texto"><h3>Como usar o seu calendário</h3>
+  <p>Imprima em papel A4 (de preferência sulfite 120 g ou couché fosco). Cada mês tem duas folhas: a do calendário, para pendurar ou deixar na mesa, e a do grimório, para guardar numa pasta ou encadernar.</p>
+  <h3>O que significam os símbolos</h3><p>🌑 Lua Nova · 🌓 Quarto Crescente · 🌕 Lua Cheia · 🌗 Quarto Minguante (horário de Brasília).<br>✦ Sabbat da Roda do Ano (Hemisfério Sul) · ☉ o Sol muda de signo · ☿ Mercúrio retrógrado ou direto.</p>
+  <h3>O quadro “O seu mês”</h3><p>Ele foi calculado para o signo de ${esc(d.signo)}: cada Lua Nova e cada Lua Cheia caem numa das 12 casas a partir do seu signo solar, e cada casa fala de uma área da vida. Use a Lua Nova para começar e a Lua Cheia para colher e ajustar.</p>
+  <h3>Os 8 Sabbats de 2027 no Hemisfério Sul</h3>${CEU.sabbats.map(s=>`<p><b>${dm(s.data)} · ${s.nome}</b>: ${esc(C.sabbats_txt[s.nome]||s.tema)}</p>`).join("")}
+  <p style="font-size:8pt;color:#8b7a86;margin-top:6mm">Astrologia mostra tendências, não certezas. Conteúdo de autoconhecimento e entretenimento.</p></div></section>`; }
+function virada(d,v){ return `<section class="pg"><div class="texto" style="text-align:center"><h3 style="font-size:26pt">🎁 ${esc(v.titulo)}</h3><p style="font-style:italic">Para fechar um ciclo com intenção e abrir o próximo com o pé direito, ${esc(d.nome)}.</p></div>
+  <div class="texto">${v.passos.map((p,i)=>`<p><b style="color:var(--ouro);font-size:14pt">${i+1}.</b> ${esc(p)}</p>`).join("")}</div>
+  <h4 class="serif" style="font-size:13pt;color:var(--vinho);margin:4mm 0 1mm">O que eu deixo · O que eu chamo</h4><div class="linhas"></div></section>`; }
+function atlas(){ const it=Object.entries(C.atlas); let h="";
+  for(let i=0;i<12;i+=6){ h+=`<section class="pg"><div class="texto"><h3 style="text-align:center;font-size:22pt">Atlas Mágico do Zodíaco</h3></div><div class="grade4">`+
+   it.slice(i,i+6).map(([s,a])=>`<div class="box" style="font-size:9pt"><h4 style="font-size:18pt">${SIMB[s]} ${s}</h4><p><b>${a[0]}</b> · ${a[1]} · regente ${C.regente[s]}</p><p><b>Dons:</b> ${a[2]}.</p><p><b>Desafio:</b> ${a[3]}.</p><p><b>Cor:</b> ${a[4]} · <b>Cristal:</b> ${a[5]}</p><p style="font-style:italic">${a[6]}</p></div>`).join("")+`</div></section>`; }
+  return h; }
+function lunar(){ let h=`<section class="pg"><div class="texto"><h3 style="text-align:center;font-size:22pt">Calendário Lunar 2027</h3><p style="text-align:center">Horário de Brasília</p></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm;font-size:7.6pt">`;
+  for(let m=1;m<=12;m++){ const p=String(m).padStart(2,"0"); h+=`<div class="box" style="padding:2mm"><h4 style="font-size:11pt">${MES[m-1]}</h4>`+CEU.fases.filter(f=>f.quando.slice(5,7)===p).map(f=>`<div>${LUA[f.q]} ${dm(f.quando)} ${hr(f.quando)} · ${f.signo}</div>`).join("")+`</div>`; }
+  return h+`</div></section>`; }
+function roda(){ return `<section class="pg"><div class="texto"><h3 style="text-align:center;font-size:22pt">Roda do Ano · Hemisfério Sul</h3><p style="text-align:center">Os 8 Sabbats de 2027 nas datas certas para quem vive no Brasil</p></div><div class="grade4">`+
+  CEU.sabbats.map(s=>`<div class="box"><h4>✦ ${s.nome}</h4><p><b>${dm(s.data)}/2027</b></p><p>${esc(C.sabbats_txt[s.nome]||s.tema)}</p></div>`).join("")+`</div></section>`; }
+function adesivos(){ const it=["🌑","🌓","🌕","🌗","✦","☉","☿","🕯️","🌿","💎","🔮","🌙","⭐","🪄","🦉","🌹"].concat(SIG.map(s=>SIMB[s]));
+  return `<section class="pg"><div class="texto"><h3 style="text-align:center;font-size:22pt">Adesivos para recortar</h3><p style="text-align:center">Imprima em papel adesivo e marque os seus dias especiais</p></div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4mm;margin-top:4mm">`+
+  it.map(x=>`<div style="aspect-ratio:1;border:1px dashed var(--ouro);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22pt;background:#fbf4e6;color:var(--vinho)">${x}</div>`).join("")+`</div></section>`; }
+function wallpapers(d){ const box=document.createElement("div"); box.className="nao-imp"; box.innerHTML=`<div class="dica"><b style="color:#fff;font-size:16px">📱 Seus 12 wallpapers mágicos</b><br>Toque num wallpaper para baixar e use como fundo de tela do celular.</div><div class="wall" id="wall"></div>`;
+  document.getElementById("app").appendChild(box);
+  for(let i=0;i<12;i++){ const cv=document.createElement("canvas"); cv.width=720; cv.height=1280; document.getElementById("wall").appendChild(cv);
+    const img=new Image(); img.crossOrigin="anonymous"; img.onload=()=>{ const g=cv.getContext("2d"); const s=Math.max(720/img.width,1280/img.height); g.drawImage(img,(720-img.width*s)/2,(1280-img.height*s)/2,img.width*s,img.height*s);
+      const gr=g.createLinearGradient(0,880,0,1280); gr.addColorStop(0,"#0000"); gr.addColorStop(1,"#1d1423ee"); g.fillStyle=gr; g.fillRect(0,880,720,400);
+      g.fillStyle="#f3dca0"; g.textAlign="center"; g.font="600 64px 'Cormorant Garamond',serif"; g.fillText(MES[i]+" 2027",360,1140); g.font="28px 'DM Sans',sans-serif"; g.fillStyle="#fff"; g.fillText((SIMB[d.signo]||"")+" "+d.nome,360,1190); };
+    img.src=ARTE(i+1); cv.onclick=()=>{ try{ const a=document.createElement("a"); a.download="wallpaper-"+MES[i].toLowerCase()+"-2027.png"; a.href=cv.toDataURL("image/png"); a.click(); }catch(e){ window.open(ARTE(i+1)); } }; } }
+function montar(d){ document.getElementById("quem").textContent=d.nome?"· "+d.nome:"";
+  let h=`<div class="dica nao-imp">Olá, <b style="color:#fff">${esc(d.nome)}</b>! Este é o seu Calendário Encantado 2027, calculado para ${esc(d.signo)}. Toque em <b style="color:#fff">Baixar PDF / Imprimir</b> e escolha “Salvar como PDF” para guardar o arquivo, ou mande direto para a impressora (A4, sem margens). Este link fica disponível sempre: guarde o e-mail.</div><div class="folhas">`;
+  h+=capa(d);
+  if(d.demo){ h+=paginaMes(0,d)+paginaGrimorio(0,d)+`</div>`; document.getElementById("app").innerHTML=h; return; }
+  h+=comoUsar(d)+virada(d,C.virada);
+  for(let i=0;i<12;i++) h+=paginaMes(i,d)+paginaGrimorio(i,d);
+  if(d.plano==="2") h+=lunar()+roda()+atlas()+adesivos();
+  h+=virada(d,C.virada_2028)+`</div>`;
+  document.getElementById("app").innerHTML=h; if(d.plano==="2") wallpapers(d); }
+(async()=>{ const q=new URLSearchParams(location.search); const ref=q.get("ref");
+  if(q.get("demo")){ const nasc=q.get("nasc")||"1974-09-12"; montar({demo:true,nome:q.get("nome")||"Maria Aparecida",nasc,signo:signoDe(nasc),plano:"2"}); return; }
+  if(!ref){ document.getElementById("app").innerHTML='<div class="bloq">Link incompleto. Abra pelo botão do e-mail que você recebeu.</div>'; return; }
+  for(let t=0;t<40;t++){ try{ const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({acao:"status",ref})}); const j=await r.json();
+      if(j.pago){ montar({nome:j.nome,nasc:j.nasc,signo:j.signo||signoDe(j.nasc),plano:j.plano}); return; }
+      document.getElementById("app").innerHTML='<div class="bloq">Aguardando a confirmação do pagamento… esta página atualiza sozinha.</div>'; }catch(e){}
+    await new Promise(r=>setTimeout(r,5000)); }
+})();
+</script>
+</body>
+</html>
