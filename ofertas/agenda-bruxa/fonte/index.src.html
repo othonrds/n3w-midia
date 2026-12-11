@@ -57,13 +57,17 @@ section{padding:46px 0}
 .strip div{flex:0 0 auto;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:8px 10px;text-align:center;font:600 11px Cinzel;color:#f3ead6}
 .strip div span{display:block;font:400 12px Lora;color:#cfc6b3}
 .strip .hl{background:var(--gold);border-color:var(--gold);color:var(--navy)}.strip .hl span{color:var(--navy)}
-.main{border:2px solid var(--gold2);border-radius:14px;padding:16px;display:flex;gap:14px;margin:22px 0 14px;background:#fffdf7}
-.main img{width:42%;border-radius:6px;object-fit:cover;aspect-ratio:2/3;align-self:flex-start;box-shadow:0 6px 18px rgba(27,35,80,.35)}
+.main{border:2px solid var(--gold2);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;margin:22px 0 14px;background:#fffdf7}
+.main img{width:58%;border-radius:6px;object-fit:cover;aspect-ratio:2/3;align-self:center;box-shadow:0 6px 18px rgba(27,35,80,.35)}
 .tag{display:inline-block;background:var(--navy);color:#f3ead6;font:600 10px Cinzel;letter-spacing:.12em;padding:4px 8px;border-radius:4px}
 .main h3{font:700 18px Cinzel;color:var(--navy);margin:6px 0}
 .main ul{list-style:none;font-size:13.5px}.main li{padding-left:18px;position:relative;margin:3px 0}.main li:before{content:'✓';position:absolute;left:0;color:var(--g2);font-weight:700}
 .val{font-size:12.5px;color:var(--mut);margin-top:6px}
-.bon{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bon{display:grid;grid-template-columns:1fr;gap:14px}
+.bon>div{display:grid;grid-template-columns:38% 1fr;column-gap:14px;align-content:start;padding:14px!important}
+.bon>div>img{grid-row:1/span 5;margin:0!important}
+.bon>div>*:not(img){grid-column:2}
+.bon>div>.tag,.bon>div>.free{justify-self:start;border:0!important;padding-left:0;background:none}.bon>div>.tag{background:var(--gold2,#b8892f);padding:4px 8px;color:#fff}
 .bon div{border:1px solid #eee3cc;border-radius:12px;padding:10px;background:#fff}
 .bon img{border-radius:8px;aspect-ratio:2/3;object-fit:cover;box-shadow:0 4px 12px rgba(27,35,80,.3);width:100%;margin-bottom:8px}
 .bon h4{font:600 13.5px Cinzel;color:var(--navy);margin:4px 0}
