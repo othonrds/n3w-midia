@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ouro:#b8892f;--ouro2:#d9b25f;--vinho:#3a1f3f;--roxo:#241526;--papel:#f6ecd9;--tinta:#2c2130}
+:root{--ouro:#8f6420;--ouro2:#d9b25f;--vinho:#4a2616;--roxo:#241526;--papel:#f3e4c4;--tinta:#3a2618}
 *{box-sizing:border-box}
 body{margin:0;background:#1d1423;font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta)}
 .barra{position:sticky;top:0;z-index:9;background:#241526;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px;box-shadow:0 2px 10px #0006}
@@ -17,11 +17,9 @@ body{margin:0;background:#1d1423;font-family:"DM Sans",system-ui,sans-serif;colo
 .bt.sec{background:#fff;color:#2c2130}
 .dica{max-width:820px;margin:14px auto;color:#d8cddd;font-size:14px;padding:0 14px;line-height:1.5}
 .folhas{display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 0 40px}
-.pg{width:210mm;height:297mm;background:var(--papel);position:relative;overflow:hidden;box-shadow:0 6px 30px #000a;padding:12mm 13mm;display:flex;flex-direction:column}
-.pg:before{content:"";position:absolute;inset:5mm;border:1.2px solid var(--ouro);border-radius:3mm;pointer-events:none}
-.pg:after{content:"";position:absolute;inset:6.6mm;border:.5px solid var(--ouro);border-radius:2mm;pointer-events:none}
+.pg{width:210mm;height:297mm;background:var(--papel) url(https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte2/moldura.png) center/100% 100% no-repeat;position:relative;overflow:hidden;box-shadow:0 6px 30px #000a;padding:19mm 20mm 17mm;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
-.arte{width:100%;height:118mm;object-fit:cover;object-position:center 30%;border-radius:2mm;border:1px solid var(--ouro)}
+.arte{width:100%;height:96mm;object-fit:cover;object-position:center 40%;border-radius:1.5mm;border:2px solid #6b4a1f;box-shadow:0 0 0 1px #d9b25f inset,0 1.5mm 3mm #0004}
 .cab{display:flex;justify-content:space-between;align-items:flex-end;margin:4mm 0 2mm}
 .cab h2{margin:0;font-family:"Cormorant Garamond",serif;font-size:34pt;line-height:1;color:var(--vinho)}
 .cab .tema{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14pt;color:var(--ouro)}
@@ -29,14 +27,14 @@ body{margin:0;background:#1d1423;font-family:"DM Sans",system-ui,sans-serif;colo
 .cab .dono b{display:block;font-family:"Cormorant Garamond",serif;font-size:13pt;color:var(--vinho)}
 table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
 .cal th{font-size:7.5pt;letter-spacing:.12em;color:var(--ouro);font-weight:700;padding:1mm 0;border-bottom:1px solid var(--ouro)}
-.cal td{height:13.2mm;border:.5px solid #d6c3a0;vertical-align:top;padding:1mm 1.3mm;font-size:7pt;position:relative}
+.cal td{height:13.2mm;border:.6px solid #b99868;background:#f7ebcf99;vertical-align:top;padding:1mm 1.3mm;font-size:7pt;position:relative}
 .cal td .n{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:12pt;color:var(--vinho)}
 .cal td.fora{background:transparent;border-color:transparent}
 .cal td .ev{display:block;line-height:1.15;color:#5b4560;font-size:6.2pt;margin-top:.3mm}
 .cal td .lua{position:absolute;right:1.2mm;top:1mm;font-size:10pt}
-.cal td.sab{background:#efe0c2}
+.cal td.sab{background:#e8cf9e}
 .pe{display:grid;grid-template-columns:1.25fr 1fr;gap:4mm;margin-top:3mm;flex:1;min-height:0}
-.box{border:1px solid #dcc79c;border-radius:2mm;padding:2.5mm 3mm;font-size:8.2pt;line-height:1.38;background:#fbf4e6}
+.box{border:1px solid #b99868;border-radius:2mm;padding:2.5mm 3mm;font-size:8.2pt;line-height:1.38;background:#f8eed6cc}
 .box h4{margin:0 0 1mm;font-family:"Cormorant Garamond",serif;font-size:12.5pt;color:var(--vinho)}
 .box p{margin:0 0 1.2mm}
 .box ul{margin:0;padding-left:4mm}
@@ -45,19 +43,19 @@ table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
 .gri h2{font-family:"Cormorant Garamond",serif;font-size:30pt;margin:2mm 0 0;color:var(--vinho);text-align:center}
 .gri .sub{text-align:center;font-style:italic;font-family:"Cormorant Garamond",serif;color:var(--ouro);font-size:14pt;margin-bottom:4mm}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-bottom:4mm}
-.card{border:1px solid var(--ouro);border-radius:2mm;padding:3mm;text-align:center;background:#fbf4e6}
+.card{border:1px solid var(--ouro);border-radius:2mm;padding:3mm;text-align:center;background:#f8eed6cc}
 .card .ic{font-size:18pt}.card small{display:block;font-size:7pt;letter-spacing:.12em;color:var(--ouro);font-weight:700;margin:1mm 0}
 .card b{font-family:"Cormorant Garamond",serif;font-size:12pt;color:var(--vinho)}
-.linhas{flex:1;background:repeating-linear-gradient(transparent 0 7.4mm,#d6c3a0 7.4mm 7.6mm);border-radius:1mm;min-height:20mm}
+.linhas{flex:1;background:repeating-linear-gradient(transparent 0 7.4mm,#b99868 7.4mm 7.6mm);border-radius:1mm;min-height:20mm}
 .chk li{list-style:none;margin:0 0 1.4mm}.chk li:before{content:"☐ ";color:var(--ouro)}
 /* capa */
-.capa{background:radial-gradient(circle at 50% 30%,#4a2850,#1d1423 70%);color:#fff;justify-content:center;align-items:center;text-align:center}
-.capa:before,.capa:after{border-color:var(--ouro2)}
+.capa{background:radial-gradient(circle at 50% 30%,#3c2348,#160f1c 72%);color:#fff;justify-content:center;align-items:center;text-align:center}
+.capa:before{content:"";position:absolute;inset:6mm;border:1.6px solid var(--ouro2);border-radius:3mm}.capa:after{content:"";position:absolute;inset:8mm;border:.6px solid var(--ouro2);border-radius:2mm}
 .capa h1{font-family:"Cormorant Garamond",serif;font-size:46pt;margin:6mm 0 0;line-height:1;color:#f3dca0}
 .capa .ano{font-family:"Cormorant Garamond",serif;font-size:72pt;color:var(--ouro2);line-height:1}
 .capa .para{margin-top:10mm;font-size:11pt;color:#e6d8ea}
 .capa .nome{font-family:"Cormorant Garamond",serif;font-size:30pt;color:#fff}
-.roda{width:100mm;height:100mm;border-radius:50%;border:2px solid var(--ouro2);margin:7mm auto 4mm;object-fit:cover;display:block;box-shadow:0 0 30px #d9b25f55}
+.roda{width:122mm;height:122mm;border-radius:3mm;border:2px solid var(--ouro2);margin:6mm auto 3mm;object-fit:cover;display:block;box-shadow:0 0 34px #d9b25f66}
 .texto{font-size:10pt;line-height:1.55}
 .texto h3{font-family:"Cormorant Garamond",serif;font-size:17pt;color:var(--vinho);margin:4mm 0 1mm}
 .grade4{display:grid;grid-template-columns:repeat(2,1fr);gap:3mm}
@@ -77,7 +75,7 @@ table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
 const CEU=__CEU__;
 const C=__CONT__;
 const API="__API__";
-const ARTE=i=>"https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte/m"+String(i).padStart(2,"0")+".png";
+const ARTE=i=>"https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte2/m"+String(i).padStart(2,"0")+".png";
 const MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const SIG=["Áries","Touro","Gêmeos","Câncer","Leão","Virgem","Libra","Escorpião","Sagitário","Capricórnio","Aquário","Peixes"];
 const SIMB=Object.fromEntries(Object.entries({"Áries":"♈","Touro":"♉","Gêmeos":"♊","Câncer":"♋","Leão":"♌","Virgem":"♍","Libra":"♎","Escorpião":"♏","Sagitário":"♐","Capricórnio":"♑","Aquário":"♒","Peixes":"♓"}).map(([k,v])=>[k,v+"\uFE0E"]));
@@ -123,7 +121,7 @@ function paginaMes(i,d){ const m=i+1,M=C.meses[i],ev=eventosDoMes(m);
    <div class="box"><h4>🕯️ Ritual do mês</h4><p>${esc(M.ritual)}</p></div></div>
   <div class="rod">Fases da Lua no horário de Brasília · Sabbats da Roda do Ano do Hemisfério Sul · casas por signo solar</div></section>`; }
 function paginaGrimorio(i,d){ const M=C.meses[i];
-  return `<section class="pg gri">${d.demo?'<div class="wm">AMOSTRA</div>':""}<img src="https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte/grimorio.png" alt="" style="width:100%;height:52mm;object-fit:cover;object-position:center 45%;border-radius:2mm;border:1px solid var(--ouro)"><h2>Grimório de ${M.m}</h2><div class="sub">${esc(M.tema)}</div>
+  return `<section class="pg gri">${d.demo?'<div class="wm">AMOSTRA</div>':""}<img src="https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte2/grimorio.png" alt="" style="width:100%;height:52mm;object-fit:cover;object-position:center 45%;border-radius:2mm;border:1px solid var(--ouro)"><h2>Grimório de ${M.m}</h2><div class="sub">${esc(M.tema)}</div>
   <div class="cards"><div class="card"><div class="ic">👑</div><small>DEUSA</small><b>${esc(M.deusa)}</b></div><div class="card"><div class="ic">💎</div><small>CRISTAL</small><b>${esc(M.cristal)}</b></div>
   <div class="card"><div class="ic">🌿</div><small>ERVA</small><b>${esc(M.erva)}</b></div><div class="card"><div class="ic">🎨</div><small>COR</small><b>${esc(M.cor)}</b></div></div>
   <div class="grade4"><div class="box"><h4>🕯️ Ritual do mês</h4><p>${esc(M.ritual)}</p></div>
@@ -132,7 +130,7 @@ function paginaGrimorio(i,d){ const M=C.meses[i];
   <h4 class="serif" style="font-size:13pt;color:var(--vinho);margin:4mm 0 1mm">📝 Notas do ciclo</h4><div class="linhas"></div>
   <div class="rod">${esc(d.nome)} · Calendário Encantado 2027</div></section>`; }
 function capa(d){ return `<section class="pg capa">${d.demo?'<div class="wm">AMOSTRA</div>':""}<div style="letter-spacing:.3em;font-size:9pt;color:var(--ouro2)">CALENDÁRIO + GRIMÓRIO</div>
-  <h1>Calendário Encantado</h1><div class="ano">2027</div><img class="roda" src="https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte/capa.png" alt="">
+  <h1>Calendário Encantado</h1><div class="ano">2027</div><img class="roda" src="https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte2/capa.png" alt="">
   <div class="para">feito para</div><div class="nome">${esc(d.nome)}</div><div style="color:var(--ouro2);margin-top:2mm">${esc(d.signo)} ${SIMB[d.signo]||""}</div>
   <div style="margin-top:12mm;font-size:8.5pt;color:#cbb9cf;max-width:120mm">12 meses com as fases da Lua no horário de Brasília, os 8 Sabbats do Hemisfério Sul, um ritual por mês e o que cada Lua mostra para o seu signo.</div></section>`; }
 function comoUsar(d){ return `<section class="pg"><div class="texto"><h3>Como usar o seu calendário</h3>
