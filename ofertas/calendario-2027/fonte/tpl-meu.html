@@ -162,11 +162,20 @@ function wallpapers(d){ const box=document.createElement("div"); box.className="
       const gr=g.createLinearGradient(0,880,0,1280); gr.addColorStop(0,"#0000"); gr.addColorStop(1,"#1d1423ee"); g.fillStyle=gr; g.fillRect(0,880,720,400);
       g.fillStyle="#f3dca0"; g.textAlign="center"; g.font="600 64px 'Cormorant Garamond',serif"; g.fillText(MES[i]+" 2027",360,1140); g.font="28px 'DM Sans',sans-serif"; g.fillStyle="#fff"; g.fillText((SIMB[d.signo]||"")+" "+d.nome,360,1190); };
     img.src=ARTE(i+1); cv.onclick=()=>{ try{ const a=document.createElement("a"); a.download="wallpaper-"+MES[i].toLowerCase()+"-2027.png"; a.href=cv.toDataURL("image/png"); a.click(); }catch(e){ window.open(ARTE(i+1)); } }; } }
+function diasLua(d){ const sg=d.signo, LU={0:"🌑 Lua Nova",2:"🌕 Lua Cheia"};
+  const CAT=[["💗 Amor e relacionamentos",[5,7],"Lua na sua casa 5 ou 7: encontros, conversas a dois, reconciliações e carinho."],["💰 Dinheiro e trabalho",[2,6,10],"Lua na sua casa 2, 6 ou 10: pedir aumento, organizar as contas, começar um projeto de renda."],["🌱 Começos e você",[1],"Lua no seu signo: cortar o cabelo, mudar o visual, começar um hábito novo."],["🏡 Casa e família",[4],"Lua na sua casa 4: limpar e harmonizar a casa, receber a família."]];
+  const f=CEU.fases.filter(x=>x.q===0||x.q===2);
+  let h=`<section class="pg"><div class="texto"><h3 style="text-align:center;font-size:22pt">🎁 Seus Dias de Lua 2027</h3><p style="text-align:center;font-style:italic">Presente para ${esc(d.nome)} · calculado para ${esc(sg)}</p>`;
+  CAT.forEach(([t,cs,ex])=>{ const l=f.filter(x=>cs.includes(casa(x.signo,sg))); if(!l.length) return;
+    h+=`<div class="box" style="margin-bottom:3mm"><h4>${t}</h4><p style="font-style:italic;color:#6b4a2a">${ex}</p><p>`+l.map(x=>`<b>${dm(x.quando)}</b> ${LU[x.q]} em ${x.signo}`).join(" · ")+`</p></div>`; });
+  const sd=Object.entries(CEU.lua_signo_dia).filter(([k,v])=>v===sg).map(([k])=>k); const pm={}; sd.forEach(k=>{const m=+k.slice(5,7); (pm[m]=pm[m]||[]).push(+k.slice(8,10));});
+  h+=`<div class="box"><h4>✨ Dias com a Lua no seu signo</h4><p style="font-style:italic;color:#6b4a2a">Uns 2 dias por mês em que a Lua passa por ${esc(sg)}: bons para cuidar de si e decidir com o coração.</p><p>`+Object.entries(pm).map(([m,ds])=>`<b>${MES[m-1].slice(0,3)}</b> ${ds.join(", ")}`).join(" · ")+`</p></div>`;
+  return h+`<p style="font-size:7.5pt;color:#8b7a86;margin-top:3mm">Astrologia mostra tendências, não certezas. Casas pelo signo solar.</p></div></section>`; }
 function montar(d){ document.getElementById("quem").textContent=d.nome?"· "+d.nome:"";
   let h=`<div class="dica nao-imp">Olá, <b style="color:#fff">${esc(d.nome)}</b>! Este é o seu Calendário Encantado 2027, calculado para ${esc(d.signo)}. Toque em <b style="color:#fff">Baixar PDF / Imprimir</b> e escolha “Salvar como PDF” para guardar o arquivo, ou mande direto para a impressora (A4, sem margens). Este link fica disponível sempre: guarde o e-mail.</div><div class="folhas">`;
   h+=capa(d);
   if(d.demo){ h+=paginaMes(0,d)+paginaGrimorio(0,d)+`</div>`; document.getElementById("app").innerHTML=h; return; }
-  h+=comoUsar(d)+virada(d,C.virada);
+  h+=comoUsar(d)+virada(d,C.virada)+diasLua(d);
   for(let i=0;i<12;i++) h+=paginaMes(i,d)+paginaGrimorio(i,d);
   if(d.plano==="2") h+=lunar()+roda()+atlas()+adesivos();
   h+=virada(d,C.virada_2028)+`</div>`;
