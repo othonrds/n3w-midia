@@ -4,7 +4,7 @@
   "o": "o00",
   "s": "s00",
   "nota": "Mesma estrutura: faixa de contagem, selo, título em 2 linhas, leque de páginas, checklist verde. Nosso: capa com o nome dela; sem sorteio (Kindle/Tablet) e sem '+20 mil cópias'.",
-  "forma": 44,
+  "forma": 45,
   "cores": 86,
   "pct": 61
  },
@@ -13,27 +13,27 @@
   "o": "o01",
   "s": "s01",
   "nota": "Igual: carrossel de páginas. Falta: fotos do calendário IMPRESSO na mão/mesa (vamos gerar).",
-  "forma": 25,
-  "cores": 70,
-  "pct": 43
+  "forma": 42,
+  "cores": 79,
+  "pct": 57
  },
  {
   "nome": "Depoimentos → capa personalizada",
   "o": "o02",
   "s": "s02",
   "nota": "Original mostra comentários de clientes. Não inventamos depoimento: no lugar, a cliente digita o nome e vê a capa + o janeiro do signo dela (mecanismo único).",
-  "forma": 54,
-  "cores": 70,
-  "pct": 60
+  "forma": 39,
+  "cores": 75,
+  "pct": 53
  },
  {
   "nome": "Por dentro do material",
   "o": "o03",
   "s": "s03",
   "nota": "Igual: fundo creme, cards Calendário Mensal e Grimório com chips, presente Ritual da Virada.",
-  "forma": 39,
-  "cores": 79,
-  "pct": 55
+  "forma": 61,
+  "cores": 78,
+  "pct": 68
  },
  {
   "nome": "Comentários → céu de 2027",
@@ -58,18 +58,18 @@
   "o": "o06",
   "s": "s06",
   "nota": "Original faz sorteio de Kindle/Tablet (exige regulamento). Nosso: 4 passos de como recebe.",
-  "forma": 62,
-  "cores": 47,
-  "pct": 56
+  "forma": 65,
+  "cores": 52,
+  "pct": 60
  },
  {
   "nome": "Planos",
   "o": "o07",
   "s": "s07",
   "nota": "Igual: aviso vermelho com prazo, Básica com X nos itens que faltam, dica 'por mais R$ X', Completa verde marcada.",
-  "forma": 52,
-  "cores": 84,
-  "pct": 65
+  "forma": 42,
+  "cores": 87,
+  "pct": 60
  },
  {
   "nome": "Prova (+20 mil) → diferença",

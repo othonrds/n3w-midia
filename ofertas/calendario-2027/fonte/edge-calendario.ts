@@ -2,6 +2,7 @@
 // Pedidos em oferta_pedidos com funil='calendario', ref "CM"+10 hex. Pix Mercado Pago (mesma conta), CAPI Purchase no pixel EG (event_id calendario-<ref>).
 // Ações (POST JSON): pix {ref?, plano 1|2|3, dados{nome,nasc,email}, utm, fbp, fbc, url} → {ref, qr, qr64, valor}
 //                    status {ref} → {pago, nome, nasc, signo, plano, valor} · varrer (cron, x-n3w-key) · simular (teste interno) · saude
+// Status próprio "cal_aguardando" para o varrer da `oferta` (que não filtra funil) não pegar estes pedidos.
 // Preço só aqui: 1 = Básica R$ 17 · 2 = Completa R$ 37 · 3 = Completa na oferta de saída R$ 29.
 const env = (k: string) => Deno.env.get(k) ?? "";
 const SB = env("SUPABASE_URL"), SK = env("SUPABASE_SERVICE_ROLE_KEY");
@@ -59,7 +60,7 @@ async function pix(b: any, req: Request) {
       transactions: { payments: [{ amount: valor.toFixed(2), payment_method: { id: "pix", type: "bank_transfer" } }] } }) });
   if (!r.ok) { console.error("mp order", r.status, JSON.stringify(r.body).slice(0, 400)); return out(502, { erro: "Não consegui gerar o Pix agora. Tente de novo em instantes." }); }
   const pm = r.body.transactions?.payments?.[0]?.payment_method || {};
-  await db(`oferta_pedidos?ref=eq.${ref}&funil=eq.calendario`, { method: "PATCH", prefer: "return=minimal", body: { email, valor, dados, gateway_id: String(r.body.id), qr: pm.qr_code, qr_b64: pm.qr_code_base64, status: "aguardando", pix_em: new Date().toISOString() } });
+  await db(`oferta_pedidos?ref=eq.${ref}&funil=eq.calendario`, { method: "PATCH", prefer: "return=minimal", body: { email, valor, dados, gateway_id: String(r.body.id), qr: pm.qr_code, qr_b64: pm.qr_code_base64, status: "cal_aguardando", pix_em: new Date().toISOString() } });
   return out(200, { ref, qr: pm.qr_code, qr64: pm.qr_code_base64, valor });
 }
 async function conferePago(o: any) {
@@ -89,7 +90,7 @@ async function emailEntrega(o: any) {
   if (!r.ok) await db(`oferta_pedidos?id=eq.${o.id}`, { method: "PATCH", prefer: "return=minimal", body: { erro: "email " + r.erro } });
 }
 async function confirma(o: any) {
-  const up = await db(`oferta_pedidos?id=eq.${o.id}&status=eq.aguardando`, { method: "PATCH", prefer: "return=representation", body: { status: "pago", pago_em: new Date().toISOString() } });
+  const up = await db(`oferta_pedidos?id=eq.${o.id}&status=eq.cal_aguardando`, { method: "PATCH", prefer: "return=representation", body: { status: "pago", pago_em: new Date().toISOString() } });
   if (!up.ok || !up.data?.length) return;
   const u = o.rastreio?.utm || {}; const pl = planoDe(o);
   await db("vendas", { method: "POST", prefer: "resolution=ignore-duplicates,return=minimal", body: { id: "mp:" + o.ref, plataforma: "mercadopago", transacao: o.ref, evento: "pago", status: "aprovada", produto_id: "OF-CALENDARIO-" + pl, produto: NOME[pl], projeto: "oferta-calendario",
@@ -110,7 +111,7 @@ async function confirma(o: any) {
 async function status(b: any) {
   const ref = String(b.ref || ""); if (!REF_OK(ref)) return out(400, { erro: "ref" });
   let o = await lerPedido(ref); if (!o) return out(404, { erro: "pedido" });
-  if (o.status === "aguardando" && await conferePago(o)) { await confirma(o); o = await lerPedido(ref); }
+  if (o.status === "cal_aguardando" && await conferePago(o)) { await confirma(o); o = await lerPedido(ref); }
   if (o.status !== "pago") return out(200, { ref, pago: false });
   return out(200, { ref, pago: true, nome: o.dados?.nome || "", nasc: o.dados?.nasc || "", signo: o.dados?.signo || "", plano: planoDe(o) === "1" ? "1" : "2", valor: Number(o.valor) });
 }
@@ -118,15 +119,15 @@ async function chave(req: Request) { const k = (await db("helper_tokens?nome=eq.
 async function varrer(req: Request) {
   if (!await chave(req)) return out(401, { erro: "nao" });
   const desde = new Date(Date.now() - 3 * 3600e3).toISOString();
-  const os = (await db(`oferta_pedidos?funil=eq.calendario&status=eq.aguardando&pix_em=gt.${desde}&select=*&limit=60`)).data || [];
+  const os = (await db(`oferta_pedidos?funil=eq.calendario&status=eq.cal_aguardando&pix_em=gt.${desde}&select=*&limit=60`)).data || [];
   let n = 0; for (const o of os) if (await conferePago(o)) { await confirma(o); n++; }
   return out(200, { conferidos: os.length, pagos: n });
 }
 async function simular(b: any, req: Request) {
   if (!await chave(req)) return out(401, { erro: "nao" });
   const o = await lerPedido(String(b.ref || "")); if (!o || !o.rastreio?.teste) return out(400, { erro: "só pedido de teste" });
-  await db(`oferta_pedidos?id=eq.${o.id}`, { method: "PATCH", prefer: "return=minimal", body: { status: "aguardando" } });
-  await confirma({ ...o, status: "aguardando" });
+  await db(`oferta_pedidos?id=eq.${o.id}`, { method: "PATCH", prefer: "return=minimal", body: { status: "cal_aguardando" } });
+  await confirma({ ...o, status: "cal_aguardando" });
   await db(`vendas?id=eq.mp:${o.ref}`, { method: "DELETE", prefer: "return=minimal" });
   return out(200, { ok: true });
 }
