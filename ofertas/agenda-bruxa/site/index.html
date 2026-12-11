@@ -30,9 +30,9 @@ section{padding:46px 0}
 .bg-cream{background:var(--cream)}
 .bg-navy{background:radial-gradient(ellipse at top,#26306a,var(--navy) 60%,var(--navy2));color:#f3ead6}
 .bg-navy h2{color:#f6ecd5}.bg-navy .lead{color:#cfc6b3}
-.car{position:relative;margin:22px 0 10px;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(27,35,80,.18)}
+.car{position:relative;margin:22px 0 10px;border-radius:14px;border:2px solid #c9a14a;overflow:hidden;box-shadow:0 12px 30px rgba(27,35,80,.18)}
 .car .tr{display:flex;transition:transform .45s}
-.car .tr img{width:100%;flex:0 0 100%;aspect-ratio:4/5;object-fit:cover}
+.car .tr img{width:100%;flex:0 0 100%;aspect-ratio:1/1;object-fit:cover}
 .car .nv{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:20px;color:var(--navy);cursor:pointer}
 .car .p{left:10px}.car .n{right:10px}
 .thumbs{display:flex;gap:6px;justify-content:center;margin-bottom:18px}
@@ -58,14 +58,14 @@ section{padding:46px 0}
 .strip div span{display:block;font:400 12px Lora;color:#cfc6b3}
 .strip .hl{background:var(--gold);border-color:var(--gold);color:var(--navy)}.strip .hl span{color:var(--navy)}
 .main{border:2px solid var(--gold2);border-radius:14px;padding:16px;display:flex;gap:14px;margin:22px 0 14px;background:#fffdf7}
-.main img{width:42%;border-radius:6px;object-fit:contain;aspect-ratio:210/297;background:#1b2350;align-self:flex-start}
+.main img{width:42%;border-radius:6px;object-fit:cover;aspect-ratio:2/3;align-self:flex-start;box-shadow:0 6px 18px rgba(27,35,80,.35)}
 .tag{display:inline-block;background:var(--navy);color:#f3ead6;font:600 10px Cinzel;letter-spacing:.12em;padding:4px 8px;border-radius:4px}
 .main h3{font:700 18px Cinzel;color:var(--navy);margin:6px 0}
 .main ul{list-style:none;font-size:13.5px}.main li{padding-left:18px;position:relative;margin:3px 0}.main li:before{content:'✓';position:absolute;left:0;color:var(--g2);font-weight:700}
 .val{font-size:12.5px;color:var(--mut);margin-top:6px}
 .bon{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bon div{border:1px solid #eee3cc;border-radius:12px;padding:10px;background:#fff}
-.bon img{border-radius:8px;aspect-ratio:3/4;object-fit:cover;width:100%;margin-bottom:8px}
+.bon img{border-radius:8px;aspect-ratio:2/3;object-fit:cover;box-shadow:0 4px 12px rgba(27,35,80,.3);width:100%;margin-bottom:8px}
 .bon h4{font:600 13.5px Cinzel;color:var(--navy);margin:4px 0}
 .bon p{font-size:12.5px;color:var(--mut)}
 .free{font:600 11px Lora;color:var(--g2)}.free s{color:#aaa;font-weight:400}
@@ -143,6 +143,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 20px 40px}
   <h1>Agenda da Bruxa 2027, <em>personalizada para você</em></h1>
   <p class="lead">Luas, eclipses e sabbats do <b>Hemisfério Sul</b> no horário de Brasília, e uma página por mês mostrando <b>onde a Lua Nova e a Lua Cheia caem no seu signo</b>. Com seu nome na capa, pronta para imprimir.</p>
   <div class="car" id="car"><div class="tr">
+    <img src="/img/kit.jpg" alt="Agenda da Bruxa 2027 com os 4 bônus">
     <img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/hf/mock-mesa.jpg" alt="Agenda da Bruxa 2027 impressa sobre a mesa">
     <img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/hf/ugc-1.jpg" alt="Agenda impressa com nome na capa">
     <img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/hf/mao-escrevendo.jpg" alt="Página semanal com fases da Lua">
@@ -183,13 +184,13 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 20px 40px}
 <section><div class="w">
   <div class="cur">tudo em um</div><h2>O que você recebe</h2>
   <p class="lead">A agenda personalizada e os bônus para praticar o ano inteiro.</p>
-  <div class="main"><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/p0.jpg" alt="Capa"><div><span class="tag">PRINCIPAL</span><h3>Agenda da Bruxa 2027</h3><ul>
+  <div class="main"><img src="/img/capa-agenda.jpg" alt="Capa da Agenda da Bruxa 2027"><div><span class="tag">PRINCIPAL</span><h3>Agenda da Bruxa 2027</h3><ul>
     <li>170 páginas A4, com seu nome na capa</li><li>53 semanas com a Lua de cada dia</li><li>12 páginas "Seu mês" feitas para o seu signo</li><li>Os 8 sabbats do Sul com ritual</li><li>Uma tiragem de tarô por mês</li></ul><div class="val">Personalizada para você</div></div></div>
   <div class="bon">
-    <div><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/tarot-0.jpg" alt=""><span class="tag">BÔNUS 1</span><h4>Tarô sem complicação</h4><p>As 78 cartas com luz, sombra e conselho, para ler sua tiragem do mês.</p><div class="free">INCLUSO</div></div>
-    <div><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/ervas-0.jpg" alt=""><span class="tag">BÔNUS 2</span><h4>Botica da Bruxa Brasileira</h4><p>24 ervas que você acha na feira daqui, com para que servem e como usar.</p><div class="free">INCLUSO</div></div>
-    <div><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/p24.jpg" alt=""><span class="tag">BÔNUS 3</span><h4>Fechamento Mágico 2026</h4><p>6 rituais para fechar o ano, para usar de hoje até 03/01.</p><div class="free">INCLUSO</div></div>
-    <div><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/p7.jpg" alt=""><span class="tag">BÔNUS 4</span><h4>Roda do Ano do Sul</h4><p>Os 8 sabbats com data daqui, significado e um ritual simples.</p><div class="free">INCLUSO</div></div>
+    <div><img src="/img/capa-tarot.jpg" alt="Tarô sem complicação"><span class="tag">BÔNUS 1</span><h4>Tarô sem complicação</h4><p>As 78 cartas com luz, sombra e conselho, para ler sua tiragem do mês.</p><div class="free">INCLUSO</div></div>
+    <div><img src="/img/capa-botica.jpg" alt="Botica da Bruxa Brasileira"><span class="tag">BÔNUS 2</span><h4>Botica da Bruxa Brasileira</h4><p>24 ervas que você acha na feira daqui, com para que servem e como usar.</p><div class="free">INCLUSO</div></div>
+    <div><img src="/img/capa-fechamento.jpg" alt="Fechamento Mágico 2026"><span class="tag">BÔNUS 3</span><h4>Fechamento Mágico 2026</h4><p>6 rituais para fechar o ano, para usar de hoje até 03/01.</p><div class="free">INCLUSO</div></div>
+    <div><img src="/img/capa-roda.jpg" alt="Roda do Ano do Sul"><span class="tag">BÔNUS 4</span><h4>Roda do Ano do Sul</h4><p>Os 8 sabbats com data daqui, significado e um ritual simples.</p><div class="free">INCLUSO</div></div>
   </div>
   <div class="note">⏳ O Fechamento Mágico 2026 já começa hoje: chegue em Litha (21/12) com o seu ritual pronto.</div>
 </div></section>
@@ -270,7 +271,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 20px 40px}
     <label for="fn">SEU NOME (vai na capa)</label><input id="fn" maxlength="28" autocomplete="given-name">
     <label for="fd">DATA DE NASCIMENTO</label><input id="fd" type="date" min="1925-01-01" max="2012-12-31">
     <label for="fe">SEU E-MAIL (para onde enviamos)</label><input id="fe" type="email" autocomplete="email" inputmode="email"><div id="fs" style="font-size:12.5px;color:#b8893a;min-height:16px;margin-top:4px"></div>
-    <div class="pl on" data-p="1"><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/hf/mock-mesa.jpg" alt=""><div><b>Agenda + 4 bônus</b><span>Agenda personalizada, Tarô, Botica, Fechamento e Roda do Ano</span></div><div class="pr">R$ 27</div></div>
+    <div class="pl on" data-p="1"><img src="/img/kit.jpg" alt=""><div><b>Agenda + 4 bônus</b><span>Agenda personalizada, Tarô, Botica, Fechamento e Roda do Ano</span></div><div class="pr">R$ 27</div></div>
     <div class="pl" data-p="2"><span class="bd">MAIS COMPLETA</span><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/hf/mock-devices.jpg" alt=""><div><b>+ Seu Ano 2027</b><span>Tudo do plano anterior + leitura do seu ano, trimestre a trimestre, pelo seu signo</span></div><div class="pr">R$ 37</div></div>
     <button class="cta" id="gp" style="margin-top:12px;animation:none">GERAR PIX</button><div class="err" id="e1"></div>
     <div class="mp"><b>Mercado Pago</b> Pagamento processado com segurança</div></div>
