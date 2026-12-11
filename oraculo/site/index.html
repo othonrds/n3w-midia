@@ -20,7 +20,7 @@ input,textarea{font:inherit;color:var(--txt)}
 .top{display:flex;align-items:center;justify-content:center;height:52px;position:relative}
 .logo{font-family:Caveat,cursive;font-size:30px;font-weight:700;letter-spacing:.3px}
 .voltar{position:absolute;left:0;top:9px;width:36px;height:36px;border-radius:10px;background:#2a2466;border:1px solid #3a3480;display:none;align-items:center;justify-content:center}
-.voltar svg{width:16px;height:16px}
+.voltar svg{width:16px;height:16px} .fechar{position:absolute;right:0;top:9px;width:36px;height:36px;border-radius:10px;background:#2a2466;border:1px solid #3a3480;display:none;align-items:center;justify-content:center;color:#fff;font-size:17px;line-height:1;z-index:3}
 .mini{position:absolute;right:0;top:8px;width:24px;height:38px;border-radius:4px;border:1px solid var(--ouro);background:linear-gradient(160deg,#5b1f63,#2a1b5e);display:none;box-shadow:0 0 12px #c23a8a66}
 .mini:after{content:"☾";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ouro);font-size:12px}
 .prog{display:none;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:-2px}
@@ -207,7 +207,7 @@ h2.sec{font-size:15px;font-weight:600;margin:20px 0 10px}
 </head>
 <body>
 <div class="app" id="app">
-  <div class="top"><button class="voltar" id="voltar" aria-label="Voltar"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button><div class="logo">Estrela Guia</div><div class="mini" id="mini"></div></div>
+  <div class="top"><button class="voltar" id="voltar" aria-label="Voltar"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button><div class="logo">Estrela Guia</div><div class="mini" id="mini"></div><button class="fechar" id="fechar" aria-label="Fechar">✕</button></div>
   <div class="prog" id="prog"><div id="f1">Você</div><div id="f2">Sua pergunta</div><div id="f3">Sua leitura</div></div>
 
   <!-- 1 · cartas -->
@@ -577,7 +577,7 @@ function vai(s,semHist){if(!semHist&&atual!==s)hist.push(atual);atual=s;R.tela=s
   $$('.tela').forEach(function(t){t.classList.toggle('on',+t.dataset.s===s||(s===26&&+t.dataset.s===25))});
   $('#app').classList.toggle('com',s>=3&&s!==90);$('#mini').style.display=(s>=2&&s<25)?'flex':'none';
   if(s===2)$('#app').classList.remove('com');
-  prog(s);$('#rod').style.display=(s===1)?'block':'none';
+  $('#fechar').style.display=((s===31||s===35)&&!R.comprou)?'flex':'none';prog(s);$('#rod').style.display=(s===1)?'block':'none';
   var c=CTA[s];$('#cta').classList.toggle('on',!!c);if(c)$('#btn').textContent=c;
   $('#pular').style.display=(s===9)?'block':(s===22?'block':(s===23?'block':'none'));$('#pular').textContent=s===22?'Não envolve ninguém':s===23?'Pular por enquanto':'Pular';
   $('#ctasub').style.display=(s===31)?'block':'none';
@@ -624,7 +624,7 @@ $$('#sgP2 button').forEach(function(b){b.onclick=function(){$$('#sgP2 button').f
 $('#cartaG').onclick=function(){if(atual!==25)return;this.classList.add('virada');setTimeout(function(){$('#antes').style.display='none';$('#depois').style.display='block';atual=26;R.tela=26;salva();$('#cta').classList.add('on');$('#btn').textContent=CTA[26];$('#btn').disabled=false},650)};
 $$('.vtermos').forEach(function(a){a.onclick=function(e){e.preventDefault();vai(90)}});
 function saida(){if(R.desc||R.comprou||!R.ref||(atual!==31&&atual!==35)||(R.qr&&atual===35))return false;R.desc=1;salva();px('ViewContent',{content_name:'desconto-saida'});$('#mDesc').classList.add('on');$('#veu').classList.add('on');return true}
-window.addEventListener('popstate',function(){if(atual===31||atual===35){if(!saida()&&hist.length){var s=hist.pop();vai(s,true)}}});
+$('#fechar').onclick=function(){if(!saida()&&atual===35)vai(31,true)};document.addEventListener('visibilitychange',function(){if(atual!==31&&atual!==35)return;if(document.hidden){R.fora=1}else if(R.fora){R.fora=0;saida()}});window.addEventListener('popstate',function(){if(atual===31||atual===35){if(!saida()&&hist.length){var s=hist.pop();vai(s,true)}}});
 $('#mSim').onclick=function(){var b=this;b.disabled=true;b.textContent='Aplicando…';post({acao:'desconto',ref:R.ref}).then(function(j){if(j.planos)R.planos=j.planos;R.plano='semana';salva();$('#mDesc').classList.remove('on');$('#veu').classList.remove('on');R.qr=null;vai(35)}).catch(function(){$('#mDesc').classList.remove('on');$('#veu').classList.remove('on')})};
 $('#mNao').onclick=function(){$('#mDesc').classList.remove('on');$('#veu').classList.remove('on')};
 $('#voltar').onclick=function(){if((atual===31||atual===35)&&saida())return;if(hist.length){var s=hist.pop();if(s===26)s=25;vai(s,true)}};
