@@ -17,9 +17,9 @@ body{margin:0;background:#1d1423;font-family:"DM Sans",system-ui,sans-serif;colo
 .bt.sec{background:#fff;color:#2c2130}
 .dica{max-width:820px;margin:14px auto;color:#d8cddd;font-size:14px;padding:0 14px;line-height:1.5}
 .folhas{display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 0 40px}
-.pg{width:210mm;height:297mm;background:var(--papel) url(https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte2/moldura.png) center/100% 100% no-repeat;position:relative;overflow:hidden;box-shadow:0 6px 30px #000a;padding:19mm 20mm 17mm;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;background:var(--papel) url(https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte2/moldura.png) center/100% 100% no-repeat;position:relative;overflow:hidden;box-shadow:0 6px 30px #000a;padding:33mm 29mm 31mm;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
-.arte{width:100%;height:96mm;object-fit:cover;object-position:center 40%;border-radius:1.5mm;border:2px solid #6b4a1f;box-shadow:0 0 0 1px #d9b25f inset,0 1.5mm 3mm #0004}
+.arte{width:100%;height:86mm;object-fit:cover;object-position:center 40%;border-radius:1.5mm;border:2px solid #6b4a1f;box-shadow:0 0 0 1px #d9b25f inset,0 1.5mm 3mm #0004}
 .cab{display:flex;justify-content:space-between;align-items:flex-end;margin:4mm 0 2mm}
 .cab h2{margin:0;font-family:"Cormorant Garamond",serif;font-size:34pt;line-height:1;color:var(--vinho)}
 .cab .tema{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14pt;color:var(--ouro)}
@@ -48,6 +48,7 @@ table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
 .card b{font-family:"Cormorant Garamond",serif;font-size:12pt;color:var(--vinho)}
 .linhas{flex:1;background:repeating-linear-gradient(transparent 0 7.4mm,#b99868 7.4mm 7.6mm);border-radius:1mm;min-height:20mm}
 .chk li{list-style:none;margin:0 0 1.4mm}.chk li:before{content:"☐ ";color:var(--ouro)}
+.pg:has(.arte){padding:23mm 27mm 22mm}.pg.gri{padding:27mm 27mm 24mm}.texto{font-size:9pt}
 /* capa */
 .capa{background:radial-gradient(circle at 50% 30%,#3c2348,#160f1c 72%);color:#fff;justify-content:center;align-items:center;text-align:center}
 .capa:before{content:"";position:absolute;inset:6mm;border:1.6px solid var(--ouro2);border-radius:3mm}.capa:after{content:"";position:absolute;inset:8mm;border:.6px solid var(--ouro2);border-radius:2mm}
@@ -56,7 +57,7 @@ table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
 .capa .para{margin-top:10mm;font-size:11pt;color:#e6d8ea}
 .capa .nome{font-family:"Cormorant Garamond",serif;font-size:30pt;color:#fff}
 .roda{width:122mm;height:122mm;border-radius:3mm;border:2px solid var(--ouro2);margin:6mm auto 3mm;object-fit:cover;display:block;box-shadow:0 0 34px #d9b25f66}
-.texto{font-size:10pt;line-height:1.55}
+.texto{font-size:9pt;line-height:1.5}
 .texto h3{font-family:"Cormorant Garamond",serif;font-size:17pt;color:var(--vinho);margin:4mm 0 1mm}
 .grade4{display:grid;grid-template-columns:repeat(2,1fr);gap:3mm}
 .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:60pt;color:#7a2d2d33;transform:rotate(-30deg);pointer-events:none;z-index:5}
