@@ -1,4 +1,4 @@
-// oferta-planner v2: subir aceita bucket planner-midia (público, imagens/vídeos). v1 (11/12/2026, Central N3w): Planner Ano Bom 2027 (modelo Daily Routine Club).
+// oferta-planner v3: bônus = guia para imprimir. v2: subir aceita bucket planner-midia (público, imagens/vídeos). v1 (11/12/2026, Central N3w): Planner Ano Bom 2027 (modelo Daily Routine Club).
 // Servidor próprio para não mexer no `oferta` (outros funis). Tabela planner_pedidos, arquivos no bucket privado `planner`.
 // Planos (preço só aqui): 1 = Planner 2027 em 1 estilo com o nome dela · 2 = Completo: 6 estilos + kit para imprimir.
 // Ações (POST JSON): iniciar {nome, email, estilo, plano, utm, fbp, fbc, url} → {ref, valor}
@@ -13,7 +13,7 @@ const PLANOS: Record<string, number> = { "1": 27, "2": 47 };
 const NOMEP: Record<string, string> = { "1": "Planner Ano Bom 2027", "2": "Planner Ano Bom 2027 · Completo" };
 const ESTILOS = ["rosa", "classico", "lavanda", "vinho", "salvia", "grafite"];
 const NOME_ESTILO: Record<string, string> = { rosa: "Rosa", classico: "Clássico", lavanda: "Lavanda", vinho: "Vinho", salvia: "Sálvia", grafite: "Grafite" };
-const KIT = ["kit/adesivos-para-imprimir.pdf"]; // entra no plano 2 quando existir no bucket
+const KIT: [string, string][] = [["kit/guia-imprimir.pdf", "Guia para imprimir e encadernar"]]; // bônus do plano 2
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const out = (c: number, o: unknown) => new Response(JSON.stringify(o), { status: c, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -131,7 +131,7 @@ async function status(b: any) {
   const estilos = o.plano === "2" ? [o.estilo, ...ESTILOS.filter((e) => e !== o.estilo)] : [o.estilo];
   const arquivos: any[] = [];
   for (const e of estilos) { const u = await assinar(`v1/planner-${e}.pdf`); if (u) arquivos.push({ tipo: "planner", estilo: e, nome: "Planner 2027 · " + NOME_ESTILO[e], url: u }); }
-  if (o.plano === "2") for (const k of KIT) { const u = await assinar(k); if (u) arquivos.push({ tipo: "kit", nome: "Adesivos para imprimir", url: u }); }
+  if (o.plano === "2") for (const [k, n] of KIT) { const u = await assinar(k); if (u) arquivos.push({ tipo: "kit", nome: n, url: u }); }
   if (!o.baixou_em) await db(`planner_pedidos?id=eq.${o.id}`, { method: "PATCH", prefer: "return=minimal", body: { baixou_em: new Date().toISOString() } });
   return out(200, { ...base, pago: true, arquivos });
 }
