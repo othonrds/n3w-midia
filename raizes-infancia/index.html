@@ -149,7 +149,8 @@ h1{font-size:24px;line-height:1.25;text-align:center;margin:0 0 12px;font-weight
 .err{color:#ff8a8a;font-size:12px;text-align:center;margin-top:8px;min-height:14px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .modal .bx{background:#161b27;border-radius:16px 16px 0 0;padding:20px;max-width:420px;width:100%;font-size:13px;line-height:1.55}
-</style></head><body>
+</style><script>(function(){var q=new URLSearchParams(location.search);if(q.has("passo")||q.get("utm_source")==="teste-interno")return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","1825115638683940");fbq("track","PageView")})();</script>
+</head><body>
 <div class="app" id="app"></div>
 <button class="snd" id="snd" aria-label="som" onclick="toggleSnd()"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
 <script>
@@ -208,7 +209,7 @@ const $=q=>document.querySelector(q),app=$("#app");
 function clk(){if(!snd)return;try{const a=new Audio("audio/clique.mp3");a.volume=.4;a.play()}catch(e){}}
 function toggleSnd(){snd=!snd;$("#snd").style.opacity=snd?.85:.3;if(bg){snd?bg.play().catch(()=>{}):bg.pause()}}
 function startBg(){if(bg||!snd)return;bg=new Audio("audio/fundo.mp3");bg.loop=true;bg.volume=.25;bg.play().catch(()=>{})}
-function track(ev,p){try{window.fbq&&fbq("trackCustom",ev,p||{})}catch(e){}}
+const STD=["Lead","ViewContent","InitiateCheckout","AddPaymentInfo"];function track(ev,p,o){try{window.fbq&&fbq(STD.includes(ev)?"track":"trackCustom",ev,p||{},o||{})}catch(e){}}
 function header(s){
  if(s==null)return "";
  let h='<div class="top"><div class="steps">';
@@ -293,10 +294,10 @@ function ck(n){const m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)")
 async function gerarPix(){const b=$("#gp");b.disabled=true;b.textContent="Gerando...";$("#er").textContent="";
  try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"pix",nome:S.nome,email:S.email,valor:S.valor,perfil:perfil(),pct:pct(),respostas:S.resp,utm:utm(),fbp:ck("_fbp"),fbc:ck("_fbc"),url:location.href})});const j=await r.json();
   if(!r.ok||!j.qr){$("#er").textContent=j.msg||"Não consegui gerar o Pix agora. Tente de novo.";b.disabled=false;b.textContent="Gerar Pix de "+brl(S.valor);return}
-  S.ref=j.ref;try{localStorage.setItem("rz_ref",j.ref)}catch(e){}b.style.display="none";
+  S.ref=j.ref;try{localStorage.setItem("rz_ref",j.ref)}catch(e){}track("AddPaymentInfo",{value:S.valor,currency:"BRL"});b.style.display="none";
   $("#qr").innerHTML=`<div class="qr"><img src="data:image/png;base64,${j.qr64}" alt="QR Pix"><textarea class="cp" readonly>${j.qr}</textarea><button class="pixb" id="cpy">Copiar código Pix</button><div class="wait" id="wt">Aguardando o pagamento… o resultado abre sozinho aqui.</div></div>`;
   $("#cpy").onclick=()=>{navigator.clipboard.writeText(j.qr).then(()=>$("#cpy").textContent="Código copiado ✓")};poll()}catch(e){$("#er").textContent="Sem conexão. Tente de novo.";b.disabled=false;b.textContent="Gerar Pix de "+brl(S.valor)}}
-async function poll(){if(!S.ref)return;try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"status",ref:S.ref})});const j=await r.json();if(j.pago){track("Compra_ok",{value:j.valor});showRep(j.html);return}}catch(e){}setTimeout(poll,4000)}
+async function poll(){if(!S.ref)return;try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"status",ref:S.ref})});const j=await r.json();if(j.pago){try{if(!localStorage.getItem("rzp_"+S.ref)){localStorage.setItem("rzp_"+S.ref,1);window.fbq&&fbq("track","Purchase",{value:j.valor,currency:"BRL"},{eventID:"direto-"+S.ref})}}catch(e){}showRep(j.html);return}}catch(e){}setTimeout(poll,4000)}
 function showRep(h){app.innerHTML=`<div class="fade" style="padding-top:16px"><h1 style="font-size:20px">Pagamento confirmado ✓</h1><div class="small">Uma cópia foi enviada para ${esc(S.email||"o seu e-mail")}.</div><div class="rep">${h}</div></div>`;window.scrollTo(0,0)}
 function whyAsk(){modal("Perguntamos o gênero porque mulheres e homens costumam viver e expressar as experiências da infância de formas diferentes. Assim o seu resultado fica mais próximo da sua realidade.")}
 function info(k){modal({termos:"Raízes é um teste de autoconhecimento sobre as experiências da infância e os padrões que elas deixam. Não é diagnóstico nem tratamento e não substitui acompanhamento profissional. Se você estiver passando por um momento difícil, procure um psicólogo. Se precisar conversar agora, o CVV atende de graça pelo 188, 24 horas.",priv:"Usamos o seu nome, e-mail e respostas só para montar e enviar o seu resultado. Não vendemos nem compartilhamos os seus dados.",pq:"O resultado é montado com as suas respostas de agora. O Pix é de pagamento único: não há assinatura nem cobrança depois."}[k])}
