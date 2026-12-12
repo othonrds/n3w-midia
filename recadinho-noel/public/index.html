@@ -72,7 +72,7 @@ a.lk{display:block;text-align:center;background:#fff;border:2px solid var(--r);c
 <div class="luzes"></div>
 <div class="w">
 <h1>O Papai Noel chama sua criança pelo nome, num vídeo só dela</h1>
-<div class="vid" style="background-image:url(img/poster.jpg)" id="vbox" onclick="playAmostra()"><span class="tag">LIGUE O SOM</span><div class="play">▶</div><div class="cap">Toque para ver um exemplo</div><video id="vamo" src="amostra.mp4" playsinline preload="none" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover" controls></video></div>
+<div class="vid" id="vbox" onclick="playAmostra()"><video id="vamo" src="https://d8j0ntlcm91z4.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/hf_20261212_062001_ae5f93e9-bc43-483e-9a76-6e0ae9978182.mp4#t=0.1" playsinline muted preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video><span class="tag">LIGUE O SOM</span><div class="play">▶</div><div class="cap">Toque para ouvir o Papai Noel</div></div>
 <label class="q" for="nome0">Qual é o nome da sua criança?</label>
 <input id="nome0" type="text" placeholder="Digite o primeiro nome">
 <p class="c">Em cerca de 1 minuto e meio de vídeo, ele fala o nome dela, a idade, o que ela conquistou este ano e até a travessura que só a família conhece.</p>
@@ -187,7 +187,7 @@ const av=$('avnome');if(f){av.style.display='none'}else{av.style.display='block'
 const c=['O Papai Noel abre a cartinha e chama '+nome+' pelo nome','Conta quem mandou o recado e fala a idade','Lembra o que '+nome+' conquistou este ano','Comenta o que '+nome+' mais gosta','Ri da travessura, com carinho','Dá a missão de Natal e se despede'];
 $('cenas').innerHTML=c.map((x,i)=>'<div class="cena"><b>'+(i+1)+'</b><span>'+esc(x)+'</span></div>').join('')}
 function tocar(){const a=$('aud');if(!a.src||a.dataset.n!==nome){a.src='pv/'+(falado()?slug(nome):'_')+'.mp3';a.dataset.n=nome}if(a.paused){a.play();$('pbtn').textContent='❚❚'}else{a.pause();$('pbtn').textContent='▶'}a.onended=()=>$('pbtn').textContent='▶'}
-function playAmostra(){const v=$('vamo');v.style.display='block';v.play();document.querySelectorAll('#vbox .tag,#vbox .play,#vbox .cap').forEach(e=>e.style.display='none')}
+function playAmostra(){const v=$('vamo');if(v.dataset.on)return;v.dataset.on=1;v.muted=false;v.currentTime=0;v.controls=true;v.play();document.querySelectorAll('#vbox .tag,#vbox .play,#vbox .cap').forEach(e=>e.style.display='none')}
 function oferta(){const a=$('aud');if(a)a.pause();if(PB&&!VALE){$('ofpreco').innerHTML=planos();$('bumpbox').style.display='none';$('tot').parentNode.style.display='none';const cd=document.querySelector('#oferta .card');if(cd)cd.style.display='none'}if(VALE){$('ofpreco').innerHTML='<div class="preco" style="font-size:30px">Vale de outra criança</div><p class="c mini" style="color:#7a6550">Seu vale já cobre este vídeo. Não tem nada a pagar.</p>';$('bumpbox').style.display='none';$('tot').parentNode.style.display='none';$('bpix').textContent='Fazer o vídeo com o vale'}}
 function tot(){extra=$('b1').checked;$('tot').textContent=extra?'39,80':'29,90'}
 function envio(){return {acao:'pix',dados:{nome,genero:D.genero,quem:D.quem,idade:D.idade,orgulho:D.orgulho||[],gosto:D.gosto||[],travessura:D.travessura,missao:D.missao,juntos:D.juntos},resp:CT.resp,email:CT.email,extra:VALE||PB?false:extra,vale:VALE||undefined,preco:PB?'b':undefined,plano:PB?PLANO:undefined,utm:UTM,fbp:ck('_fbp'),fbc:ck('_fbc'),url:location.href.slice(0,300)}}
