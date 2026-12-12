@@ -139,7 +139,7 @@ const P=new URLSearchParams(location.search);
 const UTM={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{if(P.get(k))UTM[k]=P.get(k)});
 const TESTE=UTM.utm_source==='teste-interno';
 const API='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/noel';
-const PIXEL='1825115638683940';
+const PIXEL='2265917824270769';
 const VALE=(P.get('vale')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 if(!TESTE){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView');}
 const ev=(n,d,o)=>{try{if(window.fbq)fbq('track',n,d||{},o||{})}catch(e){}};
