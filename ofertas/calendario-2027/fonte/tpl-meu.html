@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meu Calendário Encantado 2027</title>
+<title>Meu Calendário das Bruxas 2027</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@ table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
 </style>
 </head>
 <body>
-<div class="barra nao-imp"><span>✨ Calendário Encantado <b>2027</b> <span id="quem"></span></span><button class="bt" onclick="window.print()">Baixar PDF / Imprimir</button></div>
+<div class="barra nao-imp"><span>✨ Calendário das Bruxas <b>2027</b> <span id="quem"></span></span><button class="bt" onclick="window.print()">Baixar PDF / Imprimir</button></div>
 <div id="app"><div class="bloq">Carregando o seu calendário…</div></div>
 <script>
 const CEU=__CEU__;
@@ -129,9 +129,9 @@ function paginaGrimorio(i,d){ const M=C.meses[i];
    <div class="box"><h4>✅ Checklist espiritual</h4><ul class="chk">${M.pratica.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
   <div class="box" style="margin-top:3mm"><h4>💭 Perguntas para refletir</h4>${M.perguntas.map(x=>`<p>• ${esc(x)}</p>`).join("")}</div>
   <h4 class="serif" style="font-size:13pt;color:var(--vinho);margin:4mm 0 1mm">📝 Notas do ciclo</h4><div class="linhas"></div>
-  <div class="rod">${esc(d.nome)} · Calendário Encantado 2027</div></section>`; }
+  <div class="rod">${esc(d.nome)} · Calendário das Bruxas 2027</div></section>`; }
 function capa(d){ return `<section class="pg capa">${d.demo?'<div class="wm">AMOSTRA</div>':""}<div style="letter-spacing:.3em;font-size:9pt;color:var(--ouro2)">CALENDÁRIO + GRIMÓRIO</div>
-  <h1>Calendário Encantado</h1><div class="ano">2027</div><img class="roda" src="https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte2/capa.png" alt="">
+  <h1>Calendário das Bruxas</h1><div class="ano">2027</div><img class="roda" src="https://n3w-meta.othon-rdss.workers.dev/m/calendario/arte2/capa.png" alt="">
   <div class="para">feito para</div><div class="nome">${esc(d.nome)}</div><div style="color:var(--ouro2);margin-top:2mm">${esc(d.signo)} ${SIMB[d.signo]||""}</div>
   <div style="margin-top:12mm;font-size:8.5pt;color:#cbb9cf;max-width:120mm">12 meses com as fases da Lua no horário de Brasília, os 8 Sabbats do Hemisfério Sul, um ritual por mês e o que cada Lua mostra para o seu signo.</div></section>`; }
 function comoUsar(d){ return `<section class="pg"><div class="texto"><h3>Como usar o seu calendário</h3>
@@ -172,7 +172,7 @@ function diasLua(d){ const sg=d.signo, LU={0:"🌑 Lua Nova",2:"🌕 Lua Cheia"}
   h+=`<div class="box"><h4>✨ Dias com a Lua no seu signo</h4><p style="font-style:italic;color:#6b4a2a">Uns 2 dias por mês em que a Lua passa por ${esc(sg)}: bons para cuidar de si e decidir com o coração.</p><p>`+Object.entries(pm).map(([m,ds])=>`<b>${MES[m-1].slice(0,3)}</b> ${ds.join(", ")}`).join(" · ")+`</p></div>`;
   return h+`<p style="font-size:7.5pt;color:#8b7a86;margin-top:3mm">Astrologia mostra tendências, não certezas. Casas pelo signo solar.</p></div></section>`; }
 function montar(d){ document.getElementById("quem").textContent=d.nome?"· "+d.nome:"";
-  let h=`<div class="dica nao-imp">Olá, <b style="color:#fff">${esc(d.nome)}</b>! Este é o seu Calendário Encantado 2027, calculado para ${esc(d.signo)}. Toque em <b style="color:#fff">Baixar PDF / Imprimir</b> e escolha “Salvar como PDF” para guardar o arquivo, ou mande direto para a impressora (A4, sem margens). Este link fica disponível sempre: guarde o e-mail.</div><div class="folhas">`;
+  let h=`<div class="dica nao-imp">Olá, <b style="color:#fff">${esc(d.nome)}</b>! Este é o seu Calendário das Bruxas 2027, calculado para ${esc(d.signo)}. Toque em <b style="color:#fff">Baixar PDF / Imprimir</b> e escolha “Salvar como PDF” para guardar o arquivo, ou mande direto para a impressora (A4, sem margens). Este link fica disponível sempre: guarde o e-mail.</div><div class="folhas">`;
   h+=capa(d);
   if(d.demo){ h+=paginaMes(0,d)+paginaGrimorio(0,d)+`</div>`; document.getElementById("app").innerHTML=h; return; }
   h+=comoUsar(d)+virada(d,C.virada)+diasLua(d);

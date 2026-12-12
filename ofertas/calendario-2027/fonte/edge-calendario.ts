@@ -1,4 +1,4 @@
-// calendario v1 (11/12/2026, Central N3w): servidor do Calendário Encantado 2027 (Estrela Guia), separado da `oferta`.
+// calendario v1 (11/12/2026, Central N3w): servidor do Calendário das Bruxas 2027 (Estrela Guia), separado da `oferta`.
 // Pedidos em oferta_pedidos com funil='calendario', ref "CM"+10 hex. Pix Mercado Pago (mesma conta), CAPI Purchase no pixel EG (event_id calendario-<ref>).
 // Ações (POST JSON): pix {ref?, plano 1|2|3, dados{nome,nasc,email}, utm, fbp, fbc, url} → {ref, qr, qr64, valor}
 //                    status {ref} → {pago, nome, nasc, signo, plano, valor} · varrer (cron, x-n3w-key) · simular (teste interno) · saude
@@ -10,7 +10,7 @@ const MP = env("TAROT_MP_ACCESS_TOKEN");
 const GRAPH = "https://graph.facebook.com/" + (env("META_GRAPH_VERSION") || "v23.0");
 const SITE = env("CALENDARIO_SITE") || "https://n3w-calendario.vercel.app";
 const PLANOS: Record<string, number> = { "1": 17, "2": 37, "3": 29 };
-const NOME: Record<string, string> = { "1": "Calendário Encantado 2027 · Básica", "2": "Calendário Encantado 2027 · Completa", "3": "Calendário Encantado 2027 · Completa (oferta)" };
+const NOME: Record<string, string> = { "1": "Calendário das Bruxas 2027 · Básica", "2": "Calendário das Bruxas 2027 · Completa", "3": "Calendário das Bruxas 2027 · Completa (oferta)" };
 const SIG = ["Áries", "Touro", "Gêmeos", "Câncer", "Leão", "Virgem", "Libra", "Escorpião", "Sagitário", "Capricórnio", "Aquário", "Peixes"];
 const signoDe = (d: string) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return ""; const m = +d.slice(5, 7), dd = +d.slice(8, 10); const lim = [20, 19, 20, 20, 20, 20, 22, 22, 22, 22, 21, 21], ini = [9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8]; return dd > lim[m - 1] ? SIG[(ini[m - 1] + 1) % 12] : SIG[ini[m - 1]]; };
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
@@ -81,12 +81,12 @@ async function emailEntrega(o: any) {
   const link = SITE + "/calendario/meu/?ref=" + encodeURIComponent(o.ref);
   const nome = esc(o.dados?.nome || ""); const comp = planoDe(o) !== "1";
   const corpo = `<div style="font-family:Arial,sans-serif;max-width:540px;margin:auto;color:#222;line-height:1.55"><p>Olá, ${nome}!</p>
-<p>Seu pagamento de R$ ${Number(o.valor).toFixed(2).replace(".", ",")} foi confirmado. O seu Calendário Encantado 2027, feito para ${esc(o.dados?.signo || "")}, está pronto${comp ? ", com os 5 bônus" : ""}:</p>
+<p>Seu pagamento de R$ ${Number(o.valor).toFixed(2).replace(".", ",")} foi confirmado. O seu Calendário das Bruxas 2027, feito para ${esc(o.dados?.signo || "")}, está pronto${comp ? ", com os 5 bônus" : ""}:</p>
 <p style="text-align:center;margin:26px 0"><a href="${link}" style="background:#21a65a;color:#fff;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:bold">Abrir o meu calendário</a></p>
 <p>Na página, toque em <b>Baixar PDF / Imprimir</b> e escolha “Salvar como PDF” para guardar, ou mande direto para a impressora (A4).</p>
 <p>Guarde este e-mail: o link abre de novo em qualquer celular ou computador. Garantia de 7 dias: se não fizer sentido para você, responda este e-mail e devolvemos o valor.</p>
 <p style="font-size:12px;color:#888;margin-top:28px">Pedido ${o.ref}. Estrela Guia · conteúdo de autoconhecimento e entretenimento; astrologia mostra tendências, não certezas.</p></div>`;
-  const r = await enviar(o.email, "Seu Calendário Encantado 2027 está pronto ✨", corpo, "calendario-" + o.ref);
+  const r = await enviar(o.email, "Seu Calendário das Bruxas 2027 está pronto ✨", corpo, "calendario-" + o.ref);
   if (!r.ok) await db(`oferta_pedidos?id=eq.${o.id}`, { method: "PATCH", prefer: "return=minimal", body: { erro: "email " + r.erro } });
 }
 async function confirma(o: any) {
