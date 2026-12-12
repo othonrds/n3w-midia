@@ -305,6 +305,14 @@ $("gerar").onclick=async function(){var n=$("fn").value.trim(),d=$("fd").value,e
  $("gerar").disabled=false;$("gerar").textContent="GERAR PIX"};
 $("copiar").onclick=function(){var t=$("qrc").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("copiar").textContent="Código copiado"}).catch(function(){var r=document.createRange();r.selectNode($("qrc"));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand("copy");$("copiar").textContent="Código copiado"})};
 async function checar(){if(!REF)return;try{var j=await api({acao:"status",ref:REF});if(j.pago){clearInterval(poll);fb("track","Purchase",{value:j.valor,currency:"BRL"},{eventID:"calendario-"+REF});$("pst").innerHTML="<b style='color:#16a34a'>Pagamento confirmado!</b> Abrindo o seu calendário…";setTimeout(function(){location.href="/calendario/meu/?ref="+REF},1200)}}catch(e){}}
+/* medição por seção (12/12): 1 registro por pessoa e seção que passa no meio da tela; 50 = abriu o pagamento. Tabela pagina_secoes, fn pagina-secao. */
+(function(){const F='calendario';let s='';try{s=sessionStorage.getItem('n3w_sid')||'';if(!s){s=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('n3w_sid',s)}}catch(e){s=Math.random().toString(36).slice(2)+Date.now().toString(36)}
+const u=new URLSearchParams(location.search).get('utm_content')||'';const vis=new Set();
+const env=(n,t)=>{if(vis.has(n))return;vis.add(n);fetch('https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/pagina-secao',{method:'POST',body:JSON.stringify({f:F,s,n,t:t||'',u}),keepalive:true}).catch(()=>{})};
+const ss=[...document.querySelectorAll('section')];
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=ss.indexOf(e.target);const h=e.target.querySelector('h1,h2');env(i,h?h.textContent.trim().slice(0,40):'')}}),{rootMargin:'-45% 0px -45% 0px'});ss.forEach(x=>io.observe(x));}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-abre],.cta-abre,[onclick*=abrirDados]'))env(50,'abriu pagamento')},true);
+window.n3wSec=env;try{const _a=window.abrirDados;if(_a)window.abrirDados=function(){env(50,'abriu pagamento');return _a.apply(this,arguments)}}catch(e){}})();
 </script>
 
 <!-- aviso-protecao v1 rodape -->
