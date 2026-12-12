@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Raízes · Teste de Experiências da Infância</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#0a0f1a;color:#fff;font-family:Poppins,-apple-system,Segoe UI,Roboto,sans-serif}
+button{font-family:inherit;cursor:pointer}
+.app{max-width:420px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:0 18px 22px;position:relative}
+.snd{position:fixed;top:12px;right:14px;width:22px;height:22px;opacity:.85;background:none;border:0;padding:0;z-index:30}
+.snd svg{width:18px;height:18px;fill:#6c63ff}
+.top{height:46px;position:relative;margin:0 auto;width:100%;max-width:300px}
+.steps{display:flex;align-items:center;padding-top:22px}
+.sd{width:12px;height:12px;border-radius:50%;border:2px solid #232a3a;background:#0a0f1a;flex:none;font-size:7px;display:flex;align-items:center;justify-content:center;color:#5b6477}
+.sd.on{border-color:#5acfb3;color:transparent}.sd.done{border-color:#5acfb3;background:#0a0f1a}
+.sl{flex:1;height:2px;background:#1d2433;margin:0 2px;position:relative}.sl i{position:absolute;left:0;top:0;bottom:0;background:#5acfb3;transition:width .4s}
+.slbl{position:absolute;top:6px;font-size:9.5px;color:#5acfb3;white-space:nowrap;transform:translateX(-4px)}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0 20px}
+.fade{animation:fd .35s ease}@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:24px;line-height:1.25;text-align:center;margin:0 0 12px;font-weight:700}
+.why{color:#5acfb3;font-size:13px;font-weight:600;text-align:center;margin:0 0 24px;background:none;border:0;width:100%}
+.why b{font-weight:400;border:1px solid #5acfb3;border-radius:50%;font-size:8px;padding:0 3px;margin-left:3px;vertical-align:2px}
+.gen{display:flex;gap:10px;justify-content:center}
+.gen button{width:135px;background:#1a1f2c;border:0;border-radius:18px;padding:0;overflow:hidden;color:#fff;font-weight:600;font-size:14px}
+.gen img{width:100%;height:120px;object-fit:contain;padding:10px 0 4px;display:block;background:#1a1f2c}
+.gen span{display:block;padding:10px 0 12px;background:#1d2230}
+.foot{text-align:center;font-size:10.5px;color:#8b93a5;line-height:1.7;padding-top:16px}
+.foot a{color:#8b93a5;text-decoration:none}
+.agei{width:120px;height:110px;object-fit:contain;display:block;margin:0 auto 8px}
+.opt{display:block;width:100%;background:#22263a;border:0;border-radius:10px;color:#fff;font-size:13px;font-weight:500;padding:13px 14px;margin:0 0 9px;text-align:center;transition:background .15s}
+.opt:active,.opt.sel{background:#33385a}
+.opt.l{text-align:left;display:flex;align-items:center;justify-content:space-between;padding:15px 14px}
+.cb{width:18px;height:18px;border-radius:5px;border:1.5px solid #4a5168;flex:none}
+.opt.sel .cb{background:#5acfb3;border-color:#5acfb3;position:relative}.opt.sel .cb:after{content:'';position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #0a0f1a;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.qc{background:#161b27;border-radius:12px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:8px;margin-bottom:16px;min-height:70px}
+.qc h2{flex:1;margin:0;font-size:17px;line-height:1.3;font-weight:700}
+.qc .sub{display:block;color:#5acfb3;font-size:11px;font-weight:600;margin-top:5px}
+.qc img{width:56px;height:56px;object-fit:contain;flex:none}
+.qc .q{color:#5acfb3}
+.ill{width:250px;height:250px;border-radius:18px;background:#1a1d29;margin:0 auto 22px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ill img{width:100%;height:100%;object-fit:cover}
+.h2c{font-size:20px;font-weight:700;text-align:center;margin:0 0 18px}
+.btn{display:block;width:100%;border:0;border-radius:24px;background:#5acfb3;color:#fff;font-weight:600;font-size:14px;padding:14px;margin-top:6px;transition:opacity .2s}
+.btn:disabled{background:#1f5a4b;color:#6c8a83}
+.btn.fix{position:sticky;bottom:12px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rel button{background:#1f2331;border:0;border-radius:14px;color:#fff;font-size:12.5px;font-weight:500;padding:18px 6px 14px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.rel img{width:56px;height:56px;object-fit:contain}
+.rel button.sel{background:#33385a}
+.aud{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 30%,#1b2040 0%,#0a0f1a 70%)}
+.aud:before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='800'><path d='M260 0 L230 120 L270 140 L210 300 L250 310 L190 480' stroke='%237a86c8' stroke-width='2' fill='none' opacity='.35'/><path d='M90 60 L120 180 L80 200 L130 330' stroke='%237a86c8' stroke-width='1.5' fill='none' opacity='.25'/></svg>") center/cover;animation:fl 4s infinite}
+@keyframes fl{0%,92%,100%{opacity:.4}94%{opacity:1}96%{opacity:.5}}
+.audz{position:relative;z-index:1}
+.ahint{background:#151a29;border-radius:10px;font-size:11px;color:#c9cede;text-align:center;padding:10px 14px;margin:0 0 18px;line-height:1.5}
+.play{width:86px;height:86px;border-radius:50%;margin:0 auto 14px;background:radial-gradient(circle,#5a5fd8 52%,rgba(90,95,216,.25) 53%);border:0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(90,95,216,.12)}
+.play svg{width:26px;height:26px;fill:#fff;margin-left:4px}
+.wave{display:flex;gap:3px;justify-content:center;align-items:center;height:34px;margin-bottom:18px}
+.wave i{width:3px;background:#8b8fb0;border-radius:2px;opacity:.8}
+.wave.on i{animation:wv .8s infinite alternate}@keyframes wv{to{transform:scaleY(.35)}}
+.skip{background:none;border:0;color:#5a5fa8;font-size:12px;font-weight:600;display:block;margin:24px auto 0}
+.br{position:fixed;inset:0;background:#10142e;z-index:0}
+.br i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 18px 8px rgba(255,255,255,.25);opacity:.6}
+.brz{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 0 10px}
+.brc{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(90,207,179,.55),rgba(108,99,255,.15));transform:scale(.55);transition:transform 4s ease-in-out}
+.dv{position:fixed;inset:0;background:linear-gradient(160deg,#0d1424 0%,#121629 45%,#2a0a14 100%);z-index:0}
+.dvz{position:relative;z-index:1}
+.dvz img{width:110px;height:110px;object-fit:contain;display:block;margin:0 auto 10px}
+.dvz h3{color:#6a6ff0;font-size:22px;line-height:1.25;margin:0 0 10px;font-weight:700}
+.dvz p{font-size:13px;line-height:1.5;margin:0 0 10px}
+.inp{width:100%;background:#0f1420;border:1px solid #2a3142;border-radius:10px;color:#fff;font-size:14px;padding:15px 14px;font-family:inherit;outline:none;margin-bottom:12px}
+.inp:focus{border-color:#5acfb3}
+.small{font-size:11.5px;color:#c9cede;text-align:center;margin:-4px 0 16px}
+.graph{background:#0a0f1a;padding:6px 0}
+.leg{display:flex;gap:14px;justify-content:center;font-size:10.5px;margin-bottom:10px;line-height:1.35}
+.leg span:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px;background:var(--c)}
+.bars{display:flex;justify-content:space-around;align-items:flex-end;height:170px;border-left:1px solid #1d2433;border-bottom:1px solid #1d2433;margin:0 10px 0 22px;position:relative}
+.bars .g{display:flex;gap:6px;align-items:flex-end;height:100%}
+.bars .g i{width:16px;border-radius:8px 8px 0 0;transition:height 1s}
+.bl{display:flex;justify-content:space-around;margin:6px 10px 0 22px;font-size:10px;text-align:center}
+.yl{position:absolute;left:-22px;top:50%;transform:rotate(-90deg);font-size:9px;color:#8b93a5}
+.disc{font-size:11px;text-align:center;margin:18px 0 18px;line-height:1.5}
+.calc .row{font-size:11px;color:#c9cede;display:flex;justify-content:space-between;margin:12px 0 5px}
+.calc .pb{height:14px;border-radius:8px;background:#1d2236;overflow:hidden}
+.calc .pb i{display:block;height:100%;width:0;border-radius:8px}
+.ok{width:14px;height:14px;border-radius:50%;background:#5acfb3;display:inline-block;position:relative}.ok:after{content:'';position:absolute;left:5px;top:2px;width:3px;height:7px;border:solid #0a0f1a;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.car{background:#161b27;border-radius:14px;padding:16px;margin-top:22px;min-height:120px;font-size:12px;line-height:1.55}
+.car b{display:block;font-size:13px;margin-bottom:6px;color:#5acfb3}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}.dots i{width:5px;height:5px;border-radius:50%;background:#2a3142}.dots i.on{background:#6a6ff0}
+.pop{position:fixed;inset:0;background:rgba(5,8,14,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:40;padding:20px}
+.pop .bx{background:#1a1f2c;border-radius:14px;padding:18px 16px;max-width:350px;width:100%;text-align:center}
+.pop p{font-size:14px;font-weight:600;margin:0 0 14px;line-height:1.4}
+.pop .two{display:flex;gap:8px}.pop .two button{flex:1;background:#23283a;border:0;border-radius:8px;color:#fff;font-weight:600;font-size:13px;padding:12px}
+.lock{display:flex;gap:10px;align-items:center;background:#161b27;border-radius:10px;padding:10px 12px;font-size:10.5px;color:#c9cede;line-height:1.45;margin-bottom:14px}
+.lock svg{flex:none;width:14px;height:14px;fill:none;stroke:#5acfb3;stroke-width:2}
+.globe{width:90px;height:90px;display:block;margin:0 auto 8px}
+.cty{font-size:12px;text-align:center}.cty b{display:block;font-size:22px;margin-top:4px}
+.chip{display:flex;gap:8px;align-items:center;justify-content:center;background:#161b27;border-radius:10px;font-size:11px;color:#c9cede;padding:9px 12px;margin:14px auto 0;width:max-content}
+.ba{display:flex;gap:6px;align-items:stretch;position:relative}
+.ba>div{flex:1;border-radius:14px;padding:0 0 12px;font-size:10.5px;line-height:1.4}
+.ba .b1{background:#1a1f2c;border:1px solid #2a3142}.ba .b2{background:#eef0ff;color:#1a1f2c;border:2px solid #6a6ff0;overflow:hidden}
+.ba .hd{background:#6a6ff0;color:#fff;text-align:center;font-size:10px;padding:4px 0}
+.ba img{width:58px;height:58px;object-fit:contain;display:block;margin:10px auto 6px}
+.ba h4{text-align:center;margin:0 0 8px;font-size:13px}
+.ba ul{list-style:none;margin:0;padding:0 8px}.ba li{margin:0 0 7px;padding-left:16px;position:relative}
+.ba .b1 li:before{content:'';position:absolute;left:0;top:4px;width:8px;height:8px;border-radius:50%;background:#8a90c8}
+.ba .b2 li:before{content:'✓';position:absolute;left:0;top:-1px;color:#22a67f;font-weight:700}
+.ba .arr{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#6a6ff0;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;z-index:2}
+.lau{display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;text-align:center;margin:16px 0 6px;line-height:1.4}
+.lau i{font-style:normal;font-size:26px;color:#5acfb3}
+.fin h1{font-size:20px}
+.pie{background:#161b27;border-radius:14px;padding:16px;margin-bottom:24px;position:relative}
+.pie svg{width:170px;height:170px;display:block;margin:0 auto 12px;filter:blur(1.5px)}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:10.5px;filter:blur(2.5px)}
+.pl span:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:5px}
+.card{background:#161b27;border-radius:12px;padding:14px 14px 10px;margin-bottom:10px;text-align:center}
+.card img{width:30px;height:30px;object-fit:contain}
+.card h4{margin:6px 0 8px;font-size:14px}
+.card ul{list-style:none;margin:0;padding:0;text-align:left;font-size:11px;color:#c9cede}
+.card li{margin:0 0 7px;padding-left:16px;position:relative}.card li:before{content:'✦';position:absolute;left:0;top:-1px;font-size:10px;color:#c9cede}
+.card p{font-size:11.5px;color:#c9cede;line-height:1.5;margin:0 0 4px}
+.card.big img{width:70px;height:70px}
+.pw h1{font-size:22px}.pw h1 em{font-style:normal;color:#5acfb3}
+.feat{list-style:none;padding:0;margin:0 auto 18px;font-size:11.5px;color:#d7dbe6;width:max-content;max-width:100%}
+.feat li{display:flex;gap:8px;align-items:center;margin:7px 0}.feat img{width:18px;height:18px}
+.amt{border:1px solid #232a3a;border-radius:14px;padding:12px;text-align:center}
+.amt b{font-size:13px;display:block;margin-bottom:10px}
+.am{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.am button{background:#22263a;border:0;border-radius:10px;color:#fff;padding:9px 0;font-weight:700;font-size:14px;line-height:1.2}
+.am button small{display:block;font-size:8.5px;font-weight:500;opacity:.8}
+.am button.sel{background:#fff;color:#0a0f1a}
+.am .cov{grid-column:4;font-size:9px;color:#5acfb3;line-height:1.3;margin-top:2px}
+.nc{font-size:10.5px;text-align:center;line-height:1.5;margin:26px 0 10px;color:#d7dbe6}
+.pay{background:#fff;color:#1a1f2c;border-radius:18px;padding:18px 16px;margin-top:8px}
+.pay h2{font-size:18px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+.pay h2 a{font-size:11px;color:#6a6ff0;font-weight:500}
+.pay .ln{display:flex;justify-content:space-between;font-size:12px;margin:10px 0 0}
+.pay .ln b{font-size:14px}.pay .mut{font-size:11px;color:#556}
+.pay .tot{border-top:1px solid #e4e6ee;margin-top:12px;padding-top:12px;font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+.pm{border:1.5px solid #5acfb3;border-radius:12px;padding:12px;margin-top:14px;font-size:12px}
+.pm .rw{display:flex;align-items:center;gap:8px;font-weight:600}.pm .rd{width:14px;height:14px;border-radius:50%;border:4px solid #5acfb3}
+.pm ul{list-style:none;padding:0;margin:10px 0 0;font-size:10.5px;color:#667}.pm li{margin:4px 0}.pm li:before{content:'✓ ';color:#22a67f}
+.pixb{display:block;width:100%;border:0;border-radius:8px;background:#0a0f1a;color:#fff;font-weight:600;font-size:15px;padding:13px;margin-top:12px}
+.terms{font-size:10px;color:#667;line-height:1.5;margin-top:12px;text-align:center}
+.qr{text-align:center}.qr img{width:210px;height:210px;display:block;margin:10px auto}
+.cp{width:100%;font-size:10px;padding:8px;border:1px solid #dde;border-radius:8px;resize:none;height:54px;color:#333}
+.wait{font-size:12px;color:#556;text-align:center;margin-top:8px}
+.rep{background:#fff;color:#22303f;border-radius:14px;padding:16px;margin-top:6px}
+.err{color:#ff8a8a;font-size:12px;text-align:center;margin-top:8px;min-height:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.modal .bx{background:#161b27;border-radius:16px 16px 0 0;padding:20px;max-width:420px;width:100%;font-size:13px;line-height:1.55}
+</style></head><body>
+<div class="app" id="app"></div>
+<button class="snd" id="snd" aria-label="som" onclick="toggleSnd()"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+<script>
+const FN="https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/raizes";
+const IMG=n=>"img/"+n+".webp";
+const ILU={
+ fogo:"img/ilu-fogo.webp",caveira:"img/ilu-caveira.webp",tubarao:"img/ilu-tubarao.webp",mulher:"img/ilu-mulher.webp",
+ olho:"img/ilu-olho.webp",arvore:"img/ilu-arvore.webp",cavalo:"img/ilu-cavalo.webp",monstro:"img/ilu-monstro.webp"};
+const SEC=["Sua história","Tendências","Sinais","Última pergunta"];
+const S={g:"",idade:"",nome:"",email:"",resp:[],pts:{distancia:0,entrega:0,escolha:0,silencio:0},valor:19.9,ref:""};
+const W=(k,n)=>{S.pts[k]=(S.pts[k]||0)+(n||1)};
+// Passos na mesma ordem do original
+const STEPS=[
+ {t:"gender"},
+ {t:"age"},
+ {t:"single",s:0,q:"Na sua infância, seus pais eram...",ic:"doiscoracoes",o:["Casados e felizes","Casados e infelizes","Divorciados","Só tive um dos dois","Não tive pais"],w:[null,"silencio","distancia","entrega","distancia"]},
+ {t:"multi",s:0,q:"Como você descreveria o ambiente em que cresceu?",ic:"casa",o:["Acolhedor e de apoio","Caótico e imprevisível","Instável e inseguro","Exigente e cobrador","Com aperto e falta de dinheiro","Negligente e solitário"],w:[null,"entrega","entrega","silencio","escolha","distancia"]},
+ {t:"audio",s:0,a:"audio/q1.mp3",o:["Para, por favor","Ó mamãe"],w:["silencio","entrega"]},
+ {t:"image",s:0,i:"fogo",o:["Olhos malignos","Fogo"],w:["distancia",null]},
+ {t:"single",s:0,q:"Você já teve um desconforto na parte de baixo do corpo difícil de entender?",ic:"folha",o:["Sim","Não","Não sei"],w:["silencio",null,null]},
+ {t:"image",s:0,i:"caveira",o:["Caveira","Duas crianças"],w:["escolha",null]},
+ {t:"single",s:0,q:"Você vê a tristeza ou o desânimo como algo \"normal\", parte de quem você é?",ic:"nuvemrosto",o:["Sim","Não","Não sei"],w:["silencio",null,null],nx:i=>i===0?"dur":"cres"},
+ {id:"dur",t:"single",s:0,q:"Há quanto tempo você se sente assim?",ic:"ampulheta2",o:["Nas últimas semanas","Nos últimos meses","Há alguns anos","A vida toda","Não sei"],w:[null,null,"silencio","silencio",null],nx:()=>"resp"},
+ {id:"cres",t:"single",s:0,q:"Você já se sentiu triste ou desanimada enquanto crescia?",ic:"pensativo",o:["Algumas vezes","O tempo todo","Raramente","Nunca"],w:[null,"silencio",null,null]},
+ {id:"resp",t:"breathe"},
+ {t:"image",s:0,i:"tubarao",o:["Tubarão","Perna"],w:["distancia",null]},
+ {t:"divider",i:"lotus",h:"Você sabia?",p:["Mulheres e homens sentem o estresse de jeitos diferentes.","Por isso, um plano pensado para você faz toda a diferença para lidar com o que é seu de verdade."]},
+ {t:"audio",s:1,a:"audio/q2.mp3",o:["Me ajuda","Me escuta"],w:["entrega","silencio"]},
+ {t:"image",s:1,i:"mulher",o:["Mulher misteriosa","Mulher má"],w:[null,"escolha"]},
+ {t:"multi",s:1,q:"O que você sente quando está no centro das atenções?",ic:"palco",o:["Satisfação","Estresse","Desconexão","Timidez"],w:[null,"entrega","distancia","silencio"]},
+ {t:"image",s:1,i:"olho",o:["Criança","Olho"],w:["entrega",null]},
+ {t:"image",s:1,i:"arvore",o:["Mulher","Árvore"],w:[null,"distancia"]},
+ {t:"multi",s:1,q:"Nas suas relações, você muitas vezes...",ic:"cadeado",o:["Mantém distância","Se abre fácil","Tenta não se apegar","Se apega rápido demais","Tem dificuldade de dizer o que sente","Evita conflito a qualquer custo","Tem dificuldade de confiar","Outro"],w:["distancia",null,"distancia","entrega","silencio","silencio","escolha",null]},
+ {t:"relate",s:1,q:"\"Eu sempre me atraio por pessoas que me tratam mal.\"",w:"escolha"},
+ {t:"divider",i:"chave",h:"Entendemos que cada infância é única.",p:["Por isso usamos um caminho sensível às necessidades e à história de cada pessoa."]},
+ {t:"audio",s:2,a:"audio/q3.mp3",o:["Volta aqui","Vou embora"],w:["entrega","distancia"]},
+ {t:"image",s:2,i:"cavalo",o:["Casa","Cavalo"],w:["entrega",null]},
+ {t:"single",s:2,q:"Você já lutou contra o medo de ser julgada ou rejeitada pelos outros?",ic:"ansioso",o:["Sim","Não","Não sei"],w:["entrega",null,null]},
+ {t:"relate",s:2,q:"\"Sinto que existe uma demora entre o que eu sinto e conseguir colocar em palavras.\"",w:"silencio"},
+ {t:"image",s:2,i:"monstro",o:["Duas pessoas","Rosto de monstro"],w:[null,"escolha"]},
+ {t:"single",s:2,q:"Você sofre com baixa autoestima ou pouco amor-próprio?",ic:"espelho",o:["Sim","Não","Não sei"],w:["escolha",null,null]},
+ {t:"multi",s:2,q:"O que você espera ganhar olhando para as experiências da sua infância?",ic:"coracao",o:["Melhorar minha vida amorosa","Ser mais feliz no geral","Aprender a me expressar","Melhorar minha carreira","Me reconectar com meus pais","Aprender a colocar limites","Me aceitar como eu sou"]},
+ {t:"single",s:3,q:"Quanto tempo você se daria para fazer uma mudança positiva?",ic:"ampulheta",o:["2 semanas","1 mês","2–3 meses","6 meses","Quero ir no meu ritmo"]},
+ {t:"name"},
+ {t:"graph"},
+ {t:"growth"},
+ {t:"calc"},
+ {t:"email"},
+ {t:"country"},
+ {t:"beforeafter"},
+ {t:"finish"},
+ {t:"paywall"}
+];
+let cur=0,hist=[],snd=true,bg;
+const $=q=>document.querySelector(q),app=$("#app");
+function clk(){if(!snd)return;try{const a=new Audio("audio/clique.mp3");a.volume=.4;a.play()}catch(e){}}
+function toggleSnd(){snd=!snd;$("#snd").style.opacity=snd?.85:.3;if(bg){snd?bg.play().catch(()=>{}):bg.pause()}}
+function startBg(){if(bg||!snd)return;bg=new Audio("audio/fundo.mp3");bg.loop=true;bg.volume=.25;bg.play().catch(()=>{})}
+function track(ev,p){try{window.fbq&&fbq("trackCustom",ev,p||{})}catch(e){}}
+function header(s){
+ if(s==null)return "";
+ let h='<div class="top"><div class="steps">';
+ for(let k=0;k<4;k++){
+  const st=k<s?"done":(k===s?"on":"");
+  h+=`<div class="sd ${st}">${k>s?k+1:""}</div>`;
+  if(k<3){const secSteps=STEPS.filter(x=>x.s===k),idx=secSteps.indexOf(STEPS[cur]);const pct=k<s?100:(k===s?Math.round(100*(idx+1)/Math.max(1,secSteps.length)):0);h+=`<div class="sl"><i style="width:${pct}%"></i></div>`;}
+ }
+ h+=`</div><div class="slbl" style="left:${s*33.3}%">${SEC[s]}</div></div>`;return h;
+}
+function go(id){clk();hist.push(cur);if(typeof id==="string"){cur=STEPS.findIndex(x=>x.id===id)}else cur++;render();window.scrollTo(0,0)}
+function ans(i){const st=STEPS[cur];S.resp.push((st.q||st.i||st.t)+": "+st.o[i]);if(st.w&&st.w[i])W(st.w[i]);go(st.nx?st.nx(i):undefined)}
+function render(){
+ const st=STEPS[cur];startBgMaybe(st);const f=R[st.t];app.innerHTML="";f(st);track("passo_"+(cur+1));
+}
+function startBgMaybe(st){if(cur>0)startBg()}
+const R={
+ gender(){app.innerHTML=`<div class="mid fade"><h1>Qual é o seu gênero?</h1><button class="why" onclick="whyAsk()">Por que perguntamos <b>i</b></button>
+ <div class="gen"><button onclick="S.g='m';go()"><img src="${IMG('homem')}" alt=""><span>Masculino</span></button><button onclick="S.g='f';go()"><img src="${IMG('mulher')}" alt=""><span>Feminino</span></button></div></div>
+ <div class="foot">2026 © Todos os direitos reservados.<br><a href="#" onclick="info('termos');return false">Termos de uso</a> | <a href="#" onclick="info('priv');return false">Privacidade</a></div>`},
+ age(){app.innerHTML=`<div class="mid fade"><img class="agei" src="${IMG('broto')}" alt=""><h1>Escolha sua idade</h1>${["18-24","25-34","35-44","45+"].map(a=>`<button class="opt" onclick="S.idade='${a}';go()">${a}</button>`).join("")}</div>`},
+ single(st){app.innerHTML=header(st.s)+`<div class="mid fade"><div class="qc"><h2>${st.q}</h2><img src="${IMG(st.ic)}" alt=""></div>${st.o.map((o,i)=>`<button class="opt" onclick="ans(${i})">${o}</button>`).join("")}</div>`},
+ multi(st){const sel=new Set();app.innerHTML=header(st.s)+`<div class="mid fade"><div class="qc"><h2>${st.q}<span class="sub">Escolha quantas quiser</span></h2><img src="${IMG(st.ic)}" alt=""></div>${st.o.map((o,i)=>`<button class="opt l" data-i="${i}">${o}<span class="cb"></span></button>`).join("")}<button class="btn" id="nx" disabled>Próximo</button></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{clk();const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle("sel");$("#nx").disabled=!sel.size});
+  $("#nx").onclick=()=>{[...sel].forEach(i=>{if(st.w&&st.w[i])W(st.w[i])});S.resp.push(st.q+": "+[...sel].map(i=>st.o[i]).join(", "));go()}},
+ image(st){app.innerHTML=header(st.s)+`<div class="mid fade"><div class="ill"><img src="${ILU[st.i]}" alt=""></div><div class="h2c">O que você vê primeiro?</div>${st.o.map((o,i)=>`<button class="opt" onclick="ans(${i})">${o}</button>`).join("")}</div>`},
+ audio(st){app.innerHTML=`<div class="aud"></div><div class="audz">`+header(st.s)+`</div><div class="mid fade audz"><div class="ahint">Você vai ouvir um som curto. Ele pode parecer estranho ou um pouco desconfortável.</div><button class="play" id="pl"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button><div class="wave" id="wv">${Array.from({length:34},(_,i)=>`<i style="height:${8+Math.round(Math.abs(Math.sin(i*1.7))*24)}px"></i>`).join("")}</div><div class="h2c">O que você ouve primeiro?</div>${st.o.map((o,i)=>`<button class="opt" onclick="ans(${i})">${o}</button>`).join("")}<button class="skip" onclick="go()">Continuar sem som</button></div>`;
+  const a=new Audio(st.a);$("#pl").onclick=()=>{if(bg)bg.volume=.05;a.currentTime=0;a.play();$("#wv").classList.add("on")};a.onended=()=>{$("#wv")&&$("#wv").classList.remove("on");if(bg)bg.volume=.25}},
+ relate(st){const op=[["chuva","Me identifico muito"],["nuvem","Me identifico um pouco"],["solnuvem","Quase não me identifico"],["sol","Não me identifico"]];
+  app.innerHTML=header(st.s)+`<div class="mid fade"><div class="qc"><h2>Você se identifica com esta frase?<br><span class="q">${st.q}</span></h2></div><div class="rel">${op.map((o,i)=>`<button onclick="relA(${i})"><img src="${IMG(o[0])}" alt="">${o[1]}</button>`).join("")}</div></div>`},
+ breathe(){app.innerHTML=`<div class="br">${[[78,24],[30,65],[7,80],[60,12],[88,70]].map(p=>`<i style="left:${p[0]}%;top:${p[1]}%"></i>`).join("")}</div><div class="brz fade"><div style="text-align:center"><div style="font-size:12px">Vamos respirar um pouco</div><div id="bt" style="font-size:20px;font-weight:700;margin-top:6px">Inspire</div></div><div class="brc" id="bc"></div><button class="btn" style="max-width:384px" onclick="go()">Próximo</button></div>`;
+  let on=true;const t=()=>{if(!$("#bc"))return;on=!on;$("#bc").style.transform=on?"scale(.55)":"scale(1)";$("#bt").textContent=on?"Expire":"Inspire";setTimeout(t,4000)};setTimeout(t,60)},
+ divider(st){app.innerHTML=`<div class="dv"></div><div class="mid fade dvz"><img src="${IMG(st.i)}" alt=""><h3>${st.h}</h3>${st.p.map(p=>`<p>${p}</p>`).join("")}<button class="btn" onclick="go()">Próximo</button></div>`},
+ name(){app.innerHTML=`<div class="mid fade"><img class="agei" src="${IMG('busto')}" alt="" style="width:90px;height:90px"><h1 style="font-size:21px;margin-bottom:6px">Uma última coisa: como seus amigos te chamam?</h1><div class="small" style="margin:0 0 16px">Vamos usar para personalizar o seu resultado.</div><input class="inp" id="nm" placeholder="Meu nome é..." maxlength="30" autocomplete="given-name"><button class="btn" id="nx" disabled>Continuar</button></div>`;
+  $("#nm").oninput=e=>$("#nx").disabled=e.target.value.trim().length<2;$("#nx").onclick=()=>{S.nome=$("#nm").value.trim();go()}},
+ graph(){const d=[[45,80],[22,70],[30,95],[25,95]];app.innerHTML=`<div class="mid fade graph"><h1 style="font-size:20px">Efeito Raízes</h1><div class="leg"><span style="--c:#e0644f">Antes de olhar para<br>a infância</span><span style="--c:#6a6ff0">Depois de olhar para<br>a infância</span></div><div class="bars"><span class="yl">Qualidade</span>${d.map(x=>`<div class="g"><i style="background:#c8553f;height:0" data-h="${x[0]}"></i><i style="background:#5f66e0;height:0" data-h="${x[1]}"></i></div>`).join("")}</div><div class="bl"><span>Sono</span><span>Relações</span><span>Saúde</span><span>Auto-<br>aceitação</span></div><div class="disc">Gráfico ilustrativo.<br>A experiência de cada pessoa é diferente.</div><button class="btn" onclick="go()">Próximo</button></div>`;
+  setTimeout(()=>app.querySelectorAll(".bars i").forEach(i=>i.style.height=i.dataset.h+"%"),80)},
+ growth(){app.innerHTML=`<div class="dv"></div><div class="mid dvz fade" style="justify-content:flex-end;padding-bottom:40px"><h3 style="font-size:20px">Você fez algo bonito por você</h3><p>Ter coragem de olhar para si mesma e crescer é o primeiro passo para uma mudança de verdade.</p><button class="btn" style="margin-top:50px" onclick="go()">Próximo</button></div>`},
+ calc(){const rows=[["Analisando o ambiente da sua infância","#4f8df0"],["Identificando seus padrões mais fortes","#9a63e8"],["Entendendo o impacto das experiências passadas","#f5c75a"],["Preparando as respostas e o resultado detalhado","#ef5f7b"],["Montando o seu plano de 28 dias","#6a6ff0"]];
+  const qs=["Você costuma evitar lugares, pessoas ou situações que lembram o seu passado?","Você sente com frequência que está sempre em alerta?","Você notou mudanças no jeito de comer quando está estressada?"];
+  const car=[["O que o teste olha","As respostas sobre a sua infância, as imagens e os sons mostram como você aprendeu a se proteger."],["O que você recebe","Seu perfil completo, o padrão mais forte em você e de onde ele pode vir."],["Seu plano de 28 dias","Um exercício curto por dia, no seu ritmo, para perceber e mudar o padrão."],["No seu e-mail","O resultado chega por e-mail para você guardar e reler quando quiser."]];
+  app.innerHTML=`<div class="mid fade calc"><h1 style="font-size:19px">Calculando seu resultado...</h1>${rows.map((r,i)=>`<div class="row"><span>${r[0]}</span><span id="c${i}">0%</span></div><div class="pb"><i id="b${i}" style="background:${r[1]}"></i></div>`).join("")}<div class="car" id="car"></div><div class="dots" id="dts">${car.map(()=>"<i></i>").join("")}</div></div>`;
+  let ci=0;const sc=()=>{if(!$("#car"))return;const c=car[ci%car.length];$("#car").innerHTML=`<b>${c[0]}</b>${c[1]}`;app.querySelectorAll("#dts i").forEach((d,k)=>d.classList.toggle("on",k===ci%car.length));ci++};sc();const ct=setInterval(sc,3000);
+  let r=0,p=0,q=0;const stopAt=[52,0,0];
+  const tick=()=>{if(r>=rows.length){clearInterval(ct);setTimeout(()=>go(),600);return}
+   p+=2;$("#b"+r).style.width=p+"%";$("#c"+r).textContent=p+"%";
+   if(q<3&&((r===0&&p===52&&q===0)||(r===1&&p===40&&q===1)||(r===2&&p===20&&q===2))){popQ(qs[q],()=>{q++;setTimeout(tick,60)});return}
+   if(p>=100){$("#c"+r).innerHTML='<span class="ok"></span>';r++;p=0}
+   setTimeout(tick,r===4?90:45)};setTimeout(tick,300)},
+ email(){app.innerHTML=`<div class="mid fade"><h1 style="font-size:21px">Seu resultado está pronto</h1><input class="inp" id="em" type="email" inputmode="email" placeholder="Seu e-mail" autocomplete="email"><div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Prometemos não usar o seu e-mail para nada além do seu resultado, com total segurança e privacidade.</div><button class="btn" id="nx" disabled>Ver resultado</button><div class="err" id="er"></div></div>`;
+  const ok=v=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim());$("#em").oninput=e=>$("#nx").disabled=!ok(e.target.value);
+  $("#nx").onclick=()=>{const v=$("#em").value.trim().toLowerCase();const typo=/@(gmial|gmai|gamil|hotmal|hotmial|outlok)\./.test(v)||/\.(con|cm|co)$/.test(v)&&!/\.com\.br$/.test(v);if(typo&&!S.avisou){S.avisou=1;$("#er").textContent="Confira se o e-mail está certo: o resultado chega nele.";return}S.email=v;track("Lead");go()}},
+ country(){app.innerHTML=`<div class="mid fade"><img class="globe" src="${IMG('globo')}" alt=""><div class="cty">Confirme o seu país<b>🇧🇷 Brasil</b></div><div class="chip">📍 Perguntamos o país para ajustar a sua oferta</div></div><button class="btn" onclick="go()">Confirmar</button><button class="skip" style="color:#fff;margin-top:12px" onclick="go()">Trocar país</button>`},
+ beforeafter(){app.innerHTML=`<div class="mid fade"><h1 style="font-size:19px;margin-bottom:2px">Sinta a diferença<br><span style="color:#5acfb3">em apenas 7 dias</span></h1><div style="font-size:10px;text-align:center;margin-bottom:14px">*Os resultados variam</div><div class="ba"><span class="arr">›</span><div class="b1"><img src="${IMG('murcha')}" alt=""><h4>Antes</h4><ul><li>Mudanças de humor sem explicação</li><li>Presa em pensamentos repetidos</li><li>Estresse e ansiedade difíceis de lidar</li><li>Dificuldade de criar hábitos bons</li></ul></div><div class="b2"><div class="hd">Com Raízes</div><img src="${IMG('tulipa')}" alt=""><h4>Objetivo</h4><ul><li>Reconhecer o que mexe com seu humor</li><li>Pensamentos mais fáceis de lidar</li><li>Ter jeitos de se acalmar</li><li>Rotinas que cabem no seu dia</li></ul></div></div><div class="lau"><i>❦</i>Um passo de cada vez,<br>no seu ritmo<i style="transform:scaleX(-1)">❦</i></div><div style="font-size:10.5px;text-align:center">Cada experiência é diferente</div><button class="btn" style="margin-top:18px" onclick="go()">Continuar</button></div>`},
+ finish(){const pc=pct(),cor={distancia:"#e0644f",entrega:"#e9a23b",escolha:"#7c6cf2",silencio:"#2fae8d"},nm={distancia:"Distância segura",entrega:"Entrega rápida",escolha:"Escolha repetida",silencio:"Silêncio"};
+  let a0=0;const seg=Object.keys(pc).map(k=>{const a1=a0+pc[k]/100*Math.PI*2,r=60+pc[k]*.6,x0=100+r*Math.cos(a0),y0=100+r*Math.sin(a0),x1=100+r*Math.cos(a1),y1=100+r*Math.sin(a1),lg=a1-a0>Math.PI?1:0;const d=`M100 100 L${x0} ${y0} A${r} ${r} 0 ${lg} 1 ${x1} ${y1}Z`;a0=a1;return `<path d="${d}" fill="${cor[k]}"/>`}).join("");
+  const cards=[["rosa","Vulnerabilidade emocional",["Dificuldade de dizer o que sente com sinceridade","Autoestima e amor-próprio baixos","Marcas de relações tóxicas ou abusivas","Sensação de falta de apoio e compreensão"]],["azul","Sensação de estar parada",["Dúvida e indecisão sobre o próprio caminho","Dificuldade de achar propósito","Presa numa vida que não satisfaz","Medo de arriscar e sair da zona de conforto"]],["laranja","Problemas nos relacionamentos",["Padrões e dinâmicas tóxicas","Dificuldade de colocar e manter limites","Brigas e falta de diálogo","Distância emocional do parceiro"]],["verde","Insônia e estresse",["Noites mal dormidas, difícil pegar no sono","Estresse com trabalho, vida pessoal ou os dois","Ansiedade e pensamentos acelerados","Cansaço físico e mental"]]];
+  const ben=[["cerebro","Olhe para a sua infância:","Explore com cuidado os padrões criados lá atrás e comece a reescrever os que não te servem mais."],["doiscoracoes","Mais bem-estar emocional:","Exercícios simples para lidar com os gatilhos, acalmar as emoções e ganhar força."],["brilhocoracao","Relações mais fortes:","Mais diálogo e empatia, com ligações mais saudáveis com quem você ama."]];
+  app.innerHTML=`<div class="fade fin" style="padding-top:14px"><h1>Seu perfil de experiências da infância está pronto</h1><div class="pie"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#2a3142"/><circle cx="100" cy="100" r="60" fill="none" stroke="#2a3142"/>${seg}</svg><div class="pl">${Object.keys(pc).map(k=>`<span style="--c:${cor[k]}">${nm[k]} ${pc[k]}%</span>`).join("")}</div></div>
+  <h1>Este plano vai ajudar se você sente</h1>${cards.map(c=>`<div class="card"><img src="${IMG(c[0])}" alt=""><h4>${c[1]}</h4><ul>${c[2].map(l=>`<li>${l}</li>`).join("")}</ul></div>`).join("")}
+  <h1 style="margin-top:26px">Como o plano de 28 dias ajuda você:</h1>${ben.map(c=>`<div class="card big"><img src="${IMG(c[0])}" alt=""><h4>${c[1]}</h4><p>${c[2]}</p></div>`).join("")}
+  <h1 style="margin-top:26px">Como funciona</h1><div class="card"><p>1. Você escolhe quanto quer pagar e paga com Pix.<br>2. O resultado completo abre na hora, aqui na tela.<br>3. Uma cópia chega no seu e-mail, com o guia de 28 dias.</p></div>
+  <button class="btn fix" onclick="go()">Ver meu resultado e plano</button></div>`;track("ViewContent")},
+ paywall(){const vs=[4.9,9.9,19.9,27.9];app.innerHTML=`<div class="mid fade pw"><h1>${esc(S.nome||"Oi")},<br>veja o resultado do seu <em>Teste de<br>Experiências da Infância</em></h1><ul class="feat"><li><img src="${IMG('grafico')}" alt="">Seu perfil completo, com o padrão mais forte</li><li><img src="${IMG('ampulheta')}" alt="">Plano personalizado de 28 dias</li><li><img src="${IMG('cerebro')}" alt="">De onde vem cada padrão e como ele aparece</li><li><img src="${IMG('lotus')}" alt="">Diário de 2 minutos para cada noite</li></ul>
+  <div class="amt"><b>Escolha quanto quer pagar</b><div class="am">${vs.map(v=>`<button data-v="${v}" class="${v===S.valor?"sel":""}">${String(v.toFixed(2)).replace(".",",")}<small>R$</small></button>`).join("")}<div></div><div></div><div></div><div class="cov">Valor que cobre o trabalho da equipe</div></div></div>
+  <div class="nc">Nada é cobrado nesta tela. Ao continuar, você escolhe o valor do seu resultado. Confira as condições na próxima tela.</div><button class="btn" id="nx">Continuar</button></div>`;
+  app.querySelectorAll(".am button").forEach(b=>b.onclick=()=>{clk();S.valor=+b.dataset.v;app.querySelectorAll(".am button").forEach(x=>x.classList.toggle("sel",x===b))});$("#nx").onclick=()=>{clk();track("InitiateCheckout",{value:S.valor,currency:"BRL"});payScreen()}}
+};
+function relA(i){clk();const st=STEPS[cur];if(i<2)W(st.w,2-i);S.resp.push(st.q+": "+["muito","um pouco","quase não","não"][i]);go()}
+function popQ(t,cb){const d=document.createElement("div");d.className="pop";d.innerHTML=`<div class="bx"><p>${t}</p><div class="two"><button>Não</button><button>Sim</button></div></div>`;document.body.appendChild(d);d.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>{clk();S.resp.push(t+": "+(k?"Sim":"Não"));if(k)W(["distancia","entrega","silencio"][Math.min(2,S.resp.length%3)]);d.remove();cb()})}
+function pct(){const k=Object.keys(S.pts),v=k.map(x=>S.pts[x]+1),s=v.reduce((a,b)=>a+b,0);const r=v.map(x=>Math.round(x*100/s));r[0]+=100-r.reduce((a,b)=>a+b,0);return Object.fromEntries(k.map((x,i)=>[x,r[i]]))}
+function perfil(){const p=pct();return Object.keys(p).sort((a,b)=>p[b]-p[a])[0]}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function brl(v){return "R$ "+v.toFixed(2).replace(".",",")}
+function payScreen(){app.innerHTML=`<div class="fade" style="padding-top:14px"><button onclick="render()" style="background:none;border:0;color:#5acfb3;font-size:22px;padding:0 0 6px">‹</button><div class="pay"><h2>Forma de pagamento <a href="#" onclick="info('pq');return false">Por que agora?</a></h2><div style="font-size:12px;color:#445">Seu resultado completo abre assim que o Pix for confirmado.</div>
+ <div class="ln"><span>Resultado completo<br><span class="mut">perfil + plano de 28 dias</span></span><b>${brl(S.valor)}</b></div><div class="ln"><span>Cobranças depois</span><b>Nenhuma</b></div><div class="tot"><span>Total hoje</span><span>${brl(S.valor)}</span></div>
+ <div class="pm"><div class="rw"><span class="rd"></span>Pix</div><ul><li>Aprovação na hora, sem cartão</li><li>Pagamento único, sem assinatura</li><li>Processado pelo Mercado Pago</li></ul><button class="pixb" id="gp">Gerar Pix de ${brl(S.valor)}</button><div class="err" id="er"></div><div id="qr"></div></div>
+ <div class="terms">Pagamento único de ${brl(S.valor)}. Não há cobrança recorrente. Garantia de 7 dias: se não gostar, responda o e-mail do resultado pedindo o reembolso.<br>Este é um teste de autoconhecimento. Não é diagnóstico e não substitui acompanhamento profissional.</div></div></div>`;
+ $("#gp").onclick=gerarPix}
+function utm(){const u=new URLSearchParams(location.search),o={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(k=>{if(u.get(k))o[k]=u.get(k)});return o}
+function ck(n){const m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):""}
+async function gerarPix(){const b=$("#gp");b.disabled=true;b.textContent="Gerando...";$("#er").textContent="";
+ try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"pix",nome:S.nome,email:S.email,valor:S.valor,perfil:perfil(),pct:pct(),respostas:S.resp,utm:utm(),fbp:ck("_fbp"),fbc:ck("_fbc"),url:location.href})});const j=await r.json();
+  if(!r.ok||!j.qr){$("#er").textContent=j.msg||"Não consegui gerar o Pix agora. Tente de novo.";b.disabled=false;b.textContent="Gerar Pix de "+brl(S.valor);return}
+  S.ref=j.ref;try{localStorage.setItem("rz_ref",j.ref)}catch(e){}b.style.display="none";
+  $("#qr").innerHTML=`<div class="qr"><img src="data:image/png;base64,${j.qr64}" alt="QR Pix"><textarea class="cp" readonly>${j.qr}</textarea><button class="pixb" id="cpy">Copiar código Pix</button><div class="wait" id="wt">Aguardando o pagamento… o resultado abre sozinho aqui.</div></div>`;
+  $("#cpy").onclick=()=>{navigator.clipboard.writeText(j.qr).then(()=>$("#cpy").textContent="Código copiado ✓")};poll()}catch(e){$("#er").textContent="Sem conexão. Tente de novo.";b.disabled=false;b.textContent="Gerar Pix de "+brl(S.valor)}}
+async function poll(){if(!S.ref)return;try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"status",ref:S.ref})});const j=await r.json();if(j.pago){track("Compra_ok",{value:j.valor});showRep(j.html);return}}catch(e){}setTimeout(poll,4000)}
+function showRep(h){app.innerHTML=`<div class="fade" style="padding-top:16px"><h1 style="font-size:20px">Pagamento confirmado ✓</h1><div class="small">Uma cópia foi enviada para ${esc(S.email||"o seu e-mail")}.</div><div class="rep">${h}</div></div>`;window.scrollTo(0,0)}
+function whyAsk(){modal("Perguntamos o gênero porque mulheres e homens costumam viver e expressar as experiências da infância de formas diferentes. Assim o seu resultado fica mais próximo da sua realidade.")}
+function info(k){modal({termos:"Raízes é um teste de autoconhecimento sobre as experiências da infância e os padrões que elas deixam. Não é diagnóstico nem tratamento e não substitui acompanhamento profissional. Se você estiver passando por um momento difícil, procure um psicólogo. Se precisar conversar agora, o CVV atende de graça pelo 188, 24 horas.",priv:"Usamos o seu nome, e-mail e respostas só para montar e enviar o seu resultado. Não vendemos nem compartilhamos os seus dados.",pq:"O resultado é montado com as suas respostas de agora. O Pix é de pagamento único: não há assinatura nem cobrança depois."}[k])}
+function modal(t){const d=document.createElement("div");d.className="modal";d.innerHTML=`<div class="bx">${t}<button class="btn" style="margin-top:14px">Entendi</button></div>`;document.body.appendChild(d);d.onclick=e=>{if(e.target===d||e.target.tagName==="BUTTON")d.remove()}}
+// volta ao resultado se já pagou
+(async()=>{const q=new URLSearchParams(location.search);const ref=q.get("r")||"";if(/^RZ[0-9A-F]{10}$/.test(ref)){S.ref=ref;app.innerHTML='<div class="mid"><h1>Abrindo seu resultado…</h1></div>';const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"status",ref})});const j=await r.json();if(j.pago){showRep(j.html);return}}
+ const jump=+q.get("passo");if(jump>0&&jump<=STEPS.length){cur=jump-1;S.nome=S.nome||"Ana";S.email="teste@exemplo.com"}render()})();
+</script>
+</body></html>
