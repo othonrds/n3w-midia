@@ -1,6 +1,6 @@
 /* Mandala das Deusas · comum (servidor, mandala, pop-up de planos, Pix) */
 var API="https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/deusas";
-var PIXEL=""; /* pixel próprio da marca: preencher quando o Othon criar */
+var PIXEL="1825115638683940"; /* PROVISÓRIO 12/12: pixel da Estrela Guia até o Othon criar o da marca */
 var ORD=["AT","AF","PE","AR","DE","HE"];
 var PRECO={1:27,2:47,3:57};
 function $(s,r){return (r||document).querySelector(s)}
