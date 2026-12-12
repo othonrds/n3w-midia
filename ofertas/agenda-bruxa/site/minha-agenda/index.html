@@ -44,10 +44,18 @@ async function carregar(){
   <div class="card"><b style="font:600 15px Cinzel;color:#1b2350">Bônus</b>
   <a class="btn btn2" href="${r.arquivos.tarot}" target="_blank" rel="noopener">TARÔ SEM COMPLICAÇÃO (PDF)</a>
   <a class="btn btn2" href="${r.arquivos.ervas}" target="_blank" rel="noopener">BOTICA DA BRUXA BRASILEIRA (PDF)</a>
-  <p class="mini">O Fechamento Mágico 2026, a Roda do Ano do Sul e os rituais das fases da Lua estão dentro da agenda (veja o índice).</p></div>${ano}
+  <button class="btn btn2" data-x="20,21" data-n="Fechamento-Magico-2026">FECHAMENTO MÁGICO 2026 (PDF)</button>
+  <button class="btn btn2" data-x="7,8,9,10,11,12,13,14,15" data-n="Roda-do-Ano-do-Sul">RODA DO ANO DO SUL (PDF)</button>
+  <p class="mini">O Fechamento e a Roda do Ano também estão dentro da agenda, junto com os rituais das fases da Lua.</p></div>${ano}
   <p class="mini">Para imprimir: papel A4, frente e verso, e encaderne em espiral numa gráfica rápida. Garantia de 7 dias: responda o e-mail de entrega.</p>`;
   bx.onclick=baixar;
+  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>extrair(b));
 }
+async function extrair(b){const t=b.textContent;b.disabled=true;b.textContent='PREPARANDO…';
+  try{const {PDFDocument}=PDFLib;const src=await PDFDocument.load(await fetch(D.arquivos.agenda).then(r=>r.arrayBuffer()));const d=await PDFDocument.create();
+    const ps=await d.copyPages(src,b.dataset.x.split(',').map(Number));ps.forEach(p=>d.addPage(p));d.setTitle(b.dataset.n.replace(/-/g,' '));
+    const url=URL.createObjectURL(new Blob([await d.save()],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=b.dataset.n+'.pdf';document.body.appendChild(a);a.click();b.textContent=t;}
+  catch(e){console.error(e);b.textContent='TENTAR DE NOVO';}b.disabled=false;}
 async function baixar(){
   bx.disabled=true;bx.textContent='PREPARANDO…';bm.textContent='Colocando seu nome e seu aniversário na agenda. Leva alguns segundos.';
   try{

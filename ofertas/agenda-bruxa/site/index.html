@@ -136,6 +136,37 @@ footer{text-align:center;font-size:13px;color:#b9b3c9;background:#161b3d;padding
 .wait{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--g2);font-size:14px;margin-top:10px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--g2);animation:bl 1s infinite}@keyframes bl{50%{opacity:.2}}
 .mini{font-size:11.5px;color:#999;text-align:center;margin-top:10px}
+
+.vpd{background:radial-gradient(ellipse at top,#26306a,#141a3d 70%);color:#eee6d4;padding:56px 0}
+.vpd h2{color:#f6ecd5}.vpd .lead{color:#cfc6b3}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+.nums div{border:1px solid rgba(217,181,106,.35);border-radius:10px;padding:10px 4px;text-align:center;font-size:12px;color:#cfc6b3;background:rgba(255,255,255,.04)}
+.nums b{display:block;font:700 24px Cinzel;color:#e6c06a}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid rgba(217,181,106,.5);background:none;color:#eee6d4;border-radius:20px;padding:10px 14px;font:600 13px Lora;cursor:pointer}
+.chips button.on{background:#d9b56a;color:#1b2350;border-color:#d9b56a}
+.sgs[hidden]{display:none}
+.sgs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:4px 0 12px}
+.sgs button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#eee6d4;border-radius:8px;padding:8px 0;font-size:11px;cursor:pointer}
+.sgs button.on{background:#d9b56a;color:#1b2350}
+.viewer{position:relative;display:flex;align-items:center;justify-content:center;margin:8px 0}
+.stack{position:relative;width:86%;cursor:zoom-in}
+.stack:before,.stack:after{content:'';position:absolute;inset:0;background:#f4ecda;border-radius:4px;transform:translate(6px,6px) rotate(1.2deg);z-index:0;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.stack:after{transform:translate(3px,3px) rotate(.5deg);background:#faf4e6}
+.stack img{position:relative;z-index:1;width:100%;display:block;border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 1px rgba(217,181,106,.6);transition:opacity .2s}
+.zoom{position:absolute;z-index:2;right:8px;bottom:8px;background:rgba(27,35,80,.85);color:#f3ead6;font-size:11px;padding:5px 9px;border-radius:12px}
+.viewer .nv{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#d9b56a;color:#1b2350;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.viewer .p{left:-4px}.viewer .n{right:-4px}
+.cap{text-align:center;margin-top:16px}.cap .pc{font-size:12px;color:#d9b56a;letter-spacing:.08em}
+.cap h3{font:700 19px Cinzel;color:#f6ecd5;margin:4px 0}.cap p{font-size:14.5px;color:#cfc6b3;max-width:34em;margin:0 auto}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding-bottom:6px}
+.thumbs img{flex:none;width:54px;border-radius:3px;opacity:.55;cursor:pointer;border:2px solid transparent}
+.thumbs img.on{opacity:1;border-color:#d9b56a}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(10,12,30,.95);overflow:auto}
+.lb img{width:200%;max-width:none;display:block}
+.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#d9b56a;font-size:20px;cursor:pointer}
+@media(min-width:700px){.lb img{width:100%;max-width:900px;margin:auto}}
+.kitimg{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
 </style>
 </head>
 <body>
@@ -143,7 +174,7 @@ footer{text-align:center;font-size:13px;color:#b9b3c9;background:#161b3d;padding
 <header class="brand">☾ AGENDA DA BRUXA</header>
 
 <section class="hero"><div class="w">
-  <div class="kick">EDIÇÃO 2027 · FEITA COM O SEU NOME E O SEU SIGNO</div>
+  <div class="kick">KIT BRUXA 2027 · 5 PRODUTOS EM 1 · COM O SEU NOME</div>
   <h1>Agenda da Bruxa 2027, <em>personalizada para você</em></h1>
   <p class="lead">Luas, eclipses e sabbats do <b>Hemisfério Sul</b> no horário de Brasília, e uma página por mês mostrando <b>onde a Lua Nova e a Lua Cheia caem no seu signo</b>. Com seu nome na capa, pronta para imprimir.</p>
   <div class="car" id="car"><div class="tr">
@@ -155,7 +186,7 @@ footer{text-align:center;font-size:13px;color:#b9b3c9;background:#161b3d;padding
     <img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/hf/ugc-2.jpg" alt="Agenda recém-impressa em casa">
   </div><button class="nv p" aria-label="anterior">‹</button><button class="nv n" aria-label="próxima">›</button></div>
   <div class="thumbs" id="th"></div>
-  <a class="cta" href="#oferta">QUERO MINHA AGENDA PERSONALIZADA<small>Arquivo no seu e-mail na hora</small></a>
+  <a class="cta" href="#oferta">QUERO MEU KIT DA BRUXA 2027<small>Arquivo no seu e-mail na hora</small></a>
 </div></section>
 
 <section class="bg-cream"><div class="w">
@@ -186,7 +217,7 @@ footer{text-align:center;font-size:13px;color:#b9b3c9;background:#161b3d;padding
 </div></section>
 
 <section><div class="w">
-  <div class="cur">tudo em um</div><h2>O que você recebe</h2>
+  <div class="cur">tudo em um</div><h2>Seu kit: 5 produtos em 1</h2>
   <p class="lead">A agenda personalizada e os bônus para praticar o ano inteiro.</p>
   <div class="main"><img src="/img/capa-agenda.jpg" alt="Capa da Agenda da Bruxa 2027"><div><span class="tag">PRINCIPAL</span><h3>Agenda da Bruxa 2027</h3><ul>
     <li>170 páginas A4, com seu nome na capa</li><li>53 semanas com a Lua de cada dia</li><li>12 páginas "Seu mês" feitas para o seu signo</li><li>Os 8 sabbats do Sul com ritual</li><li>Uma tiragem de tarô por mês</li></ul><div class="val">Personalizada para você</div></div></div>
@@ -199,20 +230,20 @@ footer{text-align:center;font-size:13px;color:#b9b3c9;background:#161b3d;padding
   <div class="note">⏳ O Fechamento Mágico 2026 já começa hoje: chegue em Litha (21/12) com o seu ritual pronto.</div>
 </div></section>
 
-<section class="bg-cream"><div class="w">
-  <div class="cur">páginas reais</div><h2>Veja por dentro</h2><p class="lead">São as páginas da agenda de uma leitora de Leão.</p>
-  <div class="inside">
-    <figure><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/p22.jpg" alt="">Janeiro com as fases da Lua</figure>
-    <figure><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/p23.jpg" alt="">Seu mês, feito para o seu signo</figure>
-    <figure><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/p24.jpg" alt="">Uma tiragem para cada mês</figure>
-    <figure><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/p25.jpg" alt="">53 semanas com a Lua do dia</figure>
-    <figure><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/p4.jpg" alt="">Seu 2027: Júpiter e Saturno no seu signo</figure>
-    <figure><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/p5.jpg" alt="">Calendário lunar do ano</figure>
-    <figure><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/p6.jpg" alt="">Roda do Ano do Sul</figure>
-    <figure><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/tarot-2.jpg" alt="">As 78 cartas, sem complicação</figure>
-    <figure><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/img/ervas-1.jpg" alt="">Ervas que você encontra aqui</figure>
+<section class="vpd" id="por-dentro"><div class="w">
+  <div class="cur">páginas reais</div><h2>Veja por dentro</h2><p class="lead">Folheie o kit. São as páginas que você recebe, do jeito que saem na impressora.</p>
+  <div class="nums"><div><b>170</b>páginas</div><div><b>371</b>dias com a Lua</div><div><b>8</b>sabbats do Sul</div><div><b>12</b>tiragens</div><div><b>78</b>cartas</div><div><b>24</b>ervas</div></div>
+  <div class="chips" role="tablist">
+    <button data-g="ano" class="on">O ano</button><button data-g="signo">Seu signo</button><button data-g="mes">Meses e semanas</button><button data-g="rit">Rituais</button><button data-g="bon">Bônus</button>
   </div>
+  <div class="sgs" id="sgs" hidden></div>
+  <div class="viewer"><button class="nv p" id="vp" aria-label="Página anterior">‹</button>
+    <div class="stack"><img id="vimg" alt="Página da agenda" src="/img/pg/l4.jpg"><span class="zoom">🔍 toque para ampliar</span></div>
+    <button class="nv n" id="vn" aria-label="Próxima página">›</button></div>
+  <div class="cap"><div class="pc" id="vpc"></div><h3 id="vt"></h3><p id="vd"></p></div>
+  <div class="thumbs" id="vth"></div>
 </div></section>
+<div class="lb" id="lb" hidden><img id="lbi" alt=""><button id="lbx" aria-label="Fechar">✕</button></div>
 
 <section><div class="w">
   <div class="cur">do seu jeito</div><h2>Use onde quiser</h2><p class="lead">Arquivo PDF tamanho A4, com índice clicável.</p>
@@ -233,11 +264,11 @@ footer{text-align:center;font-size:13px;color:#b9b3c9;background:#161b3d;padding
 </div></section>
 
 <section class="bg-navy" id="oferta"><div class="w">
-  <div class="cur">a oferta</div><h2>Tudo o que você leva hoje</h2><p class="lead">Pagamento único no Pix. Sem mensalidade.</p>
-  <div class="offer"><div class="hd">AGENDA DA BRUXA 2027 · ACESSO IMEDIATO</div><div class="bd">
-    <table><tr><td>📘 Agenda da Bruxa 2027 personalizada</td><td style="color:#23855a">incluso</td></tr><tr><td>🃏 Tarô sem complicação</td><td style="color:#23855a">incluso</td></tr><tr><td>🌿 Botica da Bruxa Brasileira</td><td style="color:#23855a">incluso</td></tr><tr><td>🕯️ Fechamento Mágico 2026</td><td style="color:#23855a">incluso</td></tr><tr><td>☀️ Roda do Ano do Sul</td><td style="color:#23855a">incluso</td></tr></table>
-    <div class="price"><small>HOJE VOCÊ LEVA TUDO POR</small><div class="v"><sup>R$</sup>27</div><div class="ec">Pagamento único, acesso imediato</div></div>
-    <button class="cta" data-abre>QUERO MINHA AGENDA PERSONALIZADA<small>Arquivo no seu e-mail na hora</small></button>
+  <div class="cur">a oferta</div><h2>Tudo o que vem no seu kit</h2><p class="lead">5 produtos digitais num pagamento único no Pix. Sem mensalidade.</p>
+  <div class="offer"><div class="hd">KIT AGENDA DA BRUXA 2027 · ACESSO IMEDIATO</div><img class="kitimg" src="/img/kit.jpg" alt="Kit Agenda da Bruxa 2027"><div class="bd">
+    <table><tr><td>📘 Agenda da Bruxa 2027 (170 páginas, com seu nome)</td><td style="color:#23855a">✓ incluso</td></tr><tr><td>🃏 Tarô sem complicação</td><td style="color:#23855a">✓ incluso</td></tr><tr><td>🌿 Botica da Bruxa Brasileira</td><td style="color:#23855a">✓ incluso</td></tr><tr><td>🕯️ Fechamento Mágico 2026</td><td style="color:#23855a">✓ incluso</td></tr><tr><td>☀️ Roda do Ano do Sul</td><td style="color:#23855a">✓ incluso</td></tr><tr class="tot"><td>Seu kit</td><td>5 produtos</td></tr></table>
+    <div class="price"><small>HOJE VOCÊ LEVA O KIT COMPLETO POR</small><div class="v"><sup>R$</sup>27</div><div class="ec">Pagamento único, acesso imediato</div></div>
+    <button class="cta" data-abre>QUERO MEU KIT DA BRUXA 2027<small>Arquivo no seu e-mail na hora</small></button>
     <div class="pays"><span>💠 Pix</span><span>⚡ Entrega imediata</span><span>🛡️ Garantia 7 dias</span></div>
     <div class="dig">📲 Produto digital: você recebe o PDF no e-mail e usa no celular, no tablet ou impresso. Nada é enviado pelo correio.</div>
   </div></div>
@@ -267,7 +298,7 @@ footer{text-align:center;font-size:13px;color:#b9b3c9;background:#161b3d;padding
 
 <section class="bg-navy"><div class="w" style="text-align:center">
   <div class="cur">seu ano mágico</div><h2>Começa hoje</h2><div class="price"><div class="v" style="color:#f3ead6"><sup>R$</sup>27</div></div>
-  <button class="cta" data-abre>QUERO MINHA AGENDA PERSONALIZADA<small>Arquivo no seu e-mail na hora</small></button>
+  <button class="cta" data-abre>QUERO MEU KIT DA BRUXA 2027<small>Arquivo no seu e-mail na hora</small></button>
   <p style="font-size:12px;color:#cfc6b3;margin-top:12px">Pagamento seguro · entrega imediata · garantia de 7 dias</p>
 </div></section>
 <footer>Agenda da Bruxa 2027 · produto digital. Conteúdo de prática espiritual e autoconhecimento: astrologia mostra tendências, não certezas, e não substitui orientação médica, psicológica, jurídica ou financeira.<br>Todo o conteúdo e as imagens desta página são protegidos por direitos autorais. Cópia proibida.<br>Este site não é afiliado ao Facebook nem à Meta.</footer>
@@ -278,7 +309,7 @@ footer{text-align:center;font-size:13px;color:#b9b3c9;background:#161b3d;padding
     <label for="fn">SEU NOME (vai na capa)</label><input id="fn" maxlength="28" autocomplete="given-name">
     <label for="fd">DATA DE NASCIMENTO</label><input id="fd" type="date" min="1925-01-01" max="2012-12-31">
     <label for="fe">SEU E-MAIL (para onde enviamos)</label><input id="fe" type="email" autocomplete="email" inputmode="email"><div id="fs" style="font-size:12.5px;color:#b8893a;min-height:16px;margin-top:4px"></div>
-    <div class="pl on" data-p="1"><img src="/img/kit.jpg" alt=""><div><b>Agenda + 4 bônus</b><span>Agenda personalizada, Tarô, Botica, Fechamento e Roda do Ano</span></div><div class="pr">R$ 27</div></div>
+    <div class="pl on" data-p="1"><img src="/img/kit.jpg" alt=""><div><b>Kit completo</b><span>Agenda personalizada + Tarô, Botica, Fechamento 2026 e Roda do Ano</span></div><div class="pr">R$ 27</div></div>
     <div class="pl" data-p="2"><span class="bd">MAIS COMPLETA</span><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/agenda-bruxa-pub/hf/mock-devices.jpg" alt=""><div><b>+ Seu Ano 2027</b><span>Tudo do plano anterior + leitura do seu ano, trimestre a trimestre, pelo seu signo</span></div><div class="pr">R$ 37</div></div>
     <button class="cta" id="gp" style="margin-top:12px;animation:none">GERAR PIX</button><div class="err" id="e1"></div>
     <div class="mp"><b>Mercado Pago</b> Pagamento processado com segurança</div></div>
@@ -327,6 +358,29 @@ gp.onclick=async()=>{e1.textContent='';const nome=fn.value.trim(),nasc=fd.value,
  }catch(x){e1.textContent=typeof x==='string'?x:'Não deu certo agora. Tente de novo.';}
  gp.disabled=false;gp.textContent='GERAR PIX';};
 qb.onclick=()=>{navigator.clipboard.writeText(qc.value);qb.textContent='COPIADO';setTimeout(()=>qb.textContent='COPIAR',2000);};
+
+// folheador
+{const SG=[['aries','Áries'],['touro','Touro'],['gemeos','Gêmeos'],['cancer','Câncer'],['leao','Leão'],['virgem','Virgem'],['libra','Libra'],['escorpiao','Escorpião'],['sagitario','Sagitário'],['capricornio','Capricórnio'],['aquario','Aquário'],['peixes','Peixes']];
+let sg='leao';
+const G={ano:[['l4','O céu de 2027','Eclipses, Mercúrio retrógrado e as datas que marcam o ano, no horário de Brasília.'],['l6','Calendário lunar 2027','Todas as fases da Lua do ano numa página só, para ver o ano de uma vez.'],['l7','Roda do Ano do Sul','Os 8 sabbats com as datas daqui: Samhain em abril, Yule em junho.'],['l3','Como usar a sua agenda','Um guia rápido para tirar o máximo de cada página.']],
+signo:[['a-','Seu 2027','Onde Júpiter e Saturno caem no seu signo e o que isso pede de você no ano.'],['m-','Seu mês','Em que área da sua vida cada Lua Nova e Lua Cheia acontece. Uma página por mês, feita para o seu signo.']],
+mes:[['l22','Janeiro, mês a mês','Calendário do mês com as fases da Lua e as datas importantes.'],['l24','Uma tiragem por mês','Um jogo de tarô pensado para a energia de cada mês, com espaço para anotar.'],['l25','53 semanas com a Lua do dia','Cada dia mostra a fase e o signo da Lua, com espaço para planejar.'],['l21','12 desejos para 2027','Página de intenções para abrir o ano.']],
+rit:[['l10','Samhain no Sul','Cada sabbat com significado, ritual simples e espaço para registrar.'],['l16','Ritual da Lua Nova','Um ritual para cada fase: Nova, Crescente, Cheia e Minguante.'],['l20','Fechamento Mágico 2026','6 rituais para fechar o ano. Começa hoje e vai até 03/01.']],
+bon:[['t-01','Tarô sem complicação','As 78 cartas com luz, sombra e conselho, para ler a tiragem do mês.'],['t-03','Cada carta explicada','Linguagem simples, sem precisar pesquisar no Google.'],['e-1','Botica da Bruxa Brasileira','24 ervas que você acha na feira daqui, com uso e cuidado.'],['e-2','Ervas daqui','Arruda, alecrim, guiné e outras, com o que cada uma faz.']]};
+let g='ano',i=0;const ch=[...document.querySelectorAll('.chips button')],sgs=document.getElementById('sgs');
+sgs.innerHTML=SG.map(([k,n])=>`<button data-s="${k}">${n}</button>`).join('');
+const src=p=>'/img/pg/'+(p.endsWith('-')?p+sg:p)+'.jpg';
+function show(){const L=G[g],p=L[i];vimg.style.opacity=.3;const im=new Image();im.onload=()=>{vimg.src=im.src;vimg.style.opacity=1};im.src=src(p[0]);
+  vt.textContent=p[1];vd.textContent=p[2];vpc.textContent=(g==='signo'?'PARA '+SG.find(x=>x[0]===sg)[1].toUpperCase()+' · ':'')+(i+1)+' DE '+L.length;
+  vth.innerHTML=L.map((q,k)=>`<img src="${src(q[0])}" data-k="${k}" class="${k===i?'on':''}" alt="">`).join('');
+  sgs.hidden=g!=='signo';[...sgs.children].forEach(b=>b.classList.toggle('on',b.dataset.s===sg));}
+ch.forEach(b=>b.onclick=()=>{g=b.dataset.g;i=0;ch.forEach(x=>x.classList.toggle('on',x===b));show()});
+sgs.onclick=e=>{const b=e.target.closest('[data-s]');if(b){sg=b.dataset.s;show()}};
+vth.onclick=e=>{const t=e.target.closest('[data-k]');if(t){i=+t.dataset.k;show()}};
+const mv=d=>{const L=G[g];i=(i+d+L.length)%L.length;show()};vp.onclick=()=>mv(-1);vn.onclick=()=>mv(1);
+let x0=null;vimg.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});vimg.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){mv(dx<0?1:-1);e.preventDefault()}});
+document.querySelector('.stack').onclick=()=>{lbi.src=vimg.src;lb.hidden=false};lbx.onclick=()=>lb.hidden=true;
+show();}
 </script>
 </body>
 </html>
