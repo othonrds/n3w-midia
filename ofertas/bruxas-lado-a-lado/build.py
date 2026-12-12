@@ -40,14 +40,22 @@ ca_p=[
 ("02 · folhas saindo da impressora","02 · impressora",CA_ABO,"vídeo",[FB['cal02']],"Imprima o seu 2027 encantado","n3w-calendario.vercel.app/calendario/","anúncio 120253232718330457",False,"Pausado. Texto ainda diz “Calendário Encantado”."),
 ("03 · calendário na parede, anotando","03 · parede anotando",CA_ABO,"vídeo",[FB['cal03']],"Seus dias de sorte de 2027 na parede","n3w-calendario.vercel.app/calendario/","anúncio 120253232718370457",False,"Pausado. Texto ainda diz “Calendário Encantado”."),
 ]
+
+LINKS={'120253233715150457': '22sx3Vi9cyszccl', '120253233714790457': '2gLdPr9jtpb3auT', '120253233714000457': '1XL80Ocn2VtUBKJ', '120253233713170457': '2e3gDAOCbdumC4q', '120253233713620457': '2pa9ISmcn3jOavr', '120253233644870457': '2Gu0Zg0fh4CdHgU', '120253232718210457': '2PxdvEb3KpVKOIF', '120253232718370457': '2uq6JGnHJ9weIz9', '120253232718330457': '2aQpzLQpt5mB5jN', '120253233250300457': '23rzywOS8r5maE6', '120253232703590457': '29yTgJzirf89dWc', '120253232703730457': '2bOQqlHTtE0cUGE', '120253232703550457': '1XQXiln9gyXEvdT', '120253232703440457': '2dpWcIlGGyfk3NR', '120253233005070457': '2ck6souxAlLmGQM'}
+FALL={'cal09': 'pg-grimorio.jpg', 'cal08': 'pg-mes2.jpg', 'cal07': 'pg-mar.jpg', 'cal06': 'pg-mes.jpg'}
 def card(a):
     n,cj,camp,tipo,th,tit,link,ids,on,al=a
-    imgs="".join(f'<img loading="lazy" src="{E(u)}" alt="">' for u in th)
+    aid=ids.split()[-1]; pv="https://fb.me/"+LINKS[aid]
+    key=[k for k,v in FB.items() if v==th[0]]
+    fall=CAV+FALL[key[0]] if key and key[0] in FALL else ""
+    oe=f"this.onerror=null;this.src='{fall}'" if fall else "this.style.display='none'"
     st='<span class="on">● no ar</span>' if on else '<span class="off">● pausado</span>'
-    return f'''<div class="card{'' if on else ' pz'}"><div class="th">{imgs}</div><div class="tx">
-<b>{E(n)}</b> {st}<br><span class="m">{E(tipo)} · conjunto “{E(cj)}”</span><br><span class="m">campanha: {E(camp)}</span>
-<div class="ti">“{E(tit)}”</div><span class="m">leva para: <a href="https://{link}" target="_blank">{E(link)}</a> ✓ · {E(ids)}</span>
+    return f'''<div class="card{'' if on else ' pz'}"><a class="th" href="{pv}" target="_blank"><img src="{E(th[0])}" onerror="{oe}" alt=""><span class="play">{'▶ ver vídeo' if 'vídeo' in tipo else 'ver anúncio'}</span></a>
+<div class="tx"><b>{E(n)}</b><br>{st} <span class="m">{E(tipo)}</span><div class="ti">“{E(tit)}”</div><span class="m">conjunto “{E(cj)}”<br>campanha: {E(camp)}<br>→ <a href="https://{link}" target="_blank">{E(link)}</a> ✓</span>
 {f'<div class="al">⚠ {E(al)}</div>' if al else ''}</div></div>'''
+def stack(prefix):
+    fs=sorted(os.path.basename(f) for f in glob.glob(f'img/{prefix}*.jpg'))
+    return '<div class="stack">'+''.join(f'<img src="img/{f}">' for f in fs)+'</div>'
 def strip(prefix):
     fs=sorted(os.path.basename(f) for f in glob.glob(f'img/{prefix}*.jpg'))
     return '<div class="strip">'+"".join(f'<a href="img/{f}" target="_blank"><img src="img/{f}"><span>{i+1}</span></a>' for i,f in enumerate(fs))+'</div>'
@@ -74,34 +82,35 @@ ach="".join(f'<li class="{c}"><b>{E(t)}</b> {E(d)}</li>' for c,t,d in achados)
 cs=lambda L:"".join(card(a) for a in L)
 H=f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Agenda da Bruxa × Calendário das Bruxas · lado a lado</title><style>
-body{{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:#f6f4f0;color:#1d1a16}}
-.w{{max-width:1280px;margin:0 auto;padding:20px}}h1{{font-size:24px;margin:0 0 4px}}h2{{font-size:19px;margin:30px 0 10px;border-bottom:2px solid #d8d0c2;padding-bottom:4px}}
-.sub{{color:#6b6257;font-size:13px}}a{{color:#6a3fb0}}
-ul.ach{{list-style:none;padding:0}}ul.ach li{{background:#fff;border-left:5px solid #2e9b57;padding:10px 12px;margin:8px 0;border-radius:6px}}ul.ach li.al{{border-color:#d98c12}}
-table{{border-collapse:collapse;width:100%;background:#fff;border-radius:8px;overflow:hidden}}th,td{{padding:9px 11px;border-bottom:1px solid #eee;vertical-align:top;text-align:left}}
-thead th{{background:#2b2140;color:#fff;font-size:16px}}tbody th{{width:150px;color:#6b6257;font-weight:600}}
-.cols{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}}.cols>div{{min-width:0}}.col h3{{margin:0 0 8px;padding:8px 12px;border-radius:6px;color:#fff}}.ag h3{{background:#1f3a68}}.ca h3{{background:#5a2a6e}}
-.card{{display:flex;gap:10px;background:#fff;border-radius:8px;padding:8px;margin-bottom:10px}}.card.pz{{opacity:.75;background:#eee}}
-.th{{flex:0 0 120px;display:flex;flex-direction:column;gap:4px}}.th img{{width:120px;border-radius:5px;background:#ddd;min-height:60px;object-fit:cover}}
-.tx{{font-size:13px}}.m{{color:#6b6257;font-size:12px}}.ti{{margin:4px 0;font-style:italic}}.on{{color:#2e9b57;font-size:12px}}.off{{color:#999;font-size:12px}}.al{{background:#fff4dd;padding:5px 7px;border-radius:5px;margin-top:5px}}
-.strip{{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}}.strip a{{flex:0 0 auto;position:relative}}.strip img{{height:300px;border-radius:6px;border:1px solid #ccc}}
-.strip span{{position:absolute;top:4px;left:4px;background:#000a;color:#fff;font-size:11px;padding:1px 5px;border-radius:9px}}
-.live{{width:390px;max-width:100%;height:700px;border:8px solid #222;border-radius:24px;background:#fff}}
-.ref img{{max-width:100%;border-radius:6px}}.tc{{display:flex;flex-wrap:wrap;gap:6px}}.tc img{{width:120px;border-radius:5px}}
-@media(max-width:820px){{.cols{{grid-template-columns:1fr}}tbody th{{width:90px}}}}
+body{{margin:0;font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;background:#f6f4f0;color:#1d1a16}}
+.w{{max-width:1100px;margin:0 auto;padding:12px}}h1{{font-size:21px;margin:4px 0}}h2{{font-size:17px;margin:22px 0 8px;border-bottom:2px solid #d8d0c2;padding-bottom:3px}}h4{{margin:4px 0}}
+.sub{{color:#6b6257;font-size:12px}}a{{color:#6a3fb0}}.verd{{background:#e5f5ea;border-left:5px solid #2e9b57;padding:8px 10px;border-radius:6px;margin:10px 0}}
+.duo{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}}.duo>div{{min-width:0}}
+.hd{{position:sticky;top:0;z-index:5;background:#f6f4f0;padding:6px 0}}.hd h3{{margin:0;padding:7px 9px;border-radius:7px;color:#fff;font-size:15px}}.hd small{{font-weight:400;opacity:.85;font-size:11px}}
+.hd .ag h3{{background:#1f3a68}}.hd .ca h3{{background:#5a2a6e}}
+.card{{background:#fff;border-radius:8px;overflow:hidden;margin-bottom:10px;box-shadow:0 1px 2px #0002}}.card.pz{{opacity:.7}}
+.th{{display:block;position:relative;background:#2b2140;min-height:120px}}.th img{{width:100%;display:block;max-height:520px;object-fit:cover}}
+.play{{position:absolute;bottom:6px;left:6px;background:#000b;color:#fff;font-size:12px;padding:3px 8px;border-radius:12px}}
+.tx{{padding:7px 8px;font-size:12.5px}}.m{{color:#6b6257;font-size:11px;word-break:break-word}}.ti{{margin:3px 0;font-style:italic}}.on{{color:#2e9b57;font-size:11px}}.off{{color:#999;font-size:11px}}.al{{background:#fff4dd;padding:5px 7px;border-radius:5px;margin-top:5px}}
+.stack img{{width:100%;display:block;border-left:1px solid #ccc;border-right:1px solid #ccc}}.stack{{border-radius:8px;overflow:hidden;border:1px solid #ccc}}
+.btn{{display:block;text-align:center;background:#fff;border:1px solid #ccc;border-radius:7px;padding:6px;margin-bottom:6px;text-decoration:none}}
+ul.ach{{list-style:none;padding:0}}ul.ach li{{background:#fff;border-left:5px solid #2e9b57;padding:8px 10px;margin:6px 0;border-radius:6px}}ul.ach li.al{{border-color:#d98c12}}
+table{{border-collapse:collapse;width:100%;table-layout:fixed;word-break:break-word;background:#fff;font-size:13px}}th,td{{padding:7px 8px;border-bottom:1px solid #eee;vertical-align:top;text-align:left}}thead th{{background:#2b2140;color:#fff}}tbody th{{width:90px;color:#6b6257}}
+.strip{{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px}}.strip a{{flex:0 0 auto;position:relative}}.strip img{{height:240px;border-radius:5px;border:1px solid #ccc}}.strip span{{position:absolute;top:3px;left:3px;background:#000a;color:#fff;font-size:10px;padding:1px 4px;border-radius:8px}}
+.ref>img{{max-width:100%}}.tc{{display:flex;flex-wrap:wrap;gap:4px}}.tc img{{width:calc(50% - 2px);border-radius:4px}}
 </style></head><body><div class="w">
 <h1>Agenda da Bruxa × Calendário das Bruxas</h1>
-<div class="sub">Lado a lado, conferido na Meta e nas páginas em 12/12 às 01h, horário de Brasília. Só leitura: nada foi alterado. As miniaturas dos anúncios vêm da Meta e expiram em alguns dias.</div>
+<div class="sub">Criativos no ar e o funil de cada um, lado a lado. Toque na miniatura para ver o anúncio (o vídeo toca). Conferido na Meta em 12/12, 01h de Brasília. Nada foi alterado.</div>
+<div class="verd">✓ Nenhum anúncio está trocado: cada um leva para a página do próprio produto. O que confunde são os nomes quase iguais (veja no fim).</div>
+<div class="duo hd"><div class="ag"><h3>📘 Agenda da Bruxa<br><small>agenda/planner 170 páginas · R$ 27</small></h3></div><div class="ca"><h3>🌙 Calendário das Bruxas<br><small>calendário de parede · R$ 17 / R$ 37</small></h3></div></div>
+<h2>Criativos no ar</h2>
+<div class="duo"><div class="ag">{cs(ag)}</div><div class="ca">{cs(ca)}</div></div>
+<h2>O funil (página no celular, de cima até o fim)</h2>
+<div class="duo"><div class="ag"><a class="btn" href="https://agenda-da-bruxa.vercel.app/" target="_blank">abrir a página ↗</a>{stack('t-ag-')}</div><div class="ca"><a class="btn" href="https://n3w-calendario.vercel.app/calendario/" target="_blank">abrir a página ↗</a>{stack('t-ca-')}<p class="m">Nos prints, os mockups do kit e dos bônus ficam em branco (vêm do servidor de mídia). Na página aberta aparecem.</p></div></div>
+<h2>Pausados</h2><div class="duo"><div class="ag"><p class="m">Nenhum.</p></div><div class="ca">{cs(ca_p)}</div></div>
 <h2>O que encontrei</h2><ul class="ach">{ach}</ul>
-<h2>Os dois produtos</h2><table><thead><tr><th></th><th>Agenda da Bruxa 2027</th><th>Calendário das Bruxas 2027 (ex-Encantado)</th></tr></thead><tbody>{tbl}</tbody></table>
-<h2>Criativos na Meta</h2><div class="cols"><div class="col ag"><h3>Agenda da Bruxa · 5 no ar · 0 pausados</h3>{cs(ag)}</div>
-<div class="col ca"><h3>Calendário das Bruxas · 7 no ar · 3 pausados</h3>{cs(ca)}<h4>Pausados</h4>{cs(ca_p)}</div></div>
-<h2>Nossas páginas, tela a tela (celular)</h2>
-<div class="cols"><div class="col ag"><h3>Agenda da Bruxa · <a style="color:#fff" href="https://agenda-da-bruxa.vercel.app/" target="_blank">abrir</a></h3>{strip('t-ag-')}</div>
-<div class="col ca"><h3>Calendário das Bruxas · <a style="color:#fff" href="https://n3w-calendario.vercel.app/calendario/" target="_blank">abrir</a></h3>{strip('t-ca-')}<p class="m">Entrega (meu calendário, modo demonstração):</p>{strip('t-cam-')}
-<p class="m">Nos prints, os mockups do kit e dos bônus aparecem em branco porque vêm do nosso servidor de mídia; na página ao vivo abaixo eles aparecem.</p></div></div>
-<h2>As páginas ao vivo</h2><div class="cols"><div><iframe class="live" src="https://agenda-da-bruxa.vercel.app/" loading="lazy"></iframe></div><div><iframe class="live" src="https://n3w-calendario.vercel.app/calendario/" loading="lazy"></iframe></div></div>
-<h2>Concorrentes de referência</h2><div class="cols"><div class="col ag ref"><h3>Universo Sagrado · agenda (modelo da Agenda)</h3>{strip('oa-')}<p class="m">Anúncios dela:</p><img src="img/ta-12.jpg"></div>
-<div class="col ca ref"><h3>Calendário Mágico · Livia (modelo do Calendário)</h3>{strip('oc-')}<p class="m">Top 10 anúncios dela na Biblioteca:</p><div class="tc">{"".join(f'<img src="img/tc-t{i:02d}.jpg">' for i in range(1,11))}</div></div></div>
+<h2>Os dois produtos</h2><table><thead><tr><th></th><th>Agenda da Bruxa 2027</th><th>Calendário das Bruxas 2027</th></tr></thead><tbody>{tbl}</tbody></table>
+<h2>Concorrentes de referência</h2><div class="duo"><div class="ag ref"><h4>Universo Sagrado (modelo da Agenda)</h4>{strip('oa-')}<p class="m">Anúncios dela:</p><img src="img/ta-12.jpg"></div>
+<div class="ca ref"><h4>Calendário Mágico, da Livia (modelo do Calendário)</h4>{strip('oc-')}<p class="m">Top 10 anúncios dela:</p><div class="tc">{"".join(f'<img src="img/tc-t{i:02d}.jpg">' for i in range(1,11))}</div></div></div>
 </div></body></html>'''
 open('index.html','w').write(H); print(len(H))
