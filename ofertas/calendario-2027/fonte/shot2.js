@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:900,height:1300},deviceScaleFactor:1.3});
+await p.route('**/m/calendario/arte/*',r=>{const n=r.request().url().split('/').pop();r.fulfill({path:'arte6/'+n,contentType:'image/png'})});
+await p.goto('file://'+process.cwd()+'/site/calendario/meu/index.html');
+await p.evaluate(()=>montar({nome:'Maria',nasc:'1974-09-12',signo:'Virgem',plano:'2'}));
+await p.waitForTimeout(3500);
+const pgs=await p.$$('.pg'); console.log(pgs.length);
+const want={0:'capa-maria',2:'pg-virada',3:'pg-mes',4:'pg-grimorio',23:'pg-mes2'};
+const n=pgs.length; Object.assign(want,{[n-6]:'pg-lunar',[n-5]:'pg-roda',[n-4]:'pg-atlas',[n-2]:'pg-adesivos'});
+for(const [i,nm] of Object.entries(want)) await pgs[i].screenshot({path:`img/${nm}.png`});
+await b.close();})();
