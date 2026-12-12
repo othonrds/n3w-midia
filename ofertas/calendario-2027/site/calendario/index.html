@@ -246,7 +246,8 @@ details[open] summary:after{content:"–"}details p{color:#5b4a60;line-height:1.
 <div class="foot">Calendário das Bruxas 2027 · Estrela Guia · Produto digital. Astrologia mostra tendências, não certezas.</div>
 
 <!-- modal dados + pix -->
-<div class="mod" id="mDados"><div class="mbox"><button class="fx" onclick="fechar('mDados')">×</button>
+<div class="mod" id="mDados"><div class="mbox" style="position:relative"><button class="fx" onclick="fecharDados()">×</button>
+ <div id="dOf" style="display:none;position:absolute;inset:0;z-index:5;background:#fff;border-radius:inherit;padding:26px 20px;text-align:center;flex-direction:column;justify-content:center"><div style="font-size:40px">🎁</div><h3 style="margin:6px 0">Espere! Um desconto só para você</h3><p style="color:#6b5a70;font-size:14px;margin:0 0 6px">O seu kit completo com <b>50% de desconto</b>, só nesta visita:</p><p style="margin:4px 0 0;color:#7a6a80"><s>R$ 37</s></p><div style="font-size:42px;font-weight:800;color:#3b1f4a;line-height:1.1">R$ 18,50</div><p style="font-size:12px;color:#7a6a80;margin:4px 0 14px">Pix na hora · garantia de 7 dias · válido por 48 horas</p><button class="cta" id="dSim" type="button">QUERO COM 50% DE DESCONTO</button><p style="margin-top:12px"><a href="#" id="dNao" style="font-size:13px;color:#7a6a80">Não, obrigada</a></p></div>
  <h3 id="dTit">Falta pouco ✨</h3><p style="text-align:center;margin:0 0 6px;color:#6b5a70;font-size:14px">Com esses dados o seu calendário é montado para o seu signo.</p>
  <div class="resumo"><span id="rNome">Kit completo</span><b id="rPreco">R$ 37</b></div>
  <label for="fn">Seu nome (vai na capa)</label><input id="fn" maxlength="30" autocomplete="given-name">
@@ -277,8 +278,18 @@ var PLANO="2",REF=null,PIXDE=null,poll=null;
 function fechar(i){$(i).classList.remove("on")}
 function escolher(p){if(p==="1"){$("mDown").classList.add("on");return}abrirDados(p)}
 function abrirDados(p){PLANO=p;$("rNome").textContent=NOMES[p];$("rPreco").textContent="R$ "+PRECOS[p];$("pix").style.display="none";$("gerar").style.display="block";$("ferr").textContent="";
- if(!$("fn").value&&$("pn").value)$("fn").value=$("pn").value;if(!$("fd").value&&$("pd").value&&$("pn").value)$("fd").value=$("pd").value;$("mDados").classList.add("on");fb("track","InitiateCheckout",{value:PRECOS[p],currency:"BRL"})}
+ if(!$("fn").value&&$("pn").value)$("fn").value=$("pn").value;if(!$("fd").value&&$("pd").value&&$("pn").value)$("fd").value=$("pd").value;$("mDados").classList.add("on");if(DESC)$("rPreco").innerHTML="<s style='font-weight:400;opacity:.6'>R$ 37</s> R$ 18,50";try{history.pushState({m:1},"")}catch(e){}fb("track","InitiateCheckout",{value:PRECOS[p],currency:"BRL"})}
+/* desconto de saída (padrão dos produtos, 12/12): fechar (×), voltar ou sair e voltar com o pagamento aberto e sem Pix gerado → 50% (R$ 18,50) uma vez por visita (fn calendario-desc) */
+var DESC=false,DESCV=false,DE="";
+function dAberto(){return $("mDados").classList.contains("on")}
+function mostraDesc(){if(DESCV||DESC||!dAberto()||$("pix").style.display==="block")return false;DESCV=true;$("dOf").style.display="flex";fb("trackCustom","DescontoSaida",{content_name:"calendario"});return true}
+function fecharDados(){if(mostraDesc())return;fechar("mDados")}
+$("dSim").onclick=function(){DESC=true;DE=new Date().toISOString();$("dOf").style.display="none";$("rPreco").innerHTML="<s style='font-weight:400;opacity:.6'>R$ 37</s> R$ 18,50"};
+$("dNao").onclick=function(e){e.preventDefault();$("dOf").style.display="none";fechar("mDados")};
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")setTimeout(mostraDesc,400)});
+window.addEventListener("popstate",function(){if(!dAberto())return;if(mostraDesc()){try{history.pushState({m:1},"")}catch(e){}}else fechar("mDados")});
 function ck(n){var m=document.cookie.match("(^|;)\\s*"+n+"=([^;]+)");return m?m[2]:""}
+async function apiD(b){var r=await fetch(API+"-desc",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});return r.json()}
 async function api(b){var r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});return r.json()}
 $("gerar").onclick=async function(){var n=$("fn").value.trim(),d=$("fd").value,e=$("fe").value.trim().toLowerCase();
  if(n.length<2){$("ferr").textContent="Digite o seu nome.";return}if(!signoDe(d)||d<"1920"||d>"2015"){$("ferr").textContent="Confira a sua data de nascimento.";return}
@@ -287,7 +298,7 @@ $("gerar").onclick=async function(){var n=$("fn").value.trim(),d=$("fd").value,e
  if(sug&&!$("fe").dataset.ok){$("ferr").textContent="Você quis dizer @"+sug+"? Corrija ou toque em Gerar Pix de novo.";$("fe").dataset.ok=1;return}
  $("gerar").disabled=true;$("gerar").textContent="Gerando o Pix…";$("ferr").textContent="";
  try{var q=new URLSearchParams(location.search),utm={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){if(q.get(k))utm[k]=q.get(k)});
-  var j=await api({acao:"pix",ref:REF,plano:PLANO,dados:{nome:n,nasc:d,email:e},utm:utm,fbp:ck("_fbp"),fbc:ck("_fbc"),url:location.href.slice(0,300)});
+  var j=await (DESC?apiD:api)({acao:"pix",ref:REF,plano:PLANO,desc_em:DE,dados:{nome:n,nasc:d,email:e},utm:utm,fbp:ck("_fbp"),fbc:ck("_fbc"),url:location.href.slice(0,300)});
   if(!j.qr){throw new Error(j.erro||"Não consegui gerar o Pix agora. Tente de novo.")}
   REF=j.ref;PIXDE=PLANO;$("qrimg").src="data:image/png;base64,"+j.qr64;$("qrc").textContent=j.qr;$("pix").style.display="block";$("gerar").style.display="none";
   clearInterval(poll);poll=setInterval(checar,4000)}catch(err){$("ferr").textContent=err.message}
