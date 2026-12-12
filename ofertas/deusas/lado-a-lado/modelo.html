@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Deusa Equilibrada × Mandala das Deusas</title>
+<meta name="claude:search" content="Comparação lado a lado do funil de um teste de arquétipos (deusas gregas) concorrente com a versão modelada, etapa por etapa, com porcentagem de semelhança calculada na própria página. Abas para os dois funis, os criativos e um resumo com a média.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6f8,#241519);--card:light-dark(#ffffff,#33202a);--ink:light-dark(#3b1f2b,#fbe9ee);--mut:light-dark(#8a6170,#d3aab8);--rosa:#d9577f;--ok:#2e9b62;--mid:#d79a1c;--bad:#cf3b3b;--line:light-dark(#f2d3dc,#4a2c38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--rosa);color:#fff;padding:28px 16px 0}
+.w{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,5vw,46px)/1.05 Lora,serif;margin:0 0 8px}
+header p{margin:0 0 18px;max-width:70ch;opacity:.95}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:800;min-height:44px}
+nav a.on{background:var(--bg);color:var(--rosa)}
+main{padding:24px 16px 60px}
+.et{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.top h2{font:700 22px/1.2 Lora,serif;margin:0}
+.pc{font-weight:800;font-size:22px;padding:4px 14px;border-radius:999px;color:#fff;background:#999}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.par.big{grid-template-columns:minmax(0,1fr)}
+figure{margin:0}figure img{width:100%;max-width:390px;display:block;border-radius:12px;border:1px solid var(--line);margin:auto}
+.big figure img{max-width:none}
+figcaption{font-size:13px;color:var(--mut);text-align:center;margin:6px 0 0;font-weight:600}
+.nota{margin:12px 0 0;font-size:15px}.fica{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.det{font-size:13px;color:var(--mut)}
+.res{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 4em;gap:10px;align-items:center}
+.bar{height:16px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%}
+.media{font:700 clamp(44px,8vw,72px)/1 Lora,serif;color:var(--rosa);margin:0}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 3.5em}.row .bar{grid-column:1/-1;order:3}}
+</style></head><body>
+<header><div class="w"><h1>Deusa Equilibrada × Mandala das Deusas</h1>
+<p>Deusa Equilibrada (à esquerda) e Mandala das Deusas (à direita), mesma largura de celular. A % é calculada aqui: 60% forma (tons de cinza em miniatura) e 40% cores. 100% não acontece porque texto, marca e imagens são nossos.</p>
+<nav id="nav"><a href="#teste">Funil 1 · Teste</a><a href="#amor">Funil 2 · Mapa do Amor</a><a href="#criativos">Criativos</a><a href="#resumo">Resumo</a></nav></div></header>
+<main class="w" id="m"><p>Calculando…</p></main>
+<script>
+{
+const D=__DATA__;
+const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s});
+function px(img,w){const h=Math.max(1,Math.round(img.height*w/img.width));const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);return {d:x.getImageData(0,0,w,h).data,w,h}}
+function gray(p){const g=new Float32Array(p.w*p.h);for(let i=0;i<g.length;i++)g[i]=.299*p.d[i*4]+.587*p.d[i*4+1]+.114*p.d[i*4+2];return g}
+function forma(a,b){const A=px(a,24),B=px(b,24),ga=gray(A),gb=gray(B),H=Math.min(A.h,B.h);let best=-1;
+ for(let dy=-3;dy<=3;dy++)for(let dx=-1;dx<=1;dx++){let xs=[],ys=[];for(let y=0;y<H;y++)for(let x=0;x<24;x++){const y2=y+dy,x2=x+dx;if(y2<0||y2>=B.h||x2<0||x2>=24)continue;xs.push(ga[y*24+x]);ys.push(gb[y2*24+x2])}
+  const n=xs.length,mx=xs.reduce((s,v)=>s+v,0)/n,my=ys.reduce((s,v)=>s+v,0)/n;let sxy=0,sx=0,sy=0;for(let i=0;i<n;i++){const u=xs[i]-mx,v=ys[i]-my;sxy+=u*v;sx+=u*u;sy+=v*v}
+  const r=sxy/Math.sqrt(sx*sy||1);if(r>best)best=r}
+ return Math.max(0,best)}
+function hist(p){const h=new Float32Array(64);const n=p.w*p.h;for(let i=0;i<n;i++){const k=(p.d[i*4]>>6)*16+(p.d[i*4+1]>>6)*4+(p.d[i*4+2]>>6);h[k]++}for(let i=0;i<64;i++)h[i]/=n;return h}
+function cores(a,b){const ha=hist(px(a,64)),hb=hist(px(b,64));let s=0;for(let i=0;i<64;i++)s+=Math.min(ha[i],hb[i]);return s}
+const cor=p=>p>=80?'var(--ok)':p>=65?'var(--mid)':'var(--bad)';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function calc(list){for(const e of list){const [a,b]=await Promise.all([load(e.o),load(e.n)]);e.f=forma(a,b);e.c=cores(a,b);e.p=Math.round((.6*e.f+.4*e.c)*100)}}
+function card(e,big){return `<section class="et"><div class="top"><h2>${esc(e.nome)}</h2><span class="pc" style="background:${cor(e.p)}">${e.p}%</span></div>
+<div class="par ${big?'big':''}"><figure><img src="${e.o}" alt="Original: ${esc(e.nome)}"><figcaption>Original</figcaption></figure><figure><img src="${e.n}" alt="Nosso: ${esc(e.nome)}"><figcaption>Nosso</figcaption></figure></div>
+<p class="nota">${esc(e.nota)}</p>${e.fica?`<p class="fica">Diferença que fica: ${esc(e.fica)}</p>`:''}<p class="det">forma ${Math.round(e.f*100)}% · cores ${Math.round(e.c*100)}%</p></section>`}
+const media=l=>Math.round(l.reduce((s,e)=>s+e.p,0)/l.length);
+function bars(l){return `<div class="res">${l.map(e=>`<div class="row"><span>${esc(e.nome)}</span><div class="bar"><i style="width:${e.p}%;background:${cor(e.p)}"></i></div><b>${e.p}%</b></div>`).join('')}</div>`}
+const tudo=[...D.secoes.flatMap(s=>s.itens)];
+const V={};D.secoes.forEach(s=>V[s.k]=()=>s.itens.map(e=>card(e)).join(''));
+V.criativos=()=>D.criativos.map(e=>card(e)).join('');
+V.resumo=()=>`<section class="et"><p class="media">${media(tudo)}%</p><p>média dos funis em ${tudo.length} telas · criativos ${media(D.criativos)}%</p>${D.secoes.map(s=>`<p><b>${esc(s.nome)}: ${media(s.itens)}%</b></p>`).join('')}<p class="fica">Fica de fora de propósito: '+54 mil mulheres', depoimentos em print, a história da autora com foto de casamento, consulta de R$ 197, cartão no checkout e preço riscado (precisa do ok).</p>${bars([...tudo,...D.criativos].sort((a,b)=>a.p-b.p))}</section>`;
+function show(){const k=(location.hash||'#teste').slice(1);const v=V[k]?k:'teste';document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));document.getElementById('m').innerHTML=V[v]()}
+calc([...tudo,...D.criativos]).then(()=>{show();addEventListener('hashchange',show)});
+}
+</script></body></html>

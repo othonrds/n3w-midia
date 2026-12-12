@@ -1,0 +1,300 @@
+{
+"secoes": [
+{
+"k": "teste",
+"nome": "Funil 1 · Teste e resultado",
+"big": false,
+"itens": [
+[
+"Capa do teste",
+"t01-capa",
+"t01-capa",
+"Mesma ordem: selo, título em 2 cores, texto, 6 deusas em círculo, botão dourado, 'teste gratuito' e link para rever o resultado. Retratos e texto nossos.",
+"Sem o balão '+54 mil mulheres já fizeram' (número deles; não temos)."
+],
+[
+"Capa (fim)",
+"t02-capa-baixo",
+"t02-capa-baixo",
+"Lista do que a pessoa descobre, botão e cartão 'Já fez o teste?'.",
+"Rodapé com a nossa marca e o aviso de direitos."
+],
+[
+"Instrução rápida",
+"t03-instrucao",
+"t03-instrucao",
+"Mesmos 2 passos numerados e botão 'Combinado! Vamos começar'.",
+""
+],
+[
+"Tema 1",
+"t04-secao1",
+"t04-secao1",
+"Barra de progresso, título do tema, 6 frases por tema com 4 respostas iguais às deles. As 84 frases são nossas.",
+""
+],
+[
+"Fim do tema",
+"t05-secao1-fim",
+"t05-secao1-fim",
+"Resposta marcada em dourado e botão 'Próxima'.",
+""
+],
+[
+"Aviso de tema concluído",
+"t06-secao2-toast",
+"t06-secao2-toast",
+"Mesmo aviso no topo ao passar de tema.",
+""
+],
+[
+"Último tema",
+"t07-secao-final",
+"t07-secao-final",
+"Aviso 'Último tema' igual.",
+""
+],
+[
+"E-mail antes do resultado",
+"t08-email",
+"t08-email",
+"Barra em 95%, nome + e-mail e botão 'Liberar o meu resultado'.",
+""
+],
+[
+"Resultado (topo)",
+"r01-resultado",
+"r01-resultado",
+"Aviso de e-mail enviado, título com o nome e a mandala. Barra fixa embaixo com presente, tempo e preço.",
+""
+],
+[
+"Mandala e pontos",
+"r02-roda-barras",
+"r02-roda-barras",
+"Gráfico das 6 deusas, barras de −14 a 42 e nível de desequilíbrio (Leve/Moderado/Alto). Cálculo real a partir das respostas.",
+""
+],
+[
+"Deusa dominante",
+"r03-dominante",
+"r03-dominante",
+"Cartão com retrato, pontos, descrição e 'em excesso, a tendência é'.",
+""
+],
+[
+"Principal desequilíbrio",
+"lr-r04-desequilibrio",
+"r04-desequilibrio",
+"Dominante + esquecida = tendência, igual ao deles.",
+"Print do original em baixa resolução."
+],
+[
+"Onde mais pesa",
+"lr-r05-combinacao",
+"r05-combinacao",
+"As 3 áreas (amor, dinheiro, identidade) e onde pesa mais.",
+"Print do original em baixa resolução."
+],
+[
+"Solução indicada",
+"lr-r05b-solucao",
+"r05b-solucao",
+"Mapa indicado escolhido pela área que mais pesa.",
+"Print do original em baixa resolução."
+],
+[
+"Mapa indicado",
+"r06-mapa-indicado",
+"r06-mapa-indicado",
+"O porquê / o caminho, lista de entrega e preço R$ 27.",
+"Sem preço riscado ('de R$ 67'): precisa do seu ok."
+],
+[
+"Presente com tempo",
+"r07-preco-presente",
+"r07-preco-presente",
+"Presente: fichas das 6 deusas por 30 min, com contador. O presente existe e vai na entrega.",
+"Deles são 'mapas mentais'; os nossos são fichas."
+],
+[
+"3 mapas juntos",
+"r08-3-mapas",
+"r08-3-mapas",
+"Os 3 mapas por R$ 57, com a conta real dos avulsos (3 × 27 = 81).",
+""
+],
+[
+"Outros mapas",
+"r09-preco-3-outros",
+"r09-preco-3-outros",
+"Os outros 2 mapas a R$ 27 e selos de pagamento.",
+""
+],
+[
+"Garantia",
+"r10-garantia",
+"r10-garantia",
+"Selo de 7 dias e texto de garantia.",
+"Depoimentos e a história da Isa ficam de fora: não inventamos pessoa nem depoimento."
+],
+[
+"Método (3 pilares)",
+"r14-3-pilares",
+"r14-3-pilares",
+"Jung, deusas e a sua combinação, em 3 cartões.",
+""
+],
+[
+"Dúvidas",
+"r15-faq",
+"r15-faq",
+"6 perguntas abertas por clique.",
+""
+],
+[
+"Chamada final e P.S.",
+"r16-final",
+"r16-final",
+"Chamada final, botão e P.S. com a deusa da pessoa.",
+""
+],
+[
+"Rodapé",
+"r17-rodape",
+"r17-rodape",
+"Rodapé com marca e aviso.",
+""
+],
+[
+"Pop-up dos planos",
+"r18-popup-planos",
+"r18-popup-planos",
+"4 opções iguais às deles: só este R$ 27, +Amor R$ 47, +Dinheiro R$ 47, os 3 R$ 57 (mais indicado).",
+""
+],
+[
+"Pagamento",
+"r19-checkout-eduzz",
+"r19-checkout-pix",
+"Deles: Eduzz pedindo nome, CPF, e-mail e celular. Nosso: só e-mail e Pix na tela (Mercado Pago).",
+"De propósito: menos campos, sem cartão por enquanto."
+]
+]
+},
+{
+"k": "amor",
+"nome": "Funil 2 · Mapa do Amor direto",
+"big": false,
+"itens": [
+[
+"Topo",
+"m01-hero",
+"m01-hero",
+"Faixa do presente com tempo, título em 2 cores, texto e 3 checks.",
+""
+],
+[
+"Botão e mandala exemplo",
+"m02-cta-roda",
+"m02-cta-roda",
+"Botão com 'R$ 27 · pagamento único · Pix · garantia' e mandala de exemplo.",
+""
+],
+[
+"Quantas dessas frases",
+"m03-frases",
+"m03-frases",
+"6 frases de identificação em cartões com borda rosa. Frases nossas.",
+""
+],
+[
+"De onde vem o método",
+"m04-jung",
+"m04-jung",
+"Jung e as deusas gregas, com foco no amor.",
+"Citação de Jung do original não foi usada."
+],
+[
+"3 pilares",
+"m05-pilares",
+"m05-pilares",
+"Mesmos 3 cartões.",
+""
+],
+[
+"O que vem no mapa",
+"m06-o-que-vem",
+"m06-o-que-vem",
+"5 itens do Mapa do Amor com subtítulo.",
+""
+],
+[
+"Mapa no celular",
+"m07-mockup",
+"m07-mockup",
+"Exemplo do mapa num cartão de celular inclinado.",
+""
+],
+[
+"Passos 1-2-3",
+"m08-passos",
+"m08-passos",
+"Pagar, fazer o teste, receber o mapa.",
+"Depois vem a história da Isa com foto de casamento no original: fica de fora."
+],
+[
+"Tudo o que você leva",
+"m10-oferta",
+"m10-oferta",
+"Presente (fichas) + Mapa do Amor + lista do que vem.",
+""
+],
+[
+"Preço",
+"m11-preco",
+"m11-preco",
+"R$ 27 pagamento único, botão e selos.",
+"Sem 'de R$ 57' riscado: precisa do seu ok."
+],
+[
+"Chamada final e P.S.",
+"m12-final",
+"m12-final",
+"Chamada final, botão com preço e P.S.",
+""
+]
+]
+}
+],
+"criativos": [
+[
+"Criativo 1 · Qual deusa grega guia você?",
+"/mnt/project-files/deusa/criativos/ref/ref-estatico-qual-deusa.png",
+"/mnt/project-files/deusa/criativos/nosso/DE-01.png",
+"Mesmo desenho do estático deles (o mais antigo no ar, desde 30/09): título grande à esquerda, mulher sorrindo com a mão no rosto à direita, 6 cartões das deusas embaixo e botão 'teste grátis'.",
+"Mulher e retratos feitos por nós; leva para o teste grátis."
+],
+[
+"Criativo 2 · Era uma menina… (carrossel 7 cards, capa)",
+"/mnt/project-files/deusa/criativos/ref/ref-menina-1.png",
+"/mnt/project-files/deusa/criativos/nosso/DE-02-1.png",
+"Mesmo carrossel deles: fundo pastel, frase da infância em cima, faixa 'ERA UMA MENINA AFRODITE' e ilustração. 6 cards, um por deusa, com frases nossas.",
+"Original em baixa resolução (print da Biblioteca)."
+],
+[
+"Criativo 2 · Era uma menina… (último card)",
+"/mnt/project-files/deusa/criativos/ref/ref-menina-7.png",
+"/mnt/project-files/deusa/criativos/nosso/DE-02-7.png",
+"Card final chamando para o teste.",
+"Deles pede 'comenta TESTE'; o nosso manda direto para o teste grátis."
+],
+[
+"Criativo 3 · Mapa do Amor no tablet (direto para a página paga)",
+"/mnt/project-files/deusa/criativos/ref/ref-tablet.png",
+"/mnt/project-files/deusa/criativos/nosso/DE-04.png",
+"Mesma cena do vídeo deles que vende direto o Mapa do Amor: dedo no tablet com o mapa aberto, faixa rosa 'MAPA DO AMOR' e faixa verde com o preço. A tela mostra um Mapa do Amor de verdade do nosso teste.",
+"Deles é vídeo; o nosso é imagem parada (dá para virar vídeo depois)."
+]
+]
+}
