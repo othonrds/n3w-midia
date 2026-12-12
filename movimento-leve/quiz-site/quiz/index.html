@@ -217,7 +217,7 @@ var SID=(function(){try{var k=sessionStorage.getItem("mlsid");if(!k){k=Math.rand
   A.innerHTML='<div class="hd">'+LOGO+'<div></div></div><div class="wrap">'+b+'</div>'+cta(bt);$("cta").onclick=nx;return}
 }
 // ---------- oferta ----------
-var DEST=P.get("destaque")==="37"?"1":"2";PLANO=DEST;var PL={"1":{v:37,t:"R$ 37",n:"Plano de 4 semanas",d:"1,32"},"2":{v:97,t:"R$ 97",n:"Plano de 12 semanas",d:"1,15"}};
+var DEST=P.get("destaque")==="97"?"2":"1";PLANO=DEST;var PL={"1":{v:37,t:"R$ 37",n:"Plano de 4 semanas",d:"1,32"},"2":{v:97,t:"R$ 97",n:"Plano de 12 semanas",d:"1,15"}};
 function offer(){fb("track","ViewContent",{content_name:"movimento"});var t0=Date.now(),nm=D.nome?D.nome+", s":"S";
  A.innerHTML='<div class="tb"><div><small>Presente reservado por:</small><b id="tm">10:00</b></div><button class="abre">Quero meu plano</button></div><div class="wrap" style="padding:0 14px">'+
  '<div class="cmp"><div><h4>Hoje</h4><div class="ph"><img src="'+img(3)+'"></div><p>Rigidez<b>Alta</b></p><p>Nível de preparo<div class="dots" style="margin:4px 12px"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></p></div><div style="border-left:1px solid #eee"><h4>Seu objetivo</h4><div class="ph"><img src="'+img(5)+'"></div><p>Rigidez<b>Menor</b></p><p>Nível de preparo<div class="dots" style="margin:4px 12px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></p></div></div><p style="font-size:11px;color:#888">Não prometemos resultados. Cada corpo responde no seu ritmo.</p>'+
@@ -239,14 +239,24 @@ function offer(){fb("track","ViewContent",{content_name:"movimento"});var t0=Dat
 function plano(p){PLANO=p;[].forEach.call(document.querySelectorAll(".pl"),function(el){el.classList.toggle("on",el.dataset.p===p)});if(PIXDE&&PIXDE!==p){$("pix").style.display="none";$("gerar").style.display="";$("gerar").disabled=false}$("gerar").textContent="Gerar Pix de "+PL[p].t;resumo()}
 function resumo(){var q=PL[PLANO];$("resumo").innerHTML='<div style="display:flex;justify-content:space-between"><b>'+q.n+'</b><b>'+q.t+'</b></div><div style="color:#2d7a55;margin-top:4px">+ Cartões de Bolso (presente)</div><div style="color:#666;font-size:12.5px;margin-top:4px">Pagamento único no Pix · não renova · garantia de 7 dias</div>'}
 function abrir(){resumo();$("em2").value=D.email||"";$("gerar").textContent="Gerar Pix de "+PL[PLANO].t;$("ov").style.display="flex";fb("track","InitiateCheckout",{value:PL[PLANO].v,currency:"BRL",content_name:"movimento"})}
-$("fx").onclick=function(){$("ov").style.display="none"};
+$("fx").onclick=function(){$("ov").style.display="none";mostraDesc()};
 function erro(t){$("perr").textContent=t;$("perr").style.display="block";$("gerar").disabled=false;$("gerar").textContent="Gerar Pix de "+PL[PLANO].t}
 $("gerar").onclick=function(){var e=$("em2").value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){$("em2").focus();$("em2").style.borderColor="#b3261e";return}D.email=e;$("perr").style.display="none";$("gerar").disabled=true;$("gerar").textContent="Gerando o Pix…";var p=PLANO;
- api({acao:"pix",email:e,nome:D.nome||"",plano:p,quiz:Object.assign({destaque:DEST==="2"?"97":"37"},D),utm:utm(),fbp:ck("_fbp"),fbc:fbc(),url:location.href.slice(0,300)}).then(function(j){if(!j.qr)return erro(j.msg||"Não consegui gerar o Pix agora. Tente de novo.");REF=j.ref;PIXDE=p;
+ (DESC&&p==="1"?apiD:api)({acao:"pix",desc_em:D.desc_em||"",email:e,nome:D.nome||"",plano:p,quiz:Object.assign({destaque:DEST==="2"?"97":"37"},D),utm:utm(),fbp:ck("_fbp"),fbc:fbc(),url:location.href.slice(0,300)}).then(function(j){if(!j.qr)return erro(j.msg||"Não consegui gerar o Pix agora. Tente de novo.");REF=j.ref;PIXDE=p;
   $("qrimg").src="data:image/png;base64,"+j.qr64;$("qrc").textContent=j.qr;$("pix").style.display="block";$("gerar").style.display="none";
   clearInterval(POLL);POLL=setInterval(function(){api({acao:"status",ref:REF}).then(function(s){if(s.pago)pago(s.valor)}).catch(function(){})},4000)}).catch(function(){erro("Não consegui gerar o Pix agora. Confira a internet e tente de novo.")})};
 $("copiar").onclick=function(){var t=$("qrc").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("copiar").textContent="Código copiado"}).catch(function(){var g=document.createRange();g.selectNode($("qrc"));getSelection().removeAllRanges();getSelection().addRange(g);document.execCommand("copy");$("copiar").textContent="Código copiado"})};
 function pago(v){clearInterval(POLL);$("pst").textContent="Pagamento confirmado! Abrindo o seu plano…";fb("track","Purchase",{value:Number(v)||PL[PIXDE||PLANO].v,currency:"BRL",content_name:"movimento"},{eventID:"direto-"+REF});setTimeout(function(){location.href="/plano/?ref="+REF},900)}
+var DESC=false,DESCV=false;
+function apiD(b){return fetch(API+"-desc",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function mostraDesc(){if(DESC||DESCV||PIXDE||!document.getElementById("plans"))return;DESCV=true;$("ov").style.display="none";var d=document.createElement("div");d.className="ov";d.id="dv";d.style.display="flex";d.style.alignItems="center";
+ d.innerHTML='<div class="sh" style="border-radius:16px;margin:0 14px;text-align:center"><div style="font-size:40px">🎁</div><b style="font-size:20px;display:block;margin:6px 0">Espere! Um desconto só para você</b><p style="margin:0 0 10px;color:#444">Plano de 4 semanas de Tai Chi na cadeira com <b>50% de desconto</b>:</p><div style="font-size:15px;color:#888"><s>R$ 37</s></div><div style="font-size:34px;font-weight:800;color:#2d7a55">R$ 18,50</div><p style="font-size:13px;color:#666">Pagamento único no Pix · garantia de 7 dias · válido por 48 horas</p><button class="cta st" id="dsim">Quero com 50% de desconto</button><button id="dnao" style="background:none;border:0;color:#888;margin-top:10px;font-size:13px;cursor:pointer">Não, obrigado</button></div>';
+ document.body.appendChild(d);tr(90,"desconto");
+ $("dsim").onclick=function(){d.remove();DESC=true;PL["1"]={v:18.5,t:"R$ 18,50",n:"Plano de 4 semanas (50% off)",d:"0,66"};D.desc_em=new Date().toISOString();tr(91,"desconto-sim");plano("1");abrir()};
+ $("dnao").onclick=function(){d.remove()}}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")setTimeout(mostraDesc,400)});
+var _of=offer;offer=function(){_of();try{history.pushState({o:1},"")}catch(e){}};
+window.addEventListener("popstate",function(){if(document.getElementById("plans")&&!DESCV){try{history.pushState({o:1},"")}catch(e){}mostraDesc()}});
 var st=+P.get("tela");if(st>0){try{D=JSON.parse(P.get("d")||"{}")}catch(e){}go(st-1)}else r();
 })();
 </script></body></html>
