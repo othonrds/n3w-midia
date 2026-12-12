@@ -1,4 +1,5 @@
-// biblia-etiope v3 (12/12/2026, Central N3w): servidor do funil Bíblia Etíope Completa (checkout direto com Pix, R$ 67).
+// biblia-etiope v4 (12/12/2026: + desconto de saída 50%, pix {desconto:true} → R$ 33,50)
+// v3 (12/12/2026, Central N3w): servidor do funil Bíblia Etíope Completa (checkout direto com Pix, R$ 67).
 // Pedidos em oferta_pedidos com funil='biblia-etiope', ref BE + 10 hex, status be_aguardando / pago.
 // Ações (POST JSON): pix {dados:{nome,email,zap}, utm, fbp, fbc, url} → {ref, qr, qr64, valor}
 //   status {ref} → {pago, nome, arquivos?} · varrer / simular / subir / traduzir / limpar (x-n3w-key = helper_tokens n3w_cron_key)
@@ -6,7 +7,7 @@ const env = (k: string) => Deno.env.get(k) ?? "";
 const SB = env("SUPABASE_URL"), SK = env("SUPABASE_SERVICE_ROLE_KEY"), MP = env("TAROT_MP_ACCESS_TOKEN"), OPENAI = env("OPENAI_API_KEY");
 const GRAPH = "https://graph.facebook.com/" + (env("META_GRAPH_VERSION") || "v23.0");
 const SITE = env("BIBLIA_SITE") || "https://bibliaetiopecompleta.vercel.app";
-const FUNIL = "biblia-etiope", VALOR = 67, PRODUTO = "Bíblia Etíope Completa em Português", BUCKET = "biblia-etiope";
+const FUNIL = "biblia-etiope", VALOR = 67, VALOR_DESC = 33.5, PRODUTO = "Bíblia Etíope Completa em Português", BUCKET = "biblia-etiope";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, x-n3w-key, x-path", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const out = (c: number, o: unknown) => new Response(JSON.stringify(o), { status: c, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
 async function db(path: string, init: { method?: string; body?: unknown; prefer?: string } = {}) {
@@ -38,24 +39,25 @@ async function pix(b: any, req: Request) {
   const nome = txt(x.nome, 60), email = limpaEmail(x.email), zap = String(x.zap || "").replace(/\D/g, "").slice(0, 13);
   if (nome.length < 2) return out(400, { erro: "Digite o seu nome." });
   if (!email) return out(400, { erro: "Digite um e-mail válido: é para onde mandamos o seu livro." });
+  const desc = b.desconto === true, V = desc ? VALOR_DESC : VALOR;
   let ref = String(b.ref || ""); let o = REF_OK(ref) ? await ler(ref) : null;
   if (o?.status === "pago") return out(200, { ref, pago: true });
-  if (o && o.qr && o.email === email && Date.now() - new Date(o.pix_em).getTime() < 25 * 60e3) return out(200, { ref, qr: o.qr, qr64: o.qr_b64, valor: VALOR });
+  if (o && o.qr && o.email === email && Number(o.valor) === V && Date.now() - new Date(o.pix_em).getTime() < 25 * 60e3) return out(200, { ref, qr: o.qr, qr64: o.qr_b64, valor: V });
   if (!o) {
     ref = "BE" + rnd(5).toUpperCase();
     const utm = Object.fromEntries(Object.entries(b.utm || {}).map(([k, v]) => [k, txt(v, 120)]));
     const rastreio = { utm, fbp: txt(b.fbp, 120), fbc: txt(b.fbc, 300), url: txt(b.url, 300), ip: req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "", ua: txt(req.headers.get("user-agent"), 300), teste: utm.utm_source === "teste-interno" };
-    const ins = await db("oferta_pedidos", { method: "POST", prefer: "return=representation", body: { ref, funil: FUNIL, dados: { nome, email, zap }, valor: VALOR, status: "be_iniciado", email, rastreio } });
+    const ins = await db("oferta_pedidos", { method: "POST", prefer: "return=representation", body: { ref, funil: FUNIL, dados: { nome, email, zap }, valor: V, status: "be_iniciado", email, rastreio } });
     if (!ins.ok) return out(500, { erro: "Falha ao salvar. Tente de novo." });
     o = ins.data[0];
   }
   const r = await mp("/v1/orders", { method: "POST", headers: { "X-Idempotency-Key": crypto.randomUUID() },
-    body: JSON.stringify({ type: "online", processing_mode: "automatic", external_reference: ref, total_amount: VALOR.toFixed(2), payer: { email, first_name: nome.split(" ")[0] },
-      transactions: { payments: [{ amount: VALOR.toFixed(2), payment_method: { id: "pix", type: "bank_transfer" } }] } }) });
+    body: JSON.stringify({ type: "online", processing_mode: "automatic", external_reference: ref, total_amount: V.toFixed(2), payer: { email, first_name: nome.split(" ")[0] },
+      transactions: { payments: [{ amount: V.toFixed(2), payment_method: { id: "pix", type: "bank_transfer" } }] } }) });
   if (!r.ok) { console.error("mp order", r.status, JSON.stringify(r.body).slice(0, 400)); return out(502, { erro: "Não consegui gerar o Pix agora. Tente de novo em instantes." }); }
   const pm = r.body.transactions?.payments?.[0]?.payment_method || {};
-  await db(`oferta_pedidos?ref=eq.${ref}`, { method: "PATCH", prefer: "return=minimal", body: { email, dados: { nome, email, zap }, gateway_id: String(r.body.id), qr: pm.qr_code, qr_b64: pm.qr_code_base64, status: "be_aguardando", pix_em: new Date().toISOString() } });
-  return out(200, { ref, qr: pm.qr_code, qr64: pm.qr_code_base64, valor: VALOR });
+  await db(`oferta_pedidos?ref=eq.${ref}`, { method: "PATCH", prefer: "return=minimal", body: { email, valor: V, dados: { ...(o.dados || {}), nome, email, zap, ...(desc ? { desconto: 50, desc_em: new Date().toISOString() } : {}) }, gateway_id: String(r.body.id), qr: pm.qr_code, qr_b64: pm.qr_code_base64, status: "be_aguardando", pix_em: new Date().toISOString() } });
+  return out(200, { ref, qr: pm.qr_code, qr64: pm.qr_code_base64, valor: V });
 }
 async function conferePago(o: any) {
   if (!o.gateway_id) return false;
