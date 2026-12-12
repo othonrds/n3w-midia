@@ -1,0 +1,8 @@
+{
+  "images": {
+    "sizes": [640, 1080],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 86400,
+    "remotePatterns": [{ "protocol": "https", "hostname": "n3w-meta.othon-rdss.workers.dev", "pathname": "/m/calendario/**" }]
+  }
+}
