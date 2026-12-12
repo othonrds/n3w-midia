@@ -1,4 +1,4 @@
-// oferta-planner v3: bônus = guia para imprimir. v2: subir aceita bucket planner-midia (público, imagens/vídeos). v1 (11/12/2026, Central N3w): Planner Ano Bom 2027 (modelo Daily Routine Club).
+// oferta-planner v4: cartão (Mercado Pago Checkout Pro até 12x e Stripe Checkout), acao info (valor da parcela 12x do MP), plano único 47 na página. v3: bônus = guia para imprimir. v2: subir aceita bucket planner-midia (público, imagens/vídeos). v1 (11/12/2026, Central N3w): Planner Ano Bom 2027 (modelo Daily Routine Club).
 // Servidor próprio para não mexer no `oferta` (outros funis). Tabela planner_pedidos, arquivos no bucket privado `planner`.
 // Planos (preço só aqui): 1 = Planner 2027 em 1 estilo com o nome dela · 2 = Completo: 6 estilos + kit para imprimir.
 // Ações (POST JSON): iniciar {nome, email, estilo, plano, utm, fbp, fbc, url} → {ref, valor}
@@ -13,6 +13,8 @@ const PLANOS: Record<string, number> = { "1": 27, "2": 47 };
 const NOMEP: Record<string, string> = { "1": "Planner Ano Bom 2027", "2": "Planner Ano Bom 2027 · Completo" };
 const ESTILOS = ["rosa", "classico", "lavanda", "vinho", "salvia", "grafite"];
 const NOME_ESTILO: Record<string, string> = { rosa: "Rosa", classico: "Clássico", lavanda: "Lavanda", vinho: "Vinho", salvia: "Sálvia", grafite: "Grafite" };
+const STRIPE = env("STRIPE_SECRET_KEY");
+const FN_URL = SB + "/functions/v1/oferta-planner";
 const KIT: [string, string][] = [["kit/guia-imprimir.pdf", "Guia para imprimir e encadernar"]]; // bônus do plano 2
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
@@ -73,7 +75,79 @@ async function pix(b: any) {
   await db(`planner_pedidos?ref=eq.${ref}`, { method: "PATCH", prefer: "return=minimal", body: { plano, estilo, valor, gateway_id: String(r.body.id), qr: pm.qr_code, qr_b64: pm.qr_code_base64, status: "aguardando", pix_em: new Date().toISOString() } });
   return out(200, { qr: pm.qr_code, qr64: pm.qr_code_base64, valor });
 }
+async function stripe(path: string, form?: Record<string, string>) {
+  const r = await fetch("https://api.stripe.com/v1" + path, { method: form ? "POST" : "GET", headers: { Authorization: "Bearer " + STRIPE, ...(form ? { "Content-Type": "application/x-www-form-urlencoded" } : {}) }, body: form ? new URLSearchParams(form).toString() : undefined });
+  let body: any = null; try { body = await r.json(); } catch { /* */ }
+  return { ok: r.ok, status: r.status, body };
+}
+let INFO: any = null, INFO_EM = 0;
+async function info() {
+  if (INFO && INFO.parcela && Date.now() - INFO_EM < 3600e3) return out(200, INFO);
+  const valor = PLANOS["2"];
+  let p12: number | null = null;
+  let r: any = null, parcelas = 1, op: number[][] = [];
+  for (const q of [`payment_method_id=master&payment_type_id=credit_card`, `payment_method_id=visa`]) {
+    r = await mp(`/v1/payment_methods/installments?amount=${valor}&${q}`);
+    const pc = Array.isArray(r.body) ? (r.body[0]?.payer_costs || []) : [];
+    if (!pc.length) continue;
+    const best = pc.reduce((m: any, c: any) => (c.installments > m.installments ? c : m), pc[0]);
+    parcelas = best.installments; p12 = Number(best.installment_amount);
+    op = pc.map((c: any) => [c.installments, Number(c.installment_amount)]).sort((x: number[], y: number[]) => x[0] - y[0]);
+    break;
+  }
+  let st: any = null;
+  if (STRIPE) { const a = await stripe("/account"); st = a.ok ? { pais: a.body?.country, moeda: a.body?.default_currency, cobra: a.body?.charges_enabled } : { erro: a.status }; }
+  INFO = { valor, parcelas, parcela: p12, opcoes: op, mp_ok: r?.ok, stripe: st }; INFO_EM = Date.now();
+  return out(200, INFO);
+}
+async function salvaRastreio(o: any, extra: Record<string, unknown>) {
+  await db(`planner_pedidos?id=eq.${o.id}`, { method: "PATCH", prefer: "return=minimal", body: { rastreio: { ...(o.rastreio || {}), ...extra } } });
+}
+async function cartao(b: any) {
+  const ref = String(b.ref || ""); if (!REF_OK(ref)) return out(400, { erro: "ref" });
+  const o = await ler(ref); if (!o) return out(404, { erro: "pedido" });
+  if (o.status === "pago") return out(200, { pago: true });
+  const plano = PLANOS[String(b.plano || o.plano)] ? String(b.plano || o.plano) : "2";
+  const estilo = ESTILOS.includes(String(b.estilo)) ? String(b.estilo) : o.estilo;
+  const valor = PLANOS[plano];
+  const volta = SITE + "/planner/entrega/?ref=" + ref;
+  await db(`planner_pedidos?id=eq.${o.id}`, { method: "PATCH", prefer: "return=minimal", body: { plano, estilo, valor, status: "aguardando", pix_em: o.pix_em || new Date().toISOString() } });
+  if (b.via === "stripe") {
+    if (!STRIPE) return out(503, { erro: "Cartão indisponível agora. Use o Pix." });
+    const f: Record<string, string> = { mode: "payment", "line_items[0][quantity]": "1", "line_items[0][price_data][currency]": "brl", "line_items[0][price_data][unit_amount]": String(Math.round(valor * 100)),
+      "line_items[0][price_data][product_data][name]": NOMEP[plano], client_reference_id: ref, customer_email: o.email, success_url: volta + "&via=stripe", cancel_url: SITE + "/planner/?voltou=1",
+      "payment_method_types[0]": "card", "metadata[ref]": ref, "metadata[produto]": "planner-2027", locale: "pt-BR" };
+    if (b.parcelado) f["payment_method_options[card][installments][enabled]"] = "true";
+    let r = await stripe("/checkout/sessions", f);
+    if (!r.ok && b.parcelado) { delete f["payment_method_options[card][installments][enabled]"]; r = await stripe("/checkout/sessions", f); }
+    if (!r.ok) { console.error("stripe", r.status, JSON.stringify(r.body).slice(0, 300)); return out(502, { erro: "Não consegui abrir o cartão agora. Use o Pix." }); }
+    await salvaRastreio(o, { stripe_sid: r.body.id });
+    return out(200, { url: r.body.url });
+  }
+  const pref = { items: [{ id: "planner-2027", title: NOMEP[plano], quantity: 1, unit_price: valor, currency_id: "BRL" }], external_reference: ref, payer: { email: o.email },
+    payment_methods: { installments: 12, excluded_payment_types: [{ id: "ticket" }] }, back_urls: { success: volta + "&via=mp", pending: volta + "&via=mp", failure: SITE + "/planner/?voltou=1" }, auto_return: "approved",
+    statement_descriptor: "ANOBOM PLANNER", metadata: { ref } };
+  const r = await mp("/checkout/preferences", { method: "POST", headers: { "X-Idempotency-Key": crypto.randomUUID() }, body: JSON.stringify(pref) });
+  if (!r.ok) { console.error("mp pref", r.status, JSON.stringify(r.body).slice(0, 300)); return out(502, { erro: "Não consegui abrir o cartão agora. Use o Pix." }); }
+  await salvaRastreio(o, { mp_pref: r.body.id });
+  return out(200, { url: r.body.init_point });
+}
+async function confereCartao(o: any) {
+  const rs = o.rastreio || {};
+  if (rs.stripe_sid && STRIPE) {
+    const r = await stripe("/checkout/sessions/" + encodeURIComponent(rs.stripe_sid));
+    if (r.ok && r.body?.payment_status === "paid" && r.body?.client_reference_id === o.ref && Number(r.body?.amount_total) >= Math.round(Number(o.valor) * 100) - 1) return "stripe";
+  }
+  if (rs.mp_pref) {
+    const r = await mp(`/v1/payments/search?external_reference=${encodeURIComponent(o.ref)}&sort=date_created&criteria=desc`);
+    const p = (r.body?.results || []).find((x: any) => x.status === "approved" && x.external_reference === o.ref && Number(x.transaction_amount) >= Number(o.valor) - 0.01);
+    if (p) return "cartao-mp";
+  }
+  return "";
+}
+
 async function conferePago(o: any) {
+  const c = await confereCartao(o); if (c) { o.meio = c; return true; }
   if (!o.gateway_id) return false;
   const r = await mp("/v1/orders/" + encodeURIComponent(o.gateway_id)); if (!r.ok) return false;
   const od = r.body || {}, p = od.transactions?.payments?.[0] || {};
@@ -103,8 +177,8 @@ async function confirma(o: any) {
   if (!up.ok || !up.data?.length) return;
   const u = o.rastreio?.utm || {};
   const dois = o.plano === "2";
-  if (!o.rastreio?.teste) await db("vendas", { method: "POST", prefer: "resolution=ignore-duplicates,return=minimal", body: { id: "mp:" + o.ref, plataforma: "mercadopago", transacao: o.ref, evento: "pago", status: "aprovada", produto_id: "OF-PLANNER" + (dois ? "-2" : ""), produto: NOMEP[o.plano] || NOMEP["2"], projeto: "oferta-planner",
-    valor_bruto: o.valor, liquido: +(Number(o.valor) * 0.99).toFixed(2), moeda: "BRL", meio: "pix", pais: "BR", data_venda: new Date().toISOString(), verificado: true, origem: "oferta",
+  if (!o.rastreio?.teste) await db("vendas", { method: "POST", prefer: "resolution=ignore-duplicates,return=minimal", body: { id: (o.meio === "stripe" ? "stripe:" : "mp:") + o.ref, plataforma: o.meio === "stripe" ? "stripe" : "mercadopago", transacao: o.ref, evento: "pago", status: "aprovada", produto_id: "OF-PLANNER" + (dois ? "-2" : ""), produto: NOMEP[o.plano] || NOMEP["2"], projeto: "oferta-planner",
+    valor_bruto: o.valor, liquido: +(Number(o.valor) * (o.meio === "stripe" ? 0.95 : o.meio === "cartao-mp" ? 0.95 : 0.99)).toFixed(2), moeda: "BRL", meio: o.meio === "stripe" || o.meio === "cartao-mp" ? "cartao" : "pix", pais: "BR", data_venda: new Date().toISOString(), verificado: true, origem: "oferta",
     raw: { customer: { email: o.email }, link: { sources: { src: "planner", utm_source: u.utm_source || null, utm_content: u.utm_content || null, utm_campaign: u.utm_campaign || null, utm_term: u.utm_term || null } } } } });
   await emailEntrega(o);
   const pixel = env("PLANNER_PIXEL_ID"), token = env("PLANNER_CAPI_TOKEN") || env("META_CAPI_TOKEN");
@@ -169,6 +243,8 @@ Deno.serve(async (req) => {
     if (b.acao === "iniciar") return await iniciar(b, req);
     if (b.acao === "pix") return await pix(b);
     if (b.acao === "status") return await status(b);
+    if (b.acao === "info") return await info();
+    if (b.acao === "cartao") return await cartao(b);
     if (b.acao === "varrer") return await varrer(req);
     if (b.acao === "simular") return await simular(b, req);
     if (b.acao === "subir") return await subir(b, req);

@@ -93,7 +93,7 @@ function mostra(j){$("esp").style.display="none";$("ok").style.display="block";$
   d.innerHTML=(a.tipo=="planner"?'<img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/planner-midia/site/img/capa-'+a.estilo+'.jpg" alt="">':'<img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/planner-midia/site/img/pg-guia.jpg" alt="">')+'<div class="t"><b>'+a.nome+'</b><small>'+(a.tipo=="planner"?"PDF com links · A4 · 505 páginas":"PDF · bônus")+'</small><button class="cta'+(a.tipo=="planner"?"":" sec")+'">Baixar</button></div>';
   d.querySelector("button").onclick=function(){baixa(this,a.url,a.estilo,a.tipo=="planner")};L.appendChild(d)});}
 function confere(n){if(!/^PL[0-9A-F]{10}$/.test(ref)){$("esp").textContent="Não encontrei o seu pedido. Abra o link que chegou no seu e-mail.";return}
- post({acao:"status",ref:ref}).then(function(j){if(j.pago)mostra(j);else if(n<90){$("esp").textContent="Aguardando a confirmação do Pix... (a página atualiza sozinha)";setTimeout(function(){confere(n+1)},4000)}else $("esp").textContent="Ainda não recebemos a confirmação do Pix. Se você já pagou, aguarde uns minutos e abra o link do e-mail."})
+ post({acao:"status",ref:ref}).then(function(j){if(j.pago)mostra(j);else if(n<90){$("esp").textContent="Aguardando a confirmação do pagamento... (a página atualiza sozinha)";setTimeout(function(){confere(n+1)},4000)}else $("esp").textContent="Ainda não recebemos a confirmação do pagamento. Se você já pagou, aguarde uns minutos e abra o link do e-mail."})
  .catch(function(){setTimeout(function(){confere(n+1)},5000)})}
 confere(0);
 </script>

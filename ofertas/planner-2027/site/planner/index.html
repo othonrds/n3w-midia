@@ -107,6 +107,8 @@ footer .marca{font-family:"Great Vibes",cursive;font-size:40px;color:var(--rosa)
 .plano input{margin-top:5px;accent-color:#D9889B}
 .plano .mv{position:absolute;top:-11px;right:14px;background:var(--rosa);color:#fff;font:700 10px Montserrat;letter-spacing:.1em;padding:3px 10px;border-radius:20px}
 .plano b{font-size:16.5px}.plano small{display:block;color:var(--sub);font-size:13.5px;margin-top:3px}
+.parc{margin:14px 0 0;font-size:19px;color:var(--tinta)}.parc b{font:700 24px Lora;color:var(--rosa)}.avista{margin:2px 0 0;color:var(--sub);font-size:15px}
+.meios{display:flex;gap:8px}.meio{flex:1;border:2px solid var(--linha);background:#fff;border-radius:14px;padding:10px;cursor:pointer;font:inherit;color:var(--tinta)}.meio.on{border-color:var(--rosa);background:#FFF8FA}.meio b{display:block;font:700 16px Montserrat}.meio small{color:var(--sub);font-size:12.5px}
 .preco{margin-left:auto;text-align:right;font:700 20px Lora;white-space:nowrap}
 .mpbox{display:flex;align-items:center;gap:12px;background:#e8f7fd;border:2px solid #00b1ea;border-radius:14px;padding:12px 14px;margin:14px 0 6px}
 .selos{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 2px;font:700 11.5px Montserrat;color:#3c6b4d}
@@ -174,7 +176,7 @@ footer .marca{font-family:"Great Vibes",cursive;font-size:40px;color:var(--rosa)
  <div class="wrap">
   <span class="tag">6 estilos inclusos</span>
   <h2><i>Qual é o</i> <b>seu estilo?</b></h2>
-  <p class="sub" style="color:var(--tinta)">Toque no seu favorito e veja a capa com o seu nome. No plano completo você recebe os 6.</p>
+  <p class="sub" style="color:var(--tinta)">Toque no seu favorito e veja a capa com o seu nome. Você recebe os 6.</p>
   <div class="estilos" id="estilos"></div>
   <div class="card" style="margin-top:18px">
    <div class="capa-viva" id="capaViva"><img id="capaImg" src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/planner-midia/site/img/capa-rosa.jpg" alt="Capa do planner"><div class="nm" id="capaNome">Seu nome</div></div>
@@ -260,10 +262,10 @@ footer .marca{font-family:"Great Vibes",cursive;font-size:40px;color:var(--rosa)
 <!-- 10 bônus -->
 <section class="tint onda">
  <div class="wrap">
-  <span class="tag">No plano completo</span>
+  <span class="tag">Vem junto</span>
   <h2><b>Bônus</b> <i>para deixar do seu jeito</i></h2>
-  <div class="bonus"><div class="topo"><span class="rot">BÔNUS 01</span><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px" id="bonusCapas"></div></div><div class="corpo"><h3>Os 6 estilos</h3><p style="margin:0;color:var(--sub)">Rosa, Clássico, Lavanda, Vinho, Sálvia e Grafite, todos com o seu nome. Troque de estilo quando quiser, ou imprima um para cada coisa.</p><span class="gr">INCLUSO NO PLANO COMPLETO</span></div></div>
-  <div class="bonus"><div class="topo"><span class="rot">BÔNUS 02</span><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/planner-midia/site/img/pg-guia.jpg" alt="Guia para imprimir e encadernar" style="margin-top:26px;max-height:360px;margin-left:auto;margin-right:auto"></div><div class="corpo"><h3>Guia para imprimir e encadernar</h3><p style="margin:0;color:var(--sub)">Qual papel usar, como imprimir só o mês que vai usar e quanto custa encadernar em espiral numa papelaria.</p><span class="gr">INCLUSO NO PLANO COMPLETO</span></div></div>
+  <div class="bonus"><div class="topo"><span class="rot">BÔNUS 01</span><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px" id="bonusCapas"></div></div><div class="corpo"><h3>Os 6 estilos</h3><p style="margin:0;color:var(--sub)">Rosa, Clássico, Lavanda, Vinho, Sálvia e Grafite, todos com o seu nome. Troque de estilo quando quiser, ou imprima um para cada coisa.</p><span class="gr">INCLUSO</span></div></div>
+  <div class="bonus"><div class="topo"><span class="rot">BÔNUS 02</span><img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/planner-midia/site/img/pg-guia.jpg" alt="Guia para imprimir e encadernar" style="margin-top:26px;max-height:360px;margin-left:auto;margin-right:auto"></div><div class="corpo"><h3>Guia para imprimir e encadernar</h3><p style="margin:0;color:var(--sub)">Qual papel usar, como imprimir só o mês que vai usar e quanto custa encadernar em espiral numa papelaria.</p><span class="gr">INCLUSO</span></div></div>
  </div>
 </section>
 
@@ -274,9 +276,11 @@ footer .marca{font-family:"Great Vibes",cursive;font-size:40px;color:var(--rosa)
   <h2><i>Compre uma vez,</i> <b>use o ano todo</b></h2>
   <div class="card" style="text-align:center;border:2px solid var(--rosa2)">
    <img src="https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/planner-midia/site/img/impresso.jpg" alt="" style="border-radius:12px;margin-bottom:12px">
-   <p style="margin:0;font-size:17px">Escolha o seu plano e receba o planner com o seu nome <b>na hora</b>, no seu e-mail.</p>
-   <button class="cta" data-abre>Ver os planos</button>
-   <p class="mini">Pagamento por Pix, processado pelo Mercado Pago</p>
+   <p style="margin:0;font-size:16px"><b>Planner Ano Bom 2027</b><br><span style="color:var(--sub)">6 estilos com o seu nome + guia para imprimir e encadernar</span></p>
+   <p class="parc" id="parcTopo">até <b>9x de R$ 6,25</b> no cartão</p>
+   <p class="avista">ou <b>R$ 47</b> à vista no Pix</p>
+   <button class="cta" data-abre>Quero o meu planner</button>
+   <p class="mini">Pix ou cartão, processado pelo Mercado Pago. Receba na hora, no seu e-mail.</p>
   </div>
   <div class="card gar"><div class="sel">GARANTIA<b>7</b>DIAS</div><p style="margin:0"><b>Garantia de 7 dias.</b> Se não for para você, é só responder o e-mail da compra e devolvemos 100% do valor.</p></div>
  </div>
@@ -287,7 +291,7 @@ footer .marca{font-family:"Great Vibes",cursive;font-size:40px;color:var(--rosa)
  <div class="wrap">
   <h2><i>Como você recebe o seu</i> <b>Planner 2027</b></h2>
   <div class="card passo"><div class="n">01</div><div><h3>Escolha o estilo e o nome</h3><p>O nome que você digitar vai na capa e na primeira página.</p></div></div>
-  <div class="card passo"><div class="n">02</div><div><h3>Pague com Pix</h3><p>Assim que o Pix cai, a página de download abre e o link vai para o seu e-mail.</p></div></div>
+  <div class="card passo"><div class="n">02</div><div><h3>Pague com Pix ou cartão</h3><p>Assim que o pagamento é aprovado, a página de download abre e o link vai para o seu e-mail.</p></div></div>
   <div class="card passo"><div class="n">03</div><div><h3>Baixe o PDF</h3><p>Abra no tablet (GoodNotes, Noteful, Samsung Notes, Xodo, Flexcil) ou mande imprimir.</p></div></div>
   <div class="card passo"><div class="n">04</div><div><h3>Comece a planejar</h3><p>Preencha as metas antes de janeiro e siga um dia de cada vez.</p></div></div>
  </div>
@@ -299,7 +303,7 @@ footer .marca{font-family:"Great Vibes",cursive;font-size:40px;color:var(--rosa)
   <h2><b>Perguntas</b> <i>frequentes</i></h2>
   <details><summary>Vou receber algo pelo correio?</summary><p>Não. É um arquivo PDF. Você usa no tablet ou imprime em casa ou numa papelaria. Por isso chega na hora e não tem frete.</p></details>
   <details><summary>Preciso ter tablet?</summary><p>Não. Você pode imprimir e usar no papel. Se tiver tablet, usa com a caneta e os links funcionam.</p></details>
-  <details><summary>Quanto custa imprimir?</summary><p>Você escolhe: dá para imprimir só o mês que vai usar. O guia do plano completo explica como imprimir e encadernar gastando pouco.</p></details>
+  <details><summary>Quanto custa imprimir?</summary><p>Você escolhe: dá para imprimir só o mês que vai usar. O guia que vem junto explica como imprimir e encadernar gastando pouco.</p></details>
   <details><summary>São muitas páginas, vou me perder?</summary><p>Não. O índice e as abas laterais levam direto para cada mês e seção. E você só usa as páginas que quiser.</p></details>
   <details><summary>Posso trocar o nome da capa depois?</summary><p>Sim. Na página de download você pode gerar a capa de novo com outro nome.</p></details>
   <details><summary>É assinatura?</summary><p>Não. Você paga uma vez e o arquivo é seu.</p></details>
@@ -328,9 +332,8 @@ footer .marca{font-family:"Great Vibes",cursive;font-size:40px;color:var(--rosa)
 <!-- pop-up de planos + Pix -->
 <div class="ov" id="ov"><div class="pop" role="dialog" aria-modal="true">
  <button class="x" id="fecha" aria-label="Fechar">×</button>
- <h2 style="font-size:23px;margin:6px 0 4px"><i>Escolha o seu</i> <b>plano</b></h2>
- <label class="plano on" data-p="2"><span class="mv">MAIS ESCOLHIDO</span><input type="radio" name="pl" value="2" checked><span><b>Planner Completo</b><small>Os 6 estilos com o seu nome + guia para imprimir e encadernar</small></span><span class="preco" data-v="2"></span></label>
- <label class="plano" data-p="1"><input type="radio" name="pl" value="1"><span><b>Planner 2027</b><small>1 estilo com o seu nome</small></span><span class="preco" data-v="1"></span></label>
+ <h2 style="font-size:23px;margin:6px 0 4px"><i>Seu</i> <b>planner</b></h2>
+ <label class="plano on" data-p="2"><input type="radio" name="pl" value="2" checked><span><b>Planner Ano Bom 2027</b><small>Os 6 estilos com o seu nome + guia para imprimir e encadernar</small></span><span class="preco" data-v="2"></span></label>
  <span class="lb">Estilo da capa</span>
  <div class="mini-est" id="miniEst"></div>
  <span class="lb">Nome na capa</span>
@@ -338,8 +341,10 @@ footer .marca{font-family:"Great Vibes",cursive;font-size:40px;color:var(--rosa)
  <span class="lb">Seu e-mail</span>
  <input class="inp" id="fEmail" type="email" inputmode="email" placeholder="para onde mandamos o planner" autocomplete="email">
  <p class="dica" id="sug" style="display:none"></p>
- <div class="mpbox"><svg width="42" height="42" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#00b1ea"/><path d="M14 24l6 6 12-13" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="line-height:1.25"><b style="display:block;font-size:16px;color:#0b2c5c">Pagamento seguro via Mercado Pago</b><span style="font-size:12.5px;color:#30506e">Pix processado pelo Mercado Pago. Seus dados ficam protegidos.</span></div></div>
- <div class="selos"><span>🔒 Pix seguro</span><span>⚡ Chega na hora</span><span>✉️ Vai para o seu e-mail</span><span>↩ Garantia de 7 dias</span></div>
+ <div class="mpbox"><svg width="42" height="42" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#00b1ea"/><path d="M14 24l6 6 12-13" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="line-height:1.25"><b style="display:block;font-size:16px;color:#0b2c5c">Pagamento seguro via Mercado Pago</b><span style="font-size:12.5px;color:#30506e">Pix e cartão processados pelo Mercado Pago. Seus dados ficam protegidos.</span></div></div>
+ <span class="lb">Forma de pagamento</span>
+ <div class="meios"><button type="button" class="meio on" data-m="pix"><b>Pix</b><small>R$ 47 à vista</small></button><button type="button" class="meio" data-m="cartao"><b>Cartão</b><small id="parcPop">até 9x de R$ 6,25</small></button></div>
+ <div class="selos"><span>🔒 Compra segura</span><span>⚡ Chega na hora</span><span>✉️ Vai para o seu e-mail</span><span>↩ Garantia de 7 dias</span></div>
  <button class="cta" id="gerar" style="max-width:none">Gerar Pix</button>
  <p class="erro" id="erro"></p>
  <div class="pix" id="pix"><img id="qrimg" alt="QR Code do Pix" style="width:200px;height:200px;margin:4px auto 8px"><b>Pix copia e cola</b><code id="qrc"></code><button class="cta" id="copiar" type="button" style="max-width:none;margin:8px 0">Copiar código Pix</button><span id="pst" style="font-size:14px;color:var(--sub)">Aguardando o pagamento. Assim que o Pix cair, o download abre aqui e vai para o seu e-mail.</span></div>
@@ -347,7 +352,7 @@ footer .marca{font-family:"Great Vibes",cursive;font-size:40px;color:var(--rosa)
 
 <script>
 var API="https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/oferta-planner";
-var PRECOS={"1":"R$ 27","2":"R$ 47"}; // exibição; o valor cobrado vem do servidor
+var PRECOS={"2":"R$ 47"}; // exibição; o valor cobrado vem do servidor
 var EST=[["rosa","Rosa"],["classico","Clássico"],["lavanda","Lavanda"],["vinho","Vinho"],["salvia","Sálvia"],["grafite","Grafite"]];
 var CAPAS={"W":595,"H":842,"etiqueta":{"rosa":[291.55,555.6,261.8,118],"classico":[178.5,589.28,357,118],"lavanda":[83.3,555.6,368.9,118],"vinho":[41.65,572.44,291.55,118],"salvia":[83.3,117.76,380.8,118],"grafite":[71.4,555.6,404.6,118]}};
 var PAGS=[["indice","Índice"],["ano","Calendário"],["metas","Metas"],["roda","Roda da vida"],["mural","Mural dos sonhos"],["mes","Mês"],["semana","Semana"],["dia","Dia"],["habitos-mes","Hábitos do mês"],["dinheiro","Dinheiro"],["poupanca","Dívidas e poupança"],["cardapio","Cardápio"],["autocuidado","Autocuidado"],["leituras","Leituras"],["viagens","Viagens"],["reflexao","Como foi o mês"],["notas","Notas"]];
@@ -377,16 +382,21 @@ document.querySelectorAll(".plano").forEach(function(l){l.onclick=function(){pla
 var DOM={"gmail.co":"gmail.com","gmial.com":"gmail.com","gmai.com":"gmail.com","gmail.con":"gmail.com","gnail.com":"gmail.com","hotmail.co":"hotmail.com","hotmal.com":"hotmail.com","hotmail.con":"hotmail.com","outlok.com":"outlook.com","yahoo.com.b":"yahoo.com.br","icloud.co":"icloud.com"};
 $("fEmail").oninput=function(){var v=this.value.trim().toLowerCase(),d=v.split("@")[1]||"";if(DOM[d]){$("sug").style.display="block";$("sug").innerHTML='Você quis dizer <a href="#" id="usaSug">'+v.split("@")[0]+"@"+DOM[d]+"</a>?";$("usaSug").onclick=function(e){e.preventDefault();$("fEmail").value=v.split("@")[0]+"@"+DOM[d];$("sug").style.display="none"}}else $("sug").style.display="none"};
 function post(o){return fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+var meio="pix";
+document.querySelectorAll(".meio").forEach(function(m){m.onclick=function(){meio=m.dataset.m;document.querySelectorAll(".meio").forEach(function(x){x.classList.toggle("on",x===m)});$("gerar").textContent=meio=="pix"?"Gerar Pix":"Pagar com cartão";$("gerar").style.display="block";$("pix").style.display="none";$("erro").textContent=""}});
+post({acao:"info"}).then(function(j){if(j&&j.parcela&&j.parcelas>1){var t=j.parcelas+"x de R$ "+j.parcela.toFixed(2).replace(".",",");$("parcTopo").innerHTML="até <b>"+t+"</b> no cartão";$("parcPop").textContent="até "+t}}).catch(function(){});
+if(q("voltou")){try{REF=localStorage.getItem("pl_ref")||null}catch(e){}}
 $("gerar").onclick=function(){var nm=$("fNome").value.trim(),em=$("fEmail").value.trim();$("erro").textContent="";
  if(!nm){$("erro").textContent="Digite o nome que vai na capa.";return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$("erro").textContent="Digite um e-mail válido: é para onde mandamos o seu planner.";return}
- var b=this;b.disabled=true;b.textContent="Gerando o Pix...";
+ var b=this;b.disabled=true;b.textContent=meio=="pix"?"Gerando o Pix...":"Abrindo o cartão...";
  var utm={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){if(q(k))utm[k]=q(k)});
  var ini=REF?Promise.resolve({ref:REF}):post({acao:"iniciar",nome:nm,email:em,estilo:estilo,plano:plano,utm:utm,fbp:ck("_fbp"),fbc:ck("_fbc")||(q("fbclid")?"fb.1."+Date.now()+"."+q("fbclid"):""),url:location.href});
- ini.then(function(j){if(!j.ref)throw new Error(j.erro||"Falha");REF=j.ref;try{localStorage.setItem("pl_ref",REF)}catch(e){}ev("Lead");return post({acao:"pix",ref:REF,plano:plano,estilo:estilo})})
- .then(function(j){if(j.pago){location.href="entrega/?ref="+REF;return}if(!j.qr)throw new Error(j.erro||"Não consegui gerar o Pix agora.");
+ ini.then(function(j){if(!j.ref)throw new Error(j.erro||"Falha");REF=j.ref;try{localStorage.setItem("pl_ref",REF)}catch(e){}ev("Lead");return post({acao:meio=="pix"?"pix":"cartao",via:"mp",ref:REF,plano:plano,estilo:estilo})})
+ .then(function(j){if(j.pago){location.href="entrega/?ref="+REF;return}
+  if(meio=="cartao"){if(!j.url)throw new Error(j.erro||"Não consegui abrir o cartão agora. Use o Pix.");ev("AddPaymentInfo",{value:47,currency:"BRL"});location.href=j.url;return}if(!j.qr)throw new Error(j.erro||"Não consegui gerar o Pix agora.");
   $("qrimg").src="data:image/png;base64,"+j.qr64;$("qrc").textContent=j.qr;$("pix").style.display="block";b.style.display="none";ev("AddPaymentInfo",{value:j.valor,currency:"BRL"});espera()})
- .catch(function(e){$("erro").textContent=e.message||"Tente de novo."}).finally(function(){b.disabled=false;b.textContent="Gerar Pix"})};
+ .catch(function(e){$("erro").textContent=e.message||"Tente de novo."}).finally(function(){b.disabled=false;b.textContent=meio=="pix"?"Gerar Pix":"Pagar com cartão"})};
 $("copiar").onclick=function(){var t=$("qrc").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("copiar").textContent="Código copiado"}).catch(function(){var r=document.createRange();r.selectNode($("qrc"));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand("copy");$("copiar").textContent="Código copiado"})};
 function espera(){clearInterval(timer);timer=setInterval(function(){post({acao:"status",ref:REF}).then(function(j){if(j.pago){clearInterval(timer);ev("Purchase",{value:j.valor,currency:"BRL",content_name:"planner-2027"},{eventID:"planner-"+REF});location.href="entrega/?ref="+REF}})},4000)}
 </script>
