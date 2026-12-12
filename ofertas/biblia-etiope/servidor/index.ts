@@ -1,11 +1,11 @@
-// biblia-etiope v1 (12/12/2026, Central N3w): servidor do funil Bíblia Etíope Completa (checkout direto com Pix, R$ 67).
+// biblia-etiope v3 (12/12/2026, Central N3w): servidor do funil Bíblia Etíope Completa (checkout direto com Pix, R$ 67).
 // Pedidos em oferta_pedidos com funil='biblia-etiope', ref BE + 10 hex, status be_aguardando / pago.
 // Ações (POST JSON): pix {dados:{nome,email,zap}, utm, fbp, fbc, url} → {ref, qr, qr64, valor}
-//   status {ref} → {pago, nome, arquivos?} · varrer / simular / subir / traduzir (x-n3w-key = helper_tokens n3w_cron_key)
+//   status {ref} → {pago, nome, arquivos?} · varrer / simular / subir / traduzir / limpar (x-n3w-key = helper_tokens n3w_cron_key)
 const env = (k: string) => Deno.env.get(k) ?? "";
 const SB = env("SUPABASE_URL"), SK = env("SUPABASE_SERVICE_ROLE_KEY"), MP = env("TAROT_MP_ACCESS_TOKEN"), OPENAI = env("OPENAI_API_KEY");
 const GRAPH = "https://graph.facebook.com/" + (env("META_GRAPH_VERSION") || "v23.0");
-const SITE = env("BIBLIA_SITE") || "https://biblia-etiope.vercel.app";
+const SITE = env("BIBLIA_SITE") || "https://bibliaetiopecompleta.vercel.app";
 const FUNIL = "biblia-etiope", VALOR = 67, PRODUTO = "Bíblia Etíope Completa em Português", BUCKET = "biblia-etiope";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, x-n3w-key, x-path", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const out = (c: number, o: unknown) => new Response(JSON.stringify(o), { status: c, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -149,6 +149,22 @@ async function traduzir(b: any, req: Request) {
   return out(502, { erro: "falhou" });
 }
 
+// limpeza: tira notas de estudioso misturadas no texto (fonte sacred-texts), só com a chave
+async function limpar(b: any, req: Request) {
+  if (!(await chave(req))) return out(401, { erro: "nao" });
+  const it: any[] = (b.itens || []).slice(0, 40).map((x: any) => ({ en: String(x.en || "").slice(0, 3000), pt: String(x.pt || "").slice(0, 3000) }));
+  const sys = `Cada item tem um versículo de um livro antigo (Jubileus ou Enoque) em inglês (en), vindo de uma edição de estudo que às vezes mistura no texto NOTAS DO EDITOR: explicações de nomes ("i.e.", "Heb.", "="), comparações com outros autores, rabinos, manuscritos, referências em algarismos romanos, comentários sobre leituras. E a tradução em português (pt). Devolva o pt SÓ com o texto do próprio livro, removendo qualquer nota do editor, sem mudar o resto. Se não houver nota, devolva o pt igual. JSON {"v":[...]} com ${it.length} strings na mesma ordem.`;
+  for (let k = 0; k < 3; k++) {
+    try {
+      const r = await fetch("https://api.openai.com/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + OPENAI, "Content-Type": "application/json" },
+        body: JSON.stringify({ model: "gpt-4.1-mini", temperature: 0, response_format: { type: "json_object" }, messages: [{ role: "system", content: sys }, { role: "user", content: JSON.stringify({ itens: it }) }] }) });
+      const j = await r.json(); const v = JSON.parse(j.choices[0].message.content).v;
+      if (Array.isArray(v) && v.length === it.length) return out(200, { v });
+    } catch (e) { console.error("limpar", e); }
+  }
+  return out(502, { erro: "falhou" });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   const u = new URL(req.url);
@@ -160,6 +176,7 @@ Deno.serve(async (req) => {
     if (b.acao === "varrer") return await varrer(req);
     if (b.acao === "simular") return await simular(b, req);
     if (b.acao === "traduzir") return await traduzir(b, req);
+    if (b.acao === "limpar") return await limpar(b, req);
     if (b.acao === "saude") { const r = await mp("/users/me"); return out(200, { mp: r.ok ? "ok" : r.status, openai: !!OPENAI, resend: !!env("RESEND_API_KEY"), pixel: !!env("TAROT_PIXEL_ID") }); }
     return out(400, { erro: "acao" });
   } catch (e) { console.error(e); return out(500, { erro: "Falha inesperada." }); }
