@@ -107,6 +107,7 @@ a.lk{display:block;text-align:center;background:#fff;border:2px solid var(--r);c
 <div class="audio" onclick="tocar()" style="cursor:pointer"><b id="pbtn">▶</b><div><div style="font-weight:800">Prévia do vídeo</div><div class="mini" id="ptxt"></div></div></div>
 <audio id="aud" preload="none"></audio>
 <div class="aviso" id="avnome" style="display:none"></div>
+<div id="previa-carta" style="display:none;background:#fffaf0;border:2px solid #e3c98f;border-radius:14px;padding:14px 16px;margin:14px 0;box-shadow:0 2px 0 #e3c98f"><p style="margin:0 0 6px;font-weight:800;color:#a3161c">As suas palavras na cartinha</p><p id="previa-carta-txt" style="margin:0;font-family:Georgia,serif;font-style:italic;font-size:17px;line-height:1.45;white-space:pre-wrap"></p><p style="margin:8px 0 0;text-align:right;font-family:Georgia,serif;font-style:italic;color:#a3161c">Papai Noel</p></div>
 <p style="margin-top:16px;font-weight:800">O que acontece em cada cena:</p>
 <div id="cenas"></div>
 <button class="btn v" onclick="show('oferta')">Ver o vídeo completo</button></div></div>
@@ -163,16 +164,20 @@ const Q=[
 {t:'E uma travessura que o Papai Noel pode comentar, rindo?',ops:['Enrola pra ir pra cama','Deixa o quarto bagunçado','Foge do banho','Faz careta pra comida','Esquece de escovar os dentes','Não tem travessura este ano'],k:'travessura'},
 {t:n=>'Qual a missão de Natal que o Papai Noel dá pra '+n+'?',ops:['Ouvir a mamãe e o papai','Escovar os dentes sem reclamar','Comer frutas e verduras','Arrumar o quarto','Dormir na hora certa','Guardar os brinquedos'],k:'missao'},
 {t:'Vocês vão passar o Natal juntos?',ops:['Sim, juntinhos','Este ano a gente está longe'],k:'juntos'},
+{t:n=>'Quer deixar um recado seu na cartinha de '+n+'?',tipo:'recado'},
 {t:'Pra onde o Papai Noel manda o vídeo?',tipo:'contato'}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function show(id){document.querySelectorAll('body>div[id]').forEach(d=>d.classList.remove('on'));$(id).classList.add('on');if(hist[hist.length-1]!==id)hist.push(id);document.querySelectorAll('.nm').forEach(e=>e.textContent=nome);scrollTo(0,0);if(id==='previa')previa();if(id==='oferta'){oferta();guardaVolta()}}
 function go(i){const v=$('nome0').value.trim();if(v)nome=v.replace(/[<>{}"]/g,'').slice(0,24);if(!nome){$('nome0').focus();$('nome0').style.borderColor='#f2cd6a';return}idx=i-1;ev('ViewContent',{content_name:'quiz'});show('quiz');render()}
 function back(){const cur=hist[hist.length-1];if((cur==='oferta'||cur==='pix')&&abreDesc())return;if($('quiz').classList.contains('on')&&idx>0){idx--;render();return}hist.pop();show(hist.pop()||'home')}
+function qrN(){const v=$('qr').value;$('qrn').textContent=v.length;$('qrb').textContent=v.trim()?'Continuar':'Pular'}
+function qrOk(){D.recado=$('qr').value.replace(/[<>{}"]/g,'').trim().slice(0,200);nx()}
 function qnOk(){const v=$('qn').value.trim();if(!v){$('qn').focus();return}nome=v.replace(/[<>{}"]/g,'').slice(0,24);nx()}
 function render(){const q=Q[idx];$('bar').style.width=((idx+1)/Q.length*100)+'%';$('cont').textContent=(idx+1)+'/'+Q.length;
 const t=typeof q.t==='function'?q.t(nome):q.t;let h='<h2>'+esc(t)+'</h2>'+(q.sub?'<p class="mini" style="margin-top:-8px">'+q.sub+'</p>':'');
 if(q.tipo==='nome')h+='<input type="text" id="qn" maxlength="24" value="'+esc(nome)+'"><button class="btn v" onclick="qnOk()">Continuar</button>';
+else if(q.tipo==='recado')h+='<p class="mini" style="margin-top:-8px;color:#7a6550">Opcional. Ele aparece escrito na carta que o Papai Noel mostra no vídeo.</p><textarea id="qr" rows="4" maxlength="200" placeholder="Ex.: Estamos muito orgulhosos de você!" oninput="qrN()" style="width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid #ead9b8;border-radius:12px;background:#fff;resize:vertical">'+esc(D.recado||'')+'</textarea><p class="mini" style="text-align:right;color:#7a6550;margin:4px 0 12px"><span id="qrn">'+(D.recado||'').length+'</span>/200</p><button class="btn v" id="qrb" onclick="qrOk()">'+(D.recado?'Continuar':'Pular')+'</button>';
 else if(q.tipo==='contato')h+='<p class="mini" style="color:#7a6550">Seu nome</p><input type="text" id="cn" maxlength="40" value="'+esc(CT.resp)+'"><p class="mini" style="color:#7a6550">Seu e-mail (o vídeo chega nele)</p><input type="email" id="ce" maxlength="120" value="'+esc(CT.email)+'" autocapitalize="off"><label style="display:flex;gap:8px;margin:14px 0;font-size:13.5px"><input type="checkbox" id="cc"> <span>Sou responsável por '+esc(nome)+' e autorizo usar o primeiro nome e as respostas só pra fazer este vídeo.</span></label><div class="err" id="err0"></div><button class="btn" onclick="contato()">Ouvir o Papai Noel</button>';
 else{const cls=q.g?'grid2':(q.chips?'chips':'');const sel=D[q.k]||(q.multi?[]:'');h+='<div class="'+cls+'">'+q.ops.map((o,i)=>'<button class="op'+((q.multi?sel.includes(o):sel===o)?' sel':'')+'" data-i="'+i+'" onclick="pick(this)">'+esc(o)+'</button>').join('')+'</div>';if(q.multi)h+='<button class="btn v" onclick="nx()">Continuar</button>'}
 $('qw').innerHTML=h;scrollTo(0,0)}
@@ -186,17 +191,19 @@ function falado(){return !!NOMES[slug(nome)]}
 function previa(){const f=falado();$('ptxt').innerHTML='“Ho, ho, ho! Feliz Natal!… '+(f?'E ela é pra você, '+esc(nome)+'!':'')+'”';
 const av=$('avnome');if(f){av.style.display='none'}else{av.style.display='block';av.innerHTML='O nome <b>'+esc(nome)+'</b> não está na nossa lista de falas do Papai Noel. O vídeo todo é falado normalmente, mas o nome aparece <b>escrito</b> na tela, na carta e no certificado, e não em voz alta.'}
 const c=['O Papai Noel abre a cartinha e chama '+nome+' pelo nome','Conta quem mandou o recado e fala a idade','Lembra o que '+nome+' conquistou este ano','Comenta o que '+nome+' mais gosta','Ri da travessura, com carinho','Dá a missão de Natal e se despede'];
+if(D.recado)c.push('Mostra a cartinha com as suas palavras, assinada por ele');const cr=$('previa-carta');if(cr){cr.style.display=D.recado?'block':'none';$('previa-carta-txt').textContent='“'+(D.recado||'')+'”'}
 $('cenas').innerHTML=c.map((x,i)=>'<div class="cena"><b>'+(i+1)+'</b><span>'+esc(x)+'</span></div>').join('')}
 function tocar(){const a=$('aud');if(!a.src||a.dataset.n!==nome){a.src='pv/'+(falado()?slug(nome):'_')+'.mp3';a.dataset.n=nome}if(a.paused){a.play();$('pbtn').textContent='❚❚'}else{a.pause();$('pbtn').textContent='▶'}a.onended=()=>$('pbtn').textContent='▶'}
 function playAmostra(){const v=$('vamo');if(v.dataset.on)return;v.dataset.on=1;v.muted=false;v.currentTime=0;v.controls=true;v.play();document.querySelectorAll('#vbox .tag,#vbox .play,#vbox .cap').forEach(e=>e.style.display='none')}
 function oferta(){const a=$('aud');if(a)a.pause();if(PB&&!VALE){$('ofpreco').innerHTML=planos();$('bumpbox').style.display='none';$('tot').parentNode.style.display='none';const cd=document.querySelector('#oferta .card');if(cd)cd.style.display='none'}if(VALE){$('ofpreco').innerHTML='<div class="preco" style="font-size:30px">Vale de outra criança</div><p class="c mini" style="color:#7a6550">Seu vale já cobre este vídeo. Não tem nada a pagar.</p>';$('bumpbox').style.display='none';$('tot').parentNode.style.display='none';$('bpix').textContent='Fazer o vídeo com o vale'}}
 function tot(){extra=$('b1').checked;$('tot').textContent=extra?'39,80':'29,90'}
-function envio(){return {acao:'pix',dados:{nome,genero:D.genero,quem:D.quem,idade:D.idade,orgulho:D.orgulho||[],gosto:D.gosto||[],travessura:D.travessura,missao:D.missao,juntos:D.juntos},resp:CT.resp,email:CT.email,extra:VALE||PB?false:extra,vale:VALE||undefined,preco:PB?'b':undefined,plano:PB?PLANO:undefined,utm:UTM,fbp:ck('_fbp'),fbc:ck('_fbc'),url:location.href.slice(0,300)}}
+function envio(){return {acao:'pix',dados:{nome,genero:D.genero,quem:D.quem,idade:D.idade,orgulho:D.orgulho||[],gosto:D.gosto||[],travessura:D.travessura,missao:D.missao,juntos:D.juntos,recado:D.recado||''},resp:CT.resp,email:CT.email,extra:VALE||PB?false:extra,vale:VALE||undefined,preco:PB?'b':undefined,plano:PB?PLANO:undefined,utm:UTM,fbp:ck('_fbp'),fbc:ck('_fbc'),url:location.href.slice(0,300)}}
+function salvaRecado(){if(!D.recado||!REF)return;fetch(API+'-recado',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({acao:'recado',ref:REF,email:CT.email,recado:D.recado})}).catch(()=>{})}
 async function api(b){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});let j={};try{j=await r.json()}catch(e){}j._s=r.status;return j}
 async function gerarPix(){const er=$('err1'),bt=$('bpix');er.style.display='none';bt.disabled=true;const t0=bt.textContent;bt.textContent='Gerando…';
 try{const j=await api(envio());
 if(j.erro){er.style.display='block';er.textContent=j.msg||'Não consegui agora. Tente de novo.';return}
-REF=j.ref;try{localStorage.setItem('noel_ref',REF)}catch(e){}
+REF=j.ref;try{localStorage.setItem('noel_ref',REF)}catch(e){}salvaRecado();
 if(j.vale||j.pago){show('pronto');aguardaPronto();return}
 ev('InitiateCheckout',{value:j.valor,currency:'BRL'});
 $('qrimg').src='data:image/png;base64,'+j.qr64;$('qrcode').textContent=j.qr;window._qr=j.qr;show('pix');aguardaPago()}
@@ -219,7 +226,7 @@ document.addEventListener('visibilitychange',()=>{const cur=hist[hist.length-1];
 async function pixDesc(){const er=$('err2'),bt=$('bdesc');er.style.display='none';bt.disabled=true;const t0=bt.textContent;bt.textContent='Gerando…';
 try{const b=envio();delete b.extra;delete b.vale;delete b.preco;delete b.plano;const r=await fetch(API_DESC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));
 if(j.erro||!j.qr){er.style.display='block';er.textContent=j.msg||'Não consegui agora. Tente de novo.';return}
-REF=j.ref;try{localStorage.setItem('noel_ref',REF)}catch(e){}fechaDesc();ev('InitiateCheckout',{value:j.valor,currency:'BRL'});
+REF=j.ref;try{localStorage.setItem('noel_ref',REF)}catch(e){}salvaRecado();fechaDesc();ev('InitiateCheckout',{value:j.valor,currency:'BRL'});
 $('qrimg').src='data:image/png;base64,'+j.qr64;$('qrcode').textContent=j.qr;window._qr=j.qr;show('pix');aguardaPago()}
 catch(e){er.style.display='block';er.textContent='Sem conexão. Tente de novo.'}finally{bt.disabled=false;bt.textContent=t0}}
 // retoma pedido (volta pela mesma aba)
