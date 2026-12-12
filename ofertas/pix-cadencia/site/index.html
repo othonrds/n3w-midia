@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Finalizar pedido</title>
+<style>
+:root{--c:#5b2a86}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Arial,sans-serif;background:#f6f4f9;color:#222}
+.w{max-width:440px;margin:0 auto;padding:22px 18px 40px}.card{background:#fff;border-radius:16px;padding:22px 18px;box-shadow:0 2px 14px rgba(0,0,0,.07);text-align:center}
+h1{font-size:21px;margin:4px 0 6px;color:var(--c)}p{line-height:1.5}.de{color:#999;text-decoration:line-through;margin:14px 0 0}.v{font-size:38px;font-weight:800;color:var(--c);margin:0}
+.mut{color:#777;font-size:13px}.bt{display:block;width:100%;border:0;border-radius:12px;background:var(--c);color:#fff;font-size:18px;font-weight:700;padding:16px;margin-top:18px;cursor:pointer}
+.bt[disabled]{opacity:.6}img.qr{width:230px;height:230px;margin:12px auto 4px;display:block}textarea{width:100%;height:70px;font-size:12px;border:1px solid #ddd;border-radius:8px;padding:8px;resize:none}
+.ok{font-size:44px}.tag{display:inline-block;background:#fff1c9;color:#7a5600;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}.hid{display:none}
+</style></head><body><div class="w"><div class="card" id="c"><p class="mut">Carregando o seu pedido…</p></div>
+<p class="mut" style="text-align:center;margin-top:16px">Pagamento por Pix pelo Mercado Pago. Assim que o pagamento cai, o acesso chega no seu e-mail.</p></div>
+<script>
+const API='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/pix-cadencia';
+const r=(new URLSearchParams(location.search).get('r')||'').toUpperCase().slice(0,12);
+const c=document.getElementById('c');const brl=v=>'R$ '+Number(v).toFixed(2).replace('.',',');
+const esc=s=>String(s||'').replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
+const call=b=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(x=>x.json()).catch(()=>({erro:'rede'}));
+let P=null,T=null;
+function pago(){clearInterval(T);c.innerHTML=`<div class="ok">✅</div><h1>Pagamento confirmado!</h1><p>Obrigado${P&&P.nome?', '+esc(P.nome):''}. O seu acesso a <b>${esc(P?P.produto:'')}</b> está chegando no seu e-mail. Confira também a caixa de spam e promoções.</p>`}
+function quando(ms){return new Date(ms).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',',' às')}
+async function ini(){
+ if(!r){c.innerHTML='<p>Link inválido.</p>';return}
+ P=await call({acao:'ver',r});
+ if(!P||P.erro){c.innerHTML=`<p>${esc(P&&P.msg||'Não encontrei o seu pedido.')}</p>`;return}
+ document.documentElement.style.setProperty('--c',P.cor||'#5b2a86');document.title=P.produto+' · finalizar pedido';
+ if(P.pago)return pago();
+ if(P.expirou){c.innerHTML=`<h1>${esc(P.produto)}</h1><p>Este desconto já expirou.</p>`;return}
+ c.innerHTML=`<span class="tag">50% de desconto</span><h1>${esc(P.produto)}</h1><p>${esc(P.oque.charAt(0).toUpperCase()+P.oque.slice(1))}.</p>
+ <p class="de">${brl(P.de)}</p><p class="v">${brl(P.valor)}</p><p class="mut">Pix, pagamento único · válido até ${quando(P.ate)}</p>
+ <div id="px"><button class="bt" id="g">Gerar Pix de ${brl(P.valor)}</button></div>`;
+ document.getElementById('g').onclick=gerar;
+}
+async function gerar(){
+ const g=document.getElementById('g');g.disabled=true;g.textContent='Gerando o Pix…';
+ const j=await call({acao:'pix',r});
+ if(j.pago)return pago();
+ if(!j.qr){g.disabled=false;g.textContent=(j.msg||'Não consegui gerar o Pix agora.')+' Toque para tentar de novo.';return}
+ document.getElementById('px').innerHTML=`${j.qr64?`<img class="qr" alt="QR Code do Pix" src="data:image/png;base64,${j.qr64}">`:''}
+ <p class="mut">Copie o código abaixo e cole no app do seu banco, em Pix &gt; Copia e Cola.</p><textarea readonly id="cp">${esc(j.qr)}</textarea>
+ <button class="bt" id="cb">Copiar código Pix</button><p class="mut" id="st">Aguardando o pagamento…</p>`;
+ document.getElementById('cb').onclick=()=>{const t=document.getElementById('cp');t.select();(navigator.clipboard?navigator.clipboard.writeText(j.qr):Promise.reject()).catch(()=>document.execCommand('copy'));document.getElementById('cb').textContent='Copiado ✓'};
+ T=setInterval(async()=>{const s=await call({acao:'status',r});if(s.pago)pago()},6000);
+}
+ini();
+</script></body></html>
