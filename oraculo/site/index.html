@@ -482,10 +482,11 @@ h2.sec{font-size:15px;font-weight:600;margin:20px 0 10px}
     <p style="font-size:12.5px;margin-bottom:14px" id="ofSent">Para você ter clareza pra decidir.</p>
     <div class="resumo"><div class="r1">A SUA PERGUNTA</div><div class="q" id="ofQ">“Essa pessoa vai voltar?”</div><div class="sobre" id="ofSobre"></div>
       <div class="pe"><div><span class="mc" id="ofMc">🌍</span><span><small>A SUA CARTA</small><span id="ofC">O Mundo</span></span></div><div><img class="av" src="img/estela-av.jpg" alt=""><span><small>A SUA TARÓLOGA</small>Madame Estela</span></div></div></div>
+    <div id="plTopo"></div>
     <h2 class="sec">O que acontece quando você envia</h2>
     <div class="linha"><div><b>Agora</b>A Madame Estela recebe a sua pergunta.</div><div><b>Em poucos minutos</b>Ela lê a sua carta e escreve a sua leitura. Chega aqui e no seu e-mail.</div><div><b>Depois</b>Nos planos de 7 e 30 dias, você pergunta de novo (até 3 por dia). Sempre com ela.</div></div>
-    <h2 class="sec">Escolha a sua leitura</h2>
-    <div class="planos" id="planos"></div>
+    <div id="plBloco"><h2 class="sec">Escolha a sua leitura</h2>
+    <div class="planos" id="planos"></div></div>
     <div class="inc"><h4>Em todos os planos</h4><ul><li>A leitura da sua carta, escrita para a sua pergunta</li><li>Sempre a mesma taróloga virtual</li><li>A sua área para reler quando quiser</li><li>Cópia da leitura no seu e-mail</li><li>Pix único, sem renovação automática</li></ul></div>
     <div class="gar"><div>Sem cobrança recorrente</div><div>7 dias para desistir, com reembolso total</div><div>Pix seguro (Mercado Pago)</div><div>100% sigiloso</div></div>
     <h2 class="sec">Como é a leitura</h2>
@@ -555,6 +556,9 @@ var TV={};
 function salva(){try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}}
 var utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){if(qs.get(k))utm[k]=qs.get(k)});
 if(Object.keys(utm).length){R.utm=utm;salva()}
+// A/B oferta (13/12): B = planos logo abaixo do resumo, acima da dobra. Marcas: 231/235 = A viu oferta/checkout, 331/335 = B.
+if(!R.abOf){R.abOf=(Math.random()<0.5?'A':'B');salva()}
+if(qs.get('of')==='A'||qs.get('of')==='B'){R.abOf=qs.get('of');salva()}
 var ARC=[["0","O Louco","🌬️","Um começo sem medo. A carta pede leveza para dar o próximo passo."],["I","O Mago","✨","Você tem mais poder sobre essa situação do que imagina."],["II","A Sacerdotisa","🌙","Há algo não dito. A sua intuição já percebeu."],["III","A Imperatriz","🌸","Energia de cuidado e de afeto que quer florescer."],["IV","O Imperador","🛡️","Pede limites claros e segurança no que você quer."],["V","O Hierofante","🔑","Um compromisso ou uma promessa está em jogo."],["VI","Os Enamorados","💞","Uma escolha do coração está diante de você."],["VII","O Carro","🏹","Movimento: algo volta a andar depois de um tempo parado."],["VIII","A Força","🦁","Calma e coragem valem mais do que pressa agora."],["IX","O Eremita","🕯️","Um tempo de olhar para dentro antes de uma resposta."],["X","A Roda da Fortuna","☸️","Uma virada de ciclo se aproxima."],["XI","A Justiça","⚖️","A verdade da situação começa a aparecer."],["XII","O Enforcado","🌀","Olhar por outro ângulo pode mudar tudo."],["XIII","A Morte","🦋","Um fim que abre espaço para algo novo."],["XIV","A Temperança","🏺","Equilíbrio e paciência no ritmo de cada um."],["XV","O Diabo","🔗","Um apego forte, que pede atenção e cuidado."],["XVI","A Torre","⚡","Uma mudança que balança, mas liberta."],["XVII","A Estrela","⭐","Esperança e um recomeço que pede paciência."],["XVIII","A Lua","🌕","Dúvidas e sentimentos escondidos pedem clareza."],["XIX","O Sol","☀️","Alegria e transparência chegando."],["XX","O Julgamento","📯","Um chamado para decidir e virar a página."],["XXI","O Mundo","🌍","Um ciclo que se completa e algo que se encaixa."]];
 var SIG=[["Capricórnio","♑","TERRA",[1,19]],["Aquário","♒","AR",[2,18]],["Peixes","♓","ÁGUA",[3,20]],["Áries","♈","FOGO",[4,19]],["Touro","♉","TERRA",[5,20]],["Gêmeos","♊","AR",[6,20]],["Câncer","♋","ÁGUA",[7,22]],["Leão","♌","FOGO",[8,22]],["Virgem","♍","TERRA",[9,22]],["Libra","♎","AR",[10,22]],["Escorpião","♏","ÁGUA",[11,21]],["Sagitário","♐","FOGO",[12,21]]];
 var ELT={'FOGO':'Você age com o coração na frente. Quando algo te incomoda, quer resolver logo, e a resposta costuma vir quando você para um pouco.','TERRA':'Você precisa de coisas concretas para confiar. Quando a dúvida aparece, quer sinais claros, e a calma é a sua melhor aliada.','AR':'A sua cabeça não para. Você pensa em todos os lados da história, e a leitura ajuda a separar o que é medo do que é intuição.','ÁGUA':'Você sente antes de entender. As suas dúvidas passam pelo coração, e é por ele que as respostas costumam chegar.'};
@@ -572,7 +576,7 @@ function prog(s){var i=ORDEM.indexOf(s),f=fase(s);var ini={1:3,2:20,3:31}[f],fim
   ['f1','f2','f3'].forEach(function(id,k){var el=$('#'+id);el.style.setProperty('--p',(k+1<f?100:k+1===f?p:0)+'%');el.classList.toggle('on',k+1<=f)})}
 var CTA={5:'Continuar',7:'Quero ver como funciona',8:'Continuar',9:'Continuar',11:'Continuar',12:'Continuar',14:'Continuar',16:'Continuar',19:'Continuar',20:'Escrever a minha pergunta',21:'Continuar',22:'Continuar',23:'Continuar',26:'Continuar',29:'Continuar com a Madame Estela',30:'Guardar a minha pergunta',31:'Enviar a minha pergunta'};
 function nome(){return (R.nome||'').trim()}
-function marca(s){if(TESTE||TV[s])return;TV[s]=1;try{fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({acao:'tela',sid:R.sid,s:s,ref:R.ref||'',utm:R.utm||{}}),keepalive:true})}catch(e){}}
+function marca(s){if((s===31||s===35)&&R.abOf)marca((R.abOf==='B'?300:200)+s);if(TESTE||TV[s])return;TV[s]=1;try{fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({acao:'tela',sid:R.sid,s:s,ref:R.ref||'',utm:R.utm||{}}),keepalive:true})}catch(e){}}
 function vai(s,semHist){if(!semHist&&atual!==s)hist.push(atual);atual=s;R.tela=s;salva();marca(s);if((s===31||s===35)&&!R.desc&&!R.comprou){try{history.pushState({t:s},'')}catch(e){}}
   $$('.tela').forEach(function(t){t.classList.toggle('on',+t.dataset.s===s||(s===26&&+t.dataset.s===25))});
   $('#app').classList.toggle('com',s>=3&&s!==90);$('#mini').style.display=(s>=2&&s<25)?'flex':'none';
@@ -645,7 +649,7 @@ function carrega(){['l1','l2','l3','l4'].forEach(function(id){$('#'+id).classLis
   setTimeout(function(){folha('Você prefere ler de manhã ou à noite?',[['manha','De manhã'],['noite','À noite'],['tanto','Tanto faz']],function(v){R.hora=v;salva();$('#l3').classList.add('ok');
     setTimeout(function(){folha('Essa pergunta é urgente pra você?',[['muito','Sim, bastante'],['pouco','Posso esperar um pouco'],['sem','Sem pressa']],function(v2){R.urgencia=v2;salva();setTimeout(function(){$('#l4').classList.add('ok');setTimeout(function(){vai(29)},900)},500)})},700)})},1700)}
 function oferta(){$('#ofQ').textContent='“'+(R.perg||'').trim()+'”';$('#ofSobre').textContent=R.pessoa?('Sobre '+R.pessoa):'';var a=ARC[R.c1||0];$('#ofC').textContent=a[1];$('#ofMc').textContent=a[2];$('#ofSent').textContent=SENT[R.sentir||'clareza'];pintaPlanos()}
-function pintaPlanos(){var p=PL(),sel=plSel();R.plano=sel;salva();
+function pintaPlanos(){var p=PL(),sel=plSel();R.plano=sel;salva();if(R.abOf==='B'){var bl=$('#plBloco'),tp=$('#plTopo');if(bl&&tp&&bl.parentNode!==tp)tp.appendChild(bl)}
   $('#planos').innerHTML=['leitura','semana','mes'].filter(function(k){return p[k]}).map(function(k){var x=p[k];return '<button class="pl'+(k===sel?' sel':'')+'" data-p="'+k+'">'+(k==='semana'?'<span class="tag">'+(x.de?'50% OFF':'MAIS ESCOLHIDO')+'</span>':'')+'<span class="t"><span>'+x.nome+'</span><span>'+(x.de?'<s>R$ '+brl(x.de)+'</s>':'')+'<b>R$ '+brl(x.valor)+'</b></span></span><small>'+PLX[k]+'</small></button>'}).join('');
   $$('#planos .pl').forEach(function(b){b.onclick=function(){R.plano=b.dataset.p;salva();pintaPlanos()}});
   $('#ctasub').textContent=p[sel].nome+' · R$ '+brl(p[sel].valor)+' · Pix único'}
