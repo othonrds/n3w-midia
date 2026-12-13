@@ -69,7 +69,7 @@ export async function renderVideo2({ dados, nomes, get, ffmpeg = 'ffmpeg', tmp, 
       args.push('-t', total.toFixed(2), '-i', f);
       vf = `[0:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},setsar=1,fps=${FPS}`;
       if (!i.audio) throw new Error('clipe sem audio: ' + s.clip);
-      af = `[0:a]aresample=44100,aformat=channel_layouts=stereo,afade=t=in:d=0.04,afade=t=out:st=${(total - 0.08).toFixed(2)}:d=0.08,apad=whole_dur=${total.toFixed(2)}[a]`;
+      af = `[0:a]aresample=44100,aformat=channel_layouts=stereo,afade=t=in:d=0.04,afade=t=out:st=${(total - 0.08).toFixed(2)}:d=0.08,loudnorm=I=-19:TP=-2:LRA=11,aresample=44100,apad=whole_dur=${total.toFixed(2)}[a]`;
       conf.push({ k, tipo: 'boca do proprio audio', dur: +total.toFixed(2) });
     } else {
       const auds = []; for (const a of (s.audio || [])) auds.push(await get(a));
@@ -83,7 +83,7 @@ export async function renderVideo2({ dados, nomes, get, ffmpeg = 'ffmpeg', tmp, 
       else vf = `[0:v]scale=864:1536,crop=${W}:${H}:x='(iw-${W})/2*(1+0.6*t/${T})/1.6':y='(ih-${H})*(${s.sobe ? `1-t/${T}` : `t/${T}`})',setsar=1`;
       if (auds.length) {
         const ach = auds.map((_, i) => `[${i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,apad=pad_dur=0.3[a${i}]`).join(';');
-        af = `${ach};${auds.map((_, i) => `[a${i}]`).join('')}concat=n=${auds.length}:v=0:a=1,adelay=200|200,apad=whole_dur=${T}[a]`;
+        af = `${ach};${auds.map((_, i) => `[a${i}]`).join('')}concat=n=${auds.length}:v=0:a=1,loudnorm=I=-19:TP=-2:LRA=11,aresample=44100,adelay=200|200,apad=whole_dur=${T}[a]`;
       } else { args.push('-f', 'lavfi', '-t', T, '-i', 'anullsrc=r=44100:cl=stereo'); af = `[${nIn}:a]anull[a]`; nIn++; }
       conf.push({ k, tipo: 'cena sem boca', dur: +total.toFixed(2) });
     }
