@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <script>
-var PIXEL_ID=""; // pixel novo do Planner (Othon 11/12: pixel e página próprios)
+var PIXEL_ID="1487578736098766"; // pixel novo do Planner (Othon 11/12: pixel e página próprios)
 if(PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",PIXEL_ID);fbq("track","PageView");}
 function ev(n,d,o){try{window.fbq&&fbq("track",n,d||{},o||{})}catch(e){}}
 </script>
@@ -398,7 +398,7 @@ $("gerar").onclick=function(){var nm=$("fNome").value.trim(),em=$("fEmail").valu
   $("qrimg").src="data:image/png;base64,"+j.qr64;$("qrc").textContent=j.qr;$("pix").style.display="block";b.style.display="none";ev("AddPaymentInfo",{value:j.valor,currency:"BRL"});espera()})
  .catch(function(e){$("erro").textContent=e.message||"Tente de novo."}).finally(function(){b.disabled=false;b.textContent=meio=="pix"?"Gerar Pix":"Pagar com cartão"})};
 $("copiar").onclick=function(){var t=$("qrc").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("copiar").textContent="Código copiado"}).catch(function(){var r=document.createRange();r.selectNode($("qrc"));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand("copy");$("copiar").textContent="Código copiado"})};
-function espera(){clearInterval(timer);timer=setInterval(function(){post({acao:"status",ref:REF}).then(function(j){if(j.pago){clearInterval(timer);ev("Purchase",{value:j.valor,currency:"BRL",content_name:"planner-2027"},{eventID:"planner-"+REF});location.href="entrega/?ref="+REF}})},4000)}
+function espera(){clearInterval(timer);timer=setInterval(function(){post({acao:"status",ref:REF}).then(function(j){if(j.pago){clearInterval(timer);ev("Purchase",{value:j.valor,currency:"BRL",content_name:"planner-2027"},{eventID:"planner-"+REF});try{localStorage.setItem("pl_pur_"+REF,"1")}catch(e){}location.href="entrega/?ref="+REF}})},4000)}
 </script>
 
 <!-- aviso-protecao v1 rodape -->
