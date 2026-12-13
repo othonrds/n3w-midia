@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo B · Área da Estrela Guia</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a1030;--pap:#f6ead2;--ink:#2b1d12;--mut:#7a6650;--gold:#c99a3b;--vinho:#6b1f3a;--line:#e2cfa8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle at 50% 0,#3a2160,#140b26 70%);color:var(--ink);font:17px/1.5 'Cormorant Garamond',Georgia,serif;min-height:100vh}
+.wrap{max-width:540px;margin:auto;padding:18px 14px 40px}
+[hidden]{display:none!important}
+.folha{background:var(--pap);border-radius:6px;padding:22px 18px;position:relative;box-shadow:0 10px 40px #0008;border:1px solid #d9c08a}
+.folha:before{content:"";position:absolute;inset:7px;border:1.5px solid var(--gold);border-radius:3px;pointer-events:none}
+.orn{text-align:center;color:var(--gold);letter-spacing:.5em;font-size:14px}
+h1,h2,h3{font-family:Cinzel,serif;color:var(--vinho);text-align:center;margin:6px 0}
+h1{font-size:25px;line-height:1.2}h2{font-size:18px;letter-spacing:.04em}
+.c{text-align:center}
+.capaTop{display:block;width:62%;margin:12px auto;border-radius:6px;box-shadow:0 6px 18px #0005}
+label{display:block;font:600 13px Outfit,sans-serif;color:var(--mut);margin:12px 0 4px}
+input{width:100%;font:16px Outfit,sans-serif;background:#fffaf0;color:var(--ink);border:1px solid #cdb488;border-radius:8px;padding:13px}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:16px;margin-top:16px;font:700 16px Cinzel,serif;letter-spacing:.04em;background:linear-gradient(180deg,#7d2546,#5a1730);color:#f8e6b8;cursor:pointer;box-shadow:0 3px 0 #3d0f20}
+.btn:disabled{opacity:.7}
+.mut{color:var(--mut);font-size:15px}
+.marca{font:700 13px Cinzel,serif;color:#e8cf8f;text-align:center;letter-spacing:.2em;margin-bottom:12px}
+/* area */
+.saud{color:#f3e3bf;text-align:center;font-size:19px;margin:0 0 12px}
+.leit{display:flex;gap:14px;align-items:center}
+.leit .sel{flex:none;width:74px;height:110px;border-radius:6px;background:url(../img/grimorio.jpg) center/cover;box-shadow:0 4px 12px #0004}
+.leit b{font-family:Cinzel,serif;color:var(--vinho);font-size:16px;display:block}
+.lnk{display:inline-block;margin-top:6px;font:700 14px Outfit,sans-serif;color:var(--vinho);border:1.5px solid var(--vinho);border-radius:30px;padding:7px 14px;cursor:pointer;background:none}
+.diario{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.dd{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fffaf0;cursor:pointer;position:relative}
+.dd b{font-family:Cinzel,serif;color:var(--vinho);font-size:14px;display:block}
+.dd span{font-size:14px;color:var(--mut)}
+.dd .cad{position:absolute;top:8px;right:10px;font-size:14px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.it{cursor:pointer;text-align:center}
+.it .im{position:relative;border-radius:5px;overflow:hidden;aspect-ratio:520/775;box-shadow:0 4px 12px #0003}
+.it img{width:100%;height:100%;object-fit:cover;display:block}
+.it .lock{position:absolute;bottom:8px;right:8px;background:#2b1d12cc;color:#f3d98e;border-radius:30px;padding:3px 9px;font:600 12px Outfit,sans-serif}
+.it b{display:block;font-size:16px;line-height:1.2;margin-top:6px}
+.it span{font-size:13px;color:var(--mut);font-family:Outfit,sans-serif}
+.sp{height:14px}
+/* popup centro */
+#pop{position:fixed;inset:0;z-index:20;background:#0d0619d9;display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;transition:opacity .25s}
+#pop.on{opacity:1}
+#pop .folha{max-width:470px;width:100%;max-height:94vh;overflow:auto;transform:scale(.96);transition:transform .3s}
+#pop.on .folha{transform:none}
+.x{position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;color:var(--mut);cursor:pointer;z-index:2}
+.leque{display:flex;justify-content:center;margin:14px 0 6px;height:120px}
+.leque img{width:78px;border-radius:4px;box-shadow:0 4px 10px #0005;margin:0 -14px}
+.leque img:nth-child(1){transform:rotate(-14deg) translateY(10px)}.leque img:nth-child(2){transform:rotate(-6deg)}.leque img:nth-child(3){transform:translateY(-6px);z-index:2}.leque img:nth-child(4){transform:rotate(6deg)}.leque img:nth-child(5){transform:rotate(14deg) translateY(10px)}
+.lista{list-style:none;padding:0;margin:10px 0;font-size:17px}.lista li{padding:5px 0 5px 24px;position:relative}.lista li:before{content:"✦";position:absolute;left:2px;color:var(--gold)}
+.preco{text-align:center;margin:10px 0}.preco s{color:var(--mut);font-size:17px}.preco b{display:block;font:700 34px Cinzel,serif;color:var(--vinho)}
+.nao{display:block;text-align:center;color:var(--mut);font:14px Outfit,sans-serif;margin-top:12px;text-decoration:underline;cursor:pointer;background:none;border:0;width:100%}
+#popItem{text-align:center;color:var(--vinho);font-weight:700;margin:0}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b1d12;color:#f6ead2;padding:10px 16px;border-radius:30px;font:14px Outfit,sans-serif;z-index:30}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <section data-tela="login">
+  <div class="marca">✦ ESTRELA GUIA ✦</div>
+  <form class="folha" onsubmit="AREA.entrar(event)">
+   <div class="orn">☽ ✦ ☾</div>
+   <h1>O seu Grimório está pronto</h1>
+   <p class="c mut">Crie a sua senha para abrir. A sua leitura de hoje já está guardada lá dentro.</p>
+   <img class="capaTop" src="../img/kit.jpg" alt="">
+   <label>Seu e-mail</label><input type="email" value="maria@email.com">
+   <label>Crie uma senha</label><input id="senha" type="password" placeholder="Pelo menos 4 letras ou números">
+   <button class="btn" id="btnEntrar">Acessar área de membros</button>
+  </form>
+ </section>
+
+ <section data-tela="area" hidden>
+  <div class="marca">✦ ESTRELA GUIA ✦</div>
+  <p class="saud">Bem-vinda ao seu Grimório, Maria</p>
+  <div class="folha">
+   <h2>Sua leitura</h2>
+   <div class="leit"><div class="sel"></div><div><b>Tarô + Leitura da Mão</b><span class="mut">Escrita hoje pela Madame Estela</span><br><button class="lnk" onclick="AREA.abre('leitura')">Ler agora</button></div></div>
+  </div>
+  <div class="sp"></div>
+  <div class="folha">
+   <h2>Todos os dias</h2>
+   <div class="diario" id="dia"></div>
+  </div>
+  <div class="sp"></div>
+  <div class="folha">
+   <div class="orn">☽ ✦ ☾</div>
+   <h2>Biblioteca da Bruxa</h2>
+   <p class="c mut" id="secs"></p>
+   <div class="grade" id="grade"></div>
+  </div>
+  <p class="c" style="color:#bfa9d8;font:13px Outfit,sans-serif;margin-top:20px">A Madame Estela é uma taróloga virtual. Entretenimento e autoconhecimento.</p>
+ </section>
+</div>
+
+<div id="pop" hidden onclick="if(event.target===this)AREA.fecha()">
+ <div class="folha">
+  <button class="x" onclick="AREA.fecha()" aria-label="Fechar">×</button>
+  <div class="orn">☽ ✦ ☾</div>
+  <h3 style="font-size:21px">Abra o Grimório completo, para sempre</h3>
+  <p id="popItem"></p>
+  <div class="leque"><img src="../img/botica.jpg" alt=""><img src="../img/tarot.jpg" alt=""><img src="../img/agenda.jpg" alt=""><img src="../img/roda.jpg" alt=""><img src="../img/fechamento.jpg" alt=""></div>
+  <ul class="lista">
+   <li>Agenda da Bruxa 2027 <i class="mut">(vendida por R$ 37)</i></li>
+   <li>Calendário das Bruxas 2027 <i class="mut">(vendido por R$ 37)</i></li>
+   <li>Tarô sem Complicação, Botica da Bruxa, Roda do Ano, Fechamento Mágico, Ritual da Virada e Calendário Lunar</li>
+   <li>3 perguntas por dia às cartas</li>
+  </ul>
+  <div class="preco"><s>Anual R$ 199</s><b>Vitalício R$ 199</b><span class="mut">Pix único. Seu para sempre.</span></div>
+  <button class="btn" id="btnLiberar" onclick="AREA.compra()">Abrir tudo por R$ 199</button>
+  <button class="nao" onclick="AREA.fecha()">Agora não, quero só a minha leitura</button>
+ </div>
+</div>
+<div id="toast" hidden></div>
+
+<script src="../fluxo.js"></script>
+<script>
+window.MODELO={render(){
+ const A=AREA,L=A.livre;
+ document.getElementById('dia').innerHTML=A.diario.map(d=>'<div class="dd" onclick="AREA.abre(\''+d.id+'\')">'+(!L&&!d.aberto?'<span class="cad">🔒</span>':'')+'<b>'+d.icone+' '+d.nome+'</b><span>'+d.sub+'</span></div>').join('');
+ document.getElementById('grade').innerHTML=A.bonus.map(b=>'<div class="it" onclick="AREA.abre(\''+b.id+'\')"><div class="im"><img src="../'+b.capa+'" alt="" loading="lazy">'+(L?'':'<span class="lock">🔒 Fechado</span>')+'</div><b>'+b.nome+'</b><span>'+(b.preco||b.sub)+'</span></div>').join('');
+ document.getElementById('secs').textContent=L?'Tudo aberto, para sempre.':'8 livros para o seu ano mágico';
+}};
+</script>
+</body>
+</html>

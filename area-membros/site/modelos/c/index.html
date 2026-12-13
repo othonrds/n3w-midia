@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo C · Área da Estrela Guia</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3fc;--card:#fff;--ink:#1f1638;--mut:#6f6690;--roxo:#6d3fe0;--roxo2:#efe8ff;--gold:#e9a923;--line:#e7e1f5;--verde:#1f9d74}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+.wrap{max-width:520px;margin:auto;padding-bottom:80px}
+[hidden]{display:none!important}
+/* login */
+.lg{padding:26px 20px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--roxo);color:#fff;display:grid;place-items:center;font-style:normal}
+.ok{display:flex;gap:10px;align-items:center;background:#e6f7f0;color:var(--verde);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px;margin:22px 0 14px}
+.lg h1{font-size:26px;line-height:1.15;margin:0 0 6px}
+.mut{color:var(--mut);font-size:15px}
+.prev{display:flex;gap:8px;margin:18px 0 6px}.prev img{width:calc((100% - 24px)/4);aspect-ratio:520/775;object-fit:cover;border-radius:8px;filter:saturate(1.1)}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 5px}
+input{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:14px}
+input:focus{border-color:var(--roxo);outline:0}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;margin-top:18px;font:800 16px 'Plus Jakarta Sans',sans-serif;background:var(--roxo);color:#fff;cursor:pointer;box-shadow:0 8px 20px #6d3fe040}
+.btn:disabled{opacity:.7}
+/* area */
+.hd{background:linear-gradient(135deg,#6d3fe0,#a24ed8);color:#fff;padding:18px 18px 54px;border-radius:0 0 26px 26px}
+.hd .mut{color:#e7dcff}
+.hd h1{font-size:23px;margin:4px 0 0}
+.cartao{background:var(--card);border-radius:18px;margin:-38px 16px 0;padding:16px;box-shadow:0 10px 30px #2a136a1a;display:flex;gap:14px;align-items:center}
+.cartao .ic{flex:none;width:56px;height:56px;border-radius:14px;background:url(../img/grimorio.jpg) center/cover}
+.cartao b{display:block}
+.cartao button{margin-top:6px;border:0;background:var(--roxo2);color:var(--roxo);font:800 14px 'Plus Jakarta Sans',sans-serif;border-radius:30px;padding:7px 14px;cursor:pointer}
+h2{font-size:18px;margin:24px 16px 10px}
+.lst{margin:0 16px;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 4px 18px #2a136a0d}
+.li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer}
+.li:first-child{border:0}
+.li img,.li .em{flex:none;width:46px;height:64px;border-radius:8px;object-fit:cover}
+.li .em{display:grid;place-items:center;background:var(--roxo2);color:var(--roxo);font-size:24px;height:46px}
+.li div{flex:1}
+.li b{display:block;font-size:15px;line-height:1.25}
+.li span{font-size:13px;color:var(--mut)}
+.li em{flex:none;font-style:normal;font-size:12px;font-weight:800;border-radius:20px;padding:4px 9px}
+.li em.ab{background:#e6f7f0;color:var(--verde)}.li em.fe{background:#fff3dc;color:#a86e00}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 10px;font-size:12px;color:var(--mut);z-index:5}
+.nav div{text-align:center}.nav b{display:block;font-size:19px}.nav .on{color:var(--roxo)}
+/* popup tela cheia */
+#pop{position:fixed;inset:0;z-index:20;background:#1f163899;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+#pop.on{opacity:1}
+.full{width:100%;max-width:520px;height:96vh;background:#fff;border-radius:24px 24px 0 0;overflow:auto;transform:translateY(60px);transition:transform .3s}
+#pop.on .full{transform:none}
+.fimg{position:relative;height:230px;background:url(../img/kit.jpg) center/cover}
+.fimg button{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#fffd;font-size:20px;cursor:pointer}
+.fb{padding:18px}
+.fb .tag{display:inline-block;background:#fff3dc;color:#a86e00;font-size:12px;font-weight:800;border-radius:6px;padding:4px 8px}
+.fb h3{font-size:24px;line-height:1.15;margin:10px 0 4px}
+.chk{list-style:none;padding:0;margin:12px 0}.chk li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.chk li:first-child{border:0}.chk li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:#e6f7f0;color:var(--verde);display:grid;place-items:center;font-weight:800;font-size:13px}.chk li span{margin-left:auto;color:var(--mut);flex:none}
+.pz{display:flex;align-items:center;justify-content:space-between;background:var(--roxo2);border-radius:14px;padding:14px;margin:12px 0}
+.pz s{color:var(--mut);font-size:14px;display:block}.pz b{font-size:30px;line-height:1.1}
+.pz .sl{background:var(--roxo);color:#fff;border-radius:8px;font-weight:800;font-size:12px;padding:5px 8px;text-align:center}
+.nao{display:block;text-align:center;color:var(--mut);font-size:14px;margin-top:12px;text-decoration:underline;cursor:pointer;background:none;border:0;width:100%;font-family:inherit}
+#popItem{color:var(--roxo);font-weight:600;font-size:14px;margin:4px 0 0}
+#toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:30px;font-size:14px;z-index:30}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <section data-tela="login">
+  <div class="lg">
+   <div class="logo"><i>✦</i>Estrela Guia</div>
+   <div class="ok">✓ Pagamento confirmado. Sua leitura está pronta.</div>
+   <h1>Crie seu acesso à área de membros</h1>
+   <p class="mut">É por aqui que você lê a sua leitura e volta sempre que quiser.</p>
+   <div class="prev"><img src="../img/agenda.jpg" alt=""><img src="../img/calendario.jpg" alt=""><img src="../img/tarot.jpg" alt=""><img src="../img/botica.jpg" alt=""></div>
+   <form onsubmit="AREA.entrar(event)">
+    <label>E-mail</label><input type="email" value="maria@email.com">
+    <label>Crie uma senha</label><input id="senha" type="password" placeholder="Pelo menos 4 letras ou números">
+    <button class="btn" id="btnEntrar">Acessar área de membros</button>
+   </form>
+  </div>
+ </section>
+
+ <section data-tela="area" hidden>
+  <div class="hd"><span class="mut">Olá, Maria 👋</span><h1>Sua área da Estrela Guia</h1></div>
+  <div class="cartao"><div class="ic"></div><div><b>Sua leitura de Tarô + Mão</b><span class="mut">Pronta · escrita hoje</span><br><button onclick="AREA.abre('leitura')">Ler agora →</button></div></div>
+  <h2>Todo dia</h2>
+  <div class="lst" id="dia"></div>
+  <h2 id="tb">Biblioteca mágica</h2>
+  <div class="lst" id="lst"></div>
+  <p class="mut" style="text-align:center;font-size:13px;margin:22px 16px">A Madame Estela é uma taróloga virtual. Entretenimento e autoconhecimento.</p>
+ </section>
+</div>
+<div class="nav" id="nav" hidden><div class="on"><b>⌂</b>Início</div><div><b>☾</b>Tarô do dia</div><div><b>✦</b>Perguntas</div><div><b>▤</b>Biblioteca</div></div>
+
+<div id="pop" hidden onclick="if(event.target===this)AREA.fecha()">
+ <div class="full">
+  <div class="fimg"><button onclick="AREA.fecha()" aria-label="Fechar">×</button></div>
+  <div class="fb">
+   <span class="tag">OFERTA DE BOAS-VINDAS</span>
+   <h3>Desbloqueie tudo, para sempre</h3>
+   <p id="popItem"></p>
+   <ul class="chk">
+    <li>Agenda da Bruxa 2027 <span>R$ 37</span></li>
+    <li>Calendário das Bruxas 2027 <span>R$ 37</span></li>
+    <li>Tarô sem Complicação</li>
+    <li>Botica da Bruxa Brasileira</li>
+    <li>Roda do Ano do Sul</li>
+    <li>Fechamento Mágico 2026 e Ritual da Virada</li>
+    <li>Calendário Lunar 2027</li>
+    <li>3 perguntas por dia às cartas</li>
+   </ul>
+   <div class="pz"><div><s>Anual R$ 199</s><b>R$ 199</b><span class="mut" style="font-size:13px">uma vez só, no Pix</span></div><div class="sl">ACESSO<br>VITALÍCIO</div></div>
+   <button class="btn" id="btnLiberar" onclick="AREA.compra()">Desbloquear tudo</button>
+   <button class="nao" onclick="AREA.fecha()">Agora não, continuar só com a minha leitura</button>
+  </div>
+ </div>
+</div>
+<div id="toast" hidden></div>
+
+<script src="../fluxo.js"></script>
+<script>
+window.MODELO={render(){
+ const A=AREA,L=A.livre;document.getElementById('nav').hidden=false;
+ const tag=a=>a?'<em class="ab">Liberado</em>':'<em class="fe">🔒 Bloqueado</em>';
+ document.getElementById('dia').innerHTML=A.diario.map(d=>'<div class="li" onclick="AREA.abre(\''+d.id+'\')"><span class="em">'+d.icone+'</span><div><b>'+d.nome+'</b><span>'+d.sub+'</span></div>'+tag(L||d.aberto)+'</div>').join('');
+ document.getElementById('lst').innerHTML=A.bonus.map(b=>'<div class="li" onclick="AREA.abre(\''+b.id+'\')"><img src="../'+b.capa+'" alt="" loading="lazy"><div><b>'+b.nome+'</b><span>'+b.sub+'</span></div>'+tag(L)+'</div>').join('');
+ document.getElementById('tb').textContent=L?'Biblioteca mágica · tudo liberado':'Biblioteca mágica · 8 materiais';
+}};
+</script>
+</body>
+</html>
