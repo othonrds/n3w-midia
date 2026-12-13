@@ -4,7 +4,7 @@
 img{width:170px;border-radius:4px;box-shadow:0 10px 30px #0003;margin:8px auto 18px;display:block}h1{font-size:22px;margin:0 0 8px}p{color:#444;line-height:1.55}
 .bx{display:block;background:#1f6b55;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:16px;border-radius:10px;margin:22px 0 10px}.s{font-size:13px;color:#777}</style></head>
 <body><div class="w"><img src="../thumb.jpg" alt=""><h1 id="t">Confirmando seu pagamento…</h1><p id="m">Só um instante.</p><div id="a"></div>
-<p class="s"><b>✉️ Também enviamos este link para o seu e-mail.</b> Se não achar, olhe em Promoções ou Spam. Guarde: o link abre de novo quando quiser. Dúvidas? Responda aquele e-mail.</p></div>
+<div style="margin:12px 0;padding:12px 14px;border-radius:12px;background:#eefaf1;border:1px solid #b9e4c5;color:#1d4d2b;font-size:14px;line-height:1.45;text-align:left">📩 <b>Uma cópia deste link foi para o seu e-mail</b>, enviada por <b>biblia@minhaleitura.com</b>. Guarde esse e-mail: o link abre a sua Bíblia quando você quiser. Não achou? Olhe Promoções e Spam. Dúvidas? Responda aquele e-mail.</div></div>
 <script>{const API='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/biblia-etiope';const ref=new URLSearchParams(location.search).get('ref')||'';
 async function v(){try{const s=await (await fetch(API,{method:'POST',body:JSON.stringify({acao:'status',ref})})).json();
 if(s.pago&&s.arquivos&&s.arquivos.biblia){document.getElementById('t').textContent='Pronto'+(s.nome?', '+s.nome:'')+'! Sua Bíblia chegou.';document.getElementById('m').textContent='Toque no botão para baixar o PDF (81 livros, com índice clicável). Salve no celular para ler quando quiser.';
