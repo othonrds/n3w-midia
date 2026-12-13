@@ -86,6 +86,16 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:29px;text-al
 .perg{border:1px solid #d9ccb4;background:#fffaf0;border-radius:99px;padding:9px 13px;font-size:13.5px;color:#4a3d22;text-decoration:none;cursor:pointer}
 .perg:active{background:#f5ead3}
 /* passos */
+.exemplo{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ex-tit{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.ex-perg{font-size:15px;margin:0 0 14px;line-height:1.5}
+.ex-cartas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:linear-gradient(135deg,var(--night),var(--night2));border-radius:14px;padding:14px 10px 10px}
+.ex-cartas figure{margin:0;text-align:center}
+.ex-cartas img{width:100%;aspect-ratio:300/520;object-fit:cover;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.45);display:block}
+.ex-cartas figcaption{color:#f3d58f;font-size:11.5px;margin-top:6px;line-height:1.25}
+.ex-txt p{font-size:14.5px;line-height:1.6;margin:14px 0 0}
+.ex-txt p b{display:block;margin-bottom:3px}
+.ex-txt .ex-nota{font-size:12.5px;color:var(--mut);font-style:italic}
 .passos{display:grid;gap:14px}
 .passo{display:flex;gap:14px;align-items:flex-start}
 .passo .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
@@ -197,8 +207,21 @@ details p{margin-top:8px;color:var(--mut);font-size:13.5px;line-height:1.55}
       <div class="recebe">
         <div class="item"><div class="ic">🃏</div><div><strong>A foto da sua tiragem</strong><small>As cartas que saíram pra você, tiradas na hora, pra sua pergunta.</small></div></div>
         <div class="item"><div class="ic">✍️</div><div><strong>A explicação de cada carta</strong><small>O que cada uma mostra sobre a sua situação, em palavras simples.</small></div></div>
-        <div class="item"><div class="ic">🎯</div><div><strong>Uma resposta direta</strong><small>Sem enrolação: o que as cartas dizem sobre o que você perguntou.</small></div></div>
-        <div class="item"><div class="ic">🌙</div><div><strong>O seu próximo passo</strong><small>Um conselho pra você saber como agir daqui pra frente.</small></div></div>
+      </div>
+      <div class="exemplo">
+        <p class="ex-tit">Exemplo de leitura</p>
+        <p class="ex-perg"><b>Pergunta da Carla:</b> "Ele ainda pensa em mim? A gente tem chance de voltar?"</p>
+        <div class="ex-cartas">
+          <figure><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/abb361e6-808d-4183-ae44-11166db9a253.jpg" alt="Dois de Copas" loading="lazy"><figcaption>Dois de Copas</figcaption></figure>
+          <figure><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/c637f0a1-a162-4649-8644-147a7c1ea3c0.jpg" alt="Cavaleiro de Copas" loading="lazy"><figcaption>Cavaleiro de Copas</figcaption></figure>
+          <figure><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/b2f2fda5-acf6-4871-b449-3588f9bc054b.jpg" alt="Dez de Copas" loading="lazy"><figcaption>Dez de Copas</figcaption></figure>
+        </div>
+        <div class="ex-txt">
+          <p><b>1. Dois de Copas, o que existe entre vocês.</b> Carla, essa é a carta do encontro de duas pessoas que se escolheram. Ela mostra que o laço entre vocês não acabou: ainda existe troca, carinho e uma ligação forte, mesmo com a distância. Não é coisa só da sua cabeça, ele também sente esse vínculo.</p>
+          <p><b>2. Cavaleiro de Copas, o que ele está sentindo agora.</b> Aqui aparece um homem que pensa com o coração, mas que demora pra agir. Ele lembra de você, pensa em mandar mensagem, ensaia uma aproximação. A carta mostra que o movimento está vindo dele, só que no tempo dele, com cuidado e meio receoso.</p>
+          <p><b>3. Dez de Copas, para onde isso caminha.</b> Essa é uma das cartas mais bonitas do amor: lar, paz e família. Ela diz que, se vocês voltarem, não é pra repetir o que deu errado, e sim pra construir algo mais calmo e mais maduro. O caminho existe, desde que os dois conversem com o coração aberto.</p>
+          <p class="ex-nota">Cada leitura é feita na hora, com as cartas que saem pra sua pergunta. O nome e a pergunta acima são só um exemplo.</p>
+        </div>
       </div>
     </section>
 
