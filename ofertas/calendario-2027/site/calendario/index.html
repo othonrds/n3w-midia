@@ -257,7 +257,7 @@ details[open] summary:after{content:"–"}details p{color:#5b4a60;line-height:1.
  <div class="mp"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#00b1ea"/><path d="M14 24l6 6 12-13" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="line-height:1.25"><b style="display:block;font-size:16px;color:#0b2c5c">Pagamento seguro via Mercado Pago</b><span style="font-size:12.5px;color:#30506e">Pix processado pelo Mercado Pago. Seus dados ficam protegidos.</span></div></div>
  <div class="selos"><span>🔒 Pix seguro</span><span>⚡ Abre na hora</span><span>✉️ Vai para o seu e-mail</span><span>↩ Garantia de 7 dias</span></div>
  <button class="cta" id="gerar" style="margin-top:12px">GERAR PIX</button>
- <div class="pix" id="pix"><img id="qrimg" alt="QR Code do Pix" style="display:block;width:200px;height:200px;margin:4px auto 8px"><b>Pix copia e cola</b><code id="qrc"></code><button class="cta" id="copiar" type="button">Copiar código Pix</button><p id="pst" style="font-size:13px;color:#5b4a60">Aguardando o pagamento. Assim que o Pix cair, o seu calendário abre aqui e vai para o seu e-mail.</p></div>
+ <div class="pix" id="pix"><img id="qrimg" alt="QR Code do Pix" style="display:block;width:200px;height:200px;margin:4px auto 8px"><b>Pix copia e cola</b><code id="qrc"></code><button class="cta" id="copiar" type="button">Copiar código Pix</button><div id="aviso" style="margin:12px 0 4px;padding:11px 13px;border:1.5px solid #21a65a;background:#effaf3;border-radius:12px;font-size:14px;line-height:1.45;color:#1d3b2a;text-align:left">✉️ <b>Também enviamos por e-mail.</b> Assim que o Pix for confirmado, o link do seu calendário chega em <b id="avisoe"></b>. Pode fechar esta tela sem medo. Se não achar, olhe em <b>Promoções</b> ou <b>Spam</b>.</div><p id="pst" style="font-size:13px;color:#5b4a60">Aguardando o pagamento. Assim que o Pix cair, o seu calendário abre aqui e vai para o seu e-mail.</p></div>
 </div></div>
 
 <script>
@@ -298,6 +298,7 @@ $("gerar").onclick=async function(){var n=$("fn").value.trim(),d=$("fd").value,e
  if(sug&&!$("fe").dataset.ok){$("ferr").textContent="Você quis dizer @"+sug+"? Corrija ou toque em Gerar Pix de novo.";$("fe").dataset.ok=1;return}
  $("gerar").disabled=true;$("gerar").textContent="Gerando o Pix…";$("ferr").textContent="";
  try{var q=new URLSearchParams(location.search),utm={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){if(q.get(k))utm[k]=q.get(k)});
+  try{$("avisoe").textContent=e}catch(x){}
   var j=await (DESC?apiD:api)({acao:"pix",ref:REF,plano:PLANO,desc_em:DE,dados:{nome:n,nasc:d,email:e},utm:utm,fbp:ck("_fbp"),fbc:ck("_fbc"),url:location.href.slice(0,300)});
   if(!j.qr){throw new Error(j.erro||"Não consegui gerar o Pix agora. Tente de novo.")}
   REF=j.ref;PIXDE=PLANO;$("qrimg").src="data:image/png;base64,"+j.qr64;$("qrc").textContent=j.qr;$("pix").style.display="block";$("gerar").style.display="none";

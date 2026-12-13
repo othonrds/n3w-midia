@@ -172,7 +172,7 @@ function diasLua(d){ const sg=d.signo, LU={0:"🌑 Lua Nova",2:"🌕 Lua Cheia"}
   h+=`<div class="box"><h4>✨ Dias com a Lua no seu signo</h4><p style="font-style:italic;color:#6b4a2a">Uns 2 dias por mês em que a Lua passa por ${esc(sg)}: bons para cuidar de si e decidir com o coração.</p><p>`+Object.entries(pm).map(([m,ds])=>`<b>${MES[m-1].slice(0,3)}</b> ${ds.join(", ")}`).join(" · ")+`</p></div>`;
   return h+`<p style="font-size:7.5pt;color:#8b7a86;margin-top:3mm">Astrologia mostra tendências, não certezas. Casas pelo signo solar.</p></div></section>`; }
 function montar(d){ document.getElementById("quem").textContent=d.nome?"· "+d.nome:"";
-  let h=`<div class="dica nao-imp">Olá, <b style="color:#fff">${esc(d.nome)}</b>! Este é o seu Calendário das Bruxas 2027, calculado para ${esc(d.signo)}. Toque em <b style="color:#fff">Baixar PDF / Imprimir</b> e escolha “Salvar como PDF” para guardar o arquivo, ou mande direto para a impressora (A4, sem margens). Este link fica disponível sempre: guarde o e-mail.</div><div class="folhas">`;
+  let h=`<div class="dica nao-imp">Olá, <b style="color:#fff">${esc(d.nome)}</b>! Este é o seu Calendário das Bruxas 2027, calculado para ${esc(d.signo)}. Toque em <b style="color:#fff">Baixar PDF / Imprimir</b> e escolha “Salvar como PDF” para guardar o arquivo, ou mande direto para a impressora (A4, sem margens). Este link fica disponível sempre.<br><b style="color:#fff">✉️ Também enviamos este link para o seu e-mail.</b> Se não achar, olhe em Promoções ou Spam.</div><div class="folhas">`;
   h+=capa(d);
   if(d.demo){ h+=paginaMes(0,d)+paginaGrimorio(0,d)+`</div>`; document.getElementById("app").innerHTML=h; return; }
   h+=comoUsar(d)+virada(d,C.virada)+diasLua(d);

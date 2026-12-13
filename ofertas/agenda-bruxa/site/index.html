@@ -323,7 +323,7 @@ footer{text-align:center;font-size:13px;color:#b9b3c9;background:#161b3d;padding
     <div class="cp"><input id="qc" readonly><button id="qb">COPIAR</button></div>
     <div class="wait"><span class="dot"></span>Aguardando o pagamento…</div>
     <div class="mp"><b>Mercado Pago</b> Pagamento processado com segurança</div>
-    <p class="mini">Assim que o Pix cair, sua agenda abre aqui e vai para o seu e-mail.</p></div>
+    <div id="aviso" style="margin:12px 0 4px;padding:11px 13px;border:1.5px solid #21a65a;background:#effaf3;border-radius:12px;font-size:14px;line-height:1.45;color:#1d3b2a;text-align:left">✉️ <b>Também enviamos por e-mail.</b> Assim que o Pix for confirmado, o link da sua agenda chega em <b id="avisoe"></b>. Pode fechar esta tela sem medo. Se não achar, olhe em <b>Promoções</b> ou <b>Spam</b>.</div><p class="mini">Assim que o Pix cair, sua agenda abre aqui e vai para o seu e-mail.</p></div>
 </div></div>
 
 <script>
@@ -365,7 +365,7 @@ gp.onclick=async()=>{e1.textContent='';const nome=fn.value.trim(),nasc=fd.value,
  gp.disabled=true;gp.textContent='GERANDO…';
  try{ if(!REF){const r=await (await fetch(API,{method:'POST',body:JSON.stringify({acao:'iniciar',dados:{nome,nasc,email},utm,fbp:ck('_fbp'),fbc:ck('_fbc'),url:location.href})})).json();if(!r.ref)throw r.erro||'erro';REF=r.ref;fbq('track','Lead',{content_name:'agenda-bruxa'});}
   const p=await (await fetch(DESC?API+'-desc':API,{method:'POST',body:JSON.stringify({acao:'pix',ref:REF,email,plano:PL,desc_em:DE})})).json();
-  if(p.pago){location.href='minha-agenda/?ref='+REF;return;} if(!p.qr)throw p.erro||'erro';
+  try{document.getElementById('avisoe').textContent=email}catch(e){}if(p.pago){location.href='minha-agenda/?ref='+REF;return;} if(!p.qr)throw p.erro||'erro';
   qi.src='data:image/png;base64,'+p.qr64;qc.value=p.qr;qv.textContent='R$ '+Number(p.valor).toFixed(2).replace('.',',');st1.style.display='none';st2.style.display='block';
   fbq('track','AddPaymentInfo',{value:p.valor,currency:'BRL'});
   clearInterval(poll);poll=setInterval(async()=>{const s=await (await fetch(API,{method:'POST',body:JSON.stringify({acao:'status',ref:REF})})).json();if(s.pago){clearInterval(poll);fbq('track','Purchase',{value:s.valor,currency:'BRL',content_name:'agenda-bruxa'},{eventID:'agenda-'+REF});location.href='minha-agenda/?ref='+REF;}},4000);
