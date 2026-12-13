@@ -105,7 +105,8 @@ a.lk{display:block;text-align:center;background:#fff;border:2px solid var(--r);c
 <div id="previa" class="tela"><div class="qtop"><button onclick="back()">‹ Voltar</button><div class="bar"><i style="width:100%"></i></div><small>pronto</small></div>
 <div class="qw"><h2>Ouça o Papai Noel falando com <span class="nm">Miguel</span></h2>
 <div id="pvbox" onclick="tocar()" style="position:relative;max-width:300px;margin:6px auto 0;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#2a1a12;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)">
-<video id="pvid" src="https://d8j0ntlcm91z4.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/hf_20261213_001154_379b26c8-2239-4ebb-8956-bbb85e2e0d0c.mp4#t=0.1" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video>
+<video id="pvid" src="https://d8j0ntlcm91z4.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/hf_20261213_001154_379b26c8-2239-4ebb-8956-bbb85e2e0d0c.mp4#t=0.1" playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video>
+<img id="pvcarta" src="pv2/carta.jpg" alt="" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 <div id="pvplay" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.25);color:#fff"><b style="width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--r);display:flex;align-items:center;justify-content:center;font-size:30px;padding-left:6px">▶</b><span style="margin-top:10px;font-weight:800;text-shadow:0 1px 4px #000">Toque para ouvir</span></div>
 <div id="pvcap" style="display:none;position:absolute;left:10px;right:10px;bottom:16px;background:rgba(0,0,0,.6);color:#fff;border-radius:10px;padding:8px;text-align:center;font-weight:800;font-size:19px"></div>
 </div><p class="mini c" id="ptxt" style="margin-top:8px"></p>
@@ -134,7 +135,7 @@ a.lk{display:block;text-align:center;background:#fff;border:2px solid var(--r);c
 <div class="qw"><h2 class="c">Pague com Pix</h2>
 <div class="selomp" style="display:flex;align-items:center;gap:12px;background:#e8f7fd;border:2px solid #00b1ea;border-radius:14px;padding:12px 14px;margin:12px 0 6px;text-align:left"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true" style="flex:none"><circle cx="23" cy="23" r="22" fill="#00b1ea"/><path d="M14 24l6 6 12-13" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="line-height:1.25"><b style="display:block;font-size:16.5px;color:#0b2c5c">Pagamento seguro via Mercado Pago</b><span style="font-size:12.5px;color:#30506e">Pix processado pelo Mercado Pago. Seus dados ficam protegidos.</span></div></div>
 <div class="pix"><img class="qrimg" id="qrimg" alt="QR Code Pix"><div class="code" id="qrcode"></div><button class="btn" onclick="copiar()" id="bcop">Copiar código Pix</button><p class="mini" style="color:#7a6550">Abra o app do banco, escolha Pix copia e cola e cole o código.</p></div>
-<div class="spin"></div><p class="c mini" style="color:#7a6550">Esperando o pagamento. Assim que cair, o Papai Noel começa a gravar.</p></div></div>
+<div class="spin"></div><p class="c mini" style="color:#7a6550">Esperando o pagamento. Assim que cair, o Papai Noel começa a gravar.</p><div class="aviso" id="pixmail" style="margin-top:10px">📩 Depois do Pix, o vídeo aparece aqui na tela e <b>também chega no seu e-mail</b> em poucos minutos. Pode pagar com calma.</div></div></div>
 
 <!-- PRONTO -->
 <div id="pronto" class="tela"><div class="qtop"><div class="bar"><i style="width:100%"></i></div><small id="pst">gravando</small></div>
@@ -195,30 +196,35 @@ function contato(){const r=$('cn').value.trim(),e=$('ce').value.trim().toLowerCa
 if(r.length<2){er.textContent='Escreva o seu nome.';return}if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(e)){er.textContent='Confira o seu e-mail: o vídeo chega nele.';return}if(!$('cc').checked){er.textContent='Marque a autorização do responsável para continuar.';return}
 CT={resp:r,email:e};er.style.display='none';ev('Lead',{content_name:'previa'});show('previa')}
 function falado(){return !!NOMES[slug(nome)]}
-function previa(){const f=falado();$('ptxt').textContent='Toque no vídeo: o Papai Noel lê a cartinha de '+nome+' e fala com '+(/menina/i.test(D.genero||'')?'ela':'ele')+'.';if(PV.src.length)pvPara();
+function previa(){const f=falado();$('ptxt').textContent='Toque no vídeo: o Papai Noel lê a cartinha de '+nome+' e fala com '+(/menina/i.test(D.genero||'')?'ela':'ele')+'.';if(PV.on)pvPara();
 const av=$('avnome');if(f){av.style.display='none'}else{av.style.display='block';av.innerHTML='O nome <b>'+esc(nome)+'</b> não está na nossa lista de falas do Papai Noel. O vídeo todo é falado normalmente, mas o nome aparece <b>escrito</b> na tela, na carta e no certificado, e não em voz alta.'}
 const c=['O Papai Noel abre a cartinha e chama '+nome+' pelo nome','Conta quem mandou o recado e fala a idade','Lembra o que '+nome+' conquistou este ano','Comenta o que '+nome+' mais gosta','Ri da travessura, com carinho','Dá a missão de Natal e se despede'];
 if(D.recado)c.push('Mostra a cartinha com as suas palavras, assinada por ele');const cr=$('previa-carta');if(cr){cr.style.display=D.recado?'block':'none';$('previa-carta-txt').textContent='“'+(D.recado||'')+'”'}
 $('cenas').innerHTML=c.map((x,i)=>'<div class="cena"><b>'+(i+1)+'</b><span>'+esc(x)+'</span></div>').join('')}
 const PVB='https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/wa-midia/noel/vozes/pv2/';
 const QK={'Mamãe':'mamae','Papai':'papai','Mamãe e Papai':'mamae-e-papai','Vovó':'vovo-a','Vovô':'vovo-o','Vovó e Vovô':'vovo-e-vovo','Dinda':'dinda','Dindo':'dindo','Titia':'titia','Titio':'titio','A família toda':'familia'};
-let PV={ctx:null,src:[],t:[]};
-function pvPecas(){const m=/menina/i.test(D.genero||'');const u=['pv2/abre.mp3',PVB+'n-'+(falado()?slug(nome):(m?'_a':'_'))+'.mp3'];if(QK[D.quem])u.push(PVB+'q-'+QK[D.quem]+'.mp3');if(D.idade&&+D.idade>=1&&+D.idade<=12)u.push(PVB+'i-'+(+D.idade)+'.mp3');return u}
+let PV={ctx:null,src:[],t:[],on:false};
+// Prévia sincronizada: o começo é o vídeo com o som dele mesmo (boca gerada a partir daquela voz); o trecho com o nome toca sobre a cartinha em close (sem boca na tela).
+const PV_ABRE=6.85;
+function pvPecas(){const m=/menina/i.test(D.genero||'');const u=[PVB+'n-'+(falado()?slug(nome):(m?'_a':'_'))+'.mp3'];if(QK[D.quem])u.push(PVB+'q-'+QK[D.quem]+'.mp3');if(D.idade&&+D.idade>=1&&+D.idade<=12)u.push(PVB+'i-'+(+D.idade)+'.mp3');return u}
 function pvCorte(b){const d=b.getChannelData(0),r=b.sampleRate,th=0.02;let a=0,z=d.length-1;while(a<d.length&&Math.abs(d[a])<th)a++;while(z>a&&Math.abs(d[z])<th)z--;return[Math.max(0,a/r-0.05),Math.min(b.duration,z/r+0.08)]}
-function pvPara(){PV.src.forEach(s=>{try{s.stop()}catch(e){}});PV.src=[];PV.t.forEach(clearTimeout);PV.t=[];const v=$('pvid');v.pause();$('pvplay').style.display='flex';$('pvcap').style.display='none'}
-async function tocar(){if(PV.src.length){pvPara();return}mede(31,'tocou a prévia');
+function pvPara(){PV.on=false;PV.src.forEach(s=>{try{s.stop()}catch(e){}});PV.src=[];PV.t.forEach(clearTimeout);PV.t=[];const v=$('pvid');v.pause();v.ontimeupdate=null;$('pvcarta').style.display='none';$('pvplay').style.display='flex';$('pvcap').style.display='none'}
+const PV_BTN='<b style="width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--r);display:flex;align-items:center;justify-content:center;font-size:30px;padding-left:6px">▶</b><span style="margin-top:10px;font-weight:800;text-shadow:0 1px 4px #000">Ouvir de novo</span>';
+function pvCarta(bufs){if(!PV.on)return;const v=$('pvid');v.pause();v.ontimeupdate=null;$('pvcarta').style.display='block';const c=$('pvcap');c.textContent=nome;c.style.display='block';
+let t=PV.ctx.currentTime+0.12,t0=t;bufs.forEach((b,i)=>{const s=PV.ctx.createBufferSource();s.buffer=b;s.connect(PV.ctx.destination);const[a,z]=pvCorte(b);if(i>0)t+=0.25;s.start(t,a,z-a);t+=z-a;PV.src.push(s)});
+PV.t.push(setTimeout(()=>{pvPara();$('pvplay').innerHTML=PV_BTN},(t-t0)*1000+700))}
+async function tocar(){if(PV.on){pvPara();return}mede(31,'tocou a prévia');PV.on=true;
 const v=$('pvid'),pl=$('pvplay');pl.innerHTML='<span style="font-weight:800;text-shadow:0 1px 4px #000">Carregando…</span>';
 try{PV.ctx=PV.ctx||new (window.AudioContext||window.webkitAudioContext)();if(PV.ctx.state==='suspended')await PV.ctx.resume();
+v.muted=false;v.currentTime=0;const pr=v.play();
 const bufs=await Promise.all(pvPecas().map(u=>fetch(u).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,er)=>PV.ctx.decodeAudioData(a,ok,er)))));
-pl.style.display='none';pl.innerHTML='<b style="width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--r);display:flex;align-items:center;justify-content:center;font-size:30px;padding-left:6px">▶</b><span style="margin-top:10px;font-weight:800;text-shadow:0 1px 4px #000">Ouvir de novo</span>';
-v.currentTime=0;v.play().catch(()=>{});let t=PV.ctx.currentTime+0.15,t0=t;
-bufs.forEach((b,i)=>{const s=PV.ctx.createBufferSource();s.buffer=b;s.connect(PV.ctx.destination);let a=0,z=b.duration;if(i>0){[a,z]=pvCorte(b);t+=0.25}s.start(t,a,z-a);
-if(i===1){const ms=(t-t0)*1000;PV.t.push(setTimeout(()=>{const c=$('pvcap');c.textContent='Olá, '+nome+'!';c.style.display='block'},ms));PV.t.push(setTimeout(()=>$('pvcap').style.display='none',ms+2500))}
-t+=z-a;PV.src.push(s)});
-PV.t.push(setTimeout(()=>{PV.src=[];v.pause();$('pvplay').style.display='flex'},(t-t0)*1000+600));ev('ViewContent',{content_name:'previa_video'})}
-catch(e){PV.src=[];pl.innerHTML='<span style="font-weight:800;text-shadow:0 1px 4px #000">Toque de novo</span>'}}
+await pr;if(!PV.on)return;pl.style.display='none';
+let feito=false;const vai=()=>{if(feito)return;feito=true;pvCarta(bufs)};
+v.ontimeupdate=()=>{if(v.currentTime>=PV_ABRE)vai()};v.onended=vai;if(v.currentTime>=PV_ABRE)vai();
+ev('ViewContent',{content_name:'previa_video'})}
+catch(e){pvPara();pl.innerHTML='<span style="font-weight:800;text-shadow:0 1px 4px #000">Toque de novo</span>'}}
 function playAmostra(){const v=$('vamo');if(v.dataset.on)return;mede(1,'tocou vídeo da capa');v.dataset.on=1;v.muted=false;v.currentTime=0;v.controls=true;v.play();document.querySelectorAll('#vbox .tag,#vbox .play,#vbox .cap').forEach(e=>e.style.display='none')}
-function oferta(){const a=$('aud');if(a)a.pause();if(PV.src.length)pvPara();if(PB&&!VALE){$('ofpreco').innerHTML=planos();$('bumpbox').style.display='none';$('tot').parentNode.style.display='none';const cd=document.querySelector('#oferta .card');if(cd)cd.style.display='none'}if(VALE){$('ofpreco').innerHTML='<div class="preco" style="font-size:30px">Vale de outra criança</div><p class="c mini" style="color:#7a6550">Seu vale já cobre este vídeo. Não tem nada a pagar.</p>';$('bumpbox').style.display='none';$('tot').parentNode.style.display='none';$('bpix').textContent='Fazer o vídeo com o vale'}}
+function oferta(){const a=$('aud');if(a)a.pause();if(PV.on)pvPara();if(PB&&!VALE){$('ofpreco').innerHTML=planos();$('bumpbox').style.display='none';$('tot').parentNode.style.display='none';const cd=document.querySelector('#oferta .card');if(cd)cd.style.display='none'}if(VALE){$('ofpreco').innerHTML='<div class="preco" style="font-size:30px">Vale de outra criança</div><p class="c mini" style="color:#7a6550">Seu vale já cobre este vídeo. Não tem nada a pagar.</p>';$('bumpbox').style.display='none';$('tot').parentNode.style.display='none';$('bpix').textContent='Fazer o vídeo com o vale'}}
 function tot(){extra=$('b1').checked;$('tot').textContent=extra?'39,80':'29,90'}
 function envio(){return {acao:'pix',dados:{nome,genero:D.genero,quem:D.quem,idade:D.idade,orgulho:D.orgulho||[],gosto:D.gosto||[],travessura:D.travessura,missao:D.missao,juntos:D.juntos,recado:D.recado||''},resp:CT.resp,email:CT.email,extra:VALE||PB?false:extra,vale:VALE||undefined,preco:PB?'b':undefined,plano:PB?PLANO:undefined,utm:UTM,fbp:ck('_fbp'),fbc:ck('_fbc'),url:location.href.slice(0,300)}}
 function salvaRecado(){if(!D.recado||!REF)return;fetch(API+'-recado',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({acao:'recado',ref:REF,email:CT.email,recado:D.recado})}).catch(()=>{})}
@@ -229,15 +235,16 @@ if(j.erro){er.style.display='block';er.textContent=j.msg||'Não consegui agora. 
 REF=j.ref;try{localStorage.setItem('noel_ref',REF)}catch(e){}salvaRecado();
 if(j.vale||j.pago){show('pronto');aguardaPronto();return}
 ev('InitiateCheckout',{value:j.valor,currency:'BRL'});
-$('qrimg').src='data:image/png;base64,'+j.qr64;$('qrcode').textContent=j.qr;window._qr=j.qr;show('pix');aguardaPago()}
+$('qrimg').src='data:image/png;base64,'+j.qr64;$('qrcode').textContent=j.qr;window._qr=j.qr;pixMail();show('pix');aguardaPago()}
 catch(e){er.style.display='block';er.textContent='Sem conexão. Tente de novo.'}finally{bt.disabled=false;bt.textContent=t0}}
+function pixMail(){const m=$('pixmail');if(m&&CT.email)m.innerHTML='📩 Depois do Pix, o vídeo aparece aqui na tela e <b>também chega no e-mail '+esc(CT.email)+'</b> em poucos minutos. Pode pagar com calma.'}
 function copiar(){navigator.clipboard.writeText(window._qr||'').then(()=>{$('bcop').textContent='Código copiado!';setTimeout(()=>$('bcop').textContent='Copiar código Pix',2500)}).catch(()=>{const r=document.createRange();r.selectNode($('qrcode'));getSelection().removeAllRanges();getSelection().addRange(r)})}
 let tp=null;
 function aguardaPago(){clearInterval(tp);tp=setInterval(async()=>{const j=await api({acao:'status',ref:REF}).catch(()=>({}));if(j.pago){clearInterval(tp);PAGO=true;mede(55,'pagou');ev('Purchase',{value:j.valor,currency:'BRL'},{eventID:'direto-'+REF});show('pronto');aguardaPronto(j)}},4000)}
 let t1=null,t00=0;
 function aguardaPronto(j0){t00=Date.now();pintaPronto(j0||{});clearInterval(t1);t1=setInterval(async()=>{const j=await api({acao:'status',ref:REF}).catch(()=>({}));if(j.pago)pintaPronto(j);if(j.pronto)clearInterval(t1)},5000)}
 function pintaPronto(j){const w=$('pw');if(j.pronto&&j.links){$('pst').textContent='pronto';const l=j.links;w.innerHTML='<h2 class="c">O vídeo de '+esc(nome||'')+' ficou pronto!</h2><video class="fin" src="'+l.video+'" controls playsinline></video><a class="lk" href="'+l.video+'" download>Baixar o vídeo</a><a class="lk" href="'+l.carta+'" target="_blank">Carta do Papai Noel (PDF)</a><a class="lk" href="'+l.cert+'" target="_blank">Certificado de criança do bem (PDF)</a>'+(l.vale?'<div class="ok2">Seu vale para outra criança: <a href="'+l.vale+'">abrir o vale</a> (uso único).</div>':'')+'<p class="c mini" style="color:#7a6550">Também enviamos tudo para '+esc(j.email||CT.email)+'.</p>';return}
-$('pst').textContent='gravando';const dem=(Date.now()-t00)>240000;w.innerHTML='<h2 class="c">Pagamento confirmado!</h2><div class="spin"></div><p class="c">O Papai Noel está gravando o recado'+(nome?' de '+esc(nome):'')+'. Leva poucos minutos.</p>'+(dem?'<div class="aviso">Está demorando um pouco mais que o normal. Pode fechar esta página: o vídeo vai chegar no seu e-mail.</div>':'<p class="c mini" style="color:#7a6550">Não feche esta página. O vídeo também vai para o seu e-mail.</p>')}
+$('pst').textContent='gravando';const dem=(Date.now()-t00)>240000;w.innerHTML='<h2 class="c">Pagamento confirmado!</h2><div class="spin"></div><p class="c">O Papai Noel está gravando o recado'+(nome?' de '+esc(nome):'')+'. Leva poucos minutos.</p>'+(dem?'<div class="aviso">Está demorando um pouco mais que o normal. Pode fechar esta página: o vídeo vai chegar no seu e-mail.</div>':'<div class="aviso">📩 O vídeo aparece aqui e <b>também chega no seu e-mail'+(CT.email?' ('+esc(CT.email)+')':'')+'</b>. Se não achar, olhe a caixa de spam.</div>')}
 
 // desconto de saída 50% (v1, 12/12): 1x por visita, ao sair da oferta/Pix (Voltar, botão voltar do celular, sair e voltar ao app)
 const API_DESC=API+'-desc';let PAGO=false,DESC_VISTO=false,saiu=false,guarda=false;try{DESC_VISTO=sessionStorage.getItem('noel_desc')==='1'}catch(e){}
@@ -250,7 +257,7 @@ async function pixDesc(){mede(46,'clicou Pix desconto');const er=$('err2'),bt=$(
 try{const b=envio();delete b.extra;delete b.vale;delete b.preco;delete b.plano;const r=await fetch(API_DESC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));
 if(j.erro||!j.qr){er.style.display='block';er.textContent=j.msg||'Não consegui agora. Tente de novo.';return}
 REF=j.ref;try{localStorage.setItem('noel_ref',REF)}catch(e){}salvaRecado();fechaDesc();ev('InitiateCheckout',{value:j.valor,currency:'BRL'});
-$('qrimg').src='data:image/png;base64,'+j.qr64;$('qrcode').textContent=j.qr;window._qr=j.qr;show('pix');aguardaPago()}
+$('qrimg').src='data:image/png;base64,'+j.qr64;$('qrcode').textContent=j.qr;window._qr=j.qr;pixMail();show('pix');aguardaPago()}
 catch(e){er.style.display='block';er.textContent='Sem conexão. Tente de novo.'}finally{bt.disabled=false;bt.textContent=t0}}
 // retoma pedido (volta pela mesma aba)
 (function(){const r=P.get('ref')||'';if(/^NO[0-9A-F]{10}$/.test(r)){REF=r;show('pronto');aguardaPronto()}})();
