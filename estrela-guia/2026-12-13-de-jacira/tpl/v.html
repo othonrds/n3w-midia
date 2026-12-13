@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=Cormorant+Garamond:wght@600&display=block" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}
+body{width:720px;height:1280px;background:#000;color:#fff;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+.t{position:absolute;top:90px;left:30px;right:30px;text-align:center;font-weight:800;font-size:50px;line-height:1.1;opacity:0;animation:in .5s .2s forwards, out .3s 7.3s forwards}
+.t2{position:absolute;top:90px;left:30px;right:30px;text-align:center;font-weight:800;font-size:46px;line-height:1.1;opacity:0;animation:in .4s 7.6s forwards}
+.hand{position:absolute;top:250px;left:60px;width:600px;height:600px;opacity:0;animation:in .6s .4s forwards, out .5s 7.3s forwards}
+.hand img{width:100%}
+.beam{position:absolute;left:40px;right:40px;height:8px;top:250px;background:linear-gradient(90deg,transparent,#3fffd0,transparent);box-shadow:0 0 30px 10px #3fffd088;opacity:0;animation:scan 2.4s 1.4s ease-in-out forwards}
+@keyframes scan{0%{top:260px;opacity:1}50%{top:840px;opacity:1}100%{top:260px;opacity:0}}
+@keyframes in{to{opacity:1}}@keyframes out{to{opacity:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+.lb{position:absolute;opacity:0;background:rgba(10,14,22,.85);border:2px solid;border-radius:14px;padding:10px 16px;font-weight:800;font-size:27px;animation:pop .35s forwards, out .4s 7.3s forwards}
+.lb small{display:block;font-weight:600;font-size:21px;color:#cfd6e0}
+.scan{position:absolute;top:880px;left:0;right:0;text-align:center;font-size:28px;font-weight:600;color:#3fffd0;opacity:0;animation:in .3s 1.4s forwards, out .3s 3.9s forwards}
+.cards{position:absolute;top:330px;left:0;right:0;display:flex;justify-content:center;gap:22px}
+.cards img{width:190px;border-radius:12px;opacity:0;transform:rotateY(90deg);box-shadow:0 10px 40px #000}
+.cards img:nth-child(1){animation:flip .5s 7.9s forwards}.cards img:nth-child(2){animation:flip .5s 8.2s forwards}.cards img:nth-child(3){animation:flip .5s 8.5s forwards}
+@keyframes flip{to{opacity:1;transform:rotateY(0)}}
+.cta{position:absolute;bottom:150px;left:50px;right:50px;text-align:center;opacity:0;animation:in .4s 8.6s forwards}
+.cta b{display:block;background:#f2dfa8;color:#0b0d14;font-size:38px;padding:22px;border-radius:60px}
+.cta span{display:block;margin-top:16px;font-size:26px;color:#cfd6e0}
+.brand{position:absolute;bottom:60px;left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;font-size:30px;color:#c9b47a;letter-spacing:4px}
+</style></head><body>
+<div class="t">Mostra a palma<br>da sua mão 🖐️</div>
+<div class="hand"><img src="../cartas_mao.png"></div>
+<div class="beam"></div>
+<div class="scan">lendo as linhas…</div>
+<div class="lb" style="top:470px;left:20px;border-color:#ff5d8f;color:#ff8fb3;animation-delay:4.0s,7.3s">Linha do Coração<small>como você ama</small></div>
+<div class="lb" style="top:610px;left:420px;border-color:#ffd43b;color:#ffe27a;animation-delay:4.8s,7.3s">Linha da Cabeça<small>suas decisões</small></div>
+<div class="lb" style="top:760px;left:30px;border-color:#3ddc84;color:#7cf0b0;animation-delay:5.6s,7.3s">Linha da Vida<small>sua energia</small></div>
+<div class="lb" style="top:380px;left:430px;border-color:#a78bfa;color:#c4b5fd;animation-delay:6.4s,7.3s">Linha do Destino<small>seu caminho</small></div>
+<div class="t2">+ as cartas<br>que você escolher</div>
+<div class="cards"><img src="../01.jpg"><img src="../02.jpg"><img src="../03.jpg"></div>
+<div class="cta"><b>Tarô + Leitura de Mão</b><span>leitura na hora · a partir de R$19,90 no Pix</span></div>
+<div class="brand">✦ ESTRELA GUIA ✦</div>
+</body></html>
