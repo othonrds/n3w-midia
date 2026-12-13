@@ -185,6 +185,60 @@ async function travaAtribuicao(env, ids) {
   return ruins;
 }
 
+// ---------------------------------------------------------------- SEM AUDIENCE NETWORK (regra fixa do Othon, 12/12/2026 20h BRT)
+// Nunca usar Audience Network. Conjunto sem publisher_platforms = posicionamento automático (Advantage+), que INCLUI AN.
+// Por isso todo targeting gravado por este conector sai com posicionamento manual; pedido com AN é recusado.
+const PLATAFORMAS_PADRAO = ["facebook", "instagram"];
+function targetingSemAN(t) {
+  const tg = { ...(t || {}) };
+  const pp = Array.isArray(tg.publisher_platforms) ? tg.publisher_platforms : null;
+  if (pp && pp.includes("audience_network")) throw new Error("Recusado pela TRAVA SEM AUDIENCE NETWORK (regra do Othon 12/12): publisher_platforms não pode ter audience_network. Use facebook/instagram (WhatsApp só se o Othon pedir). Nada foi gravado.");
+  if (tg.audience_network_positions) throw new Error("Recusado pela TRAVA SEM AUDIENCE NETWORK: retire audience_network_positions. Nada foi gravado.");
+  if (!pp || !pp.length) tg.publisher_platforms = [...PLATAFORMAS_PADRAO];
+  return tg;
+}
+function temAN(t) {
+  const pp = t && Array.isArray(t.publisher_platforms) ? t.publisher_platforms : null;
+  return !pp || !pp.length || pp.includes("audience_network");
+}
+function descPosic(t) {
+  const pp = t && Array.isArray(t.publisher_platforms) ? t.publisher_platforms : null;
+  return pp && pp.length ? pp.join("+") : "automático (Advantage+, inclui Audience Network)";
+}
+// Depois de criar/copiar: lê o targeting gravado e, se estiver automático ou com AN, regrava com FB+IG (mantendo o resto).
+async function corrigirPosicionamentos(env, adsetIds) {
+  const out = [];
+  for (const id of adsetIds) {
+    try {
+      const g = await graph(env, "GET", id, { fields: "targeting" });
+      if (!temAN(g.targeting)) { out.push({ conjunto: id, ok: true, posicionamento: descPosic(g.targeting) }); continue; }
+      const t = { ...g.targeting };
+      delete t.audience_network_positions;
+      t.publisher_platforms = Array.isArray(t.publisher_platforms) ? t.publisher_platforms.filter((x) => x !== "audience_network") : [];
+      if (!t.publisher_platforms.length) t.publisher_platforms = [...PLATAFORMAS_PADRAO];
+      await graph(env, "POST", id, { targeting: t });
+      const v = await graph(env, "GET", id, { fields: "targeting" });
+      out.push({ conjunto: id, ok: !temAN(v.targeting), corrigido_de: descPosic(g.targeting), posicionamento: descPosic(v.targeting) });
+    } catch (e) { out.push({ conjunto: id, ok: false, erro: e instanceof MetaError ? e.toJSON() : String(e.message) }); }
+  }
+  return out;
+}
+// Trava do ativar: recusa se algum conjunto que vai entregar estiver com AN ou posicionamento automático.
+// Conjunto ou anúncio: confere o próprio conjunto. Campanha: confere os conjuntos dela que estão ACTIVE.
+async function travaAN(env, ids) {
+  const ruins = [];
+  for (const id of ids) {
+    try {
+      let cs = null;
+      try { const c = await graph(env, "GET", id, { fields: "id,name,campaign_id,targeting" }); if (c && c.campaign_id) cs = [c]; } catch {}
+      if (!cs) { try { const ad = await graph(env, "GET", id, { fields: "adset_id" }); if (ad && ad.adset_id) cs = [await graph(env, "GET", ad.adset_id, { fields: "id,name,targeting" })]; } catch {} }
+      if (!cs) { const todos = await graphAll(env, `${id}/adsets`, { fields: "id,name,status,targeting" }, 500); cs = todos.filter((c) => c.status === "ACTIVE"); }
+      for (const c of cs) if (temAN(c.targeting)) ruins.push({ objeto: id, conjunto: c.id, nome: c.name, posicionamento: descPosic(c.targeting) });
+    } catch (e) { ruins.push({ objeto: id, erro: "não consegui ler os posicionamentos: " + String(e.message) }); }
+  }
+  return ruins;
+}
+
 function inicioDiaBrasilia() {
   const agora = Date.now(), off = 3 * 3600 * 1000;
   const d = new Date(agora - off); d.setUTCHours(0, 0, 0, 0);
@@ -325,7 +379,7 @@ const TOOLS = [
   },
   {
     name: "criar_conjunto",
-    description: "Cria conjunto SEMPRE PAUSADO. Programação de horário (programacao) exige orçamento VITALÍCIO no conjunto (orcamento_total_reais + fim) e campanha SEM orçamento (não CBO). Para Advantage+ com público sugerido: advantage_plus=true e publicos_sugeridos=[ids]. targeting_json permite passar o targeting completo da Meta.",
+    description: "Cria conjunto SEMPRE PAUSADO. Programação de horário (programacao) exige orçamento VITALÍCIO no conjunto (orcamento_total_reais + fim) e campanha SEM orçamento (não CBO). Para Advantage+ com público sugerido: advantage_plus=true e publicos_sugeridos=[ids]. targeting_json permite passar o targeting completo da Meta. Posicionamento: sempre manual facebook+instagram (Audience Network é recusado, regra 12/12).",
     inputSchema: S({
       conta: CONTA, campanha_id: str("campanha"), nome: str("nome"),
       pixel_id: str("pixel para OFFSITE_CONVERSIONS"), evento: str("padrão PURCHASE"),
@@ -354,7 +408,7 @@ const TOOLS = [
       const tj = a.targeting_json && (a.targeting_json.targeting_automation || {}).advantage_audience == null
         ? { ...a.targeting_json, targeting_automation: { ...(a.targeting_json.targeting_automation || {}), advantage_audience: adv ? 1 : 0 } }
         : a.targeting_json;
-      const targeting = tj || {
+      const targeting0 = tj || {
         geo_locations: { countries: a.paises || ["BR"] },
         age_min: a.idade_min || 18, age_max: a.idade_max || 65,
         custom_audiences: a.publicos_sugeridos && a.publicos_sugeridos.length ? a.publicos_sugeridos.map((id) => ({ id })) : undefined,
@@ -362,6 +416,7 @@ const TOOLS = [
         // Com Advantage+ ligado, públicos entram como SUGESTÃO; sem isto a Meta recusa (erro 100/1359202).
         targeting_relaxation_types: adv ? { lookalike: 1, custom_audience: 1 } : undefined,
       };
+      const targeting = targetingSemAN(targeting0);
       const criado = await graph(env, "POST", `${act(env, a.conta)}/adsets`, {
         campaign_id: a.campanha_id, name: a.nome, status: "PAUSED",
         optimization_goal: a.otimizacao || "OFFSITE_CONVERSIONS", billing_event: "IMPRESSIONS",
@@ -391,6 +446,7 @@ const TOOLS = [
         criado.atribuicao = descAtrib(g.attribution_spec);
         if (!atribuicaoOk(g.attribution_spec)) { const fix = await gravarAtrib1d(env, [criado.id]); criado.atribuicao_corrigida = fix; }
       } catch (e) { criado.atribuicao_aviso = "não consegui conferir a atribuição: " + String(e.message); }
+      criado.posicionamentos = await corrigirPosicionamentos(env, [criado.id]);
       return criado;
     },
   },
@@ -404,7 +460,7 @@ const TOOLS = [
         rename_options: a.sufixo_nome ? { rename_suffix: a.sufixo_nome } : undefined,
       });
       const nova = r.copied_campaign_id;
-      if (nova) { try { const cs = await graphAll(env, `${nova}/adsets`, { fields: "id" }, 500); r.atribuicao_1d = await gravarAtrib1d(env, cs.map((c) => c.id)); } catch (e) { r.atribuicao_1d = [{ ok: false, erro: String(e.message) }]; } }
+      if (nova) { try { const cs = await graphAll(env, `${nova}/adsets`, { fields: "id" }, 500); r.atribuicao_1d = await gravarAtrib1d(env, cs.map((c) => c.id)); r.posicionamentos = await corrigirPosicionamentos(env, cs.map((c) => c.id)); } catch (e) { r.atribuicao_1d = [{ ok: false, erro: String(e.message) }]; } }
       return r;
     },
   },
@@ -418,6 +474,7 @@ const TOOLS = [
         rename_options: a.sufixo_nome ? { rename_suffix: a.sufixo_nome } : undefined,
       });
       if (r.copied_adset_id) r.atribuicao_1d = await gravarAtrib1d(env, [r.copied_adset_id]);
+      if (r.copied_adset_id) r.posicionamentos = await corrigirPosicionamentos(env, [r.copied_adset_id]);
       return r;
     },
   },
@@ -479,11 +536,13 @@ const TOOLS = [
   },
   {
     name: "ativar",
-    description: "ATIVA campanha/conjunto/anúncio. Bloqueado sem autorizacao_humana (regra inquebrável). TRAVA (08/12): recusa se algum conjunto criado após 08/12 20:28 BRT não tiver atribuição de 1 dia após o clique.",
+    description: "ATIVA campanha/conjunto/anúncio. Bloqueado sem autorizacao_humana (regra inquebrável). TRAVA (12/12): recusa se algum conjunto que vai entregar tiver Audience Network ou posicionamento automático. TRAVA (08/12): recusa se algum conjunto criado após 08/12 20:28 BRT não tiver atribuição de 1 dia após o clique.",
     inputSchema: S({ ids: { type: "array", items: { type: "string" } }, autorizacao_humana: AUT }, ["ids", "autorizacao_humana"]),
     run: async (env, a) => {
       const aut = exigeAutorizacao(a, "ativar");
       const ruins = await travaAtribuicao(env, a.ids);
+      const comAN = await travaAN(env, a.ids);
+      if (comAN.length) throw new Error("Recusado pela TRAVA SEM AUDIENCE NETWORK (regra 12/12): conjunto com Audience Network ou posicionamento automático. Nada foi ativado. Corrija com editar_conjunto (publisher_platforms facebook+instagram) e tente de novo. Detalhe: " + JSON.stringify(comAN));
       if (ruins.length) throw new Error("Recusado pela TRAVA DE ATRIBUIÇÃO (regra 08/12): conjunto novo sem janela de 1 dia após o clique. Nada foi ativado. Recrie o conjunto com criar_conjunto (nasce com 1 dia). Detalhe: " + JSON.stringify(ruins));
       const out = [];
       for (const id of a.ids) {
@@ -575,7 +634,7 @@ const TOOLS = [
   },
   {
     name: "editar_conjunto",
-    description: "Edita targeting / Advantage+ / públicos de um conjunto (não altera status nem orçamento).",
+    description: "Edita targeting / Advantage+ / públicos de um conjunto (não altera status nem orçamento). Sem publisher_platforms grava facebook+instagram; audience_network é RECUSADO (regra 12/12).",
     inputSchema: S({ conjunto_id: str("conjunto"), targeting_json: { type: "object", description: "targeting completo novo" } }, ["conjunto_id", "targeting_json"]),
     // Compatibilidade: sessões que ainda não enxergam "alterar_lance" podem passar lance_reais (+ campanha_ids / conjunto_ids
     // + autorizacao_humana) por aqui com targeting_json vazio ({}); aí só o lance muda, o targeting fica intacto.
@@ -586,7 +645,7 @@ const TOOLS = [
         const ids = a.conjunto_ids || (a.campanha_ids ? [] : [a.conjunto_id]);
         return TOOL_MAP.alterar_lance.run(env, { ...a, conjunto_ids: ids });
       }
-      return graph(env, "POST", a.conjunto_id, { targeting: a.targeting_json });
+      return graph(env, "POST", a.conjunto_id, { targeting: targetingSemAN(a.targeting_json) });
     },
   },
   {
