@@ -205,7 +205,7 @@ const PVB='https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/wa-
 const QK={'Mamãe':'mamae','Papai':'papai','Mamãe e Papai':'mamae-e-papai','Vovó':'vovo-a','Vovô':'vovo-o','Vovó e Vovô':'vovo-e-vovo','Dinda':'dinda','Dindo':'dindo','Titia':'titia','Titio':'titio','A família toda':'familia'};
 let PV={ctx:null,src:[],t:[],on:false};
 // Prévia sincronizada: o começo é o vídeo com o som dele mesmo (boca gerada a partir daquela voz); o trecho com o nome toca sobre a cartinha em close (sem boca na tela).
-const PV_ABRE=6.85;
+const PV_INI=3.85,PV_ABRE=6.85; // o vídeo diz um nome de exemplo antes de 3,85 s: a prévia começa depois dele
 function pvPecas(){const m=/menina/i.test(D.genero||'');const u=[PVB+'n-'+(falado()?slug(nome):(m?'_a':'_'))+'.mp3'];if(QK[D.quem])u.push(PVB+'q-'+QK[D.quem]+'.mp3');if(D.idade&&+D.idade>=1&&+D.idade<=12)u.push(PVB+'i-'+(+D.idade)+'.mp3');return u}
 function pvCorte(b){const d=b.getChannelData(0),r=b.sampleRate,th=0.02;let a=0,z=d.length-1;while(a<d.length&&Math.abs(d[a])<th)a++;while(z>a&&Math.abs(d[z])<th)z--;return[Math.max(0,a/r-0.05),Math.min(b.duration,z/r+0.08)]}
 function pvPara(){PV.on=false;PV.src.forEach(s=>{try{s.stop()}catch(e){}});PV.src=[];PV.t.forEach(clearTimeout);PV.t=[];const v=$('pvid');v.pause();v.ontimeupdate=null;$('pvcarta').style.display='none';$('pvplay').style.display='flex';$('pvcap').style.display='none'}
@@ -216,7 +216,7 @@ PV.t.push(setTimeout(()=>{pvPara();$('pvplay').innerHTML=PV_BTN},(t-t0)*1000+700
 async function tocar(){if(PV.on){pvPara();return}mede(31,'tocou a prévia');PV.on=true;
 const v=$('pvid'),pl=$('pvplay');pl.innerHTML='<span style="font-weight:800;text-shadow:0 1px 4px #000">Carregando…</span>';
 try{PV.ctx=PV.ctx||new (window.AudioContext||window.webkitAudioContext)();if(PV.ctx.state==='suspended')await PV.ctx.resume();
-v.muted=false;v.currentTime=0;const pr=v.play();
+v.muted=false;v.currentTime=PV_INI;const pr=v.play();
 const bufs=await Promise.all(pvPecas().map(u=>fetch(u).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,er)=>PV.ctx.decodeAudioData(a,ok,er)))));
 await pr;if(!PV.on)return;pl.style.display='none';
 let feito=false;const vai=()=>{if(feito)return;feito=true;pvCarta(bufs)};

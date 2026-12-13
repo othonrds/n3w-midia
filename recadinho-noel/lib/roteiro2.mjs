@@ -29,7 +29,9 @@ export function roteiro2(d, nomes = {}, clipes = CLIPES) {
   const ok = k => clipes[k] && clipes[k].url;
   const seg = [];
   // 1. a cartinha chega
-  seg.push({ clip: clipes.abre.url, t: clipes.abre.t, vol: -4.5 });
+  // o clipe de abertura diz um nome de exemplo entre 2,0 s e 3,85 s: esse trecho fica FORA (só a risada e "chegou uma cartinha")
+  seg.push({ clip: clipes.abre.url, t: 2.0, vol: -4.5 });
+  seg.push({ clip: clipes.abre.url, ini: 3.85, t: clipes.abre.t, vol: -4.5 });
   let idadeDita = false;
   const k1i = `c1:${s}:${q}:${idade}`, k1 = `c1:${s}:${q}`;
   if (ok(k1i)) { seg.push({ clip: clipes[k1i].url }); idadeDita = true; }

@@ -65,7 +65,9 @@ export async function renderVideo2({ dados, nomes, get, ffmpeg = 'ffmpeg', tmp, 
     if (s.clip) {
       // clipe com boca gerada a partir do áudio: usa o áudio do próprio clipe (sincronia por construção)
       const f = await get(s.clip); const i = await info(f);
-      total = Math.min(s.t || 99, i.dur);
+      const ini = s.ini || 0;
+      total = Math.min(s.t || 99, i.dur) - ini;
+      if (ini) args.push('-ss', ini.toFixed(2));
       args.push('-t', total.toFixed(2), '-i', f);
       vf = `[0:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},setsar=1,fps=${FPS}`;
       if (!i.audio) throw new Error('clipe sem audio: ' + s.clip);

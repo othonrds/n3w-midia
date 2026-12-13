@@ -1,18 +1,31 @@
 // Monta o vídeo, a carta e o certificado de um pedido pago e devolve os arquivos ao Storage (URL assinada). Chamado pela função `noel` do Supabase.
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import ffmpegPath from 'ffmpeg-static';
 import { renderVideo2, fazGet } from '../lib/render2.mjs';
 import { gerarPdfs } from '../lib/pdfs.mjs';
 
 const FN = 'https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/noel';
 const FN2 = 'https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/noel-refazer';
+const FN3 = 'https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/noel-confere';
 const ROOT = path.join(import.meta.dirname, '..', 'assets');
 const chamar = async (corpo, fn = FN) => { const r = await fetch(fn, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch { /* */ } return { status: r.status, j, t }; };
 async function sobe(url, buf, tipo) {
   const f = new FormData(); f.append('cacheControl', '3600'); f.append('', new Blob([buf], { type: tipo }));
   const r = await fetch(url, { method: 'PUT', headers: { 'x-upsert': 'true' }, body: f });
   if (!r.ok) throw new Error('upload ' + r.status + ' ' + (await r.text()).slice(0, 200));
+}
+// TRAVA: transcreve o áudio do vídeo montado e confere nome, quem mandou e idade. Se não bater, o vídeo NÃO sobe nem é entregue.
+async function confereVideo({ arquivo, id, dados, falado, bin, tmp }) {
+  const mp3 = path.join(tmp, 'conf.mp3');
+  await promisify(execFile)(bin, ['-y', '-v', 'error', '-i', arquivo, '-vn', '-ac', '1', '-ar', '16000', '-b:a', '32k', mp3]);
+  const audio = (await fs.readFile(mp3)).toString('base64');
+  const r = await chamar({ id, audio, esperado: { nome: dados.nome, quem: dados.quem, idade: dados.idade, falado: !!falado } }, FN3);
+  if (r.status !== 200 || !r.j) throw new Error('conferencia indisponivel: ' + r.status + ' ' + r.t.slice(0, 120));
+  if (!r.j.ok) { const e = new Error('conferencia reprovou: ' + (r.j.falhas || []).join('; ')); e.transcricao = r.j.texto; throw e; }
+  return r.j;
 }
 export const config = { maxDuration: 300 };
 export default async function handler(req, res) {
@@ -35,13 +48,15 @@ export default async function handler(req, res) {
       const { nomes, get, bin } = await preparo();
       const tmp = '/tmp/x_' + rid;
       const v = await renderVideo2({ dados: ini.j.dados, nomes, get, ffmpeg: bin, tmp });
+      const cf = await confereVideo({ arquivo: v.arquivo, id: rid, dados: ini.j.dados, falado: v.nomeNaBiblioteca, bin, tmp });
+      v.conferencia.push({ k: 'transcricao', ok: true, ditos: cf.ditos, idades: cf.idades, texto: cf.texto });
       await sobe(ini.j.up.video, await fs.readFile(v.arquivo), 'video/mp4');
       await fs.rm(tmp, { recursive: true, force: true });
       const fim = await chamar({ acao: 'fim', id: rid, duracao: v.duracao, conferencia: v.conferencia, seg: Math.round((Date.now() - t0) / 1000) }, FN2);
       return res.status(200).json({ ok: true, duracao: v.duracao, conferencia: v.conferencia, fim: fim.j });
     } catch (e) {
       console.error('refazer', rid, e);
-      await chamar({ acao: 'fim', id: rid, erro: String(e && e.message || e).slice(0, 600) }, FN2).catch(() => {});
+      await chamar({ acao: 'fim', id: rid, erro: (String(e && e.message || e) + (e && e.transcricao ? ' | TRANSCRICAO: ' + e.transcricao : '')).slice(0, 1800) }, FN2).catch(() => {});
       return res.status(500).json({ erro: String(e && e.message || e).slice(0, 300) });
     }
   }
@@ -56,6 +71,7 @@ export default async function handler(req, res) {
     const tmp = '/tmp/r_' + ref;
     await fs.mkdir(tmp, { recursive: true });
     const v = await renderVideo2({ dados, nomes, get, ffmpeg: bin, tmp });
+    await confereVideo({ arquivo: v.arquivo, id: ref, dados, falado: v.nomeNaBiblioteca, bin, tmp });
     const pdfs = await gerarPdfs({ dados, get });
     await sobe(up.video, await fs.readFile(v.arquivo), 'video/mp4');
     await sobe(up.carta, Buffer.from(pdfs.carta), 'application/pdf');
