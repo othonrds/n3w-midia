@@ -77,6 +77,8 @@ export default async function handler(req, res) {
     await sobe(up.carta, Buffer.from(pdfs.carta), 'application/pdf');
     await sobe(up.cert, Buffer.from(pdfs.cert), 'application/pdf');
     const fim = await chamar({ acao: 'render_fim', ref });
+    // planos do teste de preço com mais de uma criança: garante os vales e o e-mail com os links (a função só age nesses pedidos)
+    await chamar({ acao: 'vales', ref }, FN + '-planos').catch(() => {});
     await fs.rm(tmp, { recursive: true, force: true });
     return res.status(200).json({ ok: true, seg: Math.round((Date.now() - t0) / 1000), duracao: v.duracao, nomeNaBiblioteca: v.nomeNaBiblioteca, fim: fim.j });
   } catch (e) {
