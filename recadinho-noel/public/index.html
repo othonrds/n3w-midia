@@ -143,6 +143,9 @@ a.lk{display:block;text-align:center;background:#fff;border:2px solid var(--r);c
 const P=new URLSearchParams(location.search);
 const UTM={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{if(P.get(k))UTM[k]=P.get(k)});
 const TESTE=UTM.utm_source==='teste-interno';
+let SID='';try{SID=sessionStorage.getItem('n3w_sid')||'';if(!SID){SID=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('n3w_sid',SID)}}catch(e){SID=Math.random().toString(36).slice(2)+Date.now().toString(36)}
+const MED=new Set();function mede(n,t){if(TESTE||P.get('testeprevia')||MED.has(n))return;MED.add(n);fetch('https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/pagina-secao',{method:'POST',body:JSON.stringify({f:'noel',s:SID,n,t:t||'',u:UTM.utm_content||''}),keepalive:true}).catch(()=>{})}
+mede(0,'abriu a página');
 const API='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/noel';
 const PIXEL='2265917824270769';
 const VALE=(P.get('vale')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -172,13 +175,13 @@ const Q=[
 {t:'Pra onde o Papai Noel manda o vídeo?',tipo:'contato'}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function show(id){document.querySelectorAll('body>div[id]').forEach(d=>d.classList.remove('on'));$(id).classList.add('on');if(hist[hist.length-1]!==id)hist.push(id);document.querySelectorAll('.nm').forEach(e=>e.textContent=nome);scrollTo(0,0);if(id==='previa')previa();if(id==='oferta'){oferta();guardaVolta()}}
+function show(id){document.querySelectorAll('body>div[id]').forEach(d=>d.classList.remove('on'));$(id).classList.add('on');if(hist[hist.length-1]!==id)hist.push(id);document.querySelectorAll('.nm').forEach(e=>e.textContent=nome);scrollTo(0,0);if(id==='previa'){mede(30,'viu a prévia');previa()}if(id==='oferta'){mede(40,'viu a oferta');oferta();guardaVolta()}if(id==='pix')mede(50,'Pix na tela')}
 function go(i){const v=$('nome0').value.trim();if(v)nome=v.replace(/[<>{}"]/g,'').slice(0,24);if(!nome){$('nome0').focus();$('nome0').style.borderColor='#f2cd6a';return}idx=i-1;ev('ViewContent',{content_name:'quiz'});show('quiz');render()}
 function back(){const cur=hist[hist.length-1];if((cur==='oferta'||cur==='pix')&&abreDesc())return;if($('quiz').classList.contains('on')&&idx>0){idx--;render();return}hist.pop();show(hist.pop()||'home')}
 function qrN(){const v=$('qr').value;$('qrn').textContent=v.length;$('qrb').textContent=v.trim()?'Continuar':'Pular'}
 function qrOk(){D.recado=$('qr').value.replace(/[<>{}"]/g,'').trim().slice(0,200);nx()}
 function qnOk(){const v=$('qn').value.trim();if(!v){$('qn').focus();return}nome=v.replace(/[<>{}"]/g,'').slice(0,24);nx()}
-function render(){const q=Q[idx];$('bar').style.width=((idx+1)/Q.length*100)+'%';$('cont').textContent=(idx+1)+'/'+Q.length;
+function render(){const q=Q[idx];mede(10+idx,'quiz '+(idx+1)+' '+(q.k||q.tipo||''));$('bar').style.width=((idx+1)/Q.length*100)+'%';$('cont').textContent=(idx+1)+'/'+Q.length;
 const t=typeof q.t==='function'?q.t(nome):q.t;let h='<h2>'+esc(t)+'</h2>'+(q.sub?'<p class="mini" style="margin-top:-8px">'+q.sub+'</p>':'');
 if(q.tipo==='nome')h+='<input type="text" id="qn" maxlength="24" value="'+esc(nome)+'"><button class="btn v" onclick="qnOk()">Continuar</button>';
 else if(q.tipo==='recado')h+='<p class="mini" style="margin-top:-8px;color:#7a6550">Opcional. Ele aparece escrito na carta que o Papai Noel mostra no vídeo.</p><textarea id="qr" rows="4" maxlength="200" placeholder="Ex.: Estamos muito orgulhosos de você!" oninput="qrN()" style="width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid #ead9b8;border-radius:12px;background:#fff;resize:vertical">'+esc(D.recado||'')+'</textarea><p class="mini" style="text-align:right;color:#7a6550;margin:4px 0 12px"><span id="qrn">'+(D.recado||'').length+'</span>/200</p><button class="btn v" id="qrb" onclick="qrOk()">'+(D.recado?'Continuar':'Pular')+'</button>';
@@ -203,7 +206,7 @@ let PV={ctx:null,src:[],t:[]};
 function pvPecas(){const m=/menina/i.test(D.genero||'');const u=['pv2/abre.mp3',PVB+'n-'+(falado()?slug(nome):(m?'_a':'_'))+'.mp3'];if(QK[D.quem])u.push(PVB+'q-'+QK[D.quem]+'.mp3');if(D.idade&&+D.idade>=1&&+D.idade<=12)u.push(PVB+'i-'+(+D.idade)+'.mp3');return u}
 function pvCorte(b){const d=b.getChannelData(0),r=b.sampleRate,th=0.02;let a=0,z=d.length-1;while(a<d.length&&Math.abs(d[a])<th)a++;while(z>a&&Math.abs(d[z])<th)z--;return[Math.max(0,a/r-0.05),Math.min(b.duration,z/r+0.08)]}
 function pvPara(){PV.src.forEach(s=>{try{s.stop()}catch(e){}});PV.src=[];PV.t.forEach(clearTimeout);PV.t=[];const v=$('pvid');v.pause();$('pvplay').style.display='flex';$('pvcap').style.display='none'}
-async function tocar(){if(PV.src.length){pvPara();return}
+async function tocar(){if(PV.src.length){pvPara();return}mede(31,'tocou a prévia');
 const v=$('pvid'),pl=$('pvplay');pl.innerHTML='<span style="font-weight:800;text-shadow:0 1px 4px #000">Carregando…</span>';
 try{PV.ctx=PV.ctx||new (window.AudioContext||window.webkitAudioContext)();if(PV.ctx.state==='suspended')await PV.ctx.resume();
 const bufs=await Promise.all(pvPecas().map(u=>fetch(u).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,er)=>PV.ctx.decodeAudioData(a,ok,er)))));
@@ -214,13 +217,13 @@ if(i===1){const ms=(t-t0)*1000;PV.t.push(setTimeout(()=>{const c=$('pvcap');c.te
 t+=z-a;PV.src.push(s)});
 PV.t.push(setTimeout(()=>{PV.src=[];v.pause();$('pvplay').style.display='flex'},(t-t0)*1000+600));ev('ViewContent',{content_name:'previa_video'})}
 catch(e){PV.src=[];pl.innerHTML='<span style="font-weight:800;text-shadow:0 1px 4px #000">Toque de novo</span>'}}
-function playAmostra(){const v=$('vamo');if(v.dataset.on)return;v.dataset.on=1;v.muted=false;v.currentTime=0;v.controls=true;v.play();document.querySelectorAll('#vbox .tag,#vbox .play,#vbox .cap').forEach(e=>e.style.display='none')}
+function playAmostra(){const v=$('vamo');if(v.dataset.on)return;mede(1,'tocou vídeo da capa');v.dataset.on=1;v.muted=false;v.currentTime=0;v.controls=true;v.play();document.querySelectorAll('#vbox .tag,#vbox .play,#vbox .cap').forEach(e=>e.style.display='none')}
 function oferta(){const a=$('aud');if(a)a.pause();if(PV.src.length)pvPara();if(PB&&!VALE){$('ofpreco').innerHTML=planos();$('bumpbox').style.display='none';$('tot').parentNode.style.display='none';const cd=document.querySelector('#oferta .card');if(cd)cd.style.display='none'}if(VALE){$('ofpreco').innerHTML='<div class="preco" style="font-size:30px">Vale de outra criança</div><p class="c mini" style="color:#7a6550">Seu vale já cobre este vídeo. Não tem nada a pagar.</p>';$('bumpbox').style.display='none';$('tot').parentNode.style.display='none';$('bpix').textContent='Fazer o vídeo com o vale'}}
 function tot(){extra=$('b1').checked;$('tot').textContent=extra?'39,80':'29,90'}
 function envio(){return {acao:'pix',dados:{nome,genero:D.genero,quem:D.quem,idade:D.idade,orgulho:D.orgulho||[],gosto:D.gosto||[],travessura:D.travessura,missao:D.missao,juntos:D.juntos,recado:D.recado||''},resp:CT.resp,email:CT.email,extra:VALE||PB?false:extra,vale:VALE||undefined,preco:PB?'b':undefined,plano:PB?PLANO:undefined,utm:UTM,fbp:ck('_fbp'),fbc:ck('_fbc'),url:location.href.slice(0,300)}}
 function salvaRecado(){if(!D.recado||!REF)return;fetch(API+'-recado',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({acao:'recado',ref:REF,email:CT.email,recado:D.recado})}).catch(()=>{})}
 async function api(b){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});let j={};try{j=await r.json()}catch(e){}j._s=r.status;return j}
-async function gerarPix(){const er=$('err1'),bt=$('bpix');er.style.display='none';bt.disabled=true;const t0=bt.textContent;bt.textContent='Gerando…';
+async function gerarPix(){mede(45,'clicou gerar Pix');const er=$('err1'),bt=$('bpix');er.style.display='none';bt.disabled=true;const t0=bt.textContent;bt.textContent='Gerando…';
 try{const j=await api(envio());
 if(j.erro){er.style.display='block';er.textContent=j.msg||'Não consegui agora. Tente de novo.';return}
 REF=j.ref;try{localStorage.setItem('noel_ref',REF)}catch(e){}salvaRecado();
@@ -230,7 +233,7 @@ $('qrimg').src='data:image/png;base64,'+j.qr64;$('qrcode').textContent=j.qr;wind
 catch(e){er.style.display='block';er.textContent='Sem conexão. Tente de novo.'}finally{bt.disabled=false;bt.textContent=t0}}
 function copiar(){navigator.clipboard.writeText(window._qr||'').then(()=>{$('bcop').textContent='Código copiado!';setTimeout(()=>$('bcop').textContent='Copiar código Pix',2500)}).catch(()=>{const r=document.createRange();r.selectNode($('qrcode'));getSelection().removeAllRanges();getSelection().addRange(r)})}
 let tp=null;
-function aguardaPago(){clearInterval(tp);tp=setInterval(async()=>{const j=await api({acao:'status',ref:REF}).catch(()=>({}));if(j.pago){clearInterval(tp);PAGO=true;ev('Purchase',{value:j.valor,currency:'BRL'},{eventID:'direto-'+REF});show('pronto');aguardaPronto(j)}},4000)}
+function aguardaPago(){clearInterval(tp);tp=setInterval(async()=>{const j=await api({acao:'status',ref:REF}).catch(()=>({}));if(j.pago){clearInterval(tp);PAGO=true;mede(55,'pagou');ev('Purchase',{value:j.valor,currency:'BRL'},{eventID:'direto-'+REF});show('pronto');aguardaPronto(j)}},4000)}
 let t1=null,t00=0;
 function aguardaPronto(j0){t00=Date.now();pintaPronto(j0||{});clearInterval(t1);t1=setInterval(async()=>{const j=await api({acao:'status',ref:REF}).catch(()=>({}));if(j.pago)pintaPronto(j);if(j.pronto)clearInterval(t1)},5000)}
 function pintaPronto(j){const w=$('pw');if(j.pronto&&j.links){$('pst').textContent='pronto';const l=j.links;w.innerHTML='<h2 class="c">O vídeo de '+esc(nome||'')+' ficou pronto!</h2><video class="fin" src="'+l.video+'" controls playsinline></video><a class="lk" href="'+l.video+'" download>Baixar o vídeo</a><a class="lk" href="'+l.carta+'" target="_blank">Carta do Papai Noel (PDF)</a><a class="lk" href="'+l.cert+'" target="_blank">Certificado de criança do bem (PDF)</a>'+(l.vale?'<div class="ok2">Seu vale para outra criança: <a href="'+l.vale+'">abrir o vale</a> (uso único).</div>':'')+'<p class="c mini" style="color:#7a6550">Também enviamos tudo para '+esc(j.email||CT.email)+'.</p>';return}
@@ -239,11 +242,11 @@ $('pst').textContent='gravando';const dem=(Date.now()-t00)>240000;w.innerHTML='<
 // desconto de saída 50% (v1, 12/12): 1x por visita, ao sair da oferta/Pix (Voltar, botão voltar do celular, sair e voltar ao app)
 const API_DESC=API+'-desc';let PAGO=false,DESC_VISTO=false,saiu=false,guarda=false;try{DESC_VISTO=sessionStorage.getItem('noel_desc')==='1'}catch(e){}
 function podeDesc(){return !DESC_VISTO&&!VALE&&!PB&&!PAGO&&!!CT.email&&!!nome}
-function abreDesc(){if(!podeDesc())return false;DESC_VISTO=true;try{sessionStorage.setItem('noel_desc','1')}catch(e){}document.querySelectorAll('.nm').forEach(e=>e.textContent=nome);$('desc').style.display='flex';ev('ViewContent',{content_name:'desconto'});return true}
+function abreDesc(){if(!podeDesc())return false;DESC_VISTO=true;mede(42,'viu o desconto 50%');try{sessionStorage.setItem('noel_desc','1')}catch(e){}document.querySelectorAll('.nm').forEach(e=>e.textContent=nome);$('desc').style.display='flex';ev('ViewContent',{content_name:'desconto'});return true}
 function fechaDesc(){$('desc').style.display='none'}
 function guardaVolta(){if(guarda)return;guarda=true;try{history.pushState({noel:1},'');addEventListener('popstate',()=>{const cur=hist[hist.length-1];if((cur==='oferta'||cur==='pix')&&abreDesc()){history.pushState({noel:1},'')}})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{const cur=hist[hist.length-1];if(document.hidden){if(cur==='oferta'||cur==='pix')saiu=true}else if(saiu){saiu=false;abreDesc()}});
-async function pixDesc(){const er=$('err2'),bt=$('bdesc');er.style.display='none';bt.disabled=true;const t0=bt.textContent;bt.textContent='Gerando…';
+async function pixDesc(){mede(46,'clicou Pix desconto');const er=$('err2'),bt=$('bdesc');er.style.display='none';bt.disabled=true;const t0=bt.textContent;bt.textContent='Gerando…';
 try{const b=envio();delete b.extra;delete b.vale;delete b.preco;delete b.plano;const r=await fetch(API_DESC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));
 if(j.erro||!j.qr){er.style.display='block';er.textContent=j.msg||'Não consegui agora. Tente de novo.';return}
 REF=j.ref;try{localStorage.setItem('noel_ref',REF)}catch(e){}salvaRecado();fechaDesc();ev('InitiateCheckout',{value:j.valor,currency:'BRL'});
