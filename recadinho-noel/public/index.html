@@ -150,7 +150,7 @@ if(!TESTE){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMet
 const ev=(n,d,o)=>{try{if(window.fbq)fbq('track',n,d||{},o||{})}catch(e){}};
 const ck=n=>{const m=document.cookie.match('(^|;)\\s*'+n+'=([^;]*)');return m?decodeURIComponent(m[2]):''};
 const slug=n=>(n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
-let NOMES={};fetch('nomes.json').then(r=>r.json()).then(j=>NOMES=j).catch(()=>{});
+let NOMES={};fetch('nomes.json').then(r=>r.json()).then(j=>{NOMES=j;const u=new URLSearchParams(location.search);if(u.get('testeprevia')){nome=u.get('testeprevia');D.genero=u.get('g')==='menina'?'👧 Menina':'👦 Menino';D.quem=u.get('q')||'Mamãe';D.idade=u.get('i')||'5';setTimeout(()=>show('previa'),300)}}).catch(()=>{});
 const dias=Math.max(0,Math.ceil((new Date(new Date().getFullYear(),11,25)-new Date())/864e5));document.querySelectorAll('.dias').forEach(e=>e.textContent=dias);
 let nome='',idx=0,hist=['home'],D={},CT={resp:'',email:''},REF=null,extra=false;
 let PB=false;try{const q=P.get('p');if(q==='a'||q==='b')sessionStorage.setItem('noel_p',q);PB=sessionStorage.getItem('noel_p')==='b'}catch(e){PB=P.get('p')==='b'}
