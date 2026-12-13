@@ -38,6 +38,10 @@ export function roteiro2(d, nomes = {}, clipes = CLIPES) {
   if (ok(k1i)) { seg.push({ img: 'i/1.jpg', audio: [CARTA] }, { clip: clipes[k1i].url }); idadeDita = true; }
   else if (ok(k1)) seg.push({ img: 'i/1.jpg', audio: [CARTA] }, { clip: clipes[k1].url });
   else seg.push({ img: 'i/1.jpg', audio: [CARTA, nOla, pv('q-' + q)], texto: d.nome });
+  // Recadinho curto (plano e-curto do teste de preço, ~30 s): abertura com o nome, a idade no Livro Mágico e a despedida. Sem conquistas, gostos, travessura, missão nem recado.
+  const curto = d.pl === 'e-curto';
+  if (curto) seg.push({ img: 'i/2.jpg', audio: [ev('f-livro'), ...(idadeDita ? [] : [pv('i-' + idade)])], texto: d.nome, texY: 0.5 });
+  else {
   // 2. o Livro Mágico
   seg.push({ img: 'i/2.jpg', audio: [ev('f-livro'), ...(idadeDita ? [] : [pv('i-' + idade)]), ...org.slice(0, 2).map(i => ev('o-' + i))], texto: d.nome, texY: 0.5 });
   // 3. o que os duendes cochicharam + 4. o presente
@@ -55,12 +59,13 @@ export function roteiro2(d, nomes = {}, clipes = CLIPES) {
   // 7. o recado da família (só texto)
   const rec = String(d.recado || '').trim().slice(0, 200);
   if (rec) seg.push({ img: 'i/5.jpg', silencio: Math.min(8, 3.5 + rec.length / 28), bloco: rec, titulo: 'Um recado pra você:' });
+  }
   // 8. despedida
   seg.push({ clip: clipes.despedida.url });
-  if (/longe/i.test(d.juntos || '')) seg.push({ img: 'i/4.jpg', audio: [ev('f-longe')] });
+  if (!curto && /longe/i.test(d.juntos || '')) seg.push({ img: 'i/4.jpg', audio: [ev('f-longe')] });
   else seg.push({ img: 'i/4.jpg', silencio: 1.6 });
   const kx = 'x:' + s;
   if (ok(kx)) seg.push({ clip: clipes[kx].url, texto: 'Feliz Natal, ' + d.nome + '!', fim: true });
   else seg.push({ img: 'i/4.jpg', sobe: true, audio: [d.vozNatal || ev('x-' + (menina ? '_a' : '_'))], texto: 'Feliz Natal, ' + d.nome + '!', fim: true, cauda: 1.2 });
-  return { seg, nomeNaBiblioteca: tem };
+  return { seg, nomeNaBiblioteca: tem, curto };
 }
