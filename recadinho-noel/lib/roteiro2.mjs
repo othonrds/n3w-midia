@@ -40,7 +40,7 @@ export function roteiro2(d, nomes = {}, clipes = CLIPES) {
   else seg.push({ img: 'i/1.jpg', audio: [CARTA, nOla, pv('q-' + q)], texto: d.nome });
   // Recadinho curto (plano e-curto do teste de preço, ~30 s): abertura com o nome, a idade no Livro Mágico e a despedida. Sem conquistas, gostos, travessura, missão nem recado.
   const curto = d.pl === 'e-curto';
-  if (curto) seg.push({ img: 'i/2.jpg', audio: [ev('f-livro'), ...(idadeDita ? [] : [pv('i-' + idade)])], texto: d.nome, texY: 0.5 });
+  if (curto) { if (!idadeDita) seg.push({ img: 'i/2.jpg', audio: [ev('f-livro'), pv('i-' + idade)], texto: d.nome, texY: 0.5 }); } // se o clipe já falou a idade, o livro ficaria sem nada para ler
   else {
   // 2. o Livro Mágico
   seg.push({ img: 'i/2.jpg', audio: [ev('f-livro'), ...(idadeDita ? [] : [pv('i-' + idade)]), ...org.slice(0, 2).map(i => ev('o-' + i))], texto: d.nome, texY: 0.5 });
