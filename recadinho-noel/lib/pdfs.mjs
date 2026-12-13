@@ -40,6 +40,7 @@ export async function gerarPdfs({ dados, get }) {
     org.length ? `Os meus duendes viram que este ano você ${org.join(', ').replace(/, ([^,]*)$/, ' e $1')}. Fiquei muito orgulhoso de você!` : 'Os meus duendes ficaram de olho em você o ano inteiro, e eu fiquei muito orgulhoso!',
     gos.length ? `Também sei que você adora ${gos.join(' e ')}. Aqui no Polo Norte, a gente também adora!` : '',
     dados.missao ? `A sua missão de Natal é: ${low(dados.missao)}. Eu conto com você!` : '',
+    dados.recado ? `E ${QUEM_TXT[dados.quem] || 'quem ama você'} deixou um recado pra você na cartinha: “${String(dados.recado).trim()}”` : '',
     '',
     'Continue sendo essa criança tão especial, e nunca deixe de acreditar na magia do Natal.',
     '',
