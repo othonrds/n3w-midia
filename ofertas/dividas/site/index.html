@@ -206,6 +206,15 @@ details p{color:#444;font-size:16px;line-height:1.6;margin:10px 0 0}
 <div class="pix" id="pix"><h3>Pague com Pix</h3><p class="s" id="pval"></p><img id="qrimg" alt="QR Code do Pix" style="width:200px;height:200px;margin:4px auto 8px"><b>Pix copia e cola</b><code id="qrc"></code><button class="cta" id="copiar" type="button">Copiar código Pix</button><p id="pst" style="font-size:14px;color:#555">Aguardando o pagamento. Assim que o Pix cair, o seu acesso abre aqui e vai para o seu e-mail.</p></div>
 </div></div>
 
+<div id="sd" style="display:none;position:fixed;inset:0;background:rgba(10,6,30,.78);z-index:9999;align-items:center;justify-content:center;padding:18px"><div style="background:#fff;border-radius:18px;max-width:400px;width:100%;padding:24px 22px 20px;text-align:center;font-family:inherit;position:relative">
+<button type="button" id="sdx" aria-label="Fechar" style="position:absolute;right:10px;top:6px;border:0;background:none;font-size:28px;color:#999;cursor:pointer">×</button>
+<div style="display:inline-block;background:#ffd21f;color:#222;font-weight:900;font-size:13px;border-radius:8px;padding:4px 10px">ESPERA! SÓ AGORA</div>
+<h3 style="margin:12px 0 6px;font-size:23px;line-height:1.2;color:#2a1061">Leve o Protocolo com <span style="color:#22a83f">50% de desconto</span></h3>
+<p style="margin:0 0 12px;font-size:15px;color:#444">Para você não sair sem o seu plano de quitação. Desconto válido só nesta página.</p>
+<img src="/img/kit.jpg" alt="" style="width:62%;border-radius:12px;margin:0 auto 10px;display:block">
+<p style="margin:0;color:#888;font-size:16px">de <s>R$ 37</s> por</p><p style="margin:0 0 12px;font-size:42px;font-weight:900;color:#22a83f;line-height:1.1">R$ 18,50</p>
+<button type="button" id="sdok" class="cta" style="width:100%">Quero com 50% de desconto</button>
+<p style="margin:10px 0 0;font-size:12.5px;color:#888">Pix, pagamento único · Garantia de 7 dias</p></div></div>
 <script>
 var API="https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/dividas";
 function $(i){return document.getElementById(i)}
@@ -214,11 +223,22 @@ function ck(n){var m=document.cookie.match(new RegExp("(^| )"+n+"=([^;]+)"));ret
 var plano="1";
 document.querySelectorAll("[data-abre]").forEach(function(b){b.onclick=function(){$("mod").classList.add("on");if(window.fbq)fbq("track","InitiateCheckout",{value:37,currency:"BRL"})}});
 $("fecha").onclick=function(){$("mod").classList.remove("on")};
-document.querySelectorAll("input[name=pl]").forEach(function(r){r.onchange=function(){plano=r.value;$("op1").classList.toggle("sel",plano==="1");$("op2").classList.toggle("sel",plano==="2");$("mktx").textContent=plano==="2"?"Tudo do Protocolo + planilha completa 2027 + guias do ano novo, no seu e-mail.":"Tudo chega no seu e-mail: protocolo, cartas, calculadora e planilha.";$("gerar").textContent="Gerar o Pix de R$ "+(plano==="2"?"97":"37")}});
+document.querySelectorAll("input[name=pl]").forEach(function(r){r.onchange=function(){plano=r.value;$("op1").classList.toggle("sel",plano==="1");$("op2").classList.toggle("sel",plano==="2");$("mktx").textContent=plano==="2"?"Tudo do Protocolo + planilha completa 2027 + guias do ano novo, no seu e-mail.":"Tudo chega no seu e-mail: protocolo, cartas, calculadora e planilha.";$("gerar").textContent=saida?("Gerar o Pix de "+(plano==="2"?"R$ 48,50":"R$ 18,50")):"Gerar o Pix de R$ "+(plano==="2"?"97":"37")}});
 var ref="",tm=null;
 $("gerar").onclick=function(){var em=$("em").value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){$("emh").textContent="Confira o seu e-mail: o acesso chega nele.";return}$("emh").textContent="";$("err").textContent="";$("gerar").disabled=true;$("gerar").textContent="Gerando o Pix...";
-fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({acao:"pix",email:em,nome:$("nm").value,plano:plano,utm:utm(),fbp:ck("_fbp"),fbc:ck("_fbc"),url:location.href})}).then(function(r){return r.json()}).then(function(j){if(!j.ref){throw new Error(j.msg||"Não consegui gerar o Pix agora. Tente de novo.")}ref=j.ref;$("qrimg").src="data:image/png;base64,"+j.qr64;$("qrc").textContent=j.qr;$("pval").textContent="Valor: R$ "+j.valor+",00";$("passo1").style.display="none";$("pix").style.display="block";tm=setInterval(checa,5000)}).catch(function(e){$("err").textContent=e.message;$("gerar").disabled=false;$("gerar").textContent="Gerar o Pix"})};
+fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({acao:"pix",email:em,nome:$("nm").value,plano:plano,saida:saida,utm:utm(),fbp:ck("_fbp"),fbc:ck("_fbc"),url:location.href})}).then(function(r){return r.json()}).then(function(j){if(!j.ref){throw new Error(j.msg||"Não consegui gerar o Pix agora. Tente de novo.")}ref=j.ref;$("qrimg").src="data:image/png;base64,"+j.qr64;$("qrc").textContent=j.qr;$("pval").textContent="Valor: "+brl(j.valor);$("passo1").style.display="none";$("pix").style.display="block";tm=setInterval(checa,5000)}).catch(function(e){$("err").textContent=e.message;$("gerar").disabled=false;$("gerar").textContent="Gerar o Pix"})};
 function checa(){fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({acao:"status",ref:ref})}).then(function(r){return r.json()}).then(function(j){if(j.pago){clearInterval(tm);if(window.fbq)fbq("track","Purchase",{value:j.valor,currency:"BRL"},{eventID:"direto-"+ref});$("pst").innerHTML="<b style='color:#22a83f'>Pagamento confirmado!</b> Abrindo o seu acesso...";setTimeout(function(){location.href="/protocolo/?ref="+ref},1200)}}).catch(function(){})}
+
+/* desconto de saída 50% (padrão Othon 12/12): 1x por sessão, ao fechar o pop-up sem gerar Pix ou ao sair/voltar */
+var saida=false,sdVisto=false,podeSaida=false;setTimeout(function(){podeSaida=true},15000);try{sdVisto=sessionStorage.getItem("dv_sd")==="1"}catch(e){}
+function brl(v){return "R$ "+Number(v).toFixed(2).replace(".",",")}
+function mostraSaida(){if(sdVisto||saida||ref||!podeSaida)return false;sdVisto=true;try{sessionStorage.setItem("dv_sd","1")}catch(e){}$("sd").style.display="flex";if(window.fbq)fbq("trackCustom","DescontoSaida");return true}
+function aplicaSaida(){saida=true;$("op1").querySelector(".v").innerHTML="<s style='font-size:14px;color:#999;font-weight:700'>R$ 37</s> R$ 18,50";$("op2").querySelector(".v").innerHTML="<s style='font-size:14px;color:#999;font-weight:700'>R$ 97</s> R$ 48,50";$("gerar").textContent="Gerar o Pix de "+(plano==="2"?"R$ 48,50":"R$ 18,50")}
+$("sdx").onclick=function(){$("sd").style.display="none"};
+$("sdok").onclick=function(){$("sd").style.display="none";aplicaSaida();$("mod").classList.add("on")};
+var fechaOrig=$("fecha").onclick;$("fecha").onclick=function(){fechaOrig();podeSaida=true;mostraSaida()};
+document.addEventListener("mouseout",function(e){if(!e.relatedTarget&&e.clientY<=0)mostraSaida()});
+try{history.pushState({dv:1},"",location.href);addEventListener("popstate",function(){if(!mostraSaida())history.back()})}catch(e){}
 $("copiar").onclick=function(){var t=$("qrc").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("copiar").textContent="Código copiado"}).catch(function(){var g=document.createRange();g.selectNode($("qrc"));getSelection().removeAllRanges();getSelection().addRange(g);document.execCommand("copy");$("copiar").textContent="Código copiado"})};
 </script>
 </body></html>
