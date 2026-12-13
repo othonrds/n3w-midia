@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área da Estrela Guia</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120f24;--card:#1d1938;--ink:#efeaff;--mut:#a9a2c8;--line:#2e2850;--teal:#27baa7;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:18px 16px 60px}
+h1{font-size:26px;line-height:1.1;margin:6px 0 4px}
+h2{font-size:20px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.mut{color:var(--mut);font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:4px;margin:8px 0 4px}.bar span{display:block;height:100%;background:var(--teal);border-radius:4px}
+.tag{display:inline-block;background:var(--gold);color:#1b1640;font-size:13px;font-weight:600;border-radius:7px;padding:2px 8px}
+.up{border:2px solid var(--gold);background:#231d48}
+.preco{font-size:15px;margin:10px 0}.preco s{color:var(--mut)}.preco b{font-size:34px;display:block;line-height:1.1}
+button,.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px;font:800 17px Outfit,sans-serif;background:var(--teal);color:#06231f;cursor:pointer;text-align:center;text-decoration:none}
+button:disabled{opacity:.6}
+.lnk{background:none;color:var(--mut);font-weight:400;font-size:14px;padding:10px}
+select,textarea{width:100%;font:16px Outfit,sans-serif;background:#120f24;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0 10px}
+textarea{min-height:84px;resize:vertical}
+.carta{display:flex;gap:14px;align-items:center;margin:8px 0}
+.carta i{flex:none;width:58px;height:92px;border-radius:9px;background:linear-gradient(160deg,#2d2660,#4a3a8f);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--gold);font-size:22px;border:1px solid #5b4ca8}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.li a{color:var(--teal);font-weight:600;text-decoration:none;flex:none}
+.qr{background:#fff;border-radius:12px;padding:10px;width:220px;margin:10px auto;display:block}
+.cola{width:100%;font-size:12px;word-break:break-all;background:#120f24;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--mut)}
+.ok{color:var(--teal);font-weight:600}
+.err{color:#ff8a7a;font-size:14px}
+[hidden]{display:none!important}
+.resp{background:#120f24;border-radius:12px;padding:14px;margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<main>
+ <div id="carregando" class="card">Abrindo a sua área…</div>
+ <div id="erro" class="card" hidden><h2>Não encontrei o seu acesso</h2><p class="mut" id="erroMsg">Abra pelo link do seu e-mail da Estrela Guia.</p></div>
+
+ <section id="app" hidden>
+  <div class="mut">Estrela Guia</div>
+  <h1 id="ola">Sua área</h1>
+  <div id="validade"></div>
+
+  <div id="upCard" class="card up" hidden>
+   <span class="tag" id="upTag">Só para quem já comprou</span>
+   <h2 style="margin-top:10px" id="upTit">Fique na sua área para sempre</h2>
+   <p id="upTxt" style="margin:0">Tarô do dia, 3 perguntas por dia às cartas e todas as suas leituras guardadas.</p>
+   <div class="preco"><s id="upDe">Anual R$ 199</s><b id="upPor">Vitalício R$ 199</b><span class="mut">Pix único. Nunca mais paga.</span></div>
+   <button id="upBtn">Quero o vitalício</button>
+   <button id="anualBtn" class="lnk" hidden>Prefiro renovar por 1 ano (R$ 199)</button>
+   <div id="pix" hidden>
+    <img id="qrImg" class="qr" alt="QR code do Pix">
+    <div class="cola" id="qrTxt"></div>
+    <button id="copiar" style="margin-top:10px">Copiar o código Pix</button>
+    <p class="mut" style="text-align:center">Assim que o Pix cair, esta tela muda sozinha.</p>
+   </div>
+   <p class="err" id="upErr" hidden></p>
+  </div>
+
+  <div class="card">
+   <h2>Tarô do dia</h2>
+   <div id="tarSel"><p class="mut">Escolha o seu signo para receber a carta de hoje.</p><select id="signo"></select><button id="tirar">Tirar a carta de hoje</button></div>
+   <div id="tarRes" hidden></div>
+  </div>
+
+  <div class="card">
+   <h2>Pergunte às cartas</h2>
+   <p class="mut" id="restam"></p>
+   <textarea id="perg" maxlength="300" placeholder="Escreva a sua pergunta. Exemplo: o que ele sente por mim agora?"></textarea>
+   <button id="perguntar">Perguntar à Madame Estela</button>
+   <p class="err" id="pErr" hidden></p>
+   <div id="pRes"></div>
+  </div>
+
+  <div class="card">
+   <h2>Suas leituras</h2>
+   <div id="leituras"></div>
+  </div>
+  <p class="mut" style="text-align:center">A Madame Estela é uma taróloga virtual. Entretenimento e autoconhecimento.</p>
+ </section>
+</main>
+<script>
+{
+const FN='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/area-membros';
+const SIGNOS=['Áries','Touro','Gêmeos','Câncer','Leão','Virgem','Libra','Escorpião','Sagitário','Capricórnio','Aquário','Peixes'];
+const $=s=>document.querySelector(s);
+const qs=new URLSearchParams(location.search);
+let R=qs.get('r')||'';try{if(!R)R=localStorage.getItem('area_r')||'';else localStorage.setItem('area_r',R)}catch(e){}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>'R$ '+Number(v).toFixed(2).replace('.',',').replace(',00','');
+const data=s=>new Date(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const post=b=>fetch(FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+let D=null,poll=null,pend=null;
+$('#signo').innerHTML='<option value="">Seu signo</option>'+SIGNOS.map(s=>'<option>'+s+'</option>').join('');
+function utm(){const u={};for(const k of['utm_source','utm_medium','utm_campaign','utm_content','utm_term'])if(qs.get(k))u[k]=qs.get(k);return u}
+function ck(n){const m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):''}
+function pinta(){
+ const m=D.membro;
+ $('#ola').textContent=m.plano==='vitalicio'?'Sua área, para sempre':'Sua área da Estrela Guia';
+ if(m.plano==='vitalicio')$('#validade').innerHTML='<span class="ok">✓ Acesso vitalício</span>';
+ else if(m.ativo){const d=m.dias_restam;$('#validade').innerHTML='<div class="bar"><span style="width:'+Math.max(4,Math.min(100,d/ (m.plano==='anual'?365:30)*100))+'%"></span></div><span class="mut">'+d+' dias de acesso · até '+data(m.ate)+'</span>'}
+ else $('#validade').innerHTML='<span class="err">O seu acesso terminou em '+data(m.ate)+'.</span>';
+ const of=D.ofertas;$('#upCard').hidden=!of;
+ if(of){
+  if(m.ativo){$('#upTag').textContent=qs.get('u')?'Seu pagamento foi confirmado':'Só para quem já comprou';$('#upTit').textContent='Fique na sua área para sempre';$('#upDe').textContent='Anual '+brl(of.vitalicio.anual_de);$('#upPor').textContent='Vitalício '+brl(of.vitalicio.valor);$('#anualBtn').hidden=true}
+  else{$('#upTag').textContent='Seu acesso terminou';$('#upTit').textContent='Volte para a sua área';$('#anualBtn').hidden=false}
+ }
+ if(D.pendente){pend=D.pendente;mostraPix(pend)}
+ $('#restam').textContent=m.ativo?('Hoje você ainda pode fazer '+D.hoje_restam+' de 3 perguntas.'):'Renove o acesso para perguntar.';
+ $('#perguntar').disabled=!m.ativo||D.hoje_restam<=0;$('#tirar').disabled=!m.ativo;
+ if(m.signo){$('#signo').value=m.signo;if(m.ativo)tirar()}
+ $('#leituras').innerHTML=D.leituras.map(l=>'<div class="li"><div><b>'+esc(l.nome)+'</b><div class="mut">'+data(l.em)+'</div></div><a href="'+esc(l.link)+'">Abrir</a></div>').join('')||'<p class="mut">Nenhuma leitura ainda.</p>';
+ $('#pRes').innerHTML=D.perguntas.map(resp).join('');
+}
+function resp(p){const l=p.leitura||{};return '<div class="resp"><div class="mut">'+esc(p.pergunta)+'</div><div class="carta"><i>'+esc((l.n??'')+'')+'</i><div><b>'+esc(l.carta)+'</b><div>'+esc(l.resposta)+'</div></div></div><p style="margin:6px 0">'+esc(l.leitura)+'</p><div class="mut">'+esc(l.conselho)+'</div></div>'}
+function tirar(){const s=$('#signo').value;if(!s)return;$('#tirar').disabled=true;$('#tirar').textContent='Tirando a sua carta…';
+ post({acao:'tarot',r:R,signo:s}).then(j=>{if(!j.carta){$('#tirar').disabled=false;$('#tirar').textContent='Tirar a carta de hoje';return}
+  $('#tarSel').hidden=true;$('#tarRes').hidden=false;
+  $('#tarRes').innerHTML='<div class="carta"><i>'+esc(j.n)+'</i><div><div class="mut">'+esc(j.signo)+' · hoje</div><b>'+esc(j.carta)+'</b><div>'+esc(j.titulo)+'</div></div></div><p>'+esc(j.texto)+'</p><p><b>Amor:</b> '+esc(j.amor)+'</p><p class="mut">'+esc(j.conselho)+'</p><button class="lnk" id="trocar">Trocar o signo</button>';
+  $('#trocar').onclick=()=>{$('#tarSel').hidden=false;$('#tarRes').hidden=true;$('#tirar').disabled=false;$('#tirar').textContent='Tirar a carta de hoje'}})}
+$('#tirar').onclick=tirar;
+$('#perguntar').onclick=()=>{const t=$('#perg').value.trim();if(t.length<3)return;const b=$('#perguntar');b.disabled=true;b.textContent='A Madame Estela está lendo…';$('#pErr').hidden=true;
+ post({acao:'perguntar',r:R,pergunta:t}).then(j=>{b.textContent='Perguntar à Madame Estela';
+  if(!j.leitura){$('#pErr').textContent=j.msg||'Não consegui agora. Tente de novo.';$('#pErr').hidden=false;b.disabled=false;return}
+  D.hoje_restam=j.hoje_restam;$('#restam').textContent='Hoje você ainda pode fazer '+j.hoje_restam+' de 3 perguntas.';b.disabled=j.hoje_restam<=0;$('#perg').value='';
+  $('#pRes').insertAdjacentHTML('afterbegin',resp({pergunta:t,leitura:j.leitura}))}).catch(()=>{b.disabled=false;b.textContent='Perguntar à Madame Estela'})};
+function mostraPix(p){$('#pix').hidden=false;$('#upBtn').hidden=true;$('#anualBtn').hidden=true;$('#qrImg').src='data:image/png;base64,'+p.qr64;$('#qrTxt').textContent=p.qr;if(!poll)poll=setInterval(checa,4000)}
+function upgrade(plano){const b=plano==='anual'?$('#anualBtn'):$('#upBtn');b.disabled=true;b.textContent='Gerando o Pix…';$('#upErr').hidden=true;
+ post({acao:'upgrade',r:R,plano,utm:utm(),fbp:ck('_fbp'),fbc:ck('_fbc'),url:location.origin+location.pathname,tela:qs.get('u')?'pos-pix':'area'}).then(j=>{
+  if(j.pago)return location.reload();
+  if(!j.qr){$('#upErr').textContent=j.msg||'Não consegui gerar o Pix.';$('#upErr').hidden=false;b.disabled=false;b.textContent='Tentar de novo';return}
+  pend=j;try{window.fbq&&fbq('track','AddPaymentInfo',{value:j.valor,currency:'BRL'})}catch(e){}mostraPix({qr:j.qr,qr64:j.qr64})})}
+$('#upBtn').onclick=()=>upgrade('vitalicio');$('#anualBtn').onclick=()=>upgrade('anual');
+$('#copiar').onclick=()=>{try{navigator.clipboard.writeText($('#qrTxt').textContent);$('#copiar').textContent='Código copiado'}catch(e){}};
+function checa(){if(!pend)return;post({acao:'status',ref:pend.ref}).then(j=>{if(j.pago){clearInterval(poll);poll=null;try{window.fbq&&fbq('track','Purchase',{value:pend.valor,currency:'BRL'},{eventID:'area-'+pend.ref})}catch(e){}carrega()}})}
+function carrega(){if(!R){$('#carregando').hidden=true;$('#erro').hidden=false;return}
+ post({acao:'ver',r:R}).then(j=>{if(j.membro===null){location.replace('/oferta/'+location.search);return}$('#carregando').hidden=true;if(!j.membro){$('#erro').hidden=false;if(j.msg)$('#erroMsg').textContent=j.msg;return}D=j;$('#app').hidden=false;$('#pix').hidden=true;$('#upBtn').hidden=false;$('#upBtn').disabled=false;$('#upBtn').textContent='Quero o vitalício';pinta()})
+ .catch(()=>{$('#carregando').textContent='Sem conexão. Recarregue a página.'})}
+carrega();
+}
+</script>
+</body>
+</html>
