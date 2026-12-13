@@ -557,7 +557,7 @@ function salva(){try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}}
 var utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){if(qs.get(k))utm[k]=qs.get(k)});
 if(Object.keys(utm).length){R.utm=utm;salva()}
 // A/B oferta (13/12): B = planos logo abaixo do resumo, acima da dobra. Marcas: 231/235 = A viu oferta/checkout, 331/335 = B.
-if(!R.abOf){R.abOf=(Math.random()<0.5?'A':'B');salva()}
+if(R.abOf!=='B'){R.abOf='B';salva()} // 13/12 08h30Z: todos na B (planos no topo), junto com o quiz de 23 telas
 if(qs.get('of')==='A'||qs.get('of')==='B'){R.abOf=qs.get('of');salva()}
 var ARC=[["0","O Louco","🌬️","Um começo sem medo. A carta pede leveza para dar o próximo passo."],["I","O Mago","✨","Você tem mais poder sobre essa situação do que imagina."],["II","A Sacerdotisa","🌙","Há algo não dito. A sua intuição já percebeu."],["III","A Imperatriz","🌸","Energia de cuidado e de afeto que quer florescer."],["IV","O Imperador","🛡️","Pede limites claros e segurança no que você quer."],["V","O Hierofante","🔑","Um compromisso ou uma promessa está em jogo."],["VI","Os Enamorados","💞","Uma escolha do coração está diante de você."],["VII","O Carro","🏹","Movimento: algo volta a andar depois de um tempo parado."],["VIII","A Força","🦁","Calma e coragem valem mais do que pressa agora."],["IX","O Eremita","🕯️","Um tempo de olhar para dentro antes de uma resposta."],["X","A Roda da Fortuna","☸️","Uma virada de ciclo se aproxima."],["XI","A Justiça","⚖️","A verdade da situação começa a aparecer."],["XII","O Enforcado","🌀","Olhar por outro ângulo pode mudar tudo."],["XIII","A Morte","🦋","Um fim que abre espaço para algo novo."],["XIV","A Temperança","🏺","Equilíbrio e paciência no ritmo de cada um."],["XV","O Diabo","🔗","Um apego forte, que pede atenção e cuidado."],["XVI","A Torre","⚡","Uma mudança que balança, mas liberta."],["XVII","A Estrela","⭐","Esperança e um recomeço que pede paciência."],["XVIII","A Lua","🌕","Dúvidas e sentimentos escondidos pedem clareza."],["XIX","O Sol","☀️","Alegria e transparência chegando."],["XX","O Julgamento","📯","Um chamado para decidir e virar a página."],["XXI","O Mundo","🌍","Um ciclo que se completa e algo que se encaixa."]];
 var SIG=[["Capricórnio","♑","TERRA",[1,19]],["Aquário","♒","AR",[2,18]],["Peixes","♓","ÁGUA",[3,20]],["Áries","♈","FOGO",[4,19]],["Touro","♉","TERRA",[5,20]],["Gêmeos","♊","AR",[6,20]],["Câncer","♋","ÁGUA",[7,22]],["Leão","♌","FOGO",[8,22]],["Virgem","♍","TERRA",[9,22]],["Libra","♎","AR",[10,22]],["Escorpião","♏","ÁGUA",[11,21]],["Sagitário","♐","FOGO",[12,21]]];
@@ -569,7 +569,7 @@ var TEMA={amor:'Amor e relacionamento',trabalho:'Trabalho e dinheiro',familia:'F
 var JEITO={delicadeza:'Com bastante cuidado',direto:'Direto, sem rodeios',meio:'Um pouco de cada'};
 var SENT={paz:'Para você sentir paz.',clareza:'Para você ter clareza pra decidir.',esperanca:'Para você ter esperança.',confianca:'Para você confiar em si.'};
 // fluxo: tela -> fase, progresso
-var ORDEM=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27,29,30,31,35,40];
+var ORDEM=[1,2,3,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27,29,31,35,40];
 var atual=1,hist=[];
 function fase(s){return s<=19?1:s<=30?2:3}
 function prog(s){var i=ORDEM.indexOf(s),f=fase(s);var ini={1:3,2:20,3:31}[f],fim={1:19,2:30,3:40}[f];var p=Math.max(4,Math.round(100*(s-ini+1)/(fim-ini+1)));
@@ -636,7 +636,7 @@ $('#pular').onclick=function(){if(atual===9){R.nome='';salva();vai(10)}else if(a
 $('#btn').onclick=function(){var s=atual;
   if(s===11){var d=+$('#dd').value,m=+$('#mm').value,a=+$('#aa').value,dt=new Date(a,m-1,d),hoje=new Date();var ok=d>=1&&d<=31&&m>=1&&m<=12&&dt.getMonth()===m-1&&a>1900&&(hoje.getFullYear()-a-((hoje.getMonth()<m-1||(hoje.getMonth()===m-1&&hoje.getDate()<d))?1:0))>=18;$('#errData').style.display=ok?'none':'block';if(!ok)return;R.nasc=a+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2);salva();return vai(12)}
   if(s===26)return vai(27);
-  if(s===30){var em=$('#email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)||!$('#aceito').checked){$('#errMail').style.display='block';return}$('#errMail').style.display='none';R.email=em;salva();px('Lead');return criar()}
+  if(s===29){px('Lead');return criar()} if(s===30){var em=$('#email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)||!$('#aceito').checked){$('#errMail').style.display='block';return}$('#errMail').style.display='none';R.email=em;salva();px('Lead');return criar()}
   if(s===31){px('InitiateCheckout',{value:PL()[plSel()].valor,currency:'BRL'});return vai(35)}
   
   if(s===90)return vai(hist.pop()||1,true);
@@ -662,7 +662,7 @@ function ck(){var p=PL()[plSel()];$('#ckNome').textContent=p.nome;$('#pr2').text
 $('#obChk').onchange=function(){R.ob=this.checked;salva();if(R.ob)px('AddToCart',{value:9.9,currency:'BRL'});ck()};
 $('#btnPix').onclick=function(){gerarPix()};
 var poll=null;
-function gerarPix(){$('#btnPix').disabled=true;$('#btnPix').textContent='Gerando o Pix…';$('#errPix').style.display='none';
+function gerarPix(){var em=($('#email').value||'').trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)||!$('#aceito').checked){$('#errMail').style.display='block';$('#email').focus();return}$('#errMail').style.display='none';R.email=em;salva();$('#btnPix').disabled=true;$('#btnPix').textContent='Gerando o Pix…';$('#errPix').style.display='none';
   post({acao:'pix',ref:R.ref,email:R.email,plano:plSel(),ob:!!R.ob}).then(function(j){if(j.pago){return vai(40)}if(!j.qr){$('#errPix').textContent=j.msg||'Não consegui gerar o Pix agora.';$('#errPix').style.display='block';ck();return}R.qr=j.qr;R.qr64=j.qr64;R.qrTotal=j.valor;R.qrPlano=j.plano;R.valor=j.valor;salva();px('AddPaymentInfo',{value:j.valor,currency:'BRL'});mostraQr()}).catch(function(){$('#errPix').textContent='Sem conexão. Tente de novo.';$('#errPix').style.display='block';ck()})}
 function mostraQr(){$('#qrbox').style.display='block';$('#obBox').style.display='none';$('#qrimg').src='data:image/png;base64,'+R.qr64;$('#qrtxt').value=R.qr;$('#btnPix').style.display='none';if(!poll)poll=setInterval(checa,4000)}
 $('#copiar').onclick=function(){try{navigator.clipboard.writeText(R.qr)}catch(e){$('#qrtxt').select();document.execCommand('copy')}this.textContent='Código copiado!'};
@@ -685,6 +685,7 @@ else{var t=+qs.get('t');if(t){vai(t,true)}else if(R.ref&&R.tela>=31){vai(R.tela=
 if(R.nome)$('#nome').value=R.nome;if(R.ctx)$('#ctx').value=R.ctx;if(R.pessoa)$('#pessoa').value=R.pessoa;if(R.email)$('#email').value=R.email;
 })();
 </script>
+<script>(function(){try{var s30=document.querySelector('.tela[data-s="30"]'),s35=document.querySelector('.tela[data-s="35"]'),meio=s35.querySelector('.meio');var box=document.createElement('div');box.style.margin='12px 0';box.innerHTML='<div style="font-size:13px;font-weight:600;margin-bottom:6px">Pra onde a Madame Estela envia a sua leitura?</div>';['#email','.nota','.aceite','#errMail'].forEach(function(q){var e=q[0]==='#'?document.querySelector(q):s30.querySelector(q);if(e)box.appendChild(e)});s35.insertBefore(box,meio)}catch(e){}})();</script>
 <script>/* aviso-email v1: sugere corrigir e-mail digitado errado (gnail, gamil, .con). Nunca bloqueia. */(function(){try{
 var OK=['gmail.com','hotmail.com','hotmail.com.br','outlook.com','outlook.com.br','yahoo.com','yahoo.com.br','icloud.com','live.com','bol.com.br','uol.com.br','terra.com.br','me.com','msn.com','mail.com','email.com','ig.com.br','globo.com','r7.com','gmx.com','aol.com','ymail.com','proton.me','protonmail.com','oi.com.br','zipmail.com.br','live.com.pt','hotmail.pt','sapo.pt'];
 var ALVO=['gmail.com','hotmail.com','outlook.com','yahoo.com.br','yahoo.com','icloud.com','live.com','bol.com.br','uol.com.br','terra.com.br'];
