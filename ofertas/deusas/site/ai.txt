@@ -1,0 +1,3 @@
+# ai.txt: conteúdo proprietário, uso por inteligência artificial não autorizado.
+User-Agent: *
+Disallow: /
