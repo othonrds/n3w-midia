@@ -29,7 +29,7 @@ export function roteiro2(d, nomes = {}, clipes = CLIPES) {
   const ok = k => clipes[k] && clipes[k].url;
   const seg = [];
   // 1. a cartinha chega
-  seg.push({ clip: clipes.abre.url, t: clipes.abre.t });
+  seg.push({ clip: clipes.abre.url, t: clipes.abre.t, vol: -4.5 });
   let idadeDita = false;
   const k1i = `c1:${s}:${q}:${idade}`, k1 = `c1:${s}:${q}`;
   if (ok(k1i)) { seg.push({ clip: clipes[k1i].url }); idadeDita = true; }
