@@ -16,7 +16,7 @@ input:focus{border-color:#1f6b55;box-shadow:0 0 0 2px #1f6b5522}input::placehold
 h2{font-size:15px;margin:6px 0 16px}
 .pg{display:grid;grid-template-columns:repeat(3,88px);gap:10px;justify-content:center}
 .op{height:88px;border:1px solid #ddd;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:11px;color:#333;text-align:center}
-.op.on{background:#1f6b55;color:#fff;border-color:#1f6b55;font-weight:600}.op svg{width:24px;height:24px}
+.op{cursor:pointer}.op.on{background:#1f6b55;color:#fff;border-color:#1f6b55;font-weight:600}.op.on svg{fill:none;stroke:#fff}.op[data-m=pix].on svg{fill:#fff;stroke:none}.op[data-m=pix]:not(.on) svg{fill:#111}.mc{font-size:12px;color:#555;text-align:center;margin:10px 0 0;display:none}.op svg{width:24px;height:24px}
 .res{margin-top:28px}.res h2{font-size:17px}.lin{display:flex;justify-content:space-between;gap:16px;font-size:15px;color:#333;margin:0 0 12px;line-height:1.35}
 .lin.s{font-size:13px}.tot{border-top:1px solid #ddd;padding-top:14px;font-weight:700;font-size:15px}
 .zz{height:14px;background:radial-gradient(circle at 7px 0,#fff 7px,#f1f1f1 7.5px) 0 0/14px 14px repeat-x}
@@ -39,7 +39,7 @@ h2{font-size:15px;margin:6px 0 16px}
 <div class="prod"><img src="thumb.jpg" alt="Bíblia Etíope Completa"><h1>Bíblia Etíope Completa em Português</h1></div>
 <div class="dentro"><figure><img src="img/dentro/capa.jpg" alt="Capa do PDF"><figcaption>Capa</figcaption></figure><figure><img src="img/dentro/indice.jpg" alt="Índice clicável"><figcaption>Índice clicável</figcaption></figure><figure><img src="img/dentro/enoque.jpg" alt="Primeira página do Livro de Enoque"><figcaption>Enoque, cap. 1</figcaption></figure></div>
 <div class="fatos">📖 81 livros · 2.083 páginas · ⚡ chega na hora · ✅ garantia de 7 dias</div>
-<button class="bt" id="rap">Pagar com <b>⚡ Pix</b></button>
+<button class="bt" id="rap">Pagar com <b>⚡ Pix</b> ou 💳 cartão</button>
 <div class="ou">OU</div>
 <form id="f" novalidate>
 <label for="nm">Nome completo</label><input id="nm" autocomplete="name" placeholder="Seu nome">
@@ -48,10 +48,11 @@ h2{font-size:15px;margin:6px 0 16px}
 <div class="err" id="er"></div>
 <h2>Forma de Pagamento</h2>
 <div class="pg">
-<div class="op on"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l4 4-4 4-4-4zM6 8l4 4-4 4-4-4zM18 8l4 4-4 4-4-4zM12 14l4 4-4 4-4-4z"/></svg>PIX</div>
-<div class="op"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Aprovação<br>na hora</div>
+<div class="op on" data-m="pix" role="button" tabindex="0"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l4 4-4 4-4-4zM6 8l4 4-4 4-4-4zM18 8l4 4-4 4-4-4zM12 14l4 4-4 4-4-4z"/></svg>PIX</div>
+<div class="op" data-m="cartao" role="button" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Cartão de<br>crédito</div>
 <div class="op"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download<br>imediato</div>
 </div>
+<p class="mc" id="mc">💳 Você termina no Mercado Pago, em até 12x. A Bíblia chega na hora, na tela e no e-mail.</p>
 <div class="inc"><b>O que você recebe:</b> a Bíblia com 81 livros em português num PDF só, com índice clicável. Além dos 66 livros que você conhece: Enoque, Jubileus, Tobias, Judite, Sabedoria, Eclesiástico, Baruque, Carta de Jeremias, 1 e 2 Macabeus, 3 e 4 Esdras, Oração de Manassés, Salmo 151 e Acréscimos a Ester.</div>
 <div class="res"><h2>Resumo do pedido</h2>
 <div class="lin"><span>Bíblia Etíope Completa em Português</span><span>R$&nbsp;67,00</span></div>
@@ -81,7 +82,7 @@ const API='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/biblia-etiope';
 const $=i=>document.getElementById(i);const Q=new URLSearchParams(location.search);const utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{if(Q.get(k))utm[k]=Q.get(k)});
 const ck=n=>(document.cookie.match('(^|; )'+n+'=([^;]*)')||[])[2]||'';
 let REF='';try{REF=sessionStorage.getItem('be_ref')||''}catch(e){}
-let poll,DESC=false,VAL=67,PIXG=false,T0=Date.now(),DV=false;try{DV=sessionStorage.getItem('be_dv')==='1'}catch(e){}
+let MET='pix',poll,DESC=false,VAL=67,PIXG=false,T0=Date.now(),DV=false;try{DV=sessionStorage.getItem('be_dv')==='1'}catch(e){}
 /* desconto de saída 50% (padrão dos produtos): voltar, sair e voltar, ou mouse saindo pelo topo, sem Pix gerado → 1x por sessão */
 const mostraDesc=()=>{if(DV||PIXG||DESC||Date.now()-T0<4000)return;DV=true;try{sessionStorage.setItem('be_dv','1')}catch(e){}$('od').classList.add('on');fbq('trackCustom','DescontoSaida',{content_name:'biblia-etiope'})};
 try{history.pushState({be:1},'')}catch(e){}
@@ -89,8 +90,11 @@ addEventListener('popstate',()=>{if(!DV&&!PIXG&&!DESC){try{history.pushState({be
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(mostraDesc,400)});
 document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=0)mostraDesc()});
 $('dnao').onclick=()=>$('od').classList.remove('on');
-$('dsim').onclick=()=>{DESC=true;VAL=33.5;$('od').classList.remove('on');$('ldesc').style.display='flex';$('vtot').innerHTML='R$&nbsp;33,50';$('vpix').textContent='R$ 33,50';$('g').textContent='Gerar PIX com 50% OFF';
+$('dsim').onclick=()=>{DESC=true;VAL=33.5;$('od').classList.remove('on');$('ldesc').style.display='flex';$('vtot').innerHTML='R$&nbsp;33,50';$('vpix').textContent='R$ 33,50';rotulo();
  const nome=$('nm').value.trim(),email=$('em').value.trim();if(nome.length>=2&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('f').requestSubmit()}else{$('nm').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>(nome.length<2?$('nm'):$('em')).focus(),400)}};
+const rotulo=()=>{$('g').textContent=(MET==='cartao'?'Pagar com cartão':'Gerar PIX')+(DESC?' com 50% OFF':'')};
+document.querySelectorAll('.op[data-m]').forEach(el=>el.onclick=el.onkeydown=e=>{if(e.key&&e.key!=='Enter'&&e.key!==' ')return;MET=el.dataset.m;document.querySelectorAll('.op[data-m]').forEach(x=>x.classList.toggle('on',x===el));$('mc').style.display=MET==='cartao'?'block':'none';rotulo()});
+if(Q.get('cartao')==='falhou')setTimeout(()=>{$('er').textContent='O pagamento com cartão não foi aprovado. Tente outro cartão ou pague com Pix.'},300);
 $('rap').onclick=()=>{$('nm').focus();$('nm').scrollIntoView({behavior:'smooth',block:'center'})};
 $('zp').oninput=e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d};
 $('f').onsubmit=async e=>{e.preventDefault();$('er').textContent='';
@@ -98,6 +102,12 @@ $('f').onsubmit=async e=>{e.preventDefault();$('er').textContent='';
  if(nome.length<2){$('er').textContent='Digite o seu nome.';$('nm').focus();return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('er').textContent='Digite um e-mail válido: é para onde mandamos o seu livro.';$('em').focus();return}
  $('g').disabled=true;$('g').textContent='Gerando…';
+ if(MET==='cartao'){try{const r=await (await fetch(API,{method:'POST',body:JSON.stringify({acao:'cartao',desconto:DESC,ref:REF,dados:{nome,email,zap},utm,fbp:ck('_fbp'),fbc:ck('_fbc'),url:location.href})})).json();
+  if(r.pago){location.href='meu-livro/?ref='+r.ref;return}
+  if(!r.url)throw r.erro||'Não consegui abrir o pagamento com cartão. Tente o Pix.';
+  REF=r.ref;try{sessionStorage.setItem('be_ref',REF)}catch(e){}PIXG=true;
+  fbq('track','AddPaymentInfo',{value:VAL,currency:'BRL',content_name:'biblia-etiope',payment_method:'cartao'});
+  location.href=r.url;return}catch(x){$('er').textContent=typeof x==='string'?x:'Falha de conexão. Tente de novo.';$('g').disabled=false;rotulo();return}}
  try{const r=await (await fetch(API,{method:'POST',body:JSON.stringify({acao:'pix',desconto:DESC,ref:REF,dados:{nome,email,zap},utm,fbp:ck('_fbp'),fbc:ck('_fbc'),url:location.href})})).json();
   if(r.pago){location.href='meu-livro/?ref='+r.ref;return}
   if(!r.qr)throw r.erro||'Não consegui gerar o Pix agora. Tente de novo.';
@@ -106,7 +116,7 @@ $('f').onsubmit=async e=>{e.preventDefault();$('er').textContent='';
   $('qr').src='data:image/png;base64,'+r.qr64;$('cd').textContent=r.qr;$('ov').classList.add('on');
   clearInterval(poll);poll=setInterval(async()=>{try{const s=await (await fetch(API,{method:'POST',body:JSON.stringify({acao:'status',ref:REF})})).json();if(s.pago){clearInterval(poll);fbq('track','Purchase',{value:VAL,currency:'BRL',content_name:'biblia-etiope'},{eventID:'biblia-'+REF});location.href='meu-livro/?ref='+REF}}catch(e){}},4000);
  }catch(x){$('er').textContent=typeof x==='string'?x:'Falha de conexão. Tente de novo.'}
- $('g').disabled=false;$('g').textContent=DESC?'Gerar PIX com 50% OFF':'Gerar PIX'};
+ $('g').disabled=false;rotulo()};
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('cd').textContent);$('cp').textContent='Código copiado ✓'}catch(e){const r=document.createRange();r.selectNodeContents($('cd'));getSelection().removeAllRanges();getSelection().addRange(r);$('cp').textContent='Selecionado: copie'}setTimeout(()=>$('cp').textContent='Copiar código Pix',3000)};
 $('fx').onclick=()=>{$('ov').classList.remove('on');clearInterval(poll)};
 }</script></body></html>
