@@ -8,7 +8,7 @@ const QK = ['mamae', 'papai', 'mamae-e-papai', 'vovo-a', 'vovo-o', 'vovo-e-vovo'
 export const CLIPES = {
   abre: { url: HF + 'hf_20261213_001154_379b26c8-2239-4ebb-8956-bbb85e2e0d0c.mp4', t: 6.85 },
   despedida: { url: HF + 'hf_20261213_064401_48945bf1-6906-4e85-98b1-3cc85b4ef77d.mp4' },
-  'c1:dimas-gabriel:dinda': { url: HF + 'hf_20261213_064400_c6a12d12-aebe-4303-b280-0eff98bba4f2.mp4' },
+  // 'c1:dimas-gabriel:dinda' (c6a12d12) FORA: a transcrição ouviu "Damas Gabriel" e "Ginda" no áudio refeito pelo gerador.
   'c1:eloa:dinda': { url: HF + 'hf_20261213_064401_20886636-891c-456b-b994-4819dfe21651.mp4' },
   'c1:helena:vovo-a:7': { url: HF + 'hf_20261213_061322_62040364-8913-430c-a1ab-06560e21b84b.mp4', comIdade: true },
   'x:dimas-gabriel': { url: HF + 'hf_20261213_064401_a3b79ab9-babf-4b45-83bd-b27671d0e675.mp4' },
@@ -29,14 +29,15 @@ export function roteiro2(d, nomes = {}, clipes = CLIPES) {
   const ok = k => clipes[k] && clipes[k].url;
   const seg = [];
   // 1. a cartinha chega
-  // o clipe de abertura diz um nome de exemplo entre 2,0 s e 3,85 s: esse trecho fica FORA (só a risada e "chegou uma cartinha")
+  // Do clipe de abertura só entra a risada (0–2 s). O resto do áudio que o gerador de vídeo refez saiu com palavras trocadas
+  // (transcrição: "Olá, Miguel" e "Polo Nó"), então "chegou uma cartinha…" toca com a voz ORIGINAL sobre a carta (sem boca).
   seg.push({ clip: clipes.abre.url, t: 2.0, vol: -4.5 });
-  seg.push({ clip: clipes.abre.url, ini: 3.85, t: clipes.abre.t, vol: -4.5 });
+  const CARTA = 'v/abre-carta.mp3';
   let idadeDita = false;
   const k1i = `c1:${s}:${q}:${idade}`, k1 = `c1:${s}:${q}`;
-  if (ok(k1i)) { seg.push({ clip: clipes[k1i].url }); idadeDita = true; }
-  else if (ok(k1)) seg.push({ clip: clipes[k1].url });
-  else seg.push({ img: 'i/1.jpg', audio: [nOla, pv('q-' + q)], texto: d.nome });
+  if (ok(k1i)) { seg.push({ img: 'i/1.jpg', audio: [CARTA] }, { clip: clipes[k1i].url }); idadeDita = true; }
+  else if (ok(k1)) seg.push({ img: 'i/1.jpg', audio: [CARTA] }, { clip: clipes[k1].url });
+  else seg.push({ img: 'i/1.jpg', audio: [CARTA, nOla, pv('q-' + q)], texto: d.nome });
   // 2. o Livro Mágico
   seg.push({ img: 'i/2.jpg', audio: [ev('f-livro'), ...(idadeDita ? [] : [pv('i-' + idade)]), ...org.slice(0, 2).map(i => ev('o-' + i))], texto: d.nome, texY: 0.5 });
   // 3. o que os duendes cochicharam + 4. o presente
