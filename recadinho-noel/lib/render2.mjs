@@ -114,7 +114,9 @@ export function fazGet(root, cache) {
     try { const st = await fs.stat(arq); if (st.size > 500) return arq; } catch { /* baixa */ }
     await fs.mkdir(cache, { recursive: true });
     const r = await fetch(p); if (!r.ok) throw new Error('baixar ' + r.status + ' ' + p.slice(-60));
-    await fs.writeFile(arq, Buffer.from(await r.arrayBuffer()));
+    const tmpArq = arq + '.' + process.pid + '.' + Date.now() + '.tmp';
+    await fs.writeFile(tmpArq, Buffer.from(await r.arrayBuffer()));
+    await fs.rename(tmpArq, arq); // troca atômica: outra montagem nunca lê arquivo pela metade
     return arq;
   };
 }
