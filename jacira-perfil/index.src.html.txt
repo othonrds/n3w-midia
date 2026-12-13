@@ -96,7 +96,6 @@ details p{margin-top:8px;color:var(--mut);font-size:13.5px;line-height:1.55}
     <div class="perfil">
       <img class="av" src="__IMG1__" alt="">
       <div><b>Jacira</b><small><i></i>Atende pelo WhatsApp</small></div>
-      <span class="tag">a partir de <b>R$ 20</b> · Pix</span>
     </div>
 
     <h1>Oi, eu sou a Jacira. <em>Tiro as cartas</em> pra sua pergunta.</h1>
