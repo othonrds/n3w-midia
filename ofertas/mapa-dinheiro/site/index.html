@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mapa do Dinheiro 2027 · Como vai ser o seu dinheiro no ano que vem?</title><meta name="robots" content="noindex">
+<meta name="description" content="Toque no seu signo e veja os meses em que o dinheiro vira para você em 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1611;--cd:#12231b;--ln:#24402f;--ou:#e8b84a;--ou2:#f6d77e;--tx:#f2eee2;--mu:#a9b8ad;--vd:#35c97a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(120% 60% at 50% -10%,#173a29 0,var(--bg) 60%) fixed}
+img{max-width:100%;display:block}button{font-family:inherit}
+.wrap{max-width:460px;margin:0 auto;padding:0 16px 30px;min-height:100vh}
+.top{padding:14px 0 6px;display:flex;align-items:center;gap:10px}
+.top .vt{background:none;border:0;color:var(--ou);font-size:26px;line-height:1;padding:0 4px;cursor:pointer;visibility:hidden}
+.top .mc{flex:1;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:17px;letter-spacing:.14em;color:var(--ou2)}
+.top .nn{min-width:30px;font-size:12px;color:var(--mu);text-align:right}
+.pg{height:5px;background:#1d3327;border-radius:5px;overflow:hidden;margin:0 0 18px}.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8862b,var(--ou2));transition:width .35s}
+.tela{animation:ap .28s}@keyframes ap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;text-align:center;margin:0 0 10px;line-height:1.12}
+h1{font-size:35px;color:var(--tx)}h1 em{font-style:normal;color:var(--ou2)}h2{font-size:29px}
+.sub{text-align:center;color:var(--mu);font-size:15.5px;line-height:1.5;margin:0 0 16px}
+.selo{display:table;margin:4px auto 14px;border:1px solid #6b5420;color:var(--ou2);background:rgba(232,184,74,.08);border-radius:30px;padding:5px 14px;font-size:11.5px;font-weight:800;letter-spacing:.14em}
+.chama{text-align:center;color:var(--ou);font-weight:800;font-size:13px;letter-spacing:.08em;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.sg{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px 4px 10px;color:var(--tx);cursor:pointer;text-align:center}
+.sg b{display:block;font-size:28px;line-height:1;color:var(--ou);font-weight:400;margin-bottom:6px}.sg span{font-size:13px;font-weight:700}.sg small{display:block;font-size:10.5px;color:var(--mu);margin-top:2px}
+.sg:active,.sg.sel{border-color:var(--ou);background:#1a3125}
+.mes{background:#16291f;border:1px solid var(--ln);border-radius:10px;text-align:center;font-weight:700;font-size:13.5px;padding:7px;margin:12px 0 8px;color:var(--ou2)}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.dias button,.anos button{background:var(--cd);border:1px solid var(--ln);border-radius:10px;color:var(--tx);font-weight:700;font-size:15px;padding:11px 0;cursor:pointer}
+.anos{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.dias button.sel,.anos button.sel{border-color:var(--ou);background:#1a3125}
+.ops{display:flex;flex-direction:column;gap:10px}
+.qo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:15px 16px;font-size:16px;font-weight:700;color:var(--tx);cursor:pointer}
+.qo .e{font-size:22px;width:28px;text-align:center}.qo:active,.qo.sel{border-color:var(--ou);background:#1a3125}
+.cta{display:block;width:100%;border:0;border-radius:14px;background:linear-gradient(180deg,var(--ou2),#d9a23a);color:#1b1405;font-weight:800;font-size:17.5px;padding:17px;margin:16px 0 0;cursor:pointer;box-shadow:0 8px 24px rgba(232,184,74,.25)}
+.cta:disabled{opacity:.45;box-shadow:none}
+.fld input{width:100%;padding:16px;border:1px solid var(--ou);background:var(--cd);color:var(--tx);border-radius:12px;font-size:17px;font-family:inherit}
+.priv{font-size:12.5px;color:var(--mu);text-align:center;margin:10px 0 0}
+.vtx{display:table;margin:18px auto 0;background:none;border:1px solid var(--ln);color:var(--mu);border-radius:10px;padding:8px 16px;font-size:13px;cursor:pointer}
+/* carregando */
+.load{text-align:center;padding-top:30px}
+.anel{width:156px;height:156px;margin:6px auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--ou) var(--p,0%),#1d3327 0)}
+.anel span{background:var(--bg);width:128px;height:128px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:36px;color:var(--ou2)}
+.lst{list-style:none;padding:0;margin:10px auto 0;max-width:320px;text-align:left}.lst li{padding:6px 0;color:#5d7064;font-size:15px}.lst li.ok{color:var(--tx)}.lst li.ok:before{content:"✓ ";color:var(--vd);font-weight:800}
+.pp{position:fixed;inset:0;background:rgba(3,8,5,.75);display:none;align-items:center;justify-content:center;z-index:40;padding:20px}.pp.on{display:flex}
+.pp .bx{background:#13261c;border:1px solid var(--ln);border-radius:18px;padding:22px 18px;max-width:360px;width:100%;text-align:center}.pp .bx p{font-size:17.5px;font-weight:800;margin:0 0 16px;line-height:1.35}
+.pp .bt{display:flex;gap:10px}.pp .bt button{flex:1;border:1px solid var(--ou);background:none;color:var(--ou2);font-weight:800;font-size:16px;border-radius:12px;padding:13px;cursor:pointer}.pp .bt button.s{background:var(--ou);color:#1b1405}
+/* revelação */
+.rv{position:relative;height:calc(100vh - 90px);min-height:520px;max-height:760px;border-radius:22px;overflow:hidden;background:radial-gradient(90% 70% at 50% 35%,#1f4a34 0,#0c1a13 70%);border:1px solid var(--ln)}
+.rv .cab{position:absolute;top:16px;left:0;right:0;text-align:center;color:var(--ou);font-weight:800;font-size:12px;letter-spacing:.16em}
+.orb{position:absolute;left:50%;top:34%;width:230px;height:230px;margin:-115px 0 0 -115px}
+.orb .c1,.orb .c2{position:absolute;inset:0;border:1px dashed rgba(246,215,126,.35);border-radius:50%}.orb .c2{inset:38px;border-style:solid;border-color:rgba(246,215,126,.25)}
+.orb .gira{position:absolute;inset:0;animation:gira 26s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+.orb .pl{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:#2a4a39;border:1px solid rgba(246,215,126,.5);color:var(--ou2);font-size:14px;display:flex;align-items:center;justify-content:center}
+.orb .ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.orb .ct b{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:700;line-height:1}.orb .ct small{color:var(--mu);font-size:13px;margin-top:4px}
+.orb .num{font-family:"Cormorant Garamond",serif;font-size:96px;font-weight:700;color:var(--ou2);line-height:1;display:none;text-shadow:0 0 30px rgba(246,215,126,.5)}
+.rv .fala{position:absolute;left:18px;right:18px;top:60%;text-align:center;font-size:19px;line-height:1.45;font-weight:600;min-height:120px}
+.rv .fala b{color:var(--ou2)}.rv .fala.on{animation:ap .5s}
+.rv .bar{position:absolute;left:0;bottom:0;height:4px;background:var(--ou);width:0;transition:width .3s linear}
+.rv .pula{position:absolute;right:12px;bottom:14px;background:rgba(0,0,0,.35);border:1px solid var(--ln);color:var(--mu);border-radius:20px;font-size:12px;padding:6px 12px;cursor:pointer}
+/* resultado */
+.res .cab2{text-align:center;margin:4px 0 14px}.res .cab2 .nm{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:700}.res .cab2 .sm{color:var(--mu);font-size:14px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:18px 16px;margin:0 0 14px}
+.card h3{margin:0 0 8px;font-size:17px;color:var(--ou2)}.card p{margin:6px 0;font-size:15px;line-height:1.55;color:#dfe6df}
+.big{display:flex;align-items:center;gap:14px}.big .n{font-family:"Cormorant Garamond",serif;font-size:68px;font-weight:700;color:var(--ou2);line-height:.9;min-width:52px;text-align:center}
+.big .t{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:700;line-height:1.1}
+.graf{display:flex;align-items:flex-end;gap:5px;height:130px;margin:14px 0 6px;padding:0 2px}
+.graf div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.graf i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--ou2),#a77a24)}
+.graf span{font-size:10.5px;color:var(--mu);margin-top:5px}
+.graf .lk i{background:#2b4637;filter:blur(1.5px)}
+.legenda{font-size:12.5px;color:var(--mu);text-align:center}
+.lock{position:relative}.lock .bl{filter:blur(6px);user-select:none;pointer-events:none}
+.lock .cad{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--ou2);text-align:center;padding:0 20px}
+.lock .cad span{background:rgba(11,22,17,.82);border:1px solid #6b5420;border-radius:30px;padding:8px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chips b{background:#1c3628;border:1px solid var(--ln);border-radius:10px;padding:8px 11px;font-size:14.5px}
+.al{background:rgba(232,184,74,.08);border-left:4px solid var(--ou);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.45;margin:8px 0 0}
+.ofr{background:linear-gradient(180deg,#1b3a2a,#10211a);border:1px solid #6b5420;border-radius:20px;padding:20px 16px;text-align:center}
+.ofr h3{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--ou2);margin:0 0 6px;line-height:1.1}.ofr p{color:#dfe6df;font-size:15px;line-height:1.5}
+.ofr ul{text-align:left;padding-left:4px;list-style:none;font-size:15px;line-height:1.55;color:#e8eee8;margin:10px 0}.ofr ul li{padding:3px 0}.ofr ul li:before{content:"✦ ";color:var(--ou)}
+.ofr img{margin:6px auto;max-width:300px;border-radius:14px}
+.aviso{font-size:12px;color:#7d8d82;line-height:1.5;margin:14px 0 0;text-align:center}
+.rod{font-size:11.5px;color:#6d7d72;text-align:center;padding:18px 16px 30px;line-height:1.5}
+/* pop-up de planos */
+.mod{position:fixed;inset:0;z-index:50;background:rgba(3,8,5,.8);display:none;align-items:flex-end;justify-content:center}
+.mod.on{display:flex}.box{background:#f8f5ec;color:#1d1b16;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px 18px 26px;max-height:94vh;overflow-y:auto}
+.box h3{font-size:21px;margin:0 0 4px;text-align:center}.box .s{color:#666;text-align:center;margin:0 0 14px;font-size:14.5px}
+.op{display:block;border:2px solid #e2d8bd;border-radius:14px;padding:14px;margin:0 0 10px;cursor:pointer;position:relative;background:#fff}
+.op.sel{border-color:#1f8a4c;background:#f1fbf4}.op .t{font-weight:800;font-size:16.5px;padding-right:90px}.op .v{position:absolute;right:14px;top:14px;font-weight:900;font-size:22px;color:#14301f}
+.op ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:#444}.op .tag{display:inline-block;background:var(--ou);color:#222;font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 7px;margin-bottom:5px}
+.op input{position:absolute;opacity:0}.op .mais{font-size:13px;color:#1f8a4c;font-weight:800;margin-top:6px}
+.mk{display:flex;gap:10px;align-items:center;margin:6px 0 12px}.mk img{width:86px;border-radius:10px}.mk div{font-size:13.5px;color:#444}
+.box label{display:block;font-weight:700;font-size:14px;margin:8px 0 4px}.box input[type=email],.box input[type=text]{width:100%;padding:13px;border:1px solid #cfc5a6;border-radius:10px;font-size:16px}
+.mp{display:flex;align-items:center;gap:10px;background:#eaf7fd;border:1px solid #b7e3f5;border-radius:12px;padding:10px 12px;margin:12px 0}
+.box .cta{background:#1f8a4c;color:#fff;box-shadow:0 6px 18px rgba(31,138,76,.35)}
+.pix{display:none;text-align:center}.pix code{display:block;word-break:break-all;background:#eee;border-radius:8px;padding:8px;font-size:11px;margin:6px 0;max-height:70px;overflow:auto}
+.err{color:#c0392b;font-size:14px;margin:6px 0 0;min-height:1px}.x{float:right;background:none;border:0;font-size:26px;line-height:1;color:#888;cursor:pointer}
+#sd .bx{background:#f8f5ec;color:#1d1b16}#sd .bx h3{margin:0 0 6px;font-size:22px}#sd .bx .v{font-size:15px;color:#555;margin:0 0 12px}#sd .bx .v s{color:#999}#sd .bx .v b{color:#1f8a4c;font-size:26px}
+</style>
+<script>var PIXEL="1825115638683940";if(PIXEL){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",PIXEL);fbq("track","PageView")}</script>
+<script src="/motor.js"></script><script src="/tema-dinheiro.js"></script>
+</head><body>
+<div class="wrap">
+<div class="top" id="top"><button class="vt" id="vt" type="button" aria-label="Voltar">‹</button><div class="mc">MAPA DO DINHEIRO 2027</div><div class="nn" id="nn"></div></div>
+<div class="pg" id="pgw"><i id="pgb"></i></div>
+<main id="app"></main>
+<div class="rod">© 2027 Mapa do Dinheiro · Previsão astrológica e numerológica para reflexão e planejamento. Não é recomendação financeira nem promessa de ganho.<br>Conteúdo protegido por direitos autorais. Proibida a cópia, a revenda e o uso por robôs de IA.</div>
+</div>
+<div class="pp" id="pp"><div class="bx"><p id="ppq"></p><div class="bt"><button type="button" id="ppn">Não</button><button type="button" class="s" id="pps">Sim</button></div></div></div>
+<div class="mod" id="mod"><div class="box">
+<button class="x" type="button" id="fecha" aria-label="Fechar">×</button>
+<div id="passo1"><h3>Escolha o seu mapa</h3><p class="s">Pagamento único no Pix. O mapa abre aqui e chega no seu e-mail assim que o Pix cair.</p>
+<label class="op sel" id="op1"><input type="radio" name="pl" value="1" checked><span class="tag">MAIS ESCOLHIDO</span><div class="t">Mapa do Dinheiro 2027</div><div class="v" id="v1">R$ 37</div><ul><li>Os 12 meses com a nota do dinheiro de cada um</li><li>Seus 3 meses de virada e os 2 de segurar</li><li>Dias fortes e dias de cuidado de cada mês</li><li>Número, cor da sorte e ritual de 31/12</li></ul></label>
+<label class="op" id="op2"><input type="radio" name="pl" value="2"><div class="t">Mapa Completo 2027</div><div class="v" id="v2">R$ 67</div><ul><li>Tudo do Mapa do Dinheiro</li><li>Calendário dos 365 dias: a nota do dinheiro de cada dia</li><li>Amor e trabalho mês a mês</li><li>A lua de cada dia do ano</li></ul><div class="mais" id="mais">por R$ 30 a mais</div></label>
+<div class="mk"><img src="/img/mockup.jpg" alt=""><div id="mktx">O seu mapa abre no celular e você pode salvar em PDF.</div></div>
+<label for="em">Seu melhor e-mail (o mapa chega nele)</label><input type="email" id="em" autocomplete="email" placeholder="voce@email.com"><div class="err" id="emh"></div>
+<div class="mp"><svg width="40" height="40" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#00b1ea"/><path d="M14 24l6 6 12-13" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="line-height:1.25"><b style="display:block;font-size:15.5px;color:#0b2c5c">Pagamento seguro via Mercado Pago</b><span style="font-size:12.5px;color:#30506e">Pix processado pelo Mercado Pago. Seus dados ficam protegidos.</span></div></div>
+<button class="cta" type="button" id="gerar">Gerar o Pix de R$ 37</button><div class="err" id="err"></div></div>
+<div class="pix" id="pix"><h3>Pague com Pix</h3><p class="s" id="pval"></p><img id="qrimg" alt="QR Code do Pix" style="width:200px;height:200px;margin:4px auto 8px"><b>Pix copia e cola</b><code id="qrc"></code><button class="cta" id="copiar" type="button">Copiar código Pix</button><p id="pst" style="font-size:14px;color:#555">Aguardando o pagamento. Assim que o Pix cair, o seu mapa abre aqui e vai para o seu e-mail.</p></div>
+</div></div>
+<div class="pp" id="sd"><div class="bx"><h3>Espere: 50% de desconto</h3><p class="v" id="sdv"></p><p style="font-size:15px;line-height:1.5;margin:0 0 14px">Só nesta tela. O mesmo mapa, com os seus meses de virada e os dias fortes de 2027.</p><button class="cta" type="button" id="sdok" style="background:#1f8a4c;color:#fff">Quero com 50% de desconto</button><button class="vtx" type="button" id="sdno" style="color:#777">Não, obrigado(a)</button></div></div>
+<script>
+var M=MOTOR,TD=TEMA_DINHEIRO,R={},app=document.getElementById("app");
+var T=[
+{t:"capa"},{t:"dia"},{t:"decada"},{t:"ano"},
+{k:"sexo",q:"Você é…",o:[["Mulher","👩"],["Homem","👨"]]},
+{k:"hoje",q:"Como está o seu dinheiro hoje?",o:[["Apertado, com contas atrasadas","😣"],["Pago as contas, mas não sobra nada","😐"],["Sobra um pouco, quero crescer","🙂"],["Estou bem, quero multiplicar","😎"]]},
+{k:"fonte",q:"De onde vem a maior parte do seu dinheiro?",s:"Assim o seu mapa diz como usar os dias fortes no seu caso.",o:[["Salário (CLT)","💼"],["Aposentadoria ou benefício","🏦"],["Vendas ou negócio próprio","🛍️"],["Bicos e trabalhos por conta","🧰"],["Ainda não tenho renda","🌱"]]},
+{k:"ano26",q:"Em 2026, o seu dinheiro…",o:[["Entrou e sumiu","💸"],["Ficou parado","⏸️"],["Melhorou um pouco","📈"],["Melhorou muito","🚀"]]},
+{k:"meta",q:"O que você mais quer que aconteça com o seu dinheiro em 2027?",o:[["Sair das dívidas","✂️"],["Ter uma renda extra","➕"],["Juntar uma reserva","🐷"],["Comprar algo grande (casa, carro)","🏠"],["Abrir ou crescer um negócio","🏪"]]},
+{t:"nome"},{t:"load"},{t:"rev"},{t:"res"}];
+var i=0,hist=[];
+function $(x){return document.getElementById(x)}
+function prog(){var p=Math.round(100*i/9);$("pgb").style.width=Math.min(p,100)+"%";var t=T[i].t;$("pgw").style.display=(t==="rev"||t==="res"||t==="load")?"none":"block";$("nn").textContent=(i>0&&i<=9)?i+"/9":"";$("vt").style.visibility=(i>0&&i<=9)?"visible":"hidden"}
+function vai(n){hist.push(i);i=n;mostra()}function prox(){vai(i+1)}
+$("vt").onclick=function(){if(hist.length){i=hist.pop();mostra()}};
+function opts(x){return '<div class="ops">'+x.o.map(function(o,n){return '<button class="qo'+(R[x.k]===o[0]?' sel':'')+'" data-n="'+n+'"><span class="e">'+o[1]+'</span><span>'+o[0]+'</span></button>'}).join("")+'</div>'}
+function mostra(){var x=T[i],h="";scrollTo(0,0);
+if(x.t==="capa"){h='<div class="selo">PREVISÃO 2027 · DINHEIRO</div><h1>Como vai ser o seu <em>dinheiro</em> em 2027?</h1><p class="sub">Toque no seu signo e veja, em 1 minuto, os meses em que o dinheiro vira para você e os dias em que é melhor segurar.</p><p class="chama">TOQUE NO SEU SIGNO</p><div class="grid">'+M.SIG.map(function(s,n){var dd=M.diasDoSigno(n);return '<button class="sg" data-s="'+n+'"><b>'+s[1]+'</b><span>'+s[0]+'</span><small>'+dd[0][1][0]+'/'+("0"+dd[0][0]).slice(-2)+' a '+dd[1][1][dd[1][1].length-1]+'/'+("0"+dd[1][0]).slice(-2)+'</small></button>'}).join("")+'</div>'}
+else if(x.t==="dia"){var dd=M.diasDoSigno(R.si);h='<h2>Em que dia você nasceu?</h2><p class="sub">'+M.SIG[R.si][1]+' '+M.SIG[R.si][0]+'</p>'+dd.map(function(b){return '<div class="mes">'+M.MESES[b[0]-1][0].toUpperCase()+M.MESES[b[0]-1].slice(1)+'</div><div class="dias">'+b[1].map(function(d){return '<button data-d="'+d+'" data-m="'+b[0]+'"'+(R.d===d&&R.m===b[0]?' class="sel"':'')+'>'+d+'</button>'}).join("")+'</div>'}).join("")}
+else if(x.t==="decada"){h='<h2>Em que década você nasceu?</h2><div style="height:10px"></div><div class="anos">'+[1940,1950,1960,1970,1980,1990,2000].map(function(a){return '<button data-a="'+a+'"'+(R.dec===a?' class="sel"':'')+'>'+a+'</button>'}).join("")+'</div>'}
+else if(x.t==="ano"){var a0=R.dec,l=[];for(var a=a0;a<a0+10&&a<=2010;a++)l.push(a);h='<h2>E em que ano?</h2><div style="height:10px"></div><div class="anos">'+l.map(function(a){return '<button data-a="'+a+'"'+(R.a===a?' class="sel"':'')+'>'+a+'</button>'}).join("")+'</div>'}
+else if(x.k){h='<h2>'+x.q+'</h2>'+(x.s?'<p class="sub">'+x.s+'</p>':'<div style="height:12px"></div>')+opts(x)}
+else if(x.t==="nome"){h='<h2>Qual é o seu primeiro nome?</h2><p class="sub">Ele entra no seu mapa.</p><div class="fld"><input type="text" id="qn" autocomplete="given-name" placeholder="Seu primeiro nome" maxlength="30" value="'+(R.nome||"").replace(/"/g,"")+'"></div><button class="cta" id="go">Calcular o meu 2027</button><p class="priv">🔒 Não pedimos CPF nem dados do banco.</p>'}
+else if(x.t==="load"){h='<div class="load"><h2>Calculando o seu 2027</h2><div class="anel" id="an"><span id="anp">0%</span></div><ul class="lst" id="ll"><li>Somando a sua data com 2027</li><li>Lendo o céu de 2027 para '+M.SIG[R.si][0]+'</li><li>Cruzando Júpiter com a sua casa do dinheiro</li><li>Marcando as luas e o Mercúrio retrógrado</li><li>Separando os seus dias fortes</li></ul></div>'}
+else if(x.t==="rev"){h=revelacao()}
+else if(x.t==="res"){h=resultado()}
+app.innerHTML='<section class="tela'+(x.t==="res"?' res':'')+'">'+h+'</section>';prog();liga(x)}
+function liga(x){
+if(x.t==="capa")app.querySelectorAll(".sg").forEach(function(b){b.onclick=function(){b.classList.add("sel");R.si=+b.dataset.s;R.signo=M.SIG[R.si][0];setTimeout(prox,160)}});
+else if(x.t==="dia")app.querySelectorAll(".dias button").forEach(function(b){b.onclick=function(){b.classList.add("sel");R.d=+b.dataset.d;R.m=+b.dataset.m;setTimeout(prox,160)}});
+else if(x.t==="decada")app.querySelectorAll(".anos button").forEach(function(b){b.onclick=function(){b.classList.add("sel");R.dec=+b.dataset.a;setTimeout(prox,160)}});
+else if(x.t==="ano")app.querySelectorAll(".anos button").forEach(function(b){b.onclick=function(){b.classList.add("sel");R.a=+b.dataset.a;setTimeout(prox,160)}});
+else if(x.k)app.querySelectorAll(".qo").forEach(function(b){b.onclick=function(){b.classList.add("sel");R[x.k]=x.o[+b.dataset.n][0];setTimeout(prox,180)}});
+else if(x.t==="nome"){var q=$("qn");$("go").onclick=function(){var n=q.value.trim().split(" ")[0].replace(/[<>"]/g,"").slice(0,30);if(!n){q.focus();return}R.nome=n[0].toUpperCase()+n.slice(1);if(window.fbq)fbq("track","Lead");prox()};q.onkeydown=function(e){if(e.key==="Enter")$("go").click()}}
+else if(x.t==="load")carrega();
+else if(x.t==="rev")roda();
+else if(x.t==="res"){app.querySelectorAll("[data-abre]").forEach(function(b){b.onclick=abre});if(window.fbq)fbq("track","ViewContent",{content_name:"mapa-dinheiro"})}}
+var PQ=[["Você sente que o dinheiro escorre pelas suas mãos?","p1"],["Já sentiu que estava perto de uma virada e algo travou no caminho?","p2"],["Você quer seguir as datas do seu mapa em 2027?","p3"]];
+function carrega(){var p=0,pq=0,li=document.querySelectorAll("#ll li"),pr=false;
+var tk=setInterval(function(){if(pr)return;p++;$("an").style.setProperty("--p",p+"%");$("anp").textContent=p+"%";li.forEach(function(l,n){if(p>=(n+1)*19)l.classList.add("ok")});
+if(pq<3&&p===[30,60,86][pq]){pr=true;var q=PQ[pq];$("ppq").textContent=q[0];$("pp").classList.add("on");var f=function(v){R[q[1]]=v;$("pp").classList.remove("on");pq++;pr=false};$("pps").onclick=function(){f("sim")};$("ppn").onclick=function(){f("nao")}}
+if(p>=100){clearInterval(tk);setTimeout(prox,400)}},45)}
+var P,A;
+function calcula(){P=M.perfil({d:R.d,m:R.m,a:R.a,nome:R.nome});A=M.ano(P,TD)}
+function revelacao(){calcula();var pl=["♃","♄","☿","♀","☽"];
+return '<div class="rv" id="rv"><div class="cab">O SEU DINHEIRO EM 2027</div><div class="orb"><div class="c1"></div><div class="c2"></div><div class="gira">'+pl.map(function(s,n){var a=n/pl.length*2*Math.PI;return '<div class="pl" style="left:'+(50+50*Math.cos(a))+'%;top:'+(50+50*Math.sin(a))+'%">'+s+'</div>'}).join("")+'</div><div class="ct" id="ct"><b>'+P.nome+'</b><small>'+P.simbolo+' '+P.signo+'</small><div class="num" id="num">'+P.ap+'</div></div></div><div class="fala" id="fala"></div><div class="bar" id="rbar"></div><button class="pula" id="pula" type="button">Pular ›</button></div>'}
+function cenas(){var t=TD.ano[P.ap],jl=A.meses[7],c=[];
+c.push(P.nome+', eu juntei a sua data de nascimento com o <b>céu real de 2027</b>.');
+c.push('Somando '+P.d+' + '+P.m+' + 2027, o seu número do ano é o <b>'+P.ap+'</b>.');
+c.push('<b>'+P.ap+' · '+t.t+'.</b> '+t.f);
+var cj=M.casa(P.si,"Virgem"),cl=M.casa(P.si,"Leão");
+if([2,6,10,11].indexOf(cl)>=0)c.push('De janeiro a julho, Júpiter, o planeta da expansão, passa pela sua <b>casa '+cl+'</b>. Isso pesa a favor do seu dinheiro.');
+else if([2,6,10,11].indexOf(cj)>=0)c.push('Em 26 de julho, Júpiter, o planeta da expansão, entra na sua <b>casa '+cj+'</b>. O segundo semestre pesa a favor do seu dinheiro.');
+else c.push('Mercúrio fica retrógrado 3 vezes em 2027. Nesses dias, contrato e compra grande pedem cuidado. Eu marquei cada um no seu mapa.');
+c.push('Eu encontrei <b>3 meses de virada</b> no seu 2027 e <b>2 meses</b> em que é melhor segurar.');
+return c}
+var rvT=null;
+function roda(){var c=cenas(),k=0,dur=4800,t0=Date.now(),tot=c.length*dur;
+function fala(){var f=$("fala");f.classList.remove("on");void f.offsetWidth;f.innerHTML=c[k];f.classList.add("on");if(k===1){$("ct").querySelector("b").style.display="none";$("ct").querySelector("small").style.display="none";$("num").style.display="block"}if(k===3){$("ct").querySelector("b").style.display="";$("ct").querySelector("small").style.display="";$("num").style.display="none"}}
+fala();rvT=setInterval(function(){var e=Date.now()-t0;$("rbar").style.width=Math.min(100,100*e/tot)+"%";var nk=Math.floor(e/dur);if(nk>=c.length){clearInterval(rvT);prox();return}if(nk!==k){k=nk;fala()}},200);
+$("pula").onclick=function(){clearInterval(rvT);prox()}}
+function md(m){return m.nome[0].toUpperCase()+m.nome.slice(1)}
+function resultado(){var t=TD.ano[P.ap],h="",ms=A.meses,jan=ms[0];
+h+='<div class="cab2"><div class="nm">'+P.nome+', o seu 2027</div><div class="sm">'+P.simbolo+' '+P.signo+' · nascido(a) em '+P.d+'/'+P.m+'/'+P.a+'</div></div>';
+h+='<div class="card"><div class="big"><div class="n">'+P.ap+'</div><div><div class="t">'+t.t+'</div></div></div><p>'+t.f+'</p></div>';
+h+='<div class="card"><h3>A nota do seu dinheiro em cada mês</h3><div class="graf">'+ms.map(function(m,n){return '<div'+(n>2?' class="lk"':'')+'><i style="height:'+(n>2?45:m.nota*20)+'%"></i><span>'+m.nome.slice(0,3)+'</span></div>'}).join("")+'</div><p class="legenda">Janeiro a março liberados · abril a dezembro no mapa completo</p></div>';
+h+='<div class="card"><h3>Os seus 3 meses de virada</h3><div class="lock"><div class="bl chips"><b>Mês ████</b><b>Mês ██████</b><b>Mês █████</b></div><div class="cad"><span>🔒 Liberado no seu mapa</span></div></div><p>São os meses em que o seu número, Júpiter e as luas se alinham a favor do dinheiro. Também marcamos os <b>2 meses de segurar</b>.</p></div>';
+var f1=jan.fortes[0];
+h+='<div class="card"><h3>Janeiro: '+TD.mes[jan.mp].t.toLowerCase()+'</h3><p><b>Faça:</b> '+TD.mes[jan.mp].fa+'</p><p><b>Seus dias fortes:</b></p><div class="chips">'+(f1?'<b>'+f1.d+'/01</b>':'')+'<span class="lock" style="display:flex;gap:8px"><span class="bl chips" style="margin:0"><b>██/01</b><b>██/01</b><b>██/01</b></span></span></div>'+(f1?'<p style="font-size:13.5px;color:var(--mu)">'+f1.d+'/01: '+f1.por+'.</p>':'')+'</div>';
+var rt=M.CEU.retro[0];
+h+='<div class="card"><h3>Alerta de fevereiro</h3><div class="al">Mercúrio fica retrógrado de <b>10/02 a 03/03</b>. Revise contas, evite assinar contrato e fazer compra grande sem ler duas vezes. O seu mapa mostra os outros 2 períodos do ano e como cada um bate no seu signo.</div></div>';
+h+='<div class="card"><h3>Presente: a sua sorte em 2027</h3><div class="chips"><b>Número: '+t.n+'</b><b>Cor: '+t.cor+'</b></div><p>Use a cor na virada do ano e no primeiro dia forte de janeiro.</p></div>';
+h+='<div class="ofr"><h3>Veja o seu ano inteiro</h3><p>O Mapa do Dinheiro 2027 de '+P.nome+', feito com a sua data e o céu real do ano.</p><img src="/img/mockup.jpg" alt="Mapa do Dinheiro 2027 no celular"><ul><li>Os 12 meses com a nota do dinheiro</li><li>Seus 3 meses de virada e os 2 de segurar</li><li>Os dias fortes e os dias de cuidado de cada mês, com o motivo</li><li>O que fazer e o que evitar em cada mês, para o seu tipo de renda</li><li>O seu ritual de 31/12 para o número '+P.ap+'</li></ul><button class="cta" data-abre>Quero o meu Mapa do Dinheiro</button><p style="font-size:13.5px;color:var(--mu);margin-top:10px">Pagamento único no Pix · Garantia de 7 dias</p></div>';
+h+='<p class="aviso">Previsão astrológica e numerológica para reflexão e planejamento, feita com a numerologia do ano pessoal e com as posições reais de Júpiter, Mercúrio e da Lua em 2027 (horário de Brasília). Não é recomendação financeira nem promessa de ganho.</p>';
+return h}
+mostra();
+var API="https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/mapa-dinheiro";
+function utm(){var q=new URLSearchParams(location.search),o={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){if(q.get(k))o[k]=q.get(k)});return o}
+function ck(n){var m=document.cookie.match(new RegExp("(^| )"+n+"=([^;]+)"));return m?m[2]:""}
+var plano="1",saida=false,sdVisto=false,PR={"1":37,"2":67};
+function precos(){var f=saida?.5:1;$("v1").textContent="R$ "+(PR[1]*f).toFixed(2).replace(".00","").replace(".",",");$("v2").textContent="R$ "+(PR[2]*f).toFixed(2).replace(".00","").replace(".",",");$("mais").textContent="por R$ "+((PR[2]-PR[1])*f).toFixed(2).replace(".00","").replace(".",",")+" a mais";$("gerar").textContent="Gerar o Pix de "+$("v"+plano).textContent}
+function abre(){$("mod").classList.add("on");if(window.fbq)fbq("track","InitiateCheckout",{value:37,currency:"BRL"})}
+$("fecha").onclick=function(){$("mod").classList.remove("on");if(!ref&&!sdVisto){sdVisto=true;$("sdv").innerHTML='<s>R$ '+PR[plano]+'</s> por <b>R$ '+(PR[plano]/2).toFixed(2).replace(".",",")+'</b>';$("sd").classList.add("on")}};
+$("sdok").onclick=function(){saida=true;$("sd").classList.remove("on");precos();abre()};$("sdno").onclick=function(){$("sd").classList.remove("on")};
+document.querySelectorAll("input[name=pl]").forEach(function(r){r.onchange=function(){plano=r.value;$("op1").classList.toggle("sel",plano==="1");$("op2").classList.toggle("sel",plano==="2");$("mktx").textContent=plano==="2"?"O mapa + o calendário dos 365 dias, no celular e em PDF.":"O seu mapa abre no celular e você pode salvar em PDF.";precos()}});
+var ref="",tm=null;
+$("gerar").onclick=function(){var em=$("em").value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){$("emh").textContent="Confira o seu e-mail: o mapa chega nele.";return}$("emh").textContent="";$("err").textContent="";$("gerar").disabled=true;$("gerar").textContent="Gerando o Pix...";
+var q={};["sexo","hoje","fonte","ano26","meta","p1","p2","p3"].forEach(function(k){if(R[k])q[k]=R[k]});
+fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({acao:"pix",email:em,nome:R.nome,nasc:{d:R.d,m:R.m,a:R.a},plano:plano,saida:saida,utm:utm(),fbp:ck("_fbp"),fbc:ck("_fbc"),url:location.href,versao:"quiz-v1",quiz:q})}).then(function(r){return r.json()}).then(function(j){if(!j.ref){throw new Error(j.msg||"Não consegui gerar o Pix agora. Tente de novo.")}ref=j.ref;$("qrimg").src="data:image/png;base64,"+j.qr64;$("qrc").textContent=j.qr;$("pval").textContent="Valor: R$ "+Number(j.valor).toFixed(2).replace(".",",");$("passo1").style.display="none";$("pix").style.display="block";tm=setInterval(checa,5000)}).catch(function(e){$("err").textContent=e.message;$("gerar").disabled=false;precos()})};
+function checa(){fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({acao:"status",ref:ref})}).then(function(r){return r.json()}).then(function(j){if(j.pago){clearInterval(tm);if(window.fbq)fbq("track","Purchase",{value:j.valor,currency:"BRL"},{eventID:"direto-"+ref});$("pst").innerHTML="<b style='color:#1f8a4c'>Pagamento confirmado!</b> Abrindo o seu mapa...";setTimeout(function(){location.href="/mapa/?ref="+ref},1200)}}).catch(function(){})}
+$("copiar").onclick=function(){var t=$("qrc").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("copiar").textContent="Código copiado"}).catch(function(){var g=document.createRange();g.selectNode($("qrc"));getSelection().removeAllRanges();getSelection().addRange(g);document.execCommand("copy");$("copiar").textContent="Código copiado"})};
+</script></body></html>
