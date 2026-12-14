@@ -10,12 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="__IMG1__">
 <script>
-/* Pixel da Jacira na ZX (ZX Pixel 01, BM-V). Nunca o pixel da Estrela Guia. */
-window.PIXEL_ID = "1497427699018097";
+/* 14/12 (Othon 22h23Z): pixel ÚNICO da Jacira = 1171343438720373 "Afrodite Tarot" (BM-DAW, compartilhado com a BM Bruno). Nunca o pixel da Estrela Guia. */
+window.PIXEL_ID = "1171343438720373";
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', window.PIXEL_ID);
-/* 14/12: anúncios da DAW e da Conta B usam o pixel 1171343438720373 (Afrodite Tarot); dispara nos dois */
-fbq('init', '1171343438720373'); fbq('track','PageView');
+fbq('init', window.PIXEL_ID); fbq('track','PageView');
 </script>
 <style>
 :root{--bg:#f8f4ee;--ink:#231f1a;--mut:#6d665c;--gold:#8a6a3b;--gold2:#b8924f;--green:#0b5e33;--green2:#0a4f2b;--line:#e7dfd2;--card:#fff;--night:#1d1630;--night2:#2b2147}
