@@ -277,7 +277,7 @@ details p{margin-top:8px;color:var(--mut);font-size:13.5px;line-height:1.55}
 
 <script>
 (function(){
-  var NUM='554838420866';
+  var NUM='5531976151361';
   var REG='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/jacira-perfil';
   /* Prints de conversas REAIS (texto literal de wa_messages, nome e número borrados). Nunca inventar. */
   var DEP=[];for(var k=1;k<=18;k++)DEP.push('prints/print-'+(k<10?'0':'')+k+'.webp');
