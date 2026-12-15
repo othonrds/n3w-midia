@@ -52,9 +52,9 @@ async function blocoPng(titulo, texto, arq, fonte) {
   await fs.writeFile(arq, c.toBuffer('image/png'));
 }
 
-export async function renderVideo2({ dados, nomes, get, ffmpeg = 'ffmpeg', tmp, clipes }) {
+export async function renderVideo2({ dados, nomes, get, ffmpeg = 'ffmpeg', tmp, clipes, roteiro }) {
   FF = ffmpeg;
-  const { seg, nomeNaBiblioteca } = roteiro2(dados, nomes, clipes);
+  const { seg, nomeNaBiblioteca } = (roteiro || roteiro2)(dados, nomes, clipes);
   await fs.mkdir(tmp, { recursive: true });
   const fonte = await get('f/poppins-b.ttf');
   const partes = []; const conf = [];

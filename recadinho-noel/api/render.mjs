@@ -6,10 +6,12 @@ import { promisify } from 'node:util';
 import ffmpegPath from 'ffmpeg-static';
 import { renderVideo2, fazGet } from '../lib/render2.mjs';
 import { gerarPdfs } from '../lib/pdfs.mjs';
+import { roteiroVespera } from '../lib/vespera.mjs';
 
 const FN = 'https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/noel';
 const FN2 = 'https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/noel-refazer';
 const FN3 = 'https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/noel-confere';
+const FN4 = 'https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/noel-vespera';
 const ROOT = path.join(import.meta.dirname, '..', 'assets');
 const chamar = async (corpo, fn = FN) => { const r = await fetch(fn, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch { /* */ } return { status: r.status, j, t }; };
 async function sobe(url, buf, tipo) {
@@ -60,6 +62,31 @@ export default async function handler(req, res) {
       return res.status(500).json({ erro: String(e && e.message || e).slice(0, 300) });
     }
   }
+  // Vídeo da Véspera de Natal (bônus de quem indicou): a função noel-vespera só libera para quem ganhou o bônus; confere o nome pela transcrição antes de entregar
+  const vref = String((req.body && req.body.vespera) || '');
+  if (vref) {
+    if (!/^NO[0-9A-F]{10}$/.test(vref)) return res.status(400).json({ erro: 'ref' });
+    const tmp = '/tmp/v_' + vref;
+    try {
+      const ini = await chamar({ acao: 'ini', ref: vref }, FN4);
+      if (ini.status !== 200 || !ini.j || !ini.j.up) return res.status(200).json({ erro: 'ini', status: ini.status, t: ini.t.slice(0, 200) });
+      const { nomes, get, bin } = await preparo();
+      await fs.mkdir(tmp, { recursive: true });
+      const v = await renderVideo2({ dados: ini.j.dados, nomes, get, ffmpeg: bin, tmp, roteiro: roteiroVespera });
+      const mp3 = path.join(tmp, 'conf.mp3');
+      await promisify(execFile)(bin, ['-y', '-v', 'error', '-i', v.arquivo, '-vn', '-ac', '1', '-ar', '16000', '-b:a', '32k', mp3]);
+      const cf = await chamar({ acao: 'confere', ref: vref, falado: v.nomeNaBiblioteca, audio: (await fs.readFile(mp3)).toString('base64') }, FN4);
+      if (!cf.j || !cf.j.ok) throw new Error('conferencia reprovou: ' + cf.t.slice(0, 300));
+      await sobe(ini.j.up, await fs.readFile(v.arquivo), 'video/mp4');
+      const fim = await chamar({ acao: 'fim', ref: vref, duracao: v.duracao }, FN4);
+      await fs.rm(tmp, { recursive: true, force: true });
+      return res.status(200).json({ ok: true, duracao: v.duracao, texto: cf.j.texto, fim: fim.j });
+    } catch (e) {
+      console.error('vespera', vref, e);
+      await fs.rm(tmp, { recursive: true, force: true }).catch(() => {});
+      return res.status(500).json({ erro: String(e && e.message || e).slice(0, 300) });
+    }
+  }
   const ref = String((req.body && req.body.ref) || '');
   if (!/^NO[0-9A-F]{10}$/.test(ref)) return res.status(400).json({ erro: 'ref' });
   try {
@@ -81,6 +108,12 @@ export default async function handler(req, res) {
     await chamar({ acao: 'vales', ref }, FN + '-planos').catch(() => {});
     // pós-venda: libera o vídeo extra de quem indicou (se este pedido veio de indicação) e agenda os e-mails de indicação e de reação
     await chamar({ acao: 'posvenda', ref }, FN + '-planos').catch(() => {});
+    // quem indicou ganha o Vídeo da Véspera: dispara a montagem dele em outra chamada (não espera terminar)
+    if (/^NO[0-9A-F]{10}$/.test(String(dados.ind || ''))) {
+      const host = req.headers['x-forwarded-host'] || req.headers.host;
+      const ac = new AbortController(); setTimeout(() => ac.abort(), 2500);
+      await fetch('https://' + host + '/api/render', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vespera: dados.ind }), signal: ac.signal }).catch(() => {});
+    }
     // compra pelo servidor para o pixel próprio do Noel (a função noel segue mandando para o pixel antigo)
     await chamar({ ref }, FN + '-capi').catch(() => {});
     await fs.rm(tmp, { recursive: true, force: true });
