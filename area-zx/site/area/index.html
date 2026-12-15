@@ -36,9 +36,9 @@ label{display:block;font-size:14px;color:#cfc8ee;margin-top:14px}
 .tab{position:fixed;bottom:0;left:0;right:0;background:#130f26;border-top:1px solid #2c2550;display:flex;justify-content:space-around;padding:10px 0 calc(12px + env(safe-area-inset-bottom));font-size:12.5px;color:#a9a3c4;z-index:5}
 .tab a{color:inherit;text-decoration:none;text-align:center}.tab a.on{color:#f2c94c;font-weight:700}
 .sheet{position:fixed;inset:0;background:rgba(5,3,12,.72);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet .in{background:#fff;color:#1b2030;border-radius:22px 22px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));width:100%;max-width:480px}
+.sheet.cs .in{margin-bottom:56px;border-radius:22px}.sheet .in{background:#fff;color:#1b2030;border-radius:22px 22px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));width:100%;max-width:480px}
 .st{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15.5px}.st i{font-style:normal;background:#9b4de0;color:#fff;border-radius:99px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
-.arw{position:fixed;bottom:6px;left:50%;transform:translateX(-50%);font-size:42px;color:#e85d9b;z-index:21;animation:pula 1s infinite}
+.arw{pointer-events:none;position:fixed;bottom:6px;left:50%;transform:translateX(-50%);font-size:42px;color:#e85d9b;z-index:21;animation:pula 1s infinite}
 @keyframes pula{50%{transform:translate(-50%,-10px)}}
 .hero{background:radial-gradient(circle at 50% 35%,#3b2a74,#0e0b1c 72%);margin:-22px -18px 0;padding:22px 18px 10px;text-align:center}
 .mock{position:relative;height:270px;margin:10px auto 0;max-width:360px}.mock img{position:absolute;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.6);object-fit:cover}
@@ -155,7 +155,7 @@ function instalar(){
   alertaSheet('<b style="font-size:18px">Coloque a área na tela do celular ✦</b><div class="st"><i>1</i><span>Toque nos <b>3 pontinhos ⋮</b> no canto de cima do Chrome</span></div><div class="st"><i>2</i><span>Escolha <b>“Adicionar à tela inicial”</b> ou <b>“Instalar app”</b></span></div><div class="st"><i>3</i><span>Confirme em <b>Adicionar</b></span></div>');
 }
 function alertaSheet(html,seta){
-  var s=document.createElement('div');s.className='sheet';s.innerHTML='<div class="in">'+html+'<button class="bt" style="margin-top:18px">Entendi</button></div>'+(seta?'<div class="arw">⬇</div>':'');
+  var s=document.createElement('div');s.className='sheet'+(seta?' cs':'');s.innerHTML='<div class="in">'+html+'<button class="bt" style="margin-top:18px">Entendi</button></div>'+(seta?'<div class="arw">⬇</div>':'');
   document.body.appendChild(s);var f=function(){s.remove()};s.querySelector('.bt').onclick=f;s.onclick=function(e){if(e.target===s)f()};
 }
 // ---------- página do produto ----------
@@ -181,16 +181,17 @@ function produto(id){
   if(L.gal.length)h+='<h3>Por dentro</h3><div class="gal">'+L.gal.map(function(s){return '<img src="'+s+'" alt="" loading="lazy">'}).join('')+'</div>';
   h+='<div class="preco"><s>De '+R$(p.de)+'</s><b>'+R$(p.por)+'</b><div class="mut">Preço de cliente · Pix único · abre aqui na área</div></div>';
   if(p.pede.indexOf('nome')>=0)h+='<label>Seu nome, como quer que apareça</label><input id="nm" maxlength="30" autocomplete="given-name">';
-  if(p.pede.indexOf('nasc')>=0)h+='<label>Sua data de nascimento</label><input id="ns" type="date" value="'+esc(D.conhecido.nasc||'')+'">';
+  if(p.pede.indexOf('nasc')>=0){var kn=D.conhecido.nasc||'';h+='<label>Sua data de nascimento</label><input id="ns" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" value="'+(kn?esc(kn.slice(8,10)+'/'+kn.slice(5,7)+'/'+kn.slice(0,4)):'')+'">'}
   h+='<div class="er" id="er"></div><div class="mut" style="text-align:center;font-size:13px;margin-top:10px">🛡️ Garantia de 7 dias: se não fizer sentido, devolvemos o valor.</div><div style="height:30px"></div>';
   h+='<div class="fixo"><button class="bt" id="pg">Liberar por '+R$(p.por)+' no Pix</button></div>';
   app.innerHTML=h;
+  var nsI=document.getElementById('ns');if(nsI)nsI.oninput=function(){var v=nsI.value.replace(/\D/g,'').slice(0,8);nsI.value=v.length>4?v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4):v.length>2?v.slice(0,2)+'/'+v.slice(2):v};
   var pg=document.getElementById('pg');pg.onclick=function(){
     var nm=document.getElementById('nm'),ns=document.getElementById('ns');
     if(nm&&nm.value.trim().length<2){document.getElementById('er').textContent='Digite o seu nome.';nm.focus();return}
-    if(ns&&!ns.value){document.getElementById('er').textContent='Digite a sua data de nascimento.';ns.focus();return}
+    var iso='';if(ns){var mm=ns.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!mm||+mm[2]<1||+mm[2]>12||+mm[1]<1||+mm[1]>31){document.getElementById('er').textContent='Digite a data de nascimento assim: 25/03/1968.';ns.focus();return}iso=mm[3]+'-'+mm[2]+'-'+mm[1]}
     pg.disabled=true;pg.textContent='Gerando o seu Pix…';ev('clicou-pix',id);
-    api({acao:'comprar',t:T,produto:id,nome:nm?nm.value.trim():'',nasc:ns?ns.value:'',url:location.href,fbp:ck('_fbp'),fbc:ck('_fbc')}).then(function(j){
+    api({acao:'comprar',t:T,produto:id,nome:nm?nm.value.trim():'',nasc:iso,url:location.href,fbp:ck('_fbp'),fbc:ck('_fbc')}).then(function(j){
       if(j.ja)return carrega();if(j._s===401)return login();
       if(!j.qr){pg.disabled=false;pg.textContent='Liberar por '+R$(p.por)+' no Pix';document.getElementById('er').textContent=j.msg||'Não consegui gerar o Pix.';return}
       pix(p,j)}).catch(function(){pg.disabled=false;pg.textContent='Tentar de novo'});
