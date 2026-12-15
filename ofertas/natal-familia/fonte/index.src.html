@@ -133,7 +133,7 @@ input:focus{outline:none;border-color:var(--gold)}
   <div class="orn">— ✦ —</div>
   <p class="sub"><b>Seis materiais de Natal num kit só, para imprimir em casa:</b> o caminho até o Natal com figurinhas, atividades e jogos para as noites de dezembro, a história do Natal para colorir, a novena em família e a cartinha ao Papai Noel.</p>
   <a class="cta" href="#oferta" data-abre>QUERO O KIT DE NATAL</a>
-  <div class="price-mini">Os 6 materiais por <b>R$ 39,90</b></div>
+  <div class="price-mini">Os 6 materiais: <s>R$ 124,40</s> por <b>R$ 39,90</b></div>
   <div class="chips"><span class="chip">📖 6 materiais · 38 páginas</span><span class="chip">👶 de 3 a 10 anos</span><span class="chip">🖨️ PDF para imprimir</span></div>
   <img class="hero-img" src="{{IMG:21:1080}}" alt="Os materiais do Kit Noite Feliz impressos sobre a mesa" width="896" height="1120">
  </div>
@@ -241,14 +241,15 @@ input:focus{outline:none;border-color:var(--gold)}
    <div class="bd">
     <div class="in">📥 <b>Materiais digitais para imprimir.</b> Você recebe o acesso por e-mail logo após o pagamento e imprime em casa quantas vezes quiser.</div>
     <ul>
-     <li><span>Caminho até o Natal + 32 figurinhas</span><span>incluso</span></li>
-     <li><span>Livro de Atividades de Natal</span><span>incluso</span></li>
-     <li><span>Jogos de Natal em Família</span><span>incluso</span></li>
-     <li><span>A História do Natal para colorir</span><span>incluso</span></li>
-     <li><span>Novena de Natal em Família</span><span>incluso</span></li>
-     <li><span>Cartinha ao Papai Noel e Certificado</span><span>incluso</span></li>
+     <li><span>Caminho até o Natal + 32 figurinhas</span><span>R$ 24,90</span></li>
+     <li><span>Livro de Atividades de Natal</span><span>R$ 24,90</span></li>
+     <li><span>Jogos de Natal em Família</span><span>R$ 24,90</span></li>
+     <li><span>A História do Natal para colorir</span><span>R$ 9,90</span></li>
+     <li><span>Novena de Natal em Família</span><span>R$ 29,90</span></li>
+     <li><span>Cartinha ao Papai Noel e Certificado</span><span>R$ 9,90</span></li>
     </ul>
-    <div class="preco"><span class="rs">R$</span> <span class="v">39,90</span><small>pagamento único · acesso imediato e para sempre</small></div>
+    <div class="cheio" style="text-align:center;font-size:13px;color:#6a6f86;margin:10px 0 -4px">Os 6 materiais somados, preço cheio: <s>R$ 124,40</s></div>
+    <div class="preco"><span class="rs">R$</span> <span class="v">39,90</span><small>pagamento único · acesso imediato e para sempre · economize R$ 84,50</small></div>
     <button class="cta" style="width:100%;margin-top:14px" onclick="abrirDados('2')">QUERO O KIT DE NATAL</button>
     <div class="seg">🔒 Pagamento seguro por Pix · 📥 Entrega imediata · Garantia de 7 dias</div>
    </div>
@@ -313,7 +314,7 @@ var PLANO="2",REF=null,poll=null,DESC=false,DESCV=false,IND="";
 (function(){var q=new URLSearchParams(location.search),i=(q.get("i")||"").toUpperCase();try{if(!/^NF[0-9A-F]{10}$/.test(i))i=localStorage.getItem("nf_ind")||""}catch(e){}
  if(!/^NF[0-9A-F]{10}$/.test(i))return;
  fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({acao:"ind",ref:i})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)return;IND=i;try{localStorage.setItem("nf_ind",i)}catch(e){}
-  $("indb").style.display="block";document.querySelectorAll(".preco .v").forEach(function(e){e.textContent="24,90"});document.querySelectorAll(".price-mini b").forEach(function(e){e.textContent="R$ 24,90"});
+  $("indb").style.display="block";document.querySelectorAll(".preco .v").forEach(function(e){e.textContent="24,90"});document.querySelectorAll(".price-mini b").forEach(function(e){e.textContent="R$ 24,90"});document.querySelectorAll(".preco small").forEach(function(e){e.textContent=e.textContent.replace("84,50","99,50")});
   try{window.n3wSec&&window.n3wSec(35,"chegou por indicacao")}catch(e){}}).catch(function(){})})();
 function dAberto(){return $("mDados").classList.contains("on")}
 function abrirDados(p){PLANO=DESC?"3":(IND?"4":p);$("rPreco").innerHTML=DESC?"<s style='font-weight:400;opacity:.6'>R$ 39,90</s> R$ 19,90":(IND?"<s style='font-weight:400;opacity:.6'>R$ 39,90</s> R$ 24,90":"R$ 39,90");$("mDados").classList.add("on");try{history.pushState({m:1},"")}catch(e){}fb("track","InitiateCheckout",{value:DESC?19.9:(IND?24.9:39.9),currency:"BRL"});try{window.n3wSec&&window.n3wSec(50,"abriu pagamento")}catch(e){}}
