@@ -53,7 +53,7 @@ export function roteiro2(d, nomes = {}, clipes = CLIPES) {
   if (tra >= 0 && tra < 5) seg.push({ img: 'i/5.jpg', audio: [ev('t-' + tra)] });
   seg.push({ img: 'i/3.jpg', sobe: true, audio: [ev('f-presente')] });
   // 5. o certificado
-  if (org.length) seg.push({ img: 'i/6.jpg', fixo: true, audio: [ev('f-porque'), ...org.slice(0, 2).map(i => ev('o-' + i))], texto: d.nome, texY: 0.455, cor: '#8a1414' });
+  if (org.length) seg.push({ img: 'i/6.jpg', fixo: true, audio: [ev('f-porque'), ...org.slice(0, 1).map(i => ev('o-' + i))], texto: d.nome, texY: 0.455, cor: '#8a1414' });
   // 6. a missão secreta
   if (mis >= 0) seg.push({ img: 'i/1.jpg', audio: [ev('f-missao'), ev('m-' + mis)] });
   // 7. o recado da família (só texto)
