@@ -20,6 +20,8 @@ const OF: Record<string, Of> = {
   vp: { nome: "Quem Você Foi na Vida Passada", nasc: true, pag: true, de: "Vida Passada" },
   nm: { nome: "Seu Número Mestre 2027", nasc: true, pag: true, de: "Número Mestre 2027" },
   dc: { nome: "Decreto 2027 · Kit da Manifestação", arq: [{ b: BUCKET, p: "decreto-2027-kit.pdf", n: "Kit Decreto 2027 pra imprimir (PDF)" }], de: "Decreto 2027" },
+  kn: { nome: "Mega Kit de Natal pra imprimir", arq: [{ b: BUCKET, p: "mega-kit-natal.pdf", n: "Mega Kit de Natal pra imprimir (PDF, 32 páginas)" }], de: "Mega Kit de Natal" },
+  cm: { nome: "Calendário de Mesa 2027 + Kit da Virada", arq: [{ b: BUCKET, p: "calendario-mesa-2027-kit-virada.pdf", n: "Calendário de Mesa 2027 (12 modelos) + Kit da Virada (PDF)" }], de: "Calendário de Mesa 2027" },
 };
 const SIGNOS: [string, number, number][] = [["capricornio", 1, 19], ["aquario", 2, 18], ["peixes", 3, 20], ["aries", 4, 19], ["touro", 5, 20], ["gemeos", 6, 20], ["cancer", 7, 22], ["leao", 8, 22], ["virgem", 9, 22], ["libra", 10, 22], ["escorpiao", 11, 21], ["sagitario", 12, 21], ["capricornio", 12, 31]];
 const signoDe = (nasc: string) => { const [, m, d] = nasc.split("-").map(Number); for (const [s, mm, dd] of SIGNOS) if (m < mm || (m === mm && d <= dd)) return s; return "capricornio"; };
