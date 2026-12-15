@@ -13,7 +13,7 @@
 // Tudo nasce PAUSADO. Ativar ou aumentar orçamento exige o campo `autorizacao_humana`
 // com a frase de autorização do Othon, que fica registrada no log da resposta.
 
-const SERVER_INFO = { name: "n3w-meta", version: "0.6.0" };
+const SERVER_INFO = { name: "n3w-meta", version: "0.6.1" };
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 // ---------------------------------------------------------------- Graph API
@@ -595,14 +595,20 @@ const TOOLS = [
   },
   {
     name: "criar_criativo",
-    description: "Cria criativo de vídeo ou imagem (object_story_spec) com CTA livre (inclui SEE_DETAILS, LEARN_MORE, SHOP_NOW…).",
+    description: "Cria criativo de vídeo ou imagem (object_story_spec) com CTA livre (inclui SEE_DETAILS, LEARN_MORE, SHOP_NOW…). Com post_id (id do post já publicado, formato PAGINA_POST, ex.: effective_object_story_id de um anúncio de outra conta) cria um criativo que REUSA o mesmo post, guardando curtidas e comentários; aí texto/link/mídia não são usados.",
     inputSchema: S({
-      conta: CONTA, nome: str("nome"), pagina_id: str("padrão = página configurada"),
+      conta: CONTA, nome: str("nome"), post_id: str("opcional: reusar post existente (PAGINA_POST); ignora os demais campos"), pagina_id: str("padrão = página configurada"),
       video_id: str("para vídeo"), miniatura_url: str("obrigatória com vídeo; use status_video"), image_hash: str("para imagem"),
       texto: str("texto principal"), titulo: str("headline"), descricao: str("opcional"),
       link: str("URL de destino"), cta: str("padrão SEE_DETAILS"), url_tags: str("UTMs opcionais"),
-    }, ["nome", "texto", "link"]),
+    }, ["nome"]),
     run: async (env, a) => {
+      // 15/12/2026 (Othon): reusar o mesmo post engajado em conjunto novo de outra conta (mesmo id de post = mesmas curtidas/comentários).
+      if (a.post_id) {
+        if (!/^\d+_\d+$/.test(String(a.post_id))) throw new Error("post_id deve ser PAGINA_POST (ex.: 1507403325779696_122115784815549961).");
+        return graph(env, "POST", `${act(env, a.conta)}/adcreatives`, { name: a.nome, object_story_id: String(a.post_id), url_tags: a.url_tags });
+      }
+      if (!a.texto || !a.link) throw new Error("texto e link são obrigatórios (ou passe post_id para reusar um post).");
       const page_id = a.pagina_id || env.PAGE_ID;
       const call_to_action = { type: a.cta || "SEE_DETAILS", value: { link: a.link } };
       // Regra do Othon (07/10): anúncios só com a Página do Facebook; sem conta do Instagram vinculada.
