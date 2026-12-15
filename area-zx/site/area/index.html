@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Minha área · Minha Leitura</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0b1c">
+<link rel="manifest" href="/area/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/area/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Minha Leitura">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:#0e0b1c;color:#fff;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;min-height:100vh}
+.w{max-width:480px;margin:0 auto;padding:22px 18px 110px}
+.mk{color:#f2c94c;font-weight:800;letter-spacing:.08em;font-size:13px}
+h1{font-size:24px;line-height:1.2;margin:8px 0 6px}h2{font-size:21px;line-height:1.2;margin:6px 0}h3{font-size:17px;margin:24px 0 8px}
+.mut{color:#a9a3c4;font-size:14.5px}
+.card{background:#19142e;border:1px solid #2c2550;border-radius:16px;padding:14px;margin-top:10px}
+.it{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}.it+.it{margin-top:12px;padding-top:12px;border-top:1px solid #2c2550}
+.it img,.it .ph{width:62px;height:84px;object-fit:cover;border-radius:8px;flex:none;background:#2a2150}
+.it .ph{display:flex;align-items:center;justify-content:center;font-size:28px}
+.it b{display:block;font-size:15.5px}.it small{color:#a9a3c4;font-size:13px;display:block}
+.tg{font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;display:inline-block;margin-bottom:4px}.ok{background:#1d9e75}.bn{background:#f2c94c;color:#1a1330}.lk{background:#3a315e;color:#d9d3f5}
+.pr{margin-left:auto;text-align:right;font-weight:800;font-size:16px;white-space:nowrap}.pr s{display:block;font-weight:400;color:#8d86ad;font-size:12.5px}
+.seta{margin-left:auto;color:#a9a3c4;font-size:22px}
+.bt{display:block;width:100%;border:0;text-align:center;border-radius:14px;padding:16px;font-weight:700;font-size:17px;background:linear-gradient(90deg,#e85d9b,#9b4de0);color:#fff;margin-top:14px;text-decoration:none;cursor:pointer}
+.bt.y{background:#f2c94c;color:#1a1330}.bt.g{background:transparent;border:1px solid #4a3f78;color:#d9d3f5;font-weight:600}.bt:disabled{opacity:.6}
+.lnk{background:none;border:0;color:#cfc8ee;text-decoration:underline;font-size:14.5px;margin-top:14px;display:block;width:100%;cursor:pointer}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #3a315e;background:#130f26;color:#fff;font-size:17px;margin-top:10px}
+input:focus{outline:2px solid #9b4de0}
+label{display:block;font-size:14px;color:#cfc8ee;margin-top:14px}
+.er{color:#ffb4a8;font-size:14px;margin-top:8px;min-height:1em}
+.inst{background:linear-gradient(135deg,#2b1d5c,#4a2672);border:1px solid #6b4bb0;border-radius:16px;padding:14px 16px;margin-top:16px;display:flex;gap:12px;align-items:center}
+.inst .ic{width:46px;height:46px;border-radius:12px;background:#160f2e;border:2px solid #f2c94c;display:flex;align-items:center;justify-content:center;color:#f2c94c;font-size:24px;flex:none}
+.inst button{margin-left:auto;background:#f2c94c;color:#1a1330;border:0;border-radius:10px;padding:10px 12px;font-weight:800;font-size:14px}
+.tab{position:fixed;bottom:0;left:0;right:0;background:#130f26;border-top:1px solid #2c2550;display:flex;justify-content:space-around;padding:10px 0 calc(12px + env(safe-area-inset-bottom));font-size:12.5px;color:#a9a3c4;z-index:5}
+.tab a{color:inherit;text-decoration:none;text-align:center}.tab a.on{color:#f2c94c;font-weight:700}
+.sheet{position:fixed;inset:0;background:rgba(5,3,12,.72);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet .in{background:#fff;color:#1b2030;border-radius:22px 22px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));width:100%;max-width:480px}
+.st{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15.5px}.st i{font-style:normal;background:#9b4de0;color:#fff;border-radius:99px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.arw{position:fixed;bottom:6px;left:50%;transform:translateX(-50%);font-size:42px;color:#e85d9b;z-index:21;animation:pula 1s infinite}
+@keyframes pula{50%{transform:translate(-50%,-10px)}}
+.hero{background:radial-gradient(circle at 50% 35%,#3b2a74,#0e0b1c 72%);margin:-22px -18px 0;padding:22px 18px 10px;text-align:center}
+.mock{position:relative;height:270px;margin:10px auto 0;max-width:360px}.mock img{position:absolute;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.6);object-fit:cover}
+.chk{margin-top:6px}.chk div{padding:7px 0 7px 28px;position:relative;font-size:15.5px;border-bottom:1px solid #221b3d}.chk div:before{content:"✓";position:absolute;left:4px;color:#1d9e75;font-weight:800}
+.gal{display:flex;gap:8px;overflow-x:auto;margin:10px -18px 0;padding:0 18px 6px;scroll-snap-type:x mandatory}.gal img{height:190px;border-radius:10px;scroll-snap-align:start;flex:none}
+.preco{text-align:center;margin-top:18px}.preco s{color:#8d86ad}.preco b{font-size:40px;display:block;line-height:1.1}
+.fixo{position:fixed;bottom:0;left:0;right:0;background:rgba(14,11,28,.96);border-top:1px solid #2c2550;padding:10px 18px calc(12px + env(safe-area-inset-bottom));z-index:6}.fixo .bt{margin:0 auto;max-width:444px}
+.qr{background:#fff;border-radius:16px;padding:14px;text-align:center;margin-top:14px}.qr img{width:220px;height:220px}
+.cc{word-break:break-all;font-size:12px;color:#556;background:#f1f1f6;border-radius:10px;padding:10px;margin-top:10px;text-align:left}
+.vol{display:inline-block;color:#cfc8ee;text-decoration:none;font-size:15px;margin-bottom:6px}
+.carg{text-align:center;padding:80px 0;color:#a9a3c4}
+.planm{background:#f7fbf9;color:#21423a;border-radius:12px;overflow:hidden;font-size:12.5px;margin-top:12px}.planm div{display:grid;grid-template-columns:1.4fr 1fr .6fr 1fr;border-bottom:1px solid #d8eae2}.planm span{padding:7px 8px}.planm .h{background:#1d9e75;color:#fff;font-weight:700}
+</style></head><body>
+<div class="w" id="app"><div class="carg">Abrindo a sua área…</div></div>
+<script>
+(function(){
+var API='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/area-zx';
+var Q=new URLSearchParams(location.search),app=document.getElementById('app');
+var T=null;try{T=localStorage.getItem('zx_t')}catch(e){}
+var D=null,DEF=null;
+var ua=navigator.userAgent,AP=/android/i.test(ua)?'and':/iphone|ipad|ipod/i.test(ua)?'ios':'out';
+var STANDALONE=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+var INAPP=/FBAN|FBAV|Instagram|FB_IAB|Line\//i.test(ua);
+var IMG={agenda:'img/agenda.jpg',calendario:'img/calendario.jpg',planilha:'img/planilha.jpg',lunar:'img/lunar.jpg'};
+function api(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+function ev(e,alvo){try{var b=JSON.stringify({acao:'ev',t:T,ev:e,alvo:alvo||null,ap:AP+(STANDALONE?'-app':'')});navigator.sendBeacon?navigator.sendBeacon(API,new Blob([b],{type:'text/plain'})):fetch(API,{method:'POST',body:b,keepalive:true})}catch(x){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function R$(v){return 'R$ '+Number(v).toFixed(2).replace('.',',')}
+function salvaT(t){T=t;try{localStorage.setItem('zx_t',t)}catch(e){}}
+function sair(){T=null;try{localStorage.removeItem('zx_t')}catch(e){}login()}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DEF=e});
+window.addEventListener('appinstalled',function(){ev('instalou','appinstalled');var b=document.getElementById('instb');if(b)b.remove()});
+
+// ---------- entrada ----------
+function inicio(){
+  if(STANDALONE)ev('abriu-app');
+  var r=Q.get('r');
+  if(r){api({acao:'entrar',r:r,de:Q.get('de')||'link'}).then(function(j){
+      history.replaceState(null,'',location.pathname+(Q.get('baixar')?'?baixar='+Q.get('baixar'):''));
+      if(j.t){salvaT(j.t);return j.precisa_senha?criaSenha():carrega()}
+      T?carrega():login(j.msg)}).catch(function(){T?carrega():login()});return}
+  T?carrega():login();
+}
+function login(msg){
+  app.innerHTML='<div class="mk">MINHA LEITURA</div><h1>Entre na sua área</h1><div class="mut">Digite o e-mail que você usou na compra.</div>'
+  +'<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com"><div class="er" id="er">'+esc(msg||'')+'</div><button class="bt" id="go">Continuar</button>';
+  var go=document.getElementById('go');go.onclick=function(){var em=document.getElementById('em').value.trim();if(!em)return;go.disabled=true;
+    api({acao:'codigo',email:em}).then(function(j){go.disabled=false;if(j.modo==='senha')return pedeSenha(em);if(j.modo==='codigo')return pedeCodigo(em,j.msg);document.getElementById('er').textContent=j.msg||'Confira o e-mail.'}).catch(function(){go.disabled=false})};
+  ev('viu-login');
+}
+function pedeCodigo(em,msg){
+  app.innerHTML='<div class="mk">MINHA LEITURA</div><h1>Digite o código</h1><div class="mut">'+esc(msg)+'</div><div class="mut" style="margin-top:6px">E-mail: <b style="color:#fff">'+esc(em)+'</b></div>'
+  +'<input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="letter-spacing:8px;text-align:center;font-size:24px"><div class="er" id="er"></div><button class="bt" id="go">Entrar</button><button class="lnk" id="vol">Usar outro e-mail</button>';
+  document.getElementById('vol').onclick=function(){login()};
+  var go=document.getElementById('go');go.onclick=function(){go.disabled=true;api({acao:'codigo_ok',email:em,codigo:document.getElementById('cd').value}).then(function(j){go.disabled=false;
+    if(j.t){salvaT(j.t);return j.precisa_senha?criaSenha():carrega()}document.getElementById('er').textContent=j.msg||'Código errado.'})};
+}
+function pedeSenha(em){
+  app.innerHTML='<div class="mk">MINHA LEITURA</div><h1>Digite a sua senha</h1><div class="mut">E-mail: <b style="color:#fff">'+esc(em)+'</b></div>'
+  +'<input id="sn" type="password" autocomplete="current-password" placeholder="Sua senha"><div class="er" id="er"></div><button class="bt" id="go">Entrar</button><button class="lnk" id="esq">Esqueci a senha (receber código no e-mail)</button><button class="lnk" id="vol">Usar outro e-mail</button>';
+  document.getElementById('vol').onclick=function(){login()};
+  document.getElementById('esq').onclick=function(){api({acao:'codigo',email:em,esqueci:1}).then(function(j){pedeCodigo(em,j.msg)})};
+  var go=document.getElementById('go');go.onclick=function(){go.disabled=true;api({acao:'senha_entrar',email:em,senha:document.getElementById('sn').value}).then(function(j){go.disabled=false;
+    if(j.t){salvaT(j.t);return carrega()}document.getElementById('er').textContent=j.msg||'Senha errada.'})};
+}
+function criaSenha(){
+  app.innerHTML='<div class="mk">MINHA LEITURA</div><h1>Crie a senha da sua área</h1><div class="mut">Com ela você entra sempre que quiser, de qualquer celular, com o seu e-mail e esta senha.</div>'
+  +'<input id="sn" type="password" autocomplete="new-password" placeholder="Pelo menos 6 letras ou números"><div class="er" id="er"></div><button class="bt" id="go">Salvar e entrar</button>';
+  ev('viu-criar-senha');
+  var go=document.getElementById('go');go.onclick=function(){go.disabled=true;api({acao:'senha_criar',t:T,senha:document.getElementById('sn').value}).then(function(j){go.disabled=false;
+    if(j.ok)return carrega();if(j._s===401)return login();document.getElementById('er').textContent=j.msg||'Tente outra senha.'})};
+}
+
+// ---------- área ----------
+function carrega(){
+  app.innerHTML='<div class="carg">Abrindo a sua área…</div>';
+  api({acao:'area',t:T,baixar:Q.get('baixar')||''}).then(function(j){
+    if(j._s===401)return login();if(!j.email)return login('Não consegui abrir. Entre com o seu e-mail.');
+    D=j;if(j.precisa_senha)return criaSenha();
+    if(j.planilha){location.href=j.planilha;history.replaceState(null,'',location.pathname)}
+    rota()}).catch(function(){app.innerHTML='<div class="carg">Sem conexão. <button class="lnk" onclick="location.reload()">Tentar de novo</button></div>'});
+}
+window.addEventListener('hashchange',function(){if(D)rota()});
+function rota(){var h=location.hash.slice(1);if(h.indexOf('p/')===0)return produto(h.slice(2));home()}
+function capa(it){var id=it.id||'';var src=IMG[id]||(id.indexOf('eg-')===0?'img/tarot.jpg':'');return src?'<img src="'+src+'" alt="">':'<div class="ph">✦</div>'}
+function home(){
+  window.scrollTo(0,0);var nome=D.email.split('@')[0];
+  var h='<div class="mk">MINHA LEITURA · olá!</div>';
+  if(!STANDALONE&&!D.instalou)h+='<div class="inst" id="instb"><div class="ic">✦</div><div><b style="font-size:15px">Coloque a sua área no celular</b><div class="mut" style="font-size:13px">Abre com 1 toque, igual a um app.</div></div><button id="inst">Colocar</button></div>';
+  h+='<h3>Você comprou</h3><div class="card">';
+  if(!D.compras.length)h+='<div class="mut">As suas compras aparecem aqui.</div>';
+  D.compras.forEach(function(c){h+='<a class="it" href="'+esc(c.link)+'" data-ev="abriu-compra" data-alvo="'+esc(c.id)+'">'+capa(c)+'<div><span class="tg ok">SEU · '+esc(c.marca)+'</span><b>'+esc(c.nome)+'</b><small>Abrir</small></div><span class="seta">›</span></a>'});
+  h+='</div><h3>Seu presente</h3><div class="card"><a class="it" href="lua/" data-ev="abriu-presente">'+capa(D.presente)+'<div><span class="tg bn">PRESENTE</span><b>'+esc(D.presente.nome)+'</b><small>'+esc(D.presente.sub)+'</small></div><span class="seta">›</span></a></div>';
+  var lj=D.loja.filter(function(p){return !p.tem});
+  if(lj.length){h+='<h3>Loja de clientes · R$ 9,90 cada</h3><div class="card">';
+    lj.forEach(function(p){h+='<a class="it" href="#p/'+p.id+'">'+capa(p)+'<div><b>'+esc(p.nome)+'</b><small>'+esc(p.sub)+'</small></div><div class="pr"><s>'+R$(p.de)+'</s>'+R$(p.por)+'</div></a>'});
+    h+='</div><div class="mut" style="margin-top:8px;font-size:13px">Preço só para clientes. Pix único, sem mensalidade. Abre aqui na área assim que o Pix cair.</div>'}
+  h+='<button class="lnk" id="sair" style="margin-top:30px">Sair desta conta</button>';
+  h+='<div class="tab"><a class="on" href="#">Início</a><a href="#" id="t-inst">No celular</a><a href="mailto:leitura@minhaleitura.com">Ajuda</a></div>';
+  app.innerHTML=h;
+  app.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){ev(a.getAttribute('data-ev'),a.getAttribute('data-alvo'))})});
+  var bi=document.getElementById('inst');if(bi)bi.onclick=instalar;
+  document.getElementById('t-inst').onclick=function(e){e.preventDefault();instalar()};
+  document.getElementById('sair').onclick=sair;
+  ev('viu-area');
+}
+// ---------- ícone no celular ----------
+function instalar(){
+  ev('instalar-clique',AP);
+  if(STANDALONE)return alertaSheet('<b style="font-size:18px">Você já está no app ✦</b><div style="margin-top:8px;color:#556">A sua área já está na tela do celular.</div>');
+  if(DEF){DEF.prompt();DEF.userChoice.then(function(c){ev(c.outcome==='accepted'?'instalou':'instalar-recusou','prompt');DEF=null});return}
+  if(INAPP)return alertaSheet('<b style="font-size:18px">Abra no navegador do celular</b><div style="margin-top:8px;color:#556;font-size:15px">Dentro do Instagram ou do Facebook não dá para criar o ícone. Abra o link do e-mail <b>“Sua área está pronta”</b>, ou toque nos <b>3 pontinhos</b> lá em cima e escolha <b>“Abrir no navegador”</b>.</div>');
+  if(AP==='ios'){alertaSheet('<b style="font-size:18px">Coloque a área na tela do iPhone ✦</b><div style="color:#556;font-size:14px;margin-top:4px">No Safari, são 3 toques:</div><div class="st"><i>1</i><span>Toque em <b>Compartilhar</b> <span style="font-size:18px">⬆</span> lá embaixo</span></div><div class="st"><i>2</i><span>Role e escolha <b>“Adicionar à Tela de Início”</b></span></div><div class="st"><i>3</i><span>Toque em <b>Adicionar</b>, no canto de cima</span></div>',true);return}
+  alertaSheet('<b style="font-size:18px">Coloque a área na tela do celular ✦</b><div class="st"><i>1</i><span>Toque nos <b>3 pontinhos ⋮</b> no canto de cima do Chrome</span></div><div class="st"><i>2</i><span>Escolha <b>“Adicionar à tela inicial”</b> ou <b>“Instalar app”</b></span></div><div class="st"><i>3</i><span>Confirme em <b>Adicionar</b></span></div>');
+}
+function alertaSheet(html,seta){
+  var s=document.createElement('div');s.className='sheet';s.innerHTML='<div class="in">'+html+'<button class="bt" style="margin-top:18px">Entendi</button></div>'+(seta?'<div class="arw">⬇</div>':'');
+  document.body.appendChild(s);var f=function(){s.remove()};s.querySelector('.bt').onclick=f;s.onclick=function(e){if(e.target===s)f()};
+}
+// ---------- página do produto ----------
+var LP={
+ agenda:{tit:'Agenda da Bruxa 2027',sub:'Com o seu nome e o seu signo, para o ano inteiro',mock:['img/agenda-kit.jpg','img/agenda.jpg','img/agenda-botica.jpg'],
+   dentro:['A agenda do ano inteiro feita para o seu signo (170 páginas)','O seu nome e o seu aniversário impressos nela','As luas, os sabás e os dias de cada mês de 2027','Bônus: Tarô para iniciantes e a Botica de ervas','Bônus: Fechamento do ano e a Roda do Ano do Sul','PDF para ler no celular ou imprimir em casa'],
+   gal:['img/agenda-tarot.jpg','img/agenda-botica.jpg','img/agenda-fechamento.jpg','img/agenda-roda.jpg']},
+ calendario:{tit:'Calendário das Bruxas 2027',sub:'O ano inteiro no céu, mês a mês, para pendurar na parede',mock:['img/calendario.jpg','img/cal-m01.jpg','img/cal-m07.jpg'],
+   dentro:['12 meses ilustrados, com o seu nome na capa','Todas as luas de 2027, com o signo de cada uma','Os sabás do Hemisfério Sul e as datas mágicas','Rituais simples para cada mês','Os bônus da versão completa, incluindo os wallpapers','PDF em A4, pronto para imprimir'],
+   gal:['img/cal-paginas.jpg','img/cal-m01.jpg','img/cal-m04.jpg','img/cal-m07.jpg','img/cal-presentes.jpg']},
+ planilha:{tit:'Planilha Financeira 2027',sub:'Para fechar o mês no azul e realizar as metas do ano',mock:['img/planilha.jpg'],
+   dentro:['Orçamento do mês: o que entra, o que sai e quanto sobra','Metas 2027: quanto guardar por mês para cada sonho','Luas e dinheiro: dia de começar e dia de revisar, o ano todo','Dívidas e cartões: a ordem certa para quitar','Desafio das 52 semanas, que calcula sozinho','Funciona no Excel, no Google Planilhas e no celular'],
+   gal:[]}
+};
+function produto(id){
+  var p=null;D.loja.forEach(function(x){if(x.id===id)p=x});var L=LP[id];if(!p||!L)return home();
+  window.scrollTo(0,0);ev('viu-produto',id);
+  if(p.tem){location.hash='';return}
+  var m=L.mock,mk=m.length>=3?'<img src="'+m[1]+'" style="width:140px;height:190px;left:6%;top:56px;transform:rotate(-8deg)"><img src="'+m[2]+'" style="width:130px;height:180px;right:6%;top:64px;transform:rotate(7deg)"><img src="'+m[0]+'" style="width:220px;height:230px;left:50%;margin-left:-110px;top:14px">':'<img src="'+m[0]+'" style="width:190px;height:270px;left:50%;margin-left:-95px;top:0">';
+  var h='<div class="hero"><a class="vol" href="#">‹ Voltar para a área</a><div><span class="tg lk">🔒 Só para clientes</span></div><h1>'+esc(L.tit)+'</h1><div class="mut">'+esc(L.sub)+'</div><div class="mock">'+mk+'</div></div>';
+  h+='<h3>O que vem dentro</h3><div class="chk">'+L.dentro.map(function(t){return '<div>'+esc(t)+'</div>'}).join('')+'</div>';
+  if(id==='planilha')h+='<h3>Veja um pedaço</h3><div class="planm"><div class="h"><span>Meta</span><span>Custa</span><span>Mês</span><span>Guardar/mês</span></div><div><span>Viagem</span><span>R$ 4.000</span><span>10</span><span>R$ 350</span></div><div><span>Reserva</span><span>R$ 3.000</span><span>12</span><span>R$ 250</span></div><div><span>Curso</span><span>R$ 900</span><span>5</span><span>R$ 180</span></div></div><div class="mut" style="font-size:13px;margin-top:6px">A planilha calcula sozinha. Você só preenche as células amarelas.</div>';
+  if(L.gal.length)h+='<h3>Por dentro</h3><div class="gal">'+L.gal.map(function(s){return '<img src="'+s+'" alt="" loading="lazy">'}).join('')+'</div>';
+  h+='<div class="preco"><s>De '+R$(p.de)+'</s><b>'+R$(p.por)+'</b><div class="mut">Preço de cliente · Pix único · abre aqui na área</div></div>';
+  if(p.pede.indexOf('nome')>=0)h+='<label>Seu nome, como quer que apareça</label><input id="nm" maxlength="30" autocomplete="given-name">';
+  if(p.pede.indexOf('nasc')>=0)h+='<label>Sua data de nascimento</label><input id="ns" type="date" value="'+esc(D.conhecido.nasc||'')+'">';
+  h+='<div class="er" id="er"></div><div class="mut" style="text-align:center;font-size:13px;margin-top:10px">🛡️ Garantia de 7 dias: se não fizer sentido, devolvemos o valor.</div><div style="height:30px"></div>';
+  h+='<div class="fixo"><button class="bt" id="pg">Liberar por '+R$(p.por)+' no Pix</button></div>';
+  app.innerHTML=h;
+  var pg=document.getElementById('pg');pg.onclick=function(){
+    var nm=document.getElementById('nm'),ns=document.getElementById('ns');
+    if(nm&&nm.value.trim().length<2){document.getElementById('er').textContent='Digite o seu nome.';nm.focus();return}
+    if(ns&&!ns.value){document.getElementById('er').textContent='Digite a sua data de nascimento.';ns.focus();return}
+    pg.disabled=true;pg.textContent='Gerando o seu Pix…';ev('clicou-pix',id);
+    api({acao:'comprar',t:T,produto:id,nome:nm?nm.value.trim():'',nasc:ns?ns.value:'',url:location.href,fbp:ck('_fbp'),fbc:ck('_fbc')}).then(function(j){
+      if(j.ja)return carrega();if(j._s===401)return login();
+      if(!j.qr){pg.disabled=false;pg.textContent='Liberar por '+R$(p.por)+' no Pix';document.getElementById('er').textContent=j.msg||'Não consegui gerar o Pix.';return}
+      pix(p,j)}).catch(function(){pg.disabled=false;pg.textContent='Tentar de novo'});
+  };
+}
+function ck(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?m[1]:''}
+function pix(p,j){
+  window.scrollTo(0,0);
+  app.innerHTML='<a class="vol" href="#">‹ Voltar para a área</a><div class="mk">PIX DE '+R$(j.valor)+'</div><h2>'+esc(p.nome)+'</h2><div class="mut">Copie o código e pague no app do seu banco. Ele abre aqui sozinho quando o Pix cair.</div>'
+  +'<div class="qr">'+(j.qr64?'<img src="data:image/png;base64,'+j.qr64+'" alt="QR Code do Pix">':'')+'<div class="cc" id="cc">'+esc(j.qr)+'</div><button class="bt" id="cp" style="margin-top:12px">Copiar código do Pix</button></div>'
+  +'<div class="mut" id="stx" style="text-align:center;margin-top:16px">Esperando o pagamento…</div><button class="bt g" id="jp">Já paguei</button>';
+  document.getElementById('cp').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(j.qr):Promise.reject()).then(function(){b.textContent='Copiado ✓';ev('copiou-pix',p.id)}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById('cc'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy');b.textContent='Copiado ✓'})};
+  var n=0,tm;function olha(){api({acao:'status',t:T,ref:j.ref}).then(function(s){if(s.pago){clearInterval(tm);document.getElementById('stx').innerHTML='<b style="color:#6ee7b7">Pix recebido! Liberando…</b>';setTimeout(function(){location.hash='';carrega()},1200)}})}
+  tm=setInterval(function(){if(++n>120||!document.getElementById('stx'))return clearInterval(tm);olha()},5000);
+  document.getElementById('jp').onclick=olha;
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/area/sw.js').catch(function(){});
+inicio();
+})();
+</script>
+</body></html>
