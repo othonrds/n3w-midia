@@ -7,7 +7,7 @@
 <meta name="description" content="Seis materiais de Natal para imprimir em casa: caminho até o Natal, atividades, jogos, a história do Natal para colorir, novena em família e cartinha ao Papai Noel.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","1825115638683940");fbq("track","PageView");</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","1226670590022207");fbq("track","PageView");</script>
 <style>
 :root{--navy:#141b4d;--navy2:#1d2766;--gold:#e7b84a;--gold2:#f3d27a;--cream:#fbf7ee;--cream2:#f4ead6;--red:#a3192f;--green:#1f5a32;--ink:#1d2340}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -116,6 +116,7 @@ input:focus{outline:none;border-color:var(--gold)}
 .dof h3{font-size:24px;margin:12px 0 6px}
 .dof .pp{font-size:15px;margin:6px 0 16px}.dof .pp s{opacity:.55}.dof .pp b{font-size:30px;color:var(--red);font-family:"Playfair Display"}
 .dof a{font-size:12.5px;color:#888;margin-top:12px}
+.indb{background:#1f5a32;color:#fff;text-align:center;font-size:14px;padding:10px 14px;line-height:1.35}.indb b{color:#fbe39a}
 </style>
 
 <!-- aviso-protecao v1 -->
@@ -127,6 +128,7 @@ input:focus{outline:none;border-color:var(--gold)}
 </head>
 <body>
 <div class="top">🎄 <span id="faltam">Faltam poucos dias para o Natal</span><span id="nov"> · Novena dia 16</span></div>
+<div class="indb" id="indb" style="display:none">🎁 Você foi indicada por quem já comprou! Neste link o kit sai por <b>R$ 24,90</b>.</div>
 
 <section class="hero" style="padding-top:34px">
  <div class="wrap">
@@ -313,9 +315,15 @@ function $(i){return document.getElementById(i)}
 function fb(){try{fbq.apply(null,arguments)}catch(e){}}
 (function(){var n=new Date(),br=new Date(n.getTime()-3*36e5),d=24-br.getUTCDate();if(br.getUTCMonth()!==11)return;if(d>0)$("faltam").textContent="Faltam "+d+(d===1?" dia":" dias")+" para o Natal";else if(d===0)$("faltam").textContent="Hoje é véspera de Natal";if(br.getUTCDate()>=16)$("nov").textContent=""})();
 document.querySelectorAll("[data-abre]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();abrirDados("2")})});
-var PLANO="2",REF=null,poll=null,DESC=false,DESCV=false;
+var PLANO="2",REF=null,poll=null,DESC=false,DESCV=false,IND="";
+/* indicação (15/12): ?i=<ref paga> → plano 4 (R$ 24,90), conferido no servidor (acao ind) */
+(function(){var q=new URLSearchParams(location.search),i=(q.get("i")||"").toUpperCase();try{if(!/^NF[0-9A-F]{10}$/.test(i))i=localStorage.getItem("nf_ind")||""}catch(e){}
+ if(!/^NF[0-9A-F]{10}$/.test(i))return;
+ fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({acao:"ind",ref:i})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)return;IND=i;try{localStorage.setItem("nf_ind",i)}catch(e){}
+  $("indb").style.display="block";document.querySelectorAll(".preco .v").forEach(function(e){e.textContent="24,90"});document.querySelectorAll(".price-mini b").forEach(function(e){e.textContent="R$ 24,90"});
+  try{window.n3wSec&&window.n3wSec(35,"chegou por indicacao")}catch(e){}}).catch(function(){})})();
 function dAberto(){return $("mDados").classList.contains("on")}
-function abrirDados(p){PLANO=DESC?"3":p;$("rPreco").innerHTML=DESC?"<s style='font-weight:400;opacity:.6'>R$ 39,90</s> R$ 19,90":"R$ 39,90";$("mDados").classList.add("on");try{history.pushState({m:1},"")}catch(e){}fb("track","InitiateCheckout",{value:DESC?19.9:39.9,currency:"BRL"});try{window.n3wSec&&window.n3wSec(50,"abriu pagamento")}catch(e){}}
+function abrirDados(p){PLANO=DESC?"3":(IND?"4":p);$("rPreco").innerHTML=DESC?"<s style='font-weight:400;opacity:.6'>R$ 39,90</s> R$ 19,90":(IND?"<s style='font-weight:400;opacity:.6'>R$ 39,90</s> R$ 24,90":"R$ 39,90");$("mDados").classList.add("on");try{history.pushState({m:1},"")}catch(e){}fb("track","InitiateCheckout",{value:DESC?19.9:(IND?24.9:39.9),currency:"BRL"});try{window.n3wSec&&window.n3wSec(50,"abriu pagamento")}catch(e){}}
 /* desconto de saída (padrão dos produtos): fechar (×), voltar ou sair e voltar com o pagamento aberto e sem Pix gerado → 50% (R$ 19,90), uma vez por visita */
 function mostraDesc(){if(DESCV||DESC||!dAberto()||$("pix").style.display==="block")return false;DESCV=true;$("dOf").style.display="flex";fb("trackCustom","DescontoSaida",{content_name:"natal"});return true}
 function fecharDados(){if(mostraDesc())return;$("mDados").classList.remove("on")}
@@ -333,7 +341,7 @@ $("gerar").onclick=async function(){var n=$("fn").value.trim(),e=$("fe").value.t
  $("gerar").disabled=true;$("gerar").textContent="Gerando o Pix…";$("ferr").textContent="";
  try{var q=new URLSearchParams(location.search),utm={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){if(q.get(k))utm[k]=q.get(k)});
   $("avisoe").textContent=e;
-  var j=await api({acao:"pix",ref:REF,plano:PLANO,dados:{nome:n,email:e},utm:utm,fbp:ck("_fbp"),fbc:ck("_fbc"),url:location.href.slice(0,300)});
+  var j=await api({acao:"pix",ref:REF,plano:PLANO,dados:{nome:n,email:e,versao:"familia",ind:IND},utm:utm,fbp:ck("_fbp"),fbc:ck("_fbc"),url:location.href.slice(0,300)});
   if(!j.qr)throw new Error(j.erro||"Não consegui gerar o Pix agora. Tente de novo.");
   REF=j.ref;$("qrimg").src="data:image/png;base64,"+j.qr64;$("qrc").textContent=j.qr;$("pix").style.display="block";$("dados").style.display="none";
   fb("track","AddPaymentInfo",{value:j.valor,currency:"BRL"});clearInterval(poll);poll=setInterval(checar,4000)}catch(err){$("ferr").textContent=err.message}

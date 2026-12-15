@@ -20,6 +20,18 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 .idx a{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:10px;text-decoration:none;color:inherit;box-shadow:0 4px 14px #0000000f}
 .idx img{width:52px;height:68px;object-fit:cover;border-radius:6px}
 .idx b{display:block;font-size:15px}.idx small{color:#666}
+.ind{max-width:620px;margin:4px auto 14px;padding:0 14px}
+.ind .bx{background:#fff;border:2px solid var(--gold);border-radius:14px;padding:16px;box-shadow:0 6px 18px #0000000f}
+.ind h3{font-size:19px;color:var(--green)}
+.ind ul{margin:8px 0 12px;padding-left:20px;font-size:14px;line-height:1.5}
+.ind button{width:100%;background:#1f9d55;color:#fff;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:15px;cursor:pointer}
+.ind .ok{display:none;text-align:center;font-weight:700;color:var(--green);margin-top:10px;font-size:15px}
+.ind .lib{background:#ecf8f0;border-radius:10px;padding:10px;font-size:13.5px;margin-bottom:10px;display:none}
+.idx .em{width:52px;height:68px;border-radius:6px;background:linear-gradient(160deg,#1f5a32,#0f2f1a);display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+.capn{background:radial-gradient(ellipse at 50% 20%,#2a7a47,#0f2f1a 70%);color:#f3e6c8;justify-content:center;align-items:center;text-align:center}
+.capn .big{font-size:5em;line-height:1}.capn h2{font-size:2.6em;color:#fbe39a;margin:.3em 0}.capn p{font-size:1.2em;max-width:80%}
+.campo{border-bottom:1.5px solid #c9c2ad;min-height:2.1em;margin:.2em 0}
+.desejos{display:grid;grid-template-columns:1fr 1fr;gap:2%;flex:1}.desejos div{border:2px dashed #c9c2ad;border-radius:10px;padding:3%;font-weight:700;color:var(--green)}
 .noel{max-width:620px;margin:4px auto 18px;padding:0 14px}
 .noel a{display:block;background:linear-gradient(135deg,#a3192f,#6e0f1f);color:#fff;border-radius:14px;padding:16px 16px;text-decoration:none;font-size:14px;line-height:1.45}
 .noel a b{font-size:16px;display:block;margin-bottom:3px}
@@ -93,6 +105,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 <div id="tudo" style="display:none">
 <div class="topo"><h1>🎄 Seu Kit Noite Feliz</h1><p id="ola">Os 6 materiais estão aqui. Toque em <b>Imprimir / Salvar PDF</b> em cada um. Folha A4 comum, quantas vezes quiser.</p></div>
 <div class="idx" id="idx"></div>
+<div class="ind" id="ind" style="display:none"><div class="bx"><div class="lib" id="indLib">✅ <b>O seu Kit Ano Novo em Família já está liberado.</b> É o material 7, aqui embaixo.</div><h3>🎁 Indique e ganhe o Kit Ano Novo em Família</h3><ul><li>Quem você indicar leva o kit com um <b>super desconto</b>.</li><li>Quando ela comprar, você ganha o <b>Kit Ano Novo em Família</b>: retrospectiva da família, cartinha para o eu de 2027, cápsula do tempo, os 12 desejos da virada e o diploma de 2026.</li></ul><button id="indBtn">Copiar link e indicar</button><div class="ok" id="indOk">Link copiado ✓ Agora cole no WhatsApp para quem você quiser 💬</div></div></div>
 <div class="noel"><a href="https://recadinho-noel.vercel.app/?utm_source=kit-natal&utm_medium=entrega&utm_campaign=cross-noel" target="_blank" rel="noopener"><b>🎅 E se o Papai Noel respondesse a cartinha?</b>Um vídeo do Papai Noel falando o nome do seu filho, a idade e o que ele fez de bom este ano. Toque aqui para ver.</a></div>
 <div id="mats"></div>
 </div>
@@ -170,16 +183,35 @@ M.push({t:"Cartinha ao Papai Noel e Certificado",img:6,s:"Para escrever, entrega
 pg('<div class="carta"><div style="text-align:center;font-size:1.5em;color:#a3192f">Querido Papai Noel,</div><div>Meu nome é <span style="display:inline-block;width:52%;border-bottom:1.5px solid #c9c2ad"></span> e eu tenho <span style="display:inline-block;width:12%;border-bottom:1.5px solid #c9c2ad"></span> anos.</div><div style="margin-top:3%">Este ano eu me esforcei para:</div>'+L+'<div style="margin-top:3%">O que eu mais gostaria de ganhar:</div>'+L+'<div style="margin-top:3%">No ano que vem eu prometo:</div>'+L+'<div style="margin-top:3%">Um desenho para você:</div><div style="flex:1;border:2px dashed #c9c2ad;border-radius:10px;margin-top:1%"></div><div style="text-align:right;margin-top:3%">Com carinho, ____________________</div></div>'),
 pg('<div class="cert"><div style="font-size:3em">⭐</div><h2>Certificado de Bom Comportamento</h2><p style="font-size:1.2em">O Papai Noel certifica que</p><div class="nm"></div><p style="font-size:1.15em;max-width:85%">se comportou muito bem neste ano, ajudou a família, fez boas ações e merece um Natal cheio de alegria!</p><p style="margin-top:5%">Natal de 2026</p><div class="ass">Papai Noel</div><div style="width:45%;border-top:1.5px solid #999;font-size:.85em;color:#777;padding-top:.3em">assinatura do Bom Velhinho</div></div>'),
 pg('<h2>12 ideias para a noite de Natal</h2><ol style="font-size:1.1em;line-height:1.75"><li>Ler juntos a cena 4 da História do Natal antes da ceia.</li><li>Colocar o menino na manjedoura das palhinhas.</li><li>Entregar o Certificado de Bom Comportamento.</li><li>Cantar “Noite Feliz” todos juntos.</li><li>Cada pessoa diz uma coisa boa que aconteceu no ano.</li><li>Tirar uma foto da família toda na frente da árvore.</li><li>Fazer uma rodada final do Bingo de Natal.</li><li>Ler a cartinha do Papai Noel em voz alta.</li><li>Deixar biscoitos e leite para o Papai Noel.</li><li>Desenhar a família na noite de Natal para guardar.</li><li>Dar um abraço coletivo antes da meia-noite.</li><li>Guardar este kit para repetir no ano que vem!</li></ol>')]})})();
-function monta(){var idx="",ms="";M.forEach(function(m,i){idx+='<a href="#m'+(i+1)+'"><img src="'+I(m.img)+'" alt=""><span><b>'+(i+1)+'. '+m.t+'</b><small>'+m.s+' · '+m.p.length+' páginas</small></span></a>';
+/* 7 Kit Ano Novo em Família: bônus de indicação (liberado quando a indicada paga) */
+function anoNovo(){var L=function(n){var s="";for(var i=0;i<n;i++)s+='<div class="campo"></div>';return s};
+ var dz=["Saúde para toda a família","Uma viagem juntos","Aprender algo novo","Mais tempo brincando","Ajudar alguém","Um sonho só meu","Mais risadas","Cuidar da casa juntos","Ler mais livros","Fazer um amigo novo","Agradecer todo dia","Um desejo surpresa"];
+ return {t:"Kit Ano Novo em Família",em:"🎆",s:"Bônus da indicação",p:[
+ '<div class="page capn"><div class="big">🎆</div><small style="letter-spacing:.2em">BÔNUS · MATERIAL 7</small><h2>Kit Ano Novo em Família</h2><p>Para fechar 2026 juntos e começar 2027 com sonhos de mãos dadas</p></div>',
+ pg('<h2>Retrospectiva da família 2026</h2><p>O momento mais feliz do ano:</p>'+L(2)+'<p>Uma coisa nova que aprendemos:</p>'+L(2)+'<p>Um lugar onde fomos juntos:</p>'+L(2)+'<p>Uma pessoa a quem queremos agradecer:</p>'+L(2)+'<p>Desenhe a família em 2026:</p><div style="flex:1;border:2px dashed #c9c2ad;border-radius:10px"></div>'),
+ pg('<h2>Cartinha para o eu de 2027</h2><p>Querido eu do ano que vem,</p>'+L(3)+'<p>Eu espero que você:</p>'+L(3)+'<p>Não esqueça de:</p>'+L(3)+'<p style="text-align:right">Com carinho, ____________________</p>'),
+ pg('<h2>Cápsula do tempo</h2><p>Preencha, dobre e guarde num envelope. Só abram juntos na virada de 2027 para 2028!</p><p>Minha altura hoje: _______ · Minha idade: _______</p><p>Minha comida preferida:</p>'+L(1)+'<p>Minha música preferida:</p>'+L(1)+'<p>Meu melhor amigo:</p>'+L(1)+'<p>O que eu quero ser quando crescer:</p>'+L(1)+'<p>Uma previsão para o ano que vem:</p>'+L(2)+'<p style="text-align:center;margin-top:auto">✂️ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</p>'),
+ pg('<h2>Os 12 desejos da virada</h2><p style="text-align:center;margin:0 0 3%">Na meia-noite, a cada badalada, alguém lê um desejo e pinta o quadrinho.</p><div class="desejos">'+dz.map(function(d,i){return '<div>'+(i+1)+'. '+d+'</div>'}).join("")+'</div>'),
+ pg('<div class="cert"><div style="font-size:3em">🏅</div><h2>Diploma de 2026</h2><p style="font-size:1.2em">A família certifica que</p><div class="nm"></div><p style="font-size:1.15em;max-width:85%">chegou ao fim de 2026 com coragem, carinho e muitas conquistas, e está pronta para um 2027 cheio de alegria!</p><p style="margin-top:5%">31 de dezembro de 2026</p><div style="width:45%;border-top:1.5px solid #999;font-size:.85em;color:#777;padding-top:.3em;margin-top:8%">assinatura da família</div></div>')]}}
+function monta(){var idx="",ms="";M.forEach(function(m,i){idx+='<a href="#m'+(i+1)+'">'+(m.em?'<div class="em">'+m.em+'</div>':'<img src="'+I(m.img)+'" alt="">')+'<span><b>'+(i+1)+'. '+m.t+'</b><small>'+m.s+' · '+m.p.length+' páginas</small></span></a>';
  ms+='<div class="mat" id="m'+(i+1)+'"><div class="barra"><b>'+(i+1)+'. '+m.t+'</b><button onclick="imprime('+(i+1)+')">🖨️ Imprimir / Salvar PDF</button></div>'+m.p.join("")+'</div>'});
- $("idx").innerHTML=idx;$("mats").innerHTML=ms;$("tudo").style.display="block"}
+ $("idx").innerHTML=idx;$("mats").innerHTML=ms;$("tudo").style.display="block";if(location.hash==="#anonovo"&&$("m7"))setTimeout(function(){$("m7").scrollIntoView()},300)}
+function sec(n,t){try{fetch("https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/pagina-secao",{method:"POST",body:JSON.stringify({f:"natal-kit",s:REFK||"demo",n:n,t:t,u:""}),keepalive:true})}catch(e){}}
+var REFK="";
+function indica(ref,versao,bonus){var L="https://kit-noite-feliz.vercel.app/"+(versao==="advento"?"advento/":"")+"?i="+ref+"&utm_source=indicacao&utm_medium=kit&utm_campaign=direto-natal";
+ var msg=(versao==="advento"?"Olha que lindo esse kit para viver o Advento e o Natal com as crianças 🕯️🎄":"Olha que lindo esse kit para viver o Natal com as crianças 🎄")+" Pelo meu link você leva com um super desconto: "+L;
+ $("ind").style.display="block";if(bonus)$("indLib").style.display="block";sec(70,"viu indicacao");
+ if(localStorage.getItem("nf_indok")===ref){$("indBtn").style.display="none";$("indOk").style.display="block";$("indOk").textContent="Link copiado ✓ Cole no WhatsApp para quem você quiser 💬"}
+ $("indBtn").onclick=function(){var ok=function(){$("indBtn").style.display="none";$("indOk").style.display="block";try{localStorage.setItem("nf_indok",ref)}catch(e){}sec(71,"copiou indicacao")};
+  (navigator.clipboard?navigator.clipboard.writeText(msg):Promise.reject()).then(ok).catch(function(){var t=document.createElement("textarea");t.value=msg;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();ok()})}}
+function versaoK(v){if(v!=="advento")return;document.querySelector(".topo h1").textContent="🕯️ Seu Kit Advento e Natal";document.title="Seu Kit Advento e Natal";M[0].t="Caminho do Advento até o Natal"}
 function imprime(n){document.querySelectorAll(".mat").forEach(function(e){e.classList.toggle("alvo",e.id==="m"+n)});setTimeout(function(){window.print()},150)}
 window.addEventListener("afterprint",function(){document.querySelectorAll(".mat").forEach(function(e){e.classList.remove("alvo")})});
 (async function(){var q=new URLSearchParams(location.search),ref=q.get("ref")||"";
- if(q.get("demo")==="{{DEMO}}"){var b=document.createElement("div");b.className="demo";b.textContent="Prévia interna do kit (não é um pedido)";document.body.prepend(b);monta();return}
+ if(q.get("demo")==="{{DEMO}}"){var b=document.createElement("div");b.className="demo";b.textContent="Prévia interna do kit (não é um pedido)";document.body.prepend(b);versaoK(q.get("v")||"");if(q.get("bonus"))M.push(anoNovo());monta();indica("NFDEMO000000",q.get("v")||"",!!q.get("bonus"));return}
  if(!/^NF[0-9A-F]{10}$/.test(ref)){$("trava").style.display="block";$("trava").innerHTML="<h2>Link incompleto</h2><p>Abra o link que chegou no seu e-mail. Se não encontrar, responda o e-mail da compra.</p>";return}
  try{var r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({acao:"status",ref:ref})}),j=await r.json();
-  if(j.pago){if(j.nome)$("ola").innerHTML="<b>"+j.nome.replace(/[<>]/g,"")+"</b>, os 6 materiais estão aqui. Toque em <b>Imprimir / Salvar PDF</b> em cada um. Folha A4 comum, quantas vezes quiser.";monta();return}
+  if(j.pago){REFK=ref;if(j.nome)$("ola").innerHTML="<b>"+j.nome.replace(/[<>]/g,"")+"</b>, os 6 materiais estão aqui. Toque em <b>Imprimir / Salvar PDF</b> em cada um. Folha A4 comum, quantas vezes quiser.";versaoK(j.versao);if(j.bonus)M.push(anoNovo());monta();indica(ref,j.versao,j.bonus);return}
   $("trava").style.display="block";$("trava").innerHTML="<h2>Aguardando o pagamento</h2><p>Assim que o Pix for confirmado, o kit abre aqui e chega no seu e-mail. Esta página atualiza sozinha.</p>";setTimeout(function(){location.reload()},6000)}
  catch(e){$("trava").style.display="block";$("trava").innerHTML="<h2>Não consegui abrir agora</h2><p>Confira a internet e tente de novo.</p>"}})();
 </script>

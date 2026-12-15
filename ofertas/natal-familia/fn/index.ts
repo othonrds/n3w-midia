@@ -1,15 +1,17 @@
-// natal v1 (15/12/2026, Central N3w): servidor do Kit Noite Feliz (6 materiais de Natal em família para imprimir), modelado do Combo Advento e Natal.
-// Pedidos em oferta_pedidos com funil='natal', ref "NF"+10 hex, status próprio "nf_aguardando". Pix Mercado Pago (mesma conta das ofertas), CAPI Purchase (pixel em NATAL_PIXEL_ID, senão o da EG).
+// natal v2 (15/12/2026: versão católica "advento" no A/B, indicação com plano 4 e bônus Kit Ano Novo). v1, Central N3w): servidor do Kit Noite Feliz (6 materiais de Natal em família para imprimir), modelado do Combo Advento e Natal.
+// Pedidos em oferta_pedidos com funil='natal', ref "NF"+10 hex, status próprio "nf_aguardando". Pix Mercado Pago (mesma conta das ofertas), CAPI Purchase (pixel em NATAL_PIXEL_ID, senão o Pixel de Testes 1226670590022207).
 // Ações (POST JSON): pix {ref?, plano 2|3, dados{nome,email}, utm, fbp, fbc, url} → {ref, qr, qr64, valor} · status {ref} → {pago, nome, valor}
 //                    varrer (cron, x-n3w-key) · simular (só pedido de teste, x-n3w-key) · reenviar {refs} (x-n3w-key) · saude
-// Preço só aqui: 2 = Kit completo R$ 39,90 · 3 = Kit completo no desconto de saída R$ 19,90 (50%).
+// Preço só aqui: 2 = Kit completo R$ 39,90 · 3 = Kit completo no desconto de saída R$ 19,90 (50%) · 4 = indicada por quem já comprou R$ 24,90 (dados.ind = ref paga).
+// Indicação: ind {ref} → {ok}. Pedido pago com dados.ind (e-mail diferente) libera dados.bonus_an no pedido de quem indicou + e-mail "Sua indicação deu certo".
 const env = (k: string) => Deno.env.get(k) ?? "";
 const SB = env("SUPABASE_URL"), SK = env("SUPABASE_SERVICE_ROLE_KEY");
 const MP = env("TAROT_MP_ACCESS_TOKEN");
 const GRAPH = "https://graph.facebook.com/" + (env("META_GRAPH_VERSION") || "v23.0");
 const SITE = env("NATAL_SITE") || "https://kit-noite-feliz.vercel.app";
-const PLANOS: Record<string, number> = { "2": 39.9, "3": 19.9 };
-const NOME: Record<string, string> = { "2": "Kit Noite Feliz · 6 materiais", "3": "Kit Noite Feliz · 6 materiais (desconto)" };
+const PLANOS: Record<string, number> = { "2": 39.9, "3": 19.9, "4": 24.9 };
+const NOME: Record<string, string> = { "2": "Kit Noite Feliz · 6 materiais", "3": "Kit Noite Feliz · 6 materiais (desconto)", "4": "Kit Noite Feliz · 6 materiais (indicação)" };
+const MARCA = (o: any) => (o?.dados?.versao === "advento" ? "Kit Advento e Natal" : "Kit Noite Feliz");
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const out = (c: number, o: unknown) => new Response(JSON.stringify(o), { status: c, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
 async function db(path: string, init: { method?: string; body?: unknown; prefer?: string } = {}) {
@@ -31,18 +33,27 @@ const REF_OK = (r: string) => /^NF[0-9A-F]{10}$/.test(r);
 const esc = (s: string) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const brl = (v: number) => "R$ " + Number(v).toFixed(2).replace(".", ",");
 const lerPedido = async (ref: string) => (await db(`oferta_pedidos?ref=eq.${ref}&funil=eq.natal&select=*`)).data?.[0];
-const planoDe = (o: any) => (["2", "3"].includes(o?.dados?.plano) ? o.dados.plano : "2");
+const planoDe = (o: any) => (["2", "3", "4"].includes(o?.dados?.plano) ? o.dados.plano : "2");
+async function indValida(ref: unknown, email = "") {
+  const r = String(ref || ""); if (!REF_OK(r)) return null;
+  const o = await lerPedido(r); if (!o || o.status !== "pago" || Number(o.valor) <= 0) return null;
+  if (email && o.email === email) return null; return o;
+}
 
 async function pix(b: any, req: Request) {
   if (!MP) return out(503, { erro: "indisponivel" });
   const x = b.dados || {};
   const nome = txt(x.nome, 30), email = limpaEmail(x.email);
   if (nome.length < 2 || !email) return out(400, { erro: "Confira o seu nome e o e-mail." });
-  const plano = PLANOS[String(b.plano)] ? String(b.plano) : "2";
+  let plano = PLANOS[String(b.plano)] ? String(b.plano) : "2";
+  const ind = x.ind ? await indValida(x.ind, email) : null;
+  if (plano === "4" && !ind) plano = "2";
   const valor = PLANOS[plano];
   let ref = String(b.ref || ""); let o = REF_OK(ref) ? await lerPedido(ref) : null;
   if (o?.status === "pago") return out(200, { ref, pago: true });
   const dados: any = { ...(o?.dados || {}), nome, plano, email };
+  if (["familia", "advento"].includes(x.versao)) dados.versao = x.versao;
+  if (ind) dados.ind = ind.ref;
   if (plano === "3") dados.desc_em = dados.desc_em || new Date().toISOString();
   if (!o) {
     const utm = Object.fromEntries(Object.entries(b.utm || {}).map(([k, v]) => [k, txt(v, 120)]));
@@ -80,16 +91,16 @@ const corpoEntrega = (o: any, intro: string) => {
   const link = SITE + "/kit/?ref=" + encodeURIComponent(o.ref);
   return `<div style="font-family:Arial,sans-serif;max-width:540px;margin:auto;color:#222;line-height:1.55"><p>Olá, ${esc(o.dados?.nome || "")}!</p>
 ${intro}
-<p>Os 6 materiais do seu Kit Noite Feliz estão prontos para imprimir:</p>
-<ol style="padding-left:20px"><li>Caminho até o Natal (contagem regressiva com figurinhas)</li><li>Livro de Atividades de Natal</li><li>Jogos de Natal em Família (bingo, memória e caça ao tesouro)</li><li>A História do Natal para colorir</li><li>Novena de Natal em Família</li><li>Cartinha ao Papai Noel e Certificado</li></ol>
+<p>Os 6 materiais do seu ${MARCA(o)} estão prontos para imprimir:</p>
+<ol style="padding-left:20px"><li>${o.dados?.versao === "advento" ? "Caminho do Advento até o Natal" : "Caminho até o Natal"} (contagem regressiva com figurinhas)</li><li>Livro de Atividades de Natal</li><li>Jogos de Natal em Família (bingo, memória e caça ao tesouro)</li><li>A História do Natal para colorir</li><li>Novena de Natal em Família</li><li>Cartinha ao Papai Noel e Certificado</li></ol>
 <p style="text-align:center;margin:26px 0"><a href="${link}" style="background:#b3122e;color:#fff;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:bold">Abrir o meu kit</a></p>
 <p>Na página, toque em <b>Imprimir / Salvar PDF</b> em cada material. Funciona em qualquer impressora (A4) e você pode imprimir quantas vezes quiser.</p>
 <p>Guarde este e-mail: o link abre de novo quando você quiser. Garantia de 7 dias: se não gostar, responda este e-mail e devolvemos o valor.</p>
-<p style="font-size:12px;color:#888;margin-top:28px">Pedido ${o.ref}. Kit Noite Feliz · materiais digitais para uso da sua família.</p></div>`;
+<p style="font-size:12px;color:#888;margin-top:28px">Pedido ${o.ref}. ${MARCA(o)} · materiais digitais para uso da sua família.</p></div>`;
 };
 async function emailEntrega(o: any) {
   const corpo = corpoEntrega(o, `<p>Seu pagamento de ${brl(Number(o.valor))} foi confirmado. 🎄</p>`);
-  const r = await enviar(o.email, "Seu Kit Noite Feliz chegou 🎄 (6 materiais para imprimir)", corpo, "natal-" + o.ref);
+  const r = await enviar(o.email, `Seu ${MARCA(o)} chegou 🎄 (6 materiais para imprimir)`, corpo, "natal-" + o.ref);
   if (!r.ok) await db(`oferta_pedidos?id=eq.${o.id}`, { method: "PATCH", prefer: "return=minimal", body: { erro: "email " + r.erro } });
 }
 async function confirma(o: any) {
@@ -100,7 +111,8 @@ async function confirma(o: any) {
     valor_bruto: o.valor, liquido: +(Number(o.valor) * 0.99).toFixed(2), moeda: "BRL", meio: "pix", pais: "BR", data_venda: new Date().toISOString(), verificado: true, origem: "oferta",
     raw: { customer: { email: o.email }, link: { sources: { src: "natal", utm_source: u.utm_source || null, utm_content: u.utm_content || null, utm_campaign: u.utm_campaign || null, utm_term: u.utm_term || null } } } } });
   await emailEntrega(o);
-  const pixel = env("NATAL_PIXEL_ID") || env("TAROT_PIXEL_ID"), token = env("NATAL_CAPI_TOKEN") || env("TAROT_CAPI_TOKEN") || env("META_CAPI_TOKEN");
+  await bonusIndicacao(o);
+  const pixel = env("NATAL_PIXEL_ID") || "1226670590022207", token = env("NATAL_CAPI_TOKEN") || env("TAROT_CAPI_TOKEN") || env("META_CAPI_TOKEN");
   if (pixel && token && !o.rastreio?.teste) {
     const rs = o.rastreio || {};
     const ud: any = { external_id: [await sha(o.ref)] }; if (o.email) ud.em = [await sha(o.email)];
@@ -111,12 +123,25 @@ async function confirma(o: any) {
     await db(`oferta_pedidos?id=eq.${o.id}`, { method: "PATCH", prefer: "return=minimal", body: { capi_ok: r.ok, ...(r.ok ? {} : { erro: "capi " + r.status }) } });
   }
 }
+async function bonusIndicacao(o: any) {
+  if (!o.dados?.ind || Number(o.valor) <= 0) return;
+  const q = await indValida(o.dados.ind, o.email); if (!q || q.dados?.bonus_an) return;
+  const up = await db(`oferta_pedidos?id=eq.${q.id}`, { method: "PATCH", prefer: "return=minimal", body: { dados: { ...(q.dados || {}), bonus_an: new Date().toISOString(), bonus_por: o.ref } } });
+  if (!up.ok) return;
+  const link = SITE + "/kit/?ref=" + encodeURIComponent(q.ref) + "#anonovo";
+  await enviar(q.email, "Sua indicação deu certo 🎁 Seu Kit Ano Novo em Família chegou", `<div style="font-family:Arial,sans-serif;max-width:540px;margin:auto;color:#222;line-height:1.55"><p>Olá, ${esc(q.dados?.nome || "")}!</p>
+<p>Uma pessoa que você indicou acabou de pegar o kit. Obrigada! 🎉</p>
+<p>Como prometido, o seu <b>Kit Ano Novo em Família</b> já está liberado, junto com o seu kit de Natal: retrospectiva da família, cartinha para o eu de 2027, cápsula do tempo, os 12 desejos da virada e o diploma de 2026.</p>
+<p style="text-align:center;margin:26px 0"><a href="${link}" style="background:#1f5a32;color:#fff;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:bold">Abrir o Kit Ano Novo</a></p>
+<p style="font-size:12px;color:#888;margin-top:28px">Pedido ${q.ref}. ${MARCA(q)} · materiais digitais para uso da sua família.</p></div>`, "natal-bonus-" + q.ref);
+}
+async function ind(b: any) { const o = await indValida(b.ref); return out(200, { ok: !!o, versao: o?.dados?.versao || "familia" }); }
 async function status(b: any) {
   const ref = String(b.ref || ""); if (!REF_OK(ref)) return out(400, { erro: "ref" });
   let o = await lerPedido(ref); if (!o) return out(404, { erro: "pedido" });
   if (o.status === "nf_aguardando" && await conferePago(o)) { await confirma(o); o = await lerPedido(ref); }
   if (o.status !== "pago") return out(200, { ref, pago: false });
-  return out(200, { ref, pago: true, nome: o.dados?.nome || "", valor: Number(o.valor) });
+  return out(200, { ref, pago: true, nome: o.dados?.nome || "", valor: Number(o.valor), versao: o.dados?.versao || "familia", bonus: !!o.dados?.bonus_an });
 }
 async function chave(req: Request) { const k = (await db("helper_tokens?nome=eq.n3w_cron_key&select=token")).data?.[0]?.token; return !!k && req.headers.get("x-n3w-key") === k; }
 async function varrer(req: Request) {
@@ -154,10 +179,11 @@ Deno.serve(async (req) => {
   try {
     if (b.acao === "pix") return await pix(b, req);
     if (b.acao === "status") return await status(b);
+    if (b.acao === "ind") return await ind(b);
     if (b.acao === "varrer") return await varrer(req);
     if (b.acao === "simular") return await simular(b, req);
     if (b.acao === "reenviar") return await reenviar(b, req);
-    if (b.acao === "saude") { const r = await mp("/users/me"); return out(200, { mp: r.ok ? "ok" : r.status, resend: !!env("RESEND_API_KEY"), pixel: !!(env("NATAL_PIXEL_ID") || env("TAROT_PIXEL_ID")) }); }
+    if (b.acao === "saude") { const r = await mp("/users/me"); return out(200, { mp: r.ok ? "ok" : r.status, resend: !!env("RESEND_API_KEY"), pixel: env("NATAL_PIXEL_ID") || "1226670590022207" }); }
     return out(400, { erro: "acao" });
   } catch (e) { console.error(e); return out(500, { erro: "Falha inesperada." }); }
 });
