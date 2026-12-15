@@ -32,6 +32,13 @@ input:focus{outline:none;border-color:#0e4d2e}
 #dv .c{background:#fff;border-radius:16px;max-width:400px;padding:22px 18px;text-align:center}
 #dv h3{margin:0 0 6px;font-size:22px;color:#c0392b}#dv .v{font-size:34px;font-weight:900;color:#16794c}
 #dv .x{background:none;border:0;color:#777;font-size:14px;margin-top:8px;text-decoration:underline;cursor:pointer}
+.vit{margin:6px 0 14px}.vit h3{font-size:17px;margin:0 0 8px;color:#333}.vit img{width:100%;height:auto;display:block;border-radius:12px}
+.selo{border:1px solid #e3e8ee;border-radius:12px;padding:12px;margin:4px 0 6px;background:#f8fbff}
+.selo .l1{display:flex;align-items:center;gap:10px}.selo .l1 svg{flex:0 0 34px}
+.selo .t{font-size:13.5px;line-height:1.35;color:#333}.selo .t b{display:block;font-size:15px;color:#16794c}
+.mpn{display:inline-block;background:#009ee3;color:#fff;font-weight:900;border-radius:6px;padding:1px 7px;font-size:12.5px;letter-spacing:.01em}
+.selo .l2{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin-top:10px;font-size:12px;color:#555;font-weight:700}
+.selo .l2 span{display:flex;align-items:center;gap:4px;white-space:nowrap}
 </style>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1226670590022207');fbq('track','PageView');</script>
 </head><body><div class="w">
@@ -40,6 +47,7 @@ input:focus{outline:none;border-color:#0e4d2e}
 <div class="b">
 <h1>Seu Mapa do Dinheiro 2027</h1><p class="sub">A previsão mês a mês do seu ano, feita com o seu signo e a sua data de nascimento.</p>
 <ul><li>Seus 12 meses de 2027 com nota de 1 a 5 pro dinheiro</li><li>Os 3 meses que viram o seu ano e os 2 de segurar</li><li>Dias fortes pra decidir, vender e começar, com o motivo</li><li>Ritual da virada pra noite de 31/12</li></ul>
+<div class="vit"><img src="/img/md-entrega.jpg?v=1" alt="O que você recebe" loading="lazy" width="1040" height="760"></div>
 <div class="preco" id="preco"><div class="de">Pagamento único, sem mensalidade</div><div class="v"><small>R$</small> <span id="pv">19,90</span></div><div class="pg">no Pix · Abre na hora, no seu celular, e chega no seu e-mail.</div></div>
 <div id="form">
 <label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Como você se chama">
@@ -47,7 +55,7 @@ input:focus{outline:none;border-color:#0e4d2e}
 <label for="nasc">Sua data de nascimento</label><input id="nasc" inputmode="numeric" placeholder="dia/mês/ano" maxlength="10">
 <div class="erro" id="erro"></div>
 <button class="btn" id="go">GERAR PIX DE R$ <span id="bv">19,90</span></button>
-<div class="seg">🔒 Pagamento seguro pelo Mercado Pago · Pix aprovado na hora</div>
+<div class="selo"><div class="l1"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2l8 3v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5z" fill="#16a34a"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="t"><b>Compra 100% segura</b>Pagamento processado pelo <span class="mpn">mercado pago</span></div></div><div class="l2"><span><svg viewBox="0 0 20 20" width="16" height="16"><rect x="4" y="4" width="12" height="12" rx="3" transform="rotate(45 10 10)" fill="#32bcad"/><rect x="7.2" y="7.2" width="5.6" height="5.6" rx="1" transform="rotate(45 10 10)" fill="#fff"/></svg> Pix aprovado na hora</span><span>🔒 Dados protegidos</span></div></div>
 </div>
 <div class="pix" id="pix">
 <div class="esp">Escaneie o QR Code ou copie o código Pix. Assim que o pagamento cair, <b>o seu pedido abre aqui mesmo</b>.</div>

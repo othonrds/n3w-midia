@@ -1,0 +1,82 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1040px;height:760px;overflow:hidden;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;position:relative}
+.bg{position:absolute;inset:0}
+.h{position:absolute;top:34px;left:0;right:0;text-align:center;font-weight:900;font-size:40px;letter-spacing:-.01em}
+.h small{display:block;font-size:21px;font-weight:600;opacity:.75;margin-top:6px;letter-spacing:0}
+.ph{position:absolute;width:270px;height:500px;border-radius:40px;background:#111;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.ph .s{width:100%;height:100%;border-radius:30px;overflow:hidden;background:#fff}
+.ph .s img{width:100%;display:block}
+.ph:after{content:"";position:absolute;top:20px;left:50%;width:80px;height:20px;margin-left:-40px;background:#111;border-radius:12px}
+.pg{position:absolute;width:300px;height:424px;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.28);overflow:hidden;border-radius:4px}
+.pg img{width:100%;height:100%;object-fit:cover;display:block}
+.chips{position:absolute;z-index:20;bottom:30px;left:0;right:0;display:flex;justify-content:center;gap:12px}
+.chip{background:#fff;border-radius:40px;padding:12px 20px;font-size:21px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.14);color:#222;white-space:nowrap}
+.tag{position:absolute;border-radius:50%;width:150px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;text-align:center;box-shadow:0 12px 26px rgba(0,0,0,.3);transform:rotate(-8deg);line-height:1}
+.tag b{font-size:46px}.tag span{font-size:17px;margin-top:4px;padding:0 10px}
+.lines i{display:block;height:9px;border-radius:5px;background:#d9d3c7;margin:9px 0}
+/* livro */
+.book{position:absolute;width:300px;height:420px;border-radius:6px 14px 14px 6px;box-shadow:inset 14px 0 18px rgba(0,0,0,.45),0 26px 50px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+</style></head><body><div class="bg" id="bg"></div><div id="app"></div>
+<script>
+const q=new URLSearchParams(location.search),k=q.get('k');
+const C={md:'#0e4d2e',an:'#123f7a',bi:'#4a2a14',tk:'#1f3b5c',ho:'#0a5c63',ca:'#3a1458',ag:'#47185f',vp:'#3a2416',nm:'#2b1748',dc:'#3b2a12',kn:'#b3261e',cm:'#7a5a12'};
+const c=C[k];
+document.getElementById('bg').style.background=`radial-gradient(circle at 50% 40%, #fff 0%, ${c}22 55%, ${c}44 100%)`;
+const app=document.getElementById('app');
+const ph=(src,x,y,r=0,z=1)=>`<div class="ph" style="left:${x}px;top:${y}px;transform:rotate(${r}deg);z-index:${z}"><div class="s"><img src="${src}"></div></div>`;
+const pg=(src,x,y,r=0,z=1,w=300)=>`<div class="pg" style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round(w*1.414)}px;transform:rotate(${r}deg);z-index:${z}"><img src="${src}"></div>`;
+const tag=(big,small,x,y,col=c)=>`<div class="tag" style="left:${x}px;top:${y}px;background:${col};z-index:9"><b>${big}</b><span>${small}</span></div>`;
+const chips=a=>`<div class="chips">${a.map(t=>`<div class="chip">${t}</div>`).join('')}</div>`;
+const head=(t,s)=>`<div class="h" style="color:${c}">${t}<small>${s}</small></div>`;
+const lines=(n,w=[100,92,96,80])=>`<div class="lines">${Array.from({length:n},(_,i)=>`<i style="width:${w[i%w.length]}%"></i>`).join('')}</div>`;
+let h='';
+const leitura=(t,big,small)=>{h=head('Veja o que você recebe',t)+`<div style="position:absolute;top:150px;left:0;right:0;height:0">`
+ +ph(`raw/${k}-2.jpg`,545,0,6,1)+ph(`raw/${k}-1.jpg`,260,-10,-4,2)+`</div>`+tag(big,small,95,350)
+ +chips(['⚡ Abre na hora','📱 No celular','✉️ No seu e-mail'])};
+const pdf=(t,big,small,a,b,cc,d)=>{h=head('Veja o que você recebe',t)+`<div style="position:absolute;top:160px;left:0;right:0;height:0">`
+ +pg(a,150,40,-10,1,260)+pg(b,560,20,5,2,260)+pg(d,700,60,12,1,250)+pg(cc,350,0,-2,3,280)+`</div>`+tag(big,small,70,380)
+ +chips(['📄 PDF na hora','🖨️ Imprime em casa','✉️ No seu e-mail'])};
+if(k==='an')leitura('A leitura completa do seu anjo, feita com a sua data','72','anjos da tradição');
+if(k==='vp')leitura('A sua leitura de vida passada, feita com a sua data','4','partes da leitura');
+if(k==='nm')leitura('O seu número e o seu 2027, calculados com a sua data','12','meses de 2027');
+if(k==='md')leitura('O seu mapa de 2027 mês a mês, feito com a sua data','12','meses com nota');
+if(k==='ca')leitura('O seu calendário de 2027 com luas e rituais','12','meses + rituais');
+if(k==='tk')pdf('O livro em PDF pra ler junto com a criança','30','respostas','raw/tk-02.jpg','raw/tk-04.jpg','raw/tk-01.jpg','raw/tk-03.jpg');
+if(k==='ho')pdf('O guia em PDF, 5 minutos por dia','21','dias guiados','raw/ho-2.jpg','raw/ho-4.jpg','raw/ho-1.jpg','raw/ho-3.jpg');
+if(k==='dc')pdf('O kit em PDF pra imprimir e preencher','3','cartas de intenção','raw/dc-2.jpg','raw/dc-4.jpg','raw/dc-1.jpg','raw/dc-3.jpg');
+if(k==='bi'){
+ const livros=['Gênesis','Êxodo','Levítico','Números','Livro de Enoque','Jubileus','Tobias','Judite','1 Macabeus','2 Macabeus','Eclesiástico','Sabedoria','Baruc','Salmos','Provérbios','Isaías'];
+ const pag=(x,y,r,z,tit,body)=>`<div class="pg" style="left:${x}px;top:${y}px;width:270px;height:380px;transform:rotate(${r}deg);z-index:${z};padding:26px 24px;font-family:Georgia,serif;background:#fbf6ea"><div style="font-size:13px;letter-spacing:.2em;color:#8a6a3a;text-align:center">BÍBLIA ETÍOPE</div><div style="font-size:24px;font-weight:700;text-align:center;margin:10px 0 14px;color:#4a2a14">${tit}</div>${body}</div>`;
+ const sum=`<div style="columns:2;font-size:14.5px;line-height:1.75;color:#333">${livros.map(l=>`<div>${l}</div>`).join('')}</div><div style="text-align:center;font-size:13px;color:#8a6a3a;margin-top:8px">… e mais 65 livros</div>`;
+ h=head('Veja o que você recebe','A Bíblia completa em PDF, com os livros que a sua não tem')+`<div style="position:absolute;top:160px;left:0;right:0;height:0">`
+ +`<div class="book" style="left:180px;top:10px;transform:rotate(-6deg);background:linear-gradient(135deg,#5a3418,#3a1f0c);z-index:2;border:3px solid #b8913f"><div style="color:#e8c66a;font-family:Georgia,serif"><div style="font-size:16px;letter-spacing:.3em">BÍBLIA</div><div style="font-size:44px;font-weight:700;margin:8px 0">ETÍOPE</div><div style="width:90px;height:2px;background:#e8c66a;margin:10px auto"></div><div style="font-size:22px">81 livros</div><div style="font-size:15px;margin-top:40px;opacity:.85">Completa · em português</div></div></div>`
+ +pag(470,0,4,3,'Sumário',sum)+pag(640,30,10,1,'Livro de Enoque',`<div style="font-size:15px;font-weight:700;color:#8a6a3a;margin-bottom:6px">Capítulo 1</div>`+lines(16))
+ +`</div>`+tag('81','livros',60,380)+chips(['📄 PDF na hora','📱 Lê no celular','🖨️ Ou imprime']);}
+if(k==='ag'){
+ const sem=`<div style="font-size:13px;letter-spacing:.15em;color:#9a7ab8">SEMANA 1 · JANEIRO</div><div style="font-size:23px;font-weight:800;color:#47185f;margin:6px 0 12px">🌙 Lua nova em Capricórnio</div>`+['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d=>`<div style="display:flex;gap:10px;align-items:center;border-bottom:1px solid #eadff2;padding:6px 0"><b style="width:38px;color:#47185f;font-size:14px">${d}</b><i style="flex:1;height:8px;border-radius:4px;background:#ece4f3"></i></div>`).join('')+`<div style="margin-top:10px;background:#f4eefa;border-radius:8px;padding:8px 10px;font-size:14px;color:#47185f"><b>Ritual da semana:</b> vela, sal grosso e intenção</div>`;
+ const mini=(x,y,r,t,e,col)=>`<div class="book" style="left:${x}px;top:${y}px;width:170px;height:240px;transform:rotate(${r}deg);background:${col};z-index:4;border:2px solid #d9b8ff"><div style="color:#fff"><div style="font-size:50px">${e}</div><div style="font-size:13px;letter-spacing:.2em;margin-top:8px">BÔNUS</div><div style="font-size:24px;font-weight:800">${t}</div></div></div>`;
+ h=head('Veja o que você recebe','A agenda do ano todo, feita pro seu signo, + 2 bônus')+`<div style="position:absolute;top:160px;left:0;right:0;height:0">`
+ +`<div class="book" style="left:170px;top:0;transform:rotate(-6deg);background:radial-gradient(circle at 50% 30%,#6a2a8a,#2a0c3a);z-index:2;border-left:16px dotted #d8c3ea"><div style="color:#f2dcff"><div style="font-size:70px">🌙</div><div style="font-size:15px;letter-spacing:.3em;margin-top:8px">AGENDA DA</div><div style="font-size:46px;font-weight:900">BRUXA</div><div style="font-size:30px;font-weight:300">2027</div><div style="margin-top:16px;font-size:18px;border:1px solid #f2dcff;border-radius:20px;padding:5px 14px">♏ do seu signo</div></div></div>`
+ +`<div class="pg" style="left:450px;top:20px;width:290px;height:400px;transform:rotate(4deg);z-index:3;padding:24px 22px">${sem}</div>`
+ +mini(735,60,9,'Tarô','🃏','#5b2378')+mini(770,250,-5,'Ervas','🌿','#2f5a2a')+`</div>`+tag('52','rituais no ano',55,380)+chips(['📄 PDF na hora','🖨️ Imprime em casa','📱 Ou usa no celular']);}
+if(k==='kn'){
+ const L='FELIZNATAL'.split('');
+ const band=`<div style="display:flex;justify-content:center;gap:3px;border-top:3px solid #7a4a1a">${L.map((l,i)=>`<div style="width:24px;height:34px;clip-path:polygon(0 0,100% 0,50% 100%);background:${['#b3261e','#1f6b35','#d9a521'][i%3]};color:#fff;font-weight:900;font-size:15px;text-align:center;line-height:20px;${i==4?'margin-right:10px':''}">${l}</div>`).join('')}</div>`;
+const tags=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${Array.from({length:9},(_,i)=>`<div style="border:2px dashed ${['#b3261e','#1f6b35','#d9a521'][i%3]};border-radius:10px;height:70px;display:flex;align-items:center;justify-content:center;font-size:26px">${['🎁','🎄','⭐','🦌','🔔','🎅','❄️','🍪','🕯️'][i]}</div>`).join('')}</div>`;
+ const col=`<div style="font-size:15px;font-weight:800;color:#b3261e;text-align:center;margin-bottom:8px">Pra colorir</div><svg viewBox="0 0 200 220" width="240" height="250" style="display:block;margin:0 auto" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"><polygon points="100,12 108,30 128,30 112,42 118,60 100,49 82,60 88,42 72,30 92,30"/><polygon points="100,55 60,105 80,105 45,150 70,150 30,195 170,195 130,150 155,150 120,105 140,105"/><rect x="88" y="195" width="24" height="20"/><circle cx="85" cy="125" r="6"/><circle cx="118" cy="160" r="6"/><circle cx="75" cy="178" r="6"/><circle cx="130" cy="182" r="6"/><circle cx="105" cy="92" r="5"/></svg><div style="font-size:15px;font-weight:800;color:#1f6b35;text-align:center;margin-top:6px">Labirinto · Caça-palavras · Bingo</div>`;
+ h=head('Veja o que você recebe','O kit completo em PDF, pra imprimir hoje')+`<div style="position:absolute;top:165px;left:0;right:0;height:0">`
+ +`<div class="pg" style="left:110px;top:30px;width:300px;height:380px;transform:rotate(-8deg);z-index:1;padding:22px"><div style="font-size:15px;font-weight:800;color:#1f6b35;text-align:center;margin-bottom:10px">24 tags de presente</div>${tags}</div>`
+ +`<div class="pg" style="left:380px;top:0;width:290px;height:400px;z-index:3;padding:22px">${col}</div>`
+ +`<div class="pg" style="left:640px;top:40px;width:300px;height:380px;transform:rotate(8deg);z-index:2;padding:24px 16px"><div style="font-size:15px;font-weight:800;color:#b3261e;text-align:center;margin-bottom:40px">Bandeirola</div>${band}<div style="font-size:15px;font-weight:800;color:#1f6b35;text-align:center;margin:60px 0 8px">Cardápio da ceia</div>${lines(5)}</div>`
+ +`</div>`+tag('+10','atividades pras crianças',40,390,'#1f6b35')+chips(['📄 PDF na hora','🖨️ Imprime em casa','🎄 Pronto antes do Natal']);}
+if(k==='cm'){
+ const fer={1:1};let g='';for(let i=0;i<5;i++)g+=`<div></div>`;for(let d=1;d<=31;d++)g+=`<div style="${fer[d]?'background:#b3261e;color:#fff;border-radius:50%;':''}">${d}</div>`;
+ const cal=`<div style="font-size:30px;font-weight:900;color:#7a5a12;text-align:center">Janeiro <span style="font-weight:300">2027</span></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:16px;margin-top:12px;color:#333">${'DSTQQSS'.split('').map(x=>`<b style="color:#a08040">${x}</b>`).join('')}${g}</div><div style="font-size:13px;color:#b3261e;margin-top:10px;text-align:center">● 01/01 Confraternização Universal</div>`;
+ const card=(x,y,r,t,s,e,bg)=>`<div class="pg" style="left:${x}px;top:${y}px;width:220px;height:300px;transform:rotate(${r}deg);z-index:4;padding:20px;background:${bg};text-align:center"><div style="font-size:44px">${e}</div><div style="font-size:21px;font-weight:900;color:#7a5a12;margin:6px 0">${t}</div><div style="font-size:14px;color:#555;margin-bottom:8px">${s}</div>${lines(6)}</div>`;
+ h=head('Veja o que você recebe','12 calendários de mesa + o Kit da Virada, em PDF')+`<div style="position:absolute;top:170px;left:0;right:0;height:0">`
+ +`<div style="position:absolute;left:120px;top:40px;width:420px;height:330px;z-index:2;transform:rotate(-3deg)"><div style="position:absolute;inset:0;background:#fffdf6;border-radius:8px;box-shadow:0 22px 44px rgba(0,0,0,.3);padding:22px 26px;border-top:18px solid #c9a24a">${cal}</div><div style="position:absolute;left:30px;right:30px;bottom:-26px;height:26px;background:linear-gradient(#bfa37a,#8a6a3a);border-radius:0 0 8px 8px"></div></div>`
+ +card(560,0,5,'Cartas de intenção','Escreva o seu 2027','✍️','#fffaf0')+card(730,90,11,'12 metas','+ bingo de metas','🎯','#fff6e6')
+ +`</div>`+tag('12','modelos de calendário',40,400,'#b3261e')+chips(['📄 PDF na hora','🖨️ Imprime em casa','🥂 Pronto pra virada']);}
+app.innerHTML=h;
+</script></body></html>
