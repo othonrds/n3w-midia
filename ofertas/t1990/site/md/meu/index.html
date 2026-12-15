@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O seu Mapa do Dinheiro 2027</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1611;--cd:#12231b;--ln:#24402f;--ou:#e8b84a;--ou2:#f6d77e;--tx:#f2eee2;--mu:#a9b8ad;--vd:#35c97a;--vm:#e2735b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.1;margin:0 0 8px}
+h1{font-size:34px;text-align:center}h1 em{font-style:normal;color:var(--ou2)}h2{font-size:27px;color:var(--ou2);margin-top:26px}
+.sm{color:var(--mu);font-size:14px;text-align:center;margin:0 0 16px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:16px;margin:0 0 12px}
+.card p{margin:6px 0;font-size:15px;line-height:1.55;color:#dfe6df}
+.big{display:flex;align-items:center;gap:14px}.big .n{font-family:"Cormorant Garamond",serif;font-size:72px;font-weight:700;color:var(--ou2);line-height:.9;min-width:56px;text-align:center}.big .t{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:700}
+.graf{display:flex;align-items:flex-end;gap:5px;height:140px;margin:10px 0 4px}
+.graf div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.graf i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--ou2),#a77a24)}.graf .vr i{background:linear-gradient(180deg,#7ff0b0,#1f8a4c)}.graf .sg i{background:#5b6b60}
+.graf span{font-size:10.5px;color:var(--mu);margin-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chips b{background:#1c3628;border:1px solid var(--ln);border-radius:10px;padding:8px 11px;font-size:14.5px}
+.mes{border-left:4px solid var(--ou)}.mes.vr{border-left-color:var(--vd)}.mes.sg{border-left-color:#5b6b60}
+.mes .cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.mes .cab b{font-family:"Cormorant Garamond",serif;font-size:25px}.mes .est{color:var(--ou2);font-size:17px;letter-spacing:2px;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;margin:4px 0}.tag.v{background:var(--vd);color:#062012}.tag.s{background:#5b6b60;color:#fff}
+.lst{margin:4px 0 0;padding-left:18px;font-size:14.5px;line-height:1.5;color:#dfe6df}.lst li{margin:3px 0}
+.ok{color:var(--vd);font-weight:800}.cu{color:var(--vm);font-weight:800}
+.ceu{font-size:13.5px;color:var(--mu);margin-top:6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}
+.cal div{aspect-ratio:1;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;font-weight:700}
+.cal .n3{background:#1f8a4c;color:#fff}.cal .n2{background:#1c3628;color:#dfe6df}.cal .n1{background:#3a2622;color:#f0b3a5}.cal small{font-size:9px;font-weight:400;opacity:.8}
+.leg{font-size:12.5px;color:var(--mu)}
+.bt{display:block;width:100%;border:0;border-radius:14px;background:linear-gradient(180deg,var(--ou2),#d9a23a);color:#1b1405;font-weight:800;font-size:16.5px;padding:15px;margin:14px 0 0;cursor:pointer}
+.aviso{font-size:12px;color:#7d8d82;line-height:1.5;margin:18px 0 0;text-align:center}
+.msg{text-align:center;padding:60px 10px;color:var(--mu)}
+@media print{body{background:#fff;color:#111}.card{background:#fff;border-color:#ccc;break-inside:avoid}.card p,.lst{color:#222}.bt{display:none}h2{color:#8a6414}.chips b{background:#f3f3f3;border-color:#ddd}}
+</style>
+<script src="/motor.js"></script><script src="/tema-dinheiro.js"></script>
+</head><body><div class="wrap" id="app"><div class="msg">Abrindo o seu mapa…</div></div>
+<script>
+var M=MOTOR,TD=TEMA_DINHEIRO,API="https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/t1990";
+var q=new URLSearchParams(location.search),app=document.getElementById("app");
+function est(n){return "★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n)}
+function dd(m,d){return ("0"+d).slice(-2)+"/"+("0"+m).slice(-2)}
+function Mai(s){return s[0].toUpperCase()+s.slice(1)}
+function desenha(o){var P=M.perfil({d:o.d,m:o.m,a:o.a,nome:o.nome}),A=M.ano(P,TD),t=TD.ano[P.ap],h="",comp=o.plano==="2",fonte=o.fonte&&TD.fonte[o.fonte];
+h+='<h1>O <em>Mapa do Dinheiro</em> 2027 de '+(P.nome||"você")+'</h1><p class="sm">'+P.simbolo+' '+P.signo+' · nascido(a) em '+P.d+'/'+P.m+'/'+P.a+(comp?' · Mapa Completo':'')+'</p>';
+h+='<div class="card"><div class="big"><div class="n">'+P.ap+'</div><div class="t">'+t.t+'</div></div><p>'+t.f+'</p>'+(fonte?'<p>'+fonte+'</p>':'')+'<div class="chips"><b>Número da sorte: '+t.n+'</b><b>Cor: '+t.cor+'</b></div></div>';
+h+='<div class="card"><p style="margin:0"><b>A nota do seu dinheiro em cada mês</b></p><div class="graf">'+A.meses.map(function(m){var c=A.virada.indexOf(m.m)>=0?"vr":(A.piores.indexOf(m.m)>=0?"sg":"");return '<div class="'+c+'"><i style="height:'+m.nota*20+'%"></i><span>'+m.nome.slice(0,3)+'</span></div>'}).join("")+'</div><p class="leg">Verde: meses de virada · Cinza: meses de segurar</p></div>';
+h+='<div class="card"><p><b>Seus 3 meses de virada:</b></p><div class="chips">'+A.virada.map(function(m){return '<b class="ok">'+Mai(M.MESES[m-1])+'</b>'}).join("")+'</div><p><b>Seus 2 meses de segurar:</b></p><div class="chips">'+A.piores.slice().sort(function(a,b){return a-b}).map(function(m){return '<b class="cu">'+Mai(M.MESES[m-1])+'</b>'}).join("")+'</div><p>Nos meses de virada, coloque em prática o que você mais quer em 2027'+(o.meta?' (<b>'+o.meta.toLowerCase()+'</b>)':'')+'. Nos de segurar, evite dívida nova e compra grande.</p></div>';
+h+='<h2>Mês a mês</h2>';
+A.meses.forEach(function(m){var v=A.virada.indexOf(m.m)>=0,s=A.piores.indexOf(m.m)>=0,tx=TD.mes[m.mp];
+h+='<div class="card mes'+(v?' vr':s?' sg':'')+'"><div class="cab"><b>'+Mai(m.nome)+'</b><span class="est">'+est(m.nota)+'</span></div>'+(v?'<span class="tag v">MÊS DE VIRADA</span>':s?'<span class="tag s">MÊS DE SEGURAR</span>':'')+'<p><b>Mês pessoal '+m.mp+': '+tx.t.toLowerCase()+'.</b> '+tx.fa+'</p><p><b>Evite:</b> '+tx.ev+'</p>';
+if(m.fortes.length)h+='<p class="ok">Dias fortes</p><ul class="lst">'+m.fortes.map(function(f){return '<li><b>'+dd(m.m,f.d)+'</b>: '+f.por+'</li>'}).join("")+'</ul>';
+if(m.cuidado.length)h+='<p class="cu">Dias de cuidado</p><ul class="lst">'+m.cuidado.map(function(f){return '<li><b>'+dd(m.m,f.d)+'</b>: '+f.por+'</li>'}).join("")+'</ul>';
+if(m.por.length)h+='<p class="ceu">No céu: '+m.por.join(" · ")+'.</p>';
+if(comp)h+='<p><b>Amor:</b> '+TD.amor[m.mp]+' <b>Trabalho:</b> '+TD.trabalho[m.mp]+'</p>';
+h+='</div>'});
+h+='<h2>O seu ritual de 31/12</h2><div class="card"><p>'+t.r+'</p><p>Vista algo na cor <b>'+t.cor.toLowerCase()+'</b> e repita: "Em 2027 o dinheiro chega, fica e multiplica".</p></div>';
+if(comp){h+='<h2>Calendário dos 365 dias</h2><p class="leg">Verde: dia bom para dinheiro · Escuro: dia neutro · Vermelho: dia de cuidado. Embaixo, o signo da lua.</p>';
+for(var m=1;m<=12;m++){var pri=new Date(Date.UTC(2027,m-1,1)).getUTCDay(),c='';for(var b=0;b<pri;b++)c+='<div></div>';for(var d=1;d<=M.DIM[m-1];d++){var x=M.dia(P,m,d);c+='<div class="n'+x.nota+'">'+d+'<small>'+x.lua.slice(0,3)+'</small></div>'}
+h+='<div class="card"><p style="margin:0 0 4px"><b>'+Mai(M.MESES[m-1])+'</b></p><div class="cal" style="font-size:10px;color:var(--mu)"><div>D</div><div>S</div><div>T</div><div>Q</div><div>Q</div><div>S</div><div>S</div></div><div class="cal">'+c+'</div></div>'}}
+h+='<button class="bt" onclick="print()">Salvar em PDF</button>';
+h+='<p class="aviso">Previsão astrológica e numerológica para reflexão e planejamento: numerologia pitagórica do ano, do mês e do dia pessoal, e posições reais de Júpiter, Mercúrio e da Lua em 2027 (horário de Brasília). Não é recomendação financeira nem promessa de ganho.<br>Garantia de 7 dias: responda o e-mail de acesso pedindo o reembolso.'+(o.ref?'<br>Pedido '+o.ref:'')+'</p>';
+app.innerHTML=h}
+if(q.get("demo")==="1")desenha({d:+q.get("d")||5,m:+q.get("m")||8,a:+q.get("a")||1975,nome:q.get("n")||"Ana",plano:q.get("p")||"1",fonte:q.get("f")||"Salário (CLT)",meta:q.get("meta")||"Juntar uma reserva"});
+else{var ref=q.get("ref")||"";fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({acao:"acesso",ref:ref})}).then(function(r){return r.json()}).then(function(j){if(j.pago){j.ref=ref;j.plano="2";desenha(j)}else app.innerHTML='<div class="msg">Ainda não encontramos o pagamento deste pedido. Se você acabou de pagar, espere 1 minuto e atualize a página.</div>'}).catch(function(){app.innerHTML='<div class="msg">Não consegui abrir o mapa agora. Atualize a página.</div>'})}
+</script></body></html>

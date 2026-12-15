@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seu pedido · Seu Número Mestre 2027</title><meta name="robots" content="noindex">
+<style>
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f4f1ec;color:#222}.w{max-width:640px;margin:0 auto;background:#fff;min-height:100vh;padding:0 0 30px}
+.top{background:#2b1748;color:#fff;text-align:center;padding:16px;font-family:Arial,sans-serif;font-weight:700}
+.in{padding:18px 20px}h1{font-size:40px;margin:6px 0;color:#2b1748}h2{font-size:21px;color:#2b1748;margin:26px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px}
+p,li{font-size:17px;line-height:1.6}.lead{font-size:18px}.mini{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#888}
+.cap{text-align:center;padding:10px 0}.ora,.msg{background:#faf6ee;border-left:4px solid #2b1748;padding:14px 16px;font-size:17.5px;line-height:1.7;font-style:italic;margin:12px 0}
+.msg span{display:block;text-align:right;font-style:normal;font-weight:700;margin-top:6px}.nota{font-size:14.5px;color:#666;font-family:Arial,sans-serif}
+.tb{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:15px}.tb td{border-bottom:1px solid #eee;padding:8px 6px}.ag{color:#16794c;font-weight:700}.es{color:#a06400;font-weight:700}.cu{color:#2b5ea8;font-weight:700}
+.arq a{display:block;background:#16794c;color:#fff;text-decoration:none;font-family:Arial,sans-serif;font-weight:700;text-align:center;padding:15px;border-radius:12px;margin:10px 0;font-size:16px}
+.bt{display:block;width:100%;background:#fff;border:2px solid #2b1748;color:#2b1748;font-family:Arial,sans-serif;font-weight:700;padding:13px;border-radius:12px;font-size:15px;margin:18px 0 6px;cursor:pointer}
+.msgx{font-family:Arial,sans-serif;text-align:center;padding:40px 20px;font-size:16px}.rod{font-family:Arial,sans-serif;font-size:12px;color:#888;text-align:center;padding:0 20px}
+@media print{.top,.bt,.rod{display:none}body,.w{background:#fff}}
+</style></head><body><div class="w"><div class="top">Seu Número Mestre 2027</div><div class="in" id="app"><div class="msgx">Abrindo o seu pedido…</div></div>
+<div class="rod">Guarde o e-mail do pedido: o link abre de novo em qualquer aparelho. Garantia de 7 dias: responda o e-mail se não gostar.</div></div>
+<script src="/motor.js"></script><script src="/numero.js?v=1"></script>
+<script>
+var API="https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/t1990",q=new URLSearchParams(location.search),ref=q.get("ref")||"",app=document.getElementById("app"),tent=0;
+function arqs(j){if(!j.arquivos||!j.arquivos.length)return"";return '<h2>Seus arquivos</h2><div class="arq">'+j.arquivos.map(function(a){return '<a href="'+a.url+'" target="_blank" rel="noopener">⬇ '+a.n+'</a>'}).join("")+'</div><p class="nota">O link de download vale por 7 dias. Pra baixar de novo depois, abra esta página pelo e-mail do pedido.</p>'}
+function mostra(j){var h="";if(typeof render==="function")h+=render(j)+'<button class="bt" onclick="print()">Salvar em PDF / imprimir</button>';
+ else h+='<div class="cap"><div class="mini">Pagamento confirmado</div><h1 style="font-size:30px">Obrigada, '+(j.nome||"")+'!</h1><p class="lead">O seu <b>Seu Número Mestre 2027</b> está pronto pra baixar.</p></div>';
+ app.innerHTML=h+arqs(j)}
+function busca(){fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({acao:"status",ref:ref})}).then(function(r){return r.json()}).then(function(j){
+ if(j&&j.pago){try{if(!sessionStorage.getItem("t9p"+ref)&&window.fbq){fbq("track","Purchase",{value:j.valor,currency:"BRL"},{eventID:"t1990-"+ref});sessionStorage.setItem("t9p"+ref,"1")}}catch(e){}mostra(j)}
+ else if(j&&j.status){app.innerHTML='<div class="msgx">Ainda não encontramos o pagamento deste pedido. Se você acabou de pagar, aguarde: esta página atualiza sozinha.</div>';if(tent++<60)setTimeout(busca,5000)}
+ else app.innerHTML='<div class="msgx">Não encontrei este pedido. Abra pelo link do e-mail.</div>'}).catch(function(){app.innerHTML='<div class="msgx">Sem conexão. Atualize a página.</div>'})}
+if(q.get("demo")==="1"&&typeof render==="function"){mostra({nome:q.get("n")||"Maria",d:+(q.get("d")||12),m:+(q.get("m")||9),a:+(q.get("a")||1968),arquivos:[]})}else busca();
+</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1226670590022207');fbq('track','PageView');</script>
+</body></html>
