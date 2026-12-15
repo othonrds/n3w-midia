@@ -151,8 +151,10 @@ const MED=new Set();function mede(n,t){if(TESTE||P.get('testeprevia')||MED.has(n
 mede(0,'abriu a página');
 const API='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/noel';
 const PIXEL='2265917824270769';
+// pixel próprio do Noel na BM do Bruno (15/12): dispara junto com o antigo; conjuntos novos otimizam nele
+const PIXEL2='29253398734329096';
 const VALE=(P.get('vale')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-if(!TESTE){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView');}
+if(!TESTE){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('init',PIXEL2);fbq('track','PageView');}
 const ev=(n,d,o)=>{try{if(window.fbq)fbq('track',n,d||{},o||{})}catch(e){}};
 const ck=n=>{const m=document.cookie.match('(^|;)\\s*'+n+'=([^;]*)');return m?decodeURIComponent(m[2]):''};
 const slug=n=>(n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');

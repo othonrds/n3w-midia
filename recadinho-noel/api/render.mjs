@@ -81,6 +81,8 @@ export default async function handler(req, res) {
     await chamar({ acao: 'vales', ref }, FN + '-planos').catch(() => {});
     // pós-venda: libera o vídeo extra de quem indicou (se este pedido veio de indicação) e agenda os e-mails de indicação e de reação
     await chamar({ acao: 'posvenda', ref }, FN + '-planos').catch(() => {});
+    // compra pelo servidor para o pixel próprio do Noel (a função noel segue mandando para o pixel antigo)
+    await chamar({ ref }, FN + '-capi').catch(() => {});
     await fs.rm(tmp, { recursive: true, force: true });
     return res.status(200).json({ ok: true, seg: Math.round((Date.now() - t0) / 1000), duracao: v.duracao, nomeNaBiblioteca: v.nomeNaBiblioteca, fim: fim.j });
   } catch (e) {
