@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jacira · abrindo o WhatsApp</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5efe6;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#3b2a1f;text-align:center}
+.b{padding:24px}.s{width:34px;height:34px;border:3px solid #d8c7b3;border-top-color:#25d366;border-radius:50%;margin:0 auto 14px;animation:g .8s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+a{display:none;margin-top:16px;background:#25d366;color:#fff;text-decoration:none;padding:14px 22px;border-radius:30px;font-weight:600}
+</style>
+<script>
+/* 15/12 (Othon 03h31Z): roteador SEM clique. Anúncio -> esta página -> em <1 s abre o WhatsApp de um chip sorteado.
+   Chips = rpc jacira_chips_sorteio() (só Jacira, ativo, CONNECTED, verde/sem nota, não bloqueado; a vigia do amarelo põe ativo=false e o chip sai sozinho).
+   Mesma cliente cai sempre no mesmo chip (jp_chip) enquanto ele estiver na lista. ?chip=<número> força. Pixel 1171 (Afrodite). */
+window.PIXEL_ID="1171343438720373";
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',window.PIXEL_ID); fbq('track','PageView');
+</script>
+</head>
+<body>
+<div class="b"><div class="s"></div><div>Abrindo a conversa com a Jacira…</div><a id="bt" href="#">Abrir o WhatsApp</a></div>
+<script>
+(function(){
+  var RESERVA=['5531976151361','5521910055729'];
+  var SB='https://cdtfglylekiyxdmrgbne.supabase.co';
+  var KEY='sb_publishable_CVZTk5jPKg5XAQo6QUJeTQ_YxMAUX7h';
+  var REG=SB+'/functions/v1/jacira-perfil';
+  function q(n){ try{ return new URLSearchParams(location.search).get(n)||''; }catch(e){ return ''; } }
+  function ck(n){ try{ var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)')); return m?decodeURIComponent(m[1]):''; }catch(e){ return ''; } }
+  function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+  function rnd(n){ var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s=''; for(var i=0;i<n;i++){ s+=a.charAt(Math.floor(Math.random()*a.length)); } return s; }
+  var vid=ls('jp_vid'); if(!vid){ vid=Date.now().toString(36)+rnd(6); ls('jp_vid',vid); }
+  var c=rnd(5), foi=false;
+  function envia(o){ try{
+    var fbclid=q('fbclid'), fbc=ck('_fbc'); if(!fbc && fbclid){ fbc='fb.1.'+Date.now()+'.'+fbclid; }
+    o.vid=vid; o.braco='redirect'; o.teste=q('teste')==='1';
+    o.utm_source=q('utm_source'); o.utm_medium=q('utm_medium'); o.utm_campaign=q('utm_campaign'); o.utm_content=q('utm_content'); o.utm_term=q('utm_term'); o.adset_id=q('adset_id');
+    o.fbclid=fbclid; o.fbc=fbc; o.fbp=ck('_fbp'); o.url=location.href.slice(0,800); o.referrer=(document.referrer||'').slice(0,400);
+    var d=JSON.stringify(o);
+    if(navigator.sendBeacon && navigator.sendBeacon(REG,new Blob([d],{type:'text/plain'}))) return;
+    fetch(REG,{method:'POST',body:d,keepalive:true,mode:'no-cors',headers:{'content-type':'text/plain'}}).catch(function(){});
+  }catch(e){} }
+  function escolhe(lista){
+    if(!lista || !lista.length) lista=RESERVA;
+    var f=q('chip').replace(/\D/g,''); if(f && lista.indexOf(f)>=0) return f;
+    var g=ls('jp_chip'); if(g && lista.indexOf(g)>=0) return g;
+    var n=lista[Math.floor(Math.random()*lista.length)]; ls('jp_chip',n); return n;
+  }
+  function vai(lista){
+    if(foi) return; foi=true;
+    var n=escolhe(lista);
+    var url='https://wa.me/'+n+'?text='+encodeURIComponent('Oi Jacira! Quero uma leitura de tarô 🔮 #'+c);
+    envia({tipo:'clique',codigo:c,botao:'redirect',chip:n});
+    try{ fbq('track','Contact',{content_name:'redirect'},{eventID:'ct-'+c}); }catch(e){}
+    var bt=document.getElementById('bt'); bt.href=url;
+    setTimeout(function(){ location.replace(url); },150);
+    setTimeout(function(){ bt.style.display='inline-block'; },2500);
+  }
+  envia({tipo:'visita'});
+  setTimeout(function(){ vai(null); },700); /* rede lenta: usa a reserva */
+  try{
+    fetch(SB+'/rest/v1/rpc/jacira_chips_sorteio',{method:'POST',headers:{apikey:KEY,'content-type':'application/json'},body:'{}'})
+      .then(function(r){ return r.json(); }).then(function(l){ vai(Array.isArray(l)?l:null); }).catch(function(){ vai(null); });
+  }catch(e){ vai(null); }
+})();
+</script>
+</body>
+</html>
