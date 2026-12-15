@@ -202,11 +202,12 @@ function pix(p,j){
   window.scrollTo(0,0);
   app.innerHTML='<a class="vol" href="#">‹ Voltar para a área</a><div class="mk">PIX DE '+R$(j.valor)+'</div><h2>'+esc(p.nome)+'</h2><div class="mut">Copie o código e pague no app do seu banco. Ele abre aqui sozinho quando o Pix cair.</div>'
   +'<div class="qr">'+(j.qr64?'<img src="data:image/png;base64,'+j.qr64+'" alt="QR Code do Pix">':'')+'<div class="cc" id="cc">'+esc(j.qr)+'</div><button class="bt" id="cp" style="margin-top:12px">Copiar código do Pix</button></div>'
-  +'<div class="mut" id="stx" style="text-align:center;margin-top:16px">Esperando o pagamento…</div><button class="bt g" id="jp">Já paguei</button>';
+  +'<div class="mut" id="stx" style="text-align:center;margin-top:16px">Esperando o pagamento…</div><button class="bt g" id="jp">Já paguei</button>'+(j.teste?'<button class="bt" id="sim" style="margin-top:10px;background:#b45309">Simular pagamento (só teste)</button>':'');
   document.getElementById('cp').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(j.qr):Promise.reject()).then(function(){b.textContent='Copiado ✓';ev('copiou-pix',p.id)}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById('cc'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy');b.textContent='Copiado ✓'})};
   var n=0,tm;function olha(){api({acao:'status',t:T,ref:j.ref}).then(function(s){if(s.pago){clearInterval(tm);document.getElementById('stx').innerHTML='<b style="color:#6ee7b7">Pix recebido! Liberando…</b>';setTimeout(function(){location.hash='';carrega()},1200)}})}
   tm=setInterval(function(){if(++n>120||!document.getElementById('stx'))return clearInterval(tm);olha()},5000);
   document.getElementById('jp').onclick=olha;
+  var sm=document.getElementById('sim');if(sm)sm.onclick=function(){sm.disabled=true;sm.textContent='Simulando…';api({acao:'simular_teste',t:T,ref:j.ref}).then(olha)};
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/area/sw.js').catch(function(){});
 inicio();
