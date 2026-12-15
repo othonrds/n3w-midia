@@ -119,7 +119,7 @@ input:focus{outline:none;border-color:var(--gold)}
 </style>
 </head>
 <body>
-<div class="top">🎄 <span id="faltam">Faltam poucos dias para o Natal</span> · a Novena de Natal começa dia 16</div>
+<div class="top">🎄 <span id="faltam">Faltam poucos dias para o Natal</span><span id="nov"> · Novena dia 16</span></div>
 
 <section class="hero" style="padding-top:34px">
  <div class="wrap">
@@ -260,7 +260,7 @@ input:focus{outline:none;border-color:var(--gold)}
   <div class="kick">Dúvidas frequentes</div>
   <h2>Antes de <em>você decidir</em></h2>
   <details><summary>Para qual idade é o kit?</summary><p>Para crianças de 3 a 10 anos. Os pequenos colorem, colam as figurinhas e brincam de memória; os maiores fazem o caça-palavras, o labirinto e leem as pistas do caça ao tesouro.</p></details>
-  <details><summary>Já é dia 15. Ainda vale a pena?</summary><p>Vale. O Caminho até o Natal começa no dia em que você recebe: as casas dos dias que já passaram viram um "começo atrasado" divertido, e a Novena de Natal começa dia 16.</p></details>
+  <details><summary>Ainda dá tempo de usar este ano?</summary><p>Vale. O Caminho até o Natal começa no dia em que você recebe: as casas dos dias que já passaram viram um "começo atrasado" divertido, e a Novena de Natal começa dia 16.</p></details>
   <details><summary>Recebo alguma coisa pelo correio?</summary><p>Não. São materiais digitais: você abre no celular ou no computador e imprime em casa ou numa papelaria, em folha A4 comum.</p></details>
   <details><summary>Preciso ser religiosa para usar?</summary><p>Não. A História do Natal e a Novena são para as famílias que querem viver o sentido cristão do Natal. As atividades, os jogos e a cartinha servem para qualquer família.</p></details>
   <details><summary>Como recebo o acesso?</summary><p>Logo depois que o Pix é confirmado, o kit abre na tela e o link chega no seu e-mail. Guarde o e-mail para abrir de novo quando quiser.</p></details>
@@ -271,8 +271,9 @@ input:focus{outline:none;border-color:var(--gold)}
 <section class="final">
  <div class="wrap">
   <div class="star" style="font-size:38px">⭐</div>
-  <h2 style="margin-top:8px">Este Natal, <em>juntos à mesa.</em></h2>
-  <p class="lead">Seis materiais, 38 páginas e muitas noites em família por R$ 39,90.</p>
+  <h2 style="margin-top:8px;font-size:34px;line-height:1.15">Este ano, o Natal dos seus filhos <em>começa em casa.</em></h2>
+  <p class="lead" style="font-family:'Playfair Display',serif;font-style:italic;color:#e9c46a;font-size:19px;margin:14px 0 18px">Menos tela, mais mesa: noites que eles vão lembrar.</p>
+  <p class="lead">O caminho até o Natal com figurinhas, a história do Natal nas mãos das crianças, jogos para as noites de dezembro e a família reunida na novena. Tudo pronto, de hoje até a noite de Natal, por R$ 39,90. Garantia de 7 dias.</p>
   <button class="cta" onclick="abrirDados('2')">QUERO O KIT NOITE FELIZ</button>
  </div>
 </section>
@@ -303,7 +304,7 @@ input:focus{outline:none;border-color:var(--gold)}
 var API="https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/natal",PRECOS={"2":"39,90","3":"19,90"};
 function $(i){return document.getElementById(i)}
 function fb(){try{fbq.apply(null,arguments)}catch(e){}}
-(function(){var n=new Date(),br=new Date(n.getTime()-3*36e5),d=24-br.getUTCDate();if(br.getUTCMonth()===11&&d>0)$("faltam").textContent="Faltam "+d+(d===1?" dia":" dias")+" para a noite de Natal";else if(br.getUTCMonth()===11&&d===0)$("faltam").textContent="Hoje é véspera de Natal"})();
+(function(){var n=new Date(),br=new Date(n.getTime()-3*36e5),d=24-br.getUTCDate();if(br.getUTCMonth()!==11)return;if(d>0)$("faltam").textContent="Faltam "+d+(d===1?" dia":" dias")+" para o Natal";else if(d===0)$("faltam").textContent="Hoje é véspera de Natal";if(br.getUTCDate()>=16)$("nov").textContent=""})();
 document.querySelectorAll("[data-abre]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();abrirDados("2")})});
 var PLANO="2",REF=null,poll=null,DESC=false,DESCV=false;
 function dAberto(){return $("mDados").classList.contains("on")}
