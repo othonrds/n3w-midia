@@ -13,7 +13,7 @@
 // Tudo nasce PAUSADO. Ativar ou aumentar orçamento exige o campo `autorizacao_humana`
 // com a frase de autorização do Othon, que fica registrada no log da resposta.
 
-const SERVER_INFO = { name: "n3w-meta", version: "0.5.2" };
+const SERVER_INFO = { name: "n3w-meta", version: "0.6.0" };
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 // ---------------------------------------------------------------- Graph API
@@ -181,6 +181,87 @@ async function travaAtribuicao(env, ids) {
     for (const c of cs) {
       if (Date.parse(c.created_time) >= ATRIB_CORTE && !atribuicaoOk(c.attribution_spec)) ruins.push({ objeto: id, conjunto: c.id, nome: c.name, atribuicao: descAtrib(c.attribution_spec) });
     }
+  }
+  return ruins;
+}
+
+// ---------------------------------------------------------------- REGRAS INQUEBRÁVEIS (Othon 15/12/2026)
+// Todo conjunto: otimiza para COMPRA (OFFSITE_CONVERSIONS + PURCHASE, nunca conversa), pixel de um produto da tabela
+// regras_produto (Supabase), página do MESMO produto do pixel e, na Jacira, só os chips liberados. Atribuição 1 dia e
+// sem Audience Network já têm travas próprias. Fonte: RPC regras_produto_ler (cache 5 min); banco fora = cópia abaixo.
+const REGRAS_RESERVA = [
+  { produto: "EG", nome: "Estrela Guia", pixel_id: "1825115638683940", destino: "site", dominios: ["estrela-guia-tarot.vercel.app", "estrela-guia-3x.vercel.app"], chips: [] },
+  { produto: "MOV", nome: "Movimento Leve", pixel_id: "1158352466957348", destino: "site", dominios: ["movimento-leve.vercel.app"], chips: [] },
+  { produto: "NOEL", nome: "Recadinho do Noel", pixel_id: "29253398734329096", destino: "site", dominios: ["recadinho-noel.vercel.app"], chips: [] },
+  { produto: "JAC", nome: "Jacira (tarô no WhatsApp)", pixel_id: "1425307709487344", destino: "whatsapp", dominios: ["api.whatsapp.com", "wa.me"], chips: ["5531976151361"] },
+  { produto: "TESTE", nome: "Pixel de Testes", pixel_id: "1226670590022207", destino: "site", dominios: ["oferta-do-dia-2027.vercel.app"], chips: [] },
+];
+let _regras = null;
+async function regrasProduto(env) {
+  if (_regras && _regras.exp > Date.now()) return _regras.v;
+  let v = null;
+  if (env.SUPABASE_URL && env.SUPABASE_ANON) {
+    try {
+      const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/regras_produto_ler`, { method: "POST", headers: { apikey: env.SUPABASE_ANON, Authorization: `Bearer ${env.SUPABASE_ANON}`, "Content-Type": "application/json" }, body: "{}", signal: AbortSignal.timeout(5000) });
+      if (r.ok) { const j = await r.json(); if (Array.isArray(j) && j.length) v = j; }
+    } catch {}
+  }
+  if (!v) v = REGRAS_RESERVA;
+  _regras = { v, exp: Date.now() + 5 * 60 * 1000 };
+  return v;
+}
+const soDigitos = (x) => String(x || "").replace(/\D/g, "");
+const dominioDe = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch { return ""; } };
+function linksDoCriativo(c) {
+  const s = (c && c.object_story_spec) || {};
+  const l = [s.link_data && s.link_data.link, s.link_data && s.link_data.call_to_action && s.link_data.call_to_action.value && s.link_data.call_to_action.value.link,
+    s.video_data && s.video_data.call_to_action && s.video_data.call_to_action.value && s.video_data.call_to_action.value.link,
+    ...(((c && c.asset_feed_spec && c.asset_feed_spec.link_urls) || []).map((x) => x.website_url))];
+  return [...new Set(l.filter(Boolean).map(String))];
+}
+// Confere um conjunto (otimização, pixel, destino/chip) e, se vierem, os links dos anúncios. Devolve lista de problemas.
+function problemasConjunto(c, regras, links = []) {
+  const p = [];
+  const po = c.promoted_object || {};
+  if ((c.optimization_goal || "OFFSITE_CONVERSIONS") !== "OFFSITE_CONVERSIONS" || (po.custom_event_type || "PURCHASE") !== "PURCHASE")
+    p.push(`otimiza para ${c.optimization_goal === "CONVERSATIONS" ? "CONVERSA" : c.optimization_goal || "?"}${po.custom_event_type && po.custom_event_type !== "PURCHASE" ? "/" + po.custom_event_type : ""}, não para COMPRA`);
+  const regra = regras.find((r) => String(r.pixel_id) === String(po.pixel_id || ""));
+  if (!po.pixel_id) p.push("sem pixel");
+  else if (!regra) p.push(`pixel ${po.pixel_id} não é o pixel de nenhum produto (${regras.map((r) => r.nome + " " + r.pixel_id).join(", ")})`);
+  if (regra) {
+    if (regra.destino === "whatsapp") {
+      const n = soDigitos(po.whatsapp_phone_number);
+      if (n && !(regra.chips || []).includes(n)) p.push(`chip ${n} não liberado (liberados: ${(regra.chips || []).join(", ") || "nenhum"})`);
+    } else if (c.destination_type === "WHATSAPP") p.push(`manda para o WhatsApp com o pixel do ${regra.nome}`);
+    const ok = new Set((regra.dominios || []).map((d) => String(d).toLowerCase()));
+    const fora = [...new Set(links.map(dominioDe).filter(Boolean))].filter((d) => !ok.has(d));
+    if (fora.length) {
+      const dono = regras.find((r) => fora.some((d) => (r.dominios || []).includes(d)));
+      p.push(`página ${fora.join(", ")}${dono ? " (é do " + dono.nome + ")" : ""} com o pixel do ${regra.nome}`);
+    }
+  }
+  return p;
+}
+const ERRO_REGRAS = "Recusado pela TRAVA DAS REGRAS INQUEBRÁVEIS (Othon 15/12): todo conjunto otimiza para COMPRA, com o pixel do produto, a página do mesmo produto e, na Jacira, só o chip liberado (tabela regras_produto). Nada foi gravado/ativado. Detalhe: ";
+const CAMPOS_REGRA = "id,name,campaign_id,status,optimization_goal,promoted_object,destination_type";
+// Conjuntos que vão entregar ao ativar o objeto (conjunto, anúncio ou campanha → seus conjuntos ACTIVE) + links dos anúncios.
+async function travaRegras(env, ids) {
+  const regras = await regrasProduto(env);
+  const ruins = [];
+  for (const id of ids) {
+    try {
+      let cs = null, soAnuncio = null;
+      try { const c = await graph(env, "GET", id, { fields: CAMPOS_REGRA }); if (c && c.campaign_id) cs = [c]; } catch {}
+      if (!cs) { try { const ad = await graph(env, "GET", id, { fields: "adset_id,creative{object_story_spec,asset_feed_spec}" }); if (ad && ad.adset_id) { cs = [await graph(env, "GET", ad.adset_id, { fields: CAMPOS_REGRA })]; soAnuncio = ad; } } catch {} }
+      if (!cs) { const todos = await graphAll(env, `${id}/adsets`, { fields: CAMPOS_REGRA }, 500); cs = todos.filter((c) => c.status === "ACTIVE"); }
+      for (const c of cs) {
+        let links = [];
+        if (soAnuncio) links = linksDoCriativo(soAnuncio.creative);
+        else { try { const ads = await graphAll(env, `${c.id}/ads`, { fields: "id,status,creative{object_story_spec,asset_feed_spec}" }, 100); for (const a of ads) if (a.status !== "DELETED" && a.status !== "ARCHIVED") links.push(...linksDoCriativo(a.creative)); } catch {} }
+        const p = problemasConjunto(c, regras, links);
+        if (p.length) ruins.push({ objeto: id, conjunto: c.id, nome: c.name, problemas: p });
+      }
+    } catch (e) { ruins.push({ objeto: id, erro: "não consegui conferir as regras: " + String(e.message) }); }
   }
   return ruins;
 }
@@ -382,8 +463,8 @@ const TOOLS = [
     description: "Cria conjunto SEMPRE PAUSADO. Programação de horário (programacao) exige orçamento VITALÍCIO no conjunto (orcamento_total_reais + fim) e campanha SEM orçamento (não CBO). Para Advantage+ com público sugerido: advantage_plus=true e publicos_sugeridos=[ids]. targeting_json permite passar o targeting completo da Meta. Posicionamento: sempre manual facebook+instagram (Audience Network é recusado, regra 12/12).",
     inputSchema: S({
       conta: CONTA, campanha_id: str("campanha"), nome: str("nome"),
-      pixel_id: str("pixel para OFFSITE_CONVERSIONS"), evento: str("padrão PURCHASE"),
-      otimizacao: str("padrão OFFSITE_CONVERSIONS"), orcamento_diario_reais: num("só se a campanha não for CBO"),
+      pixel_id: str("OBRIGATÓRIO: pixel do produto (regras_produto). EG 1825115638683940 · Movimento 1158352466957348 · Noel 29253398734329096 · Jacira 1425307709487344 · Testes 1226670590022207"), evento: str("só PURCHASE (regra inquebrável)"),
+      otimizacao: str("só OFFSITE_CONVERSIONS (compra). Conversa/CONVERSATIONS é RECUSADO (regra 15/12)"), orcamento_diario_reais: num("só se a campanha não for CBO"),
       paises: { type: "array", items: { type: "string" }, description: "padrão [\"BR\"]" },
       idade_min: num("padrão 18"), idade_max: num("padrão 65"),
       advantage_plus: { type: "boolean", description: "público Advantage+ (padrão true)" },
@@ -396,13 +477,17 @@ const TOOLS = [
       roas_minimo: num("ROAS mínimo (ex.: 1.2) — obrigatório quando a campanha usa LOWEST_COST_WITH_MIN_ROAS"),
       programacao: { type: "array", items: { type: "object" }, description: "horários de veiculação no fuso da conta, ex.: [{\"de\":10,\"ate\":17},{\"de\":0,\"ate\":2}] (horas cheias; dias opcional 0=dom..6=sáb). Só com orçamento vitalício" },
       estrategia_lance: str("estratégia de lance do conjunto quando ele tem orçamento próprio (padrão LOWEST_COST_WITHOUT_CAP; COST_CAP, LOWEST_COST_WITH_BID_CAP, LOWEST_COST_WITH_MIN_ROAS)"),
-      destino: str("opcional: destination_type do conjunto, ex.: WHATSAPP (clique para WhatsApp; use com otimizacao CONVERSATIONS)"),
+      destino: str("opcional: WHATSAPP (só Jacira, com pixel da Jacira e otimização de COMPRA)"),
       pagina_id: str("opcional: página no promoted_object (obrigatória com destino WHATSAPP)"),
       whatsapp: str("opcional: número do WhatsApp no promoted_object, só dígitos com DDI (ex.: 554888168343)"),
       atribuicao_dias: num("REGRA FIXA (08/12): sempre 1 dia após o clique. Omita (padrão 1). Qualquer outro valor é recusado."),
     }, ["campanha_id", "nome"]),
     run: async (env, a) => {
       if (a.atribuicao_dias != null && Number(a.atribuicao_dias) !== 1) throw new Error("Recusado: regra fixa do Othon (08/12) — todo conjunto novo nasce com atribuição de 1 dia após o clique. Omita atribuicao_dias.");
+      {
+        const pr = problemasConjunto({ optimization_goal: a.otimizacao || "OFFSITE_CONVERSIONS", destination_type: a.destino, promoted_object: { pixel_id: a.pixel_id, custom_event_type: a.evento || "PURCHASE", whatsapp_phone_number: a.whatsapp } }, await regrasProduto(env));
+        if (pr.length) throw new Error(ERRO_REGRAS + pr.join("; "));
+      }
       const adv = a.advantage_plus !== false;
       // v26+: targeting_automation.advantage_audience precisa ser explícito (erro ADS_TARGETING__REQUIRE_EXPLICIT_ADVANTAGE_AUDIENCE_FLAG).
       const tj = a.targeting_json && (a.targeting_json.targeting_automation || {}).advantage_audience == null
@@ -455,6 +540,12 @@ const TOOLS = [
     description: "Duplica uma campanha (cópia PAUSADA). deep_copy=true copia conjuntos e anúncios. Regra 08/12: os conjuntos copiados recebem atribuição de 1 dia após o clique e são conferidos por GET (campo atribuicao_1d). Se algum falhar (ok=false), NÃO use a cópia: crie o conjunto do zero com criar_conjunto.",
     inputSchema: S({ campanha_id: str("origem"), deep_copy: { type: "boolean" }, sufixo_nome: str("opcional") }, ["campanha_id"]),
     run: async (env, a) => {
+      if (a.deep_copy) {
+        const regras = await regrasProduto(env);
+        const cs = await graphAll(env, `${a.campanha_id}/adsets`, { fields: CAMPOS_REGRA }, 500);
+        const ruins = cs.map((c) => ({ conjunto: c.id, nome: c.name, problemas: problemasConjunto(c, regras) })).filter((x) => x.problemas.length);
+        if (ruins.length) throw new Error(ERRO_REGRAS + "conjuntos da ORIGEM fora da regra (a cópia herda pixel e otimização): " + JSON.stringify(ruins.slice(0, 20)));
+      }
       const r = await graph(env, "POST", `${a.campanha_id}/copies`, {
         deep_copy: !!a.deep_copy, status_option: "PAUSED",
         rename_options: a.sufixo_nome ? { rename_suffix: a.sufixo_nome } : undefined,
@@ -469,6 +560,7 @@ const TOOLS = [
     description: "Duplica um conjunto (cópia PAUSADA), opcionalmente para outra campanha. Se deep_copy falhar por criativo antigo, use deep_copy=false e crie o anúncio depois. Regra 08/12: a cópia recebe atribuição de 1 dia após o clique, conferida por GET (atribuicao_1d). Se ok=false, NÃO use a cópia: crie do zero com criar_conjunto.",
     inputSchema: S({ conjunto_id: str("origem"), campanha_destino_id: str("opcional"), deep_copy: { type: "boolean" }, sufixo_nome: str("opcional") }, ["conjunto_id"]),
     run: async (env, a) => {
+      { const ruins = await travaRegras(env, [a.conjunto_id]); if (ruins.length) throw new Error(ERRO_REGRAS + "a ORIGEM está fora da regra (a cópia herda pixel e otimização): " + JSON.stringify(ruins)); }
       const r = await graph(env, "POST", `${a.conjunto_id}/copies`, {
         campaign_id: a.campanha_destino_id, deep_copy: !!a.deep_copy, status_option: "PAUSED",
         rename_options: a.sufixo_nome ? { rename_suffix: a.sufixo_nome } : undefined,
@@ -524,9 +616,13 @@ const TOOLS = [
     name: "criar_anuncio",
     description: "Cria anúncio SEMPRE PAUSADO num conjunto, usando um criativo existente.",
     inputSchema: S({ conta: CONTA, conjunto_id: str("conjunto"), criativo_id: str("criativo"), nome: str("nome") }, ["conjunto_id", "criativo_id", "nome"]),
-    run: async (env, a) => graph(env, "POST", `${act(env, a.conta)}/ads`, {
-      adset_id: a.conjunto_id, name: a.nome, status: "PAUSED", creative: { creative_id: a.criativo_id },
-    }),
+    run: async (env, a) => {
+      const c = await graph(env, "GET", a.conjunto_id, { fields: CAMPOS_REGRA });
+      const cr = await graph(env, "GET", a.criativo_id, { fields: "object_story_spec,asset_feed_spec" });
+      const pr = problemasConjunto(c, await regrasProduto(env), linksDoCriativo(cr));
+      if (pr.length) throw new Error(ERRO_REGRAS + pr.join("; "));
+      return graph(env, "POST", `${act(env, a.conta)}/ads`, { adset_id: a.conjunto_id, name: a.nome, status: "PAUSED", creative: { creative_id: a.criativo_id } });
+    },
   },
   {
     name: "pausar",
@@ -536,12 +632,14 @@ const TOOLS = [
   },
   {
     name: "ativar",
-    description: "ATIVA campanha/conjunto/anúncio. Bloqueado sem autorizacao_humana (regra inquebrável). TRAVA (12/12): recusa se algum conjunto que vai entregar tiver Audience Network ou posicionamento automático. TRAVA (08/12): recusa se algum conjunto criado após 08/12 20:28 BRT não tiver atribuição de 1 dia após o clique.",
+    description: "ATIVA campanha/conjunto/anúncio. Bloqueado sem autorizacao_humana (regra inquebrável). TRAVA (15/12): recusa conjunto que não otimiza para COMPRA, sem o pixel de um produto, com página de outro produto ou chip não liberado (regras_produto). TRAVA (12/12): recusa se algum conjunto que vai entregar tiver Audience Network ou posicionamento automático. TRAVA (08/12): recusa se algum conjunto criado após 08/12 20:28 BRT não tiver atribuição de 1 dia após o clique.",
     inputSchema: S({ ids: { type: "array", items: { type: "string" } }, autorizacao_humana: AUT }, ["ids", "autorizacao_humana"]),
     run: async (env, a) => {
       const aut = exigeAutorizacao(a, "ativar");
       const ruins = await travaAtribuicao(env, a.ids);
       const comAN = await travaAN(env, a.ids);
+      const foraRegra = await travaRegras(env, a.ids);
+      if (foraRegra.length) throw new Error(ERRO_REGRAS + JSON.stringify(foraRegra));
       if (comAN.length) throw new Error("Recusado pela TRAVA SEM AUDIENCE NETWORK (regra 12/12): conjunto com Audience Network ou posicionamento automático. Nada foi ativado. Corrija com editar_conjunto (publisher_platforms facebook+instagram) e tente de novo. Detalhe: " + JSON.stringify(comAN));
       if (ruins.length) throw new Error("Recusado pela TRAVA DE ATRIBUIÇÃO (regra 08/12): conjunto novo sem janela de 1 dia após o clique. Nada foi ativado. Recrie o conjunto com criar_conjunto (nasce com 1 dia). Detalhe: " + JSON.stringify(ruins));
       const out = [];
