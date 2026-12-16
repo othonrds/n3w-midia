@@ -13,7 +13,7 @@
 // Tudo nasce PAUSADO. Ativar ou aumentar orçamento exige o campo `autorizacao_humana`
 // com a frase de autorização do Othon, que fica registrada no log da resposta.
 
-const SERVER_INFO = { name: "n3w-meta", version: "0.6.1" };
+const SERVER_INFO = { name: "n3w-meta", version: "0.6.2" };
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 // ---------------------------------------------------------------- Graph API
@@ -598,7 +598,7 @@ const TOOLS = [
     description: "Cria criativo de vídeo, imagem ou CARROSSEL de imagens (cartoes) (object_story_spec) com CTA livre (inclui SEE_DETAILS, LEARN_MORE, SHOP_NOW…). Com post_id (id do post já publicado, formato PAGINA_POST, ex.: effective_object_story_id de um anúncio de outra conta) cria um criativo que REUSA o mesmo post, guardando curtidas e comentários; aí texto/link/mídia não são usados.",
     inputSchema: S({
       conta: CONTA, nome: str("nome"), post_id: str("opcional: reusar post existente (PAGINA_POST); ignora os demais campos"), pagina_id: str("padrão = página configurada"),
-      video_id: str("para vídeo"), miniatura_url: str("obrigatória com vídeo; use status_video"), image_hash: str("para imagem"),
+      video_id: str("para vídeo"), miniatura_url: str("obrigatória com vídeo; use status_video"), image_hash: str("para imagem; vários separados por vírgula = carrossel (títulos por cartão em titulo separados por ||)"),
       texto: str("texto principal"), titulo: str("headline"), descricao: str("opcional"),
       link: str("URL de destino"), cta: str("padrão SEE_DETAILS"), url_tags: str("UTMs opcionais"),
       cartoes: { type: "array", items: { type: "object", properties: { image_hash: { type: "string" }, titulo: { type: "string" }, descricao: { type: "string" } }, required: ["image_hash"] }, description: "opcional: CARROSSEL de imagens (2–10 cartões, na ordem). Cada cartão usa o mesmo link e CTA; titulo/descricao por cartão (padrão = titulo/descricao do criativo). Com cartoes, image_hash é ignorado." },
@@ -614,6 +614,13 @@ const TOOLS = [
       const call_to_action = { type: a.cta || "SEE_DETAILS", value: { link: a.link } };
       // Regra do Othon (07/10): anúncios só com a Página do Facebook; sem conta do Instagram vinculada.
       const spec = { page_id };
+      // 16/12/2026: clientes com esquema antigo (sem "cartoes") descartam o campo. Atalho: image_hash "h1,h2,h3" = carrossel;
+      // titulo "T1 || T2 || T3" = título de cada cartão (o 1º também é o título geral). Mesmo resultado de cartoes.
+      if (!(Array.isArray(a.cartoes) && a.cartoes.length) && !a.video_id && typeof a.image_hash === "string" && a.image_hash.includes(",")) {
+        const hs = a.image_hash.split(",").map((h) => h.trim()).filter(Boolean);
+        const ts = String(a.titulo || "").split("||").map((t) => t.trim());
+        a = { ...a, titulo: ts[0] || undefined, cartoes: hs.map((h, i) => ({ image_hash: h, titulo: ts[i] || ts[0] || undefined })) };
+      }
       if (a.video_id) spec.video_data = { video_id: a.video_id, image_url: a.miniatura_url, message: a.texto, title: a.titulo, link_description: a.descricao, call_to_action };
       else if (Array.isArray(a.cartoes) && a.cartoes.length) {
         // 16/12/2026 (Othon): carrossel (ex.: Jacira oferta + print de depoimento). Ordem fixa, sem cartão final automático.
