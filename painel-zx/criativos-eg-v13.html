@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Criativos · ZX Painel</title>
+<!-- v13 (20/12 ~23h Z): + 0. Linha de produção (meta x feito por dia, % da meta no topo, estoque 3 dias, referência x nosso). Rollback: carregador v12. -->
+<!-- Criativos v12 (20/12/2026, pedido do Othon 01h12Z): direciona a PRODUÇÃO de criativos da Estrela Guia por área da Astroline
+     (lá fora → nosso validado → próximo a produzir → em teste), etiquetas, engajamento por post, headline da 1ª tela por tema.
+     Dados: edge painel-criativos-ranking?produto=eg + edge criativos-producao (tabelas criativos_producao e criativos_etiquetas).
+     Rollback: publicar /criativos-funil-v10.html como /criativos-funil.html. -->
+<style>
+:root{--bg:#0b0c10;--card:#15171d;--card2:#1b1e26;--tx:#eef0f3;--mu:#9aa3af;--ln:#272a33;--blue:#4c8dff;--green:#16b06a;--red:#e6463f;--amber:#d98a00;--gold:#ffd479;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:15px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px 14px 60px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top h1{font-size:22px;margin:0;flex:1}
+.top a{font-size:13px;color:var(--blue);text-decoration:none;border:1px solid var(--ln);background:var(--card);border-radius:999px;padding:6px 12px}
+.sub{color:var(--mu);margin:6px 0 10px;line-height:1.45;font-size:14px}
+h2{font-size:18px;margin:26px 0 4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px}.kpi b{display:block;font-size:21px}.kpi span{color:var(--mu);font-size:13px}.kpi small{display:block;color:var(--mu);font-size:12px;margin-top:3px}
+.tb{background:var(--card);border:1px solid var(--ln);border-radius:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:860px}th,td{padding:9px 10px;border-top:1px solid var(--ln);text-align:left;vertical-align:middle}
+th{color:var(--mu);font-weight:500;font-size:12.5px;border-top:0}td.r,th.r{text-align:right}
+tr.ar{cursor:pointer}tr.ar:hover td{background:var(--card2)}tr.ar.on td{background:#1f2533}
+.dup{display:flex;flex-direction:column;gap:3px;min-width:150px}.dup div{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu)}
+.dup i{display:block;height:8px;border-radius:4px}.dup .a i{background:var(--gold)}.dup .n i{background:var(--blue)}
+.gap{font-weight:600;font-size:13px}.gap.f{color:var(--amber)}.gap.ok{color:var(--green)}
+.nt{color:var(--mu);font-size:12.5px;line-height:1.4}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.ciclo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.st{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;cursor:pointer}.st.on{outline:2px solid var(--blue)}
+.st b{font-size:24px;display:block}.st .t{font-weight:700}.st p{margin:4px 0 8px;color:var(--mu);font-size:12.5px;line-height:1.35}
+.st .ths{display:flex;gap:3px;flex-wrap:wrap}.st .ths img{width:30px;height:38px;object-fit:cover;border-radius:4px;background:#000}
+.vida{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-top:10px}
+.vr{display:grid;grid-template-columns:minmax(120px,260px) 1fr 60px;gap:8px;align-items:center;font-size:13.5px;padding:4px 0}
+.vr .tr{height:12px;background:var(--ln);border-radius:6px;overflow:hidden}.vr .tr i{display:block;height:100%;border-radius:6px}.vr b{text-align:right}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--ln);margin-top:8px}
+.bar button{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.bar button.on{background:var(--blue);border-color:var(--blue);color:#fff}.bar .lb{color:var(--mu);font-size:12px;margin-left:6px}
+.bar input{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;font-size:13px;min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.media{position:relative;background:#000;aspect-ratio:4/5}.media img{width:100%;height:100%;object-fit:contain;display:block}
+.chip{position:absolute;border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:700;color:#fff}
+.chip.ar{top:8px;left:8px;background:rgba(0,0,0,.72)}.chip.sg{top:8px;right:8px}
+.s-fila{background:#6b7280}.s-teste{background:var(--blue)}.s-escala{background:var(--green)}.s-cansando{background:var(--amber)}.s-venceu{background:#7a5af8}.s-nao{background:#7f2a27}
+.bd{padding:10px 12px 12px}.nm{font-weight:700;font-size:15px;word-break:break-word}
+.m{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 8px;margin-top:8px}.m div{font-size:11.5px;color:var(--mu)}.m div b{display:block;font-size:14px;color:var(--tx)}
+.life{margin-top:9px;font-size:11.5px;color:var(--mu)}.life .tr{position:relative;height:8px;background:var(--ln);border-radius:4px;margin:4px 0 2px}
+.life .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--blue)}.life .tr u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--gold)}
+.spk{display:flex;align-items:flex-end;gap:1px;height:34px;margin-top:8px;border-top:1px dashed var(--ln);padding-top:4px}.spk i{flex:1;display:block;min-width:2px;border-radius:1px}
+.msg{padding:30px 10px;color:var(--mu)}
+details{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600}details p,details li{color:var(--mu);line-height:1.5;font-size:14px}
+.mais{display:block;margin:14px auto 0;border:1px solid var(--ln);background:transparent;color:var(--blue);border-radius:999px;padding:7px 16px;font-size:13px;cursor:pointer}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.nav a{font-size:12.5px;color:var(--tx);text-decoration:none;border:1px solid var(--ln);border-radius:999px;padding:4px 10px;background:var(--card)}
+.band{background:var(--card);border:1px solid var(--ln);border-radius:14px;margin:12px 0;overflow:hidden}
+.band>summary{list-style:none;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;cursor:pointer}.band>summary::-webkit-details-marker{display:none}
+.band>summary h3{margin:0;font-size:17px}.band>summary .sm{color:var(--mu);font-size:12.5px;flex-basis:100%}
+.tg{font-size:11.5px;border-radius:999px;padding:2px 9px;font-weight:700}.tg.g{background:#0f3d2a;color:#5be39f}.tg.y{background:#3d2f0a;color:var(--gold)}.tg.r{background:#3d1412;color:#ff8a84}.tg.b{background:#13284d;color:#8ab4ff}.tg.n{background:#262a33;color:var(--mu)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 12px 12px}
+@media(max-width:980px){.cols{grid-template-columns:1fr 1fr}}@media(max-width:600px){.cols{grid-template-columns:1fr}}
+.col{background:var(--card2);border:1px solid var(--ln);border-radius:10px;padding:9px;min-width:0}.col h4{margin:0 0 7px;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mu)}
+.th4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.th4 a{display:block}.th4 img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:5px;background:#000;display:block}
+.p{font-size:12.5px;line-height:1.4;color:var(--mu);margin:6px 0 0}.p b{color:var(--tx)}
+.it{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--ln)}.it:first-of-type{border-top:0}
+.it img.t{width:44px;height:55px;object-fit:cover;border-radius:5px;background:#000;flex:none}
+.it .x{min-width:0;flex:1}.it .x b{display:block;font-size:13px;line-height:1.3;word-break:break-word}.it .x small{display:block;color:var(--mu);font-size:11.5px;line-height:1.35}
+.chs{display:flex;gap:3px;flex-wrap:wrap;margin-top:4px}.chs button{border:1px solid var(--ln);background:transparent;color:var(--mu);border-radius:999px;padding:2px 7px;font-size:11px;cursor:pointer}
+.chs button.on{color:#fff;border-color:transparent}.chs .s-ideia.on{background:#6b7280}.chs .s-produzindo.on{background:var(--amber)}.chs .s-teste.on{background:var(--blue)}.chs .s-validado.on{background:var(--green)}.chs .s-encerrado.on{background:#7f2a27}
+.ck{font-size:11.5px;line-height:1.5;margin-top:4px}.ck span{display:block}.ck .ok{color:#5be39f}.ck .no{color:#ff8a84}.ck .q{color:var(--gold)}
+.hlb{font-size:11.5px;margin-top:4px;padding:5px 7px;border-left:3px solid var(--blue);background:#141a26;border-radius:4px;color:var(--tx);line-height:1.35}.hlb.w{border-color:var(--amber)}
+.add{margin-top:8px;border:1px dashed var(--ln);background:transparent;color:var(--blue);border-radius:8px;padding:6px 10px;font-size:12.5px;cursor:pointer;width:100%}
+.eg{font-size:11.5px;color:var(--mu);margin-top:6px}.eg b{color:var(--tx)}
+.tgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}.tgs span{font-size:11px;background:#232733;color:#c8ced8;border-radius:6px;padding:2px 6px}
+.et{border:1px solid var(--ln);background:transparent;color:var(--blue);border-radius:999px;padding:3px 9px;font-size:11.5px;cursor:pointer;margin-top:8px}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}.mod.on{display:flex}
+.mod form{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;width:min(520px,100%);max-height:92vh;overflow:auto}
+.mod h3{margin:0 0 10px}.mod label{display:block;font-size:12.5px;color:var(--mu);margin:8px 0 3px}.mod input,.mod select,.mod textarea{width:100%;background:var(--card2);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px;font-size:14px;font-family:inherit}
+.mod .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.mod .bt button{border:0;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}.mod .bt .pr{background:var(--blue);color:#fff}.mod .bt .sc{background:var(--card2);color:var(--tx);border:1px solid var(--ln)}
+.mod .er{color:#ff8a84;font-size:13px;margin-top:8px}
+.toast{position:fixed;right:14px;bottom:14px;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;font-size:13px;display:none;z-index:60}
+.top .mp{font-size:13px;border:1px solid var(--ln);background:var(--card);border-radius:999px;padding:6px 12px;color:var(--mu)}
+.lk .kpi b em{font-style:normal;font-size:15px;color:var(--mu);font-weight:600}.lk .kpi b em.pos{color:var(--green)}
+.lbar{height:7px;background:var(--ln);border-radius:4px;overflow:hidden;margin:6px 0 4px}.lbar i{display:block;height:100%}
+h3.lh{font-size:16px;margin:18px 0 6px}table.lt{min-width:720px}table.lt tr.hj td{background:#1f2533}.mu{color:var(--mu)}
+details.lmes{margin:8px 0}
+.lfil{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.lfil button{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}.lfil button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.lfil .ladd{border-style:dashed;color:var(--blue);background:transparent;margin-left:auto}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}.lc{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px}
+.lado{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lado figure{margin:0}.lado img,.lado .semimg{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#000;display:block}.lado .semimg{display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:12px;text-align:center;background:var(--card2)}
+.lado figcaption{font-size:10.5px;color:var(--mu);margin-top:3px;text-transform:uppercase;letter-spacing:.4px}
+.lc .nm{margin-top:8px}.lc .org{font-size:12px;color:var(--mu);line-height:1.35}.lm{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;margin-top:6px;color:var(--mu)}.lm b{color:var(--tx)}
+.lrod{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.t-ap{background:#0f3d2a;color:#5be39f}.t-te{background:#13284d;color:#8ab4ff}.t-rp{background:#3d1412;color:#ff8a84}.t-es{background:#262a33;color:var(--mu)}.t-cb{background:#2a1f4d;color:#b7a3ff}
+.lbt{border:1px solid var(--ln);background:transparent;color:var(--blue);border-radius:999px;padding:3px 9px;font-size:11.5px;cursor:pointer}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Criativos · Estrela Guia</h1><span class="mp" id="metapill" style="display:none"></span><a href="/criativos-funil-v10.html" id="antiga">Tela anterior (ranking)</a></div>
+<p class="sub" id="sub">Carregando…</p>
+<div class="kpis" id="kpis"></div>
+<div id="caixa-teste"></div>
+<h2 id="s-linha">0. Linha de produção</h2>
+<p class="sub">Meta do mês (20 criativos/dia na simulação, 30% aprovam): testar 6/dia até 02/01, 10 até 09/01, 14 até 14/01, 17 até 19/01. Produzir sempre 3 dias antes.</p>
+<div id="linha"><p class="msg">Carregando…</p></div>
+<div class="nav"><a href="#s-linha">0. Linha de produção</a><a href="#s-mapa">1. Mapa das áreas</a><a href="#s-prod">2. Produção por área</a><a href="#s-hl">3. Headline da 1ª tela</a><a href="#s-eng">4. Engajamento</a><a href="#s-ciclo">5. Ciclo de vida</a><a href="#s-hist">6. Histórico</a></div>
+
+<h2 id="s-mapa">1. Mapa das áreas: Astroline × Estrela Guia</h2>
+<p class="sub">Mesmas áreas que a Astroline usa nos anúncios, ordenadas pelo nosso lucro. Barra amarela = % dos 753 anúncios ativos deles (18/12). Azul = % dos nossos (testados + em teste). "Faltam" = quantos a mais para ter a mesma proporção. Toque numa linha para ir à faixa da área.</p>
+<div class="tb"><table id="tab"></table></div>
+<p class="nt" id="tabnt"></p>
+
+<h2 id="s-prod">2. Produção por área</h2>
+<p class="sub">Uma faixa por área: <b>lá fora</b> (o que a Astroline e os funis de tarô BR rodam) → <b>nosso validado</b> → <b>próximo a produzir</b> (com a origem e as regras conferidas) → <b>em teste</b>. Toque no status para mudar. Todo criativo novo precisa de uma referência de origem.</p>
+<div id="prod"><p class="msg">Carregando…</p></div>
+
+<h2 id="s-hl">3. Headline da 1ª tela por tema do criativo</h2>
+<p class="sub">A página escolhe a headline pelo tema do anúncio (utm_content). Teste em andamento desde 19/12 01h30Z: 25% headline fixa antiga (A), 50% headline do tema do criativo (B), 25% headline geral forte (C). Pagos a cada 100 visitas da 1ª tela.</p>
+<div id="hl"></div>
+
+<h2 id="s-eng">4. Engajamento (1 post por arte)</h2>
+<p class="sub">Regra: cada arte junta curtidas e comentários num post só, usado em todos os conjuntos, contas e CBOs. Aqui: os criativos com mais engajamento e os que estão com o engajamento espalhado em vários posts.</p>
+<div id="eng"></div>
+
+<h2 id="s-ciclo">5. Ciclo de vida</h2>
+<p class="sub">Onde cada criativo está hoje. Toque numa etapa para filtrar o histórico.</p>
+<div class="ciclo" id="ciclo"></div>
+<div class="vida" id="vida"></div>
+
+<h2 id="s-hist">6. Histórico de todos os criativos</h2>
+<div class="bar" id="bar"></div>
+<div class="grid" id="grid"><p class="msg">Carregando…</p></div>
+
+<details><summary>Como ler</summary>
+<p><b>Área</b>: cada criativo é encaixado numa área da Astroline pelo nome e pela descrição; o botão "etiquetar" corrige à mão (fica salvo).</p>
+<p><b>Etiquetas</b>: área · mecânica (o que o anúncio mostra: cartas na mão, grade para tocar, cartaz, vídeo…) · tema (a dor, que também escolhe a headline da 1ª tela) · formato · origem.</p>
+<p><b>Status da produção</b>: ideia → produzindo → em teste (montado na ABO) → validado (vendeu com lucro) → encerrado.</p>
+<p><b>Regras conferidas no "próximo"</b>: origem validada (nunca do zero) · formato diferente dos que já estão na área · 4:5 + 9:16 · tema cartas · a 1ª tela da página continua o anúncio.</p>
+<p><b>Etapas do ciclo</b>: Em teste = no ar há pouco. Escala = no ar com selo de escala. Cansando = caindo (repor). Venceu e saiu = lucrou com 30+ vendas e parou. Não passou = parou sem lucrar. Vida = dias entre o 1º e o último dia com gasto (Astroline: metade sai até 20 dias, campeões ~90).</p>
+<p><b>Lucro líquido</b> = receita × (0,99 Mercado Pago − 10% custo) − gasto × 1,05 (dólar) ou × 1,1383 (real). Todas as contas, inclusive a do sócio. Dados até ontem, atualiza a cada 30 min. Engajamento: posts da Página ligados aos anúncios (os mais antigos da conta do sócio não estão ligados).</p>
+</details>
+</div>
+<div class="mod" id="mod"><form id="fm"></form></div>
+<div class="toast" id="toast"></div>
+<script src="/caixa-semaforo.js" defer></script>
+<script>
+(function(){
+var REF='https://raw.githubusercontent.com/othonrds/n3w-midia/d1924436ab95e62004053698c24bf83ab4464127/painel-zx/referencias/';
+var AREAS=[
+ {k:'lua',n:'Lua (signo lunar)',a:243,c:400,v:59,im:['lua0-0','lua0-1','lua0-2','lua8-0'],br:[],
+  fora:'Maior volume deles (Moonology Insight, 223 anúncios). Cartaz no metrô/poste "A Lua sabe se foi término de verdade", podcast "almas gêmeas têm fases da Lua iguais", cartão "chance de voltar: muito alta, até março 2027" (#46).',
+  eg:'Cartão "término ou só um tempo? chance de volta" trocando a Lua por cartas. Dor ex/volta.'},
+ {k:'alma',n:'Alma gêmea / casal',a:139,c:146,v:36,im:['alma0-0','alma0-1','alma0-2','alma8-0'],br:['br-espelho-rosto','br-espelho-retrato'],
+  fora:'"Você vai casar com um homem com este nome", desenho do futuro marido (#45), filtro casal cármico/tóxico/alma gêmea (#238). BR: Meu Espelho "veja o rosto do homem com quem vai casar" (desenho ao vivo).',
+  eg:'"As cartas mostram a inicial do seu futuro marido"; retrato do amor desenhado pela carta.'},
+ {k:'bruxa',n:'Bruxa',a:131,c:141,v:63,im:['bruxa0-0','bruxa0-1','bruxa0-2','bruxa0-3'],br:['br-soraya-ritual'],
+  fora:'Witch Power Guide (131): "Bruxas não escolhem o poder, o aniversário escolhe" + lista de datas; "de que família de bruxa você é?". BR: Bruxa Soraya (ritual, 117 ativos).',
+  eg:'Fora do tema cartas/amor. Só os 3 da ABO C (22/12) medem isso.'},
+ {k:'astro',n:'Astrocartografia (país certo)',a:99,c:149,v:68,im:['astro0-0','astro0-1','astro0-2','astro0-3'],br:[],
+  fora:'"Qual país combina com você?" com barras de %, "97% das pessoas moram no lugar errado" (podcast), mapa + formulário de nascimento.',
+  eg:'Fora do tema cartas/amor. Os 3 da ABO C (22/12) medem.'},
+ {k:'mao',n:'Mão (quiromancia)',a:52,c:67,v:46,im:['mao0-0','mao0-1','mao0-2','mao0-3'],br:[],
+  fora:'Foto real da mão com UMA linha desenhada + frase de destino: "a linha do divórcio: aos 32 você sai de um casamento tóxico" (#20); "quantos filhos estão na sua mão?"; mulher assustada "por que diz 2 casamentos?".',
+  eg:'1º teste do estudo: foto real + 1 linha vermelha + "a linha do casamento: aos 34…". Mesmo mecanismo do nosso funil (foto da mão).'},
+ {k:'vidas',n:'Vidas passadas',a:38,c:44,v:76,im:['vidas0-0','vidas0-1','vidas0-2','vidas0-3'],br:['br-astranumerica-mes','br-astranumerica-vida'],
+  fora:'Freira "5 sinais de que esta não é sua 1ª vida", jurada de show de talentos (vídeo), "clique no mês e veja quem você foi". BR: Astranumerica "pelo mês em que nasceu, quem você foi?" (611 ativos).',
+  eg:'Fora do foco. O 28 (ABO C, 22/12) mede.'},
+ {k:'outros',n:'Outros / amor geral',a:31,c:33,v:81,im:[],br:['br-cartas-previsoes','br-cartas-relacionamento'],
+  fora:'Amor + carreira, temas soltos. BR: Cartas do Tarot (103 ativos) "previsões mensais", "não sabe resolver questões no relacionamento?".',
+  eg:'Não é área para produzir de propósito.'},
+ {k:'taro',n:'Tarô',a:11,c:11,v:18,im:['taro0-0','taro0-1','taro0-3','taro0-5'],br:['br-giatho-pensando','br-giatho-estrelas','br-mia-carta'],
+  fora:'Carta na mão + pergunta de dor: "ele está te ignorando porque…" (#328), "quando seu ex volta? volta em 14/11" (#347), "tire 3 cartas" (#92), taróloga real embaralhando (#321). BR: Giatho "alguém está pensando em você agora?", Mia "escolha sua carta".',
+  eg:'Nosso forte. Próximo formato: vídeo de pessoa real (só temos imagem no ar).'},
+ {k:'data',n:'Data de nascimento (grade para tocar)',a:9,c:11,v:56,im:['mapa0-0','mapa0-1','mapa0-2','mapa0-3'],br:[],
+  fora:'Os 2 anúncios com MAIS impressão deles (#0 e #1, 29 dias no ar): fundo claro, "Toque na sua data de nascimento" e 12 botões. Estático, sem pessoa.',
+  eg:'"Toque no seu mês e veja o que as cartas dizem" (02 e 14–19 na ABO B, 21/12).'}
+];
+var FIXO={'c1d-mao':'taro','vid-a1-rosa-mao':'alma','nome:EG 01 Calendário tarô do dia':'taro','c3-taro-mao':'mao','nome:EG 07 Saudade Lua ou Sol':'lua','l1-06-lua-ama':'lua','l3-01-quadrantes-galaxia':'data','l2-04-mapa-cruzaram':'data','l2-10-1111':'outros','l1-07-numerologia':'data','l1-05-soma-datas':'data','l1-09-medidor':'alma','l3-04-moldura-gatinho':'outros','l3-05-livro-postit':'outros','l2-01f-ligue-pontos':'outros','l2-06-mancha':'alma','l2-08-casada-palavra':'alma','l2-02-nao-faca-teste':'alma','l3-06-verde-casadas':'alma','l6-03-numero-casamento':'data','l6-08-sombras':'alma','l6-09-nao-contam':'outros','l6-07-coracao-sabe':'alma','l1-08-amor-nao-falta':'alma','l3-03-coracao-cristal':'bruxa','eg1212-10':'bruxa','eg1212-08':'taro','eg1212-11':'bruxa','v1-leticia':'outros','v1-leticia-vertical':'outros','casal-somedia-p5':'alma','eg1412-03-discos':'data','nome:MAO A · V1 vídeo concorrente':'mao'};
+function txt(x){return ((x.nome||'')+' '+(x.desc||'')+' '+(x.fam||'')+' '+(x.k||'')).toLowerCase()}
+function area(x){
+ if(FIXO[x.k])return FIXO[x.k];
+ var t=txt(x);
+ if(/vidas? passad|outra vida|regress/.test(t))return 'vidas';
+ if(/pa[ií]s|astrocart|lugar certo/.test(t))return 'astro';
+ if(/bruxa|vela|feiti|ritual|cristal/.test(t))return 'bruxa';
+ if(/\bm[aã]o\b|palma|linhas? d|quiroman|escaneie/.test(t))return 'mao';
+ if(/\blua\b|lunar/.test(t))return 'lua';
+ if(/signo|\bm[eê]s\b|anivers|nascimento|\bdatas?\b|calend|zod/.test(t))return 'data';
+ if(/carta|tar[oô]|envelope|leque|arcano|enamorad|imperatriz|embaralh|chaves|caderno/.test(t))return 'taro';
+ if(/casal|casad|casamento|alma|marido|alian|nome|letra|inicial|\bex\b|volta|reencontro|\bele\b|sente|\bama\b|amor|n[uú]mero|ta[cç]a|jantar|rosa|cora[cç]|solteira|t[eé]rmino|discos|quadrinhos/.test(t))return 'alma';
+ return 'outros';
+}
+/* tema da 1a tela: MESMA regra da página (hl1) aplicada ao utm_content; para criativos antigos (sem utm guardado) aplica ao nome */
+var TEMAS={anos:'Casada há anos',casavolta:'Casamento tem volta',casamento:'Casada',teama:'Ele ainda te ama',sente:'O que ele sente',volta:'Ele vai voltar',alma:'Alma gêmea / signo',geral:'Geral'};
+function temaUtm(c){c=String(c||'').toLowerCase();return /^k3|-k3|casada-anos/.test(c)?'anos':/casamento-volta/.test(c)?'casavolta':/casad|casament|alianca|^k[0-9]|-k[0-9]/.test(c)?'casamento':/te-ama/.test(c)?'teama':/sente|medidor/.test(c)?'sente':/volta/.test(c)?'volta':/alma|gemea/.test(c)?'alma':'geral'}
+function temaNome(x){var t=txt(x);return /casad.*anos|anos de casad/.test(t)?'anos':/casad|casament|alian[cç]a|\bk[0-9]\b/.test(t)?'casamento':/te ama|ainda (te )?ama/.test(t)?'teama':/sente|medidor|ignor|pensa em/.test(t)?'sente':/volta|\bex\b|reencontro|t[eé]rmino/.test(t)?'volta':/alma|g[eê]mea|signo/.test(t)?'alma':'geral'}
+/* o que o anúncio mostra (mecânica) */
+function mecanica(x){var t=txt(x);if(/v[ií]deo|^vid|\bv[0-9]/.test(t)||x.vid)return 'vídeo';if(/grade|toque|datas|bot[oõ]es/.test(t))return 'grade para tocar';if(/m[aã]o|palma/.test(t))return 'mão';if(/convite/.test(t))return 'convite';if(/cartaz|metr[oô]|poste/.test(t))return 'cartaz';if(/carta|tar[oô]|arcano|leque|envelope/.test(t))return 'cartas';if(/casal|foto/.test(t))return 'foto';return 'arte'}
+var ST=[['fila','Na fila','Montados, pausados, sem gasto ainda.'],['teste','Em teste','No ar, ainda provando.'],['escala','Escala','No ar e vencendo.'],['cansando','Cansando','No ar, mas caindo. Hora de repor.'],['venceu','Venceu e saiu','Lucrou (30+ vendas) e parou.'],['nao','Não passou','Parou sem lucrar.']];
+var PS=[['ideia','ideia'],['produzindo','produzindo'],['teste','em teste'],['validado','validado'],['encerrado','encerrado']];
+var FN='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/';
+var K='';try{K=new URLSearchParams(location.search).get('k')||localStorage.getItem('n3w-k')||''}catch(e){}
+try{if(K)document.getElementById('antiga').href='/criativos-funil-v10.html?k='+encodeURIComponent(K)}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var br=function(v,d){d=d||0;return v==null||isNaN(v)?'–':Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})};
+var R=function(v){return v==null?'–':(v<0?'−R$ ':'R$ ')+br(Math.abs(v))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var fd=function(s){return s?s.slice(8,10)+'/'+s.slice(5,7):''};
+var dd=function(a,b){return Math.round((Date.parse(b+'T12:00:00Z')-Date.parse(a+'T12:00:00Z'))/864e5)};
+var https=function(u){return /^https:\/\//.test(String(u||''))?String(u):''};
+var AN={};AREAS.forEach(function(a){AN[a.k]=a});
+var TA=AREAS.reduce(function(s,a){return s+a.a},0);
+var D=null,P=null,L=[],PR=[],AG={},HLT={},fA='todas',fS='todas',fM='todos',ord='lucro',q='',lim=60;
+var POST={},ADP={};
+
+function etapa(x,ate){
+  if(x.fila)return 'fila';
+  var ativo=x.fim&&dd(x.fim,ate)<=1;
+  if(ativo){if(x.tag=='escalar')return 'escala';if(x.tag=='cansou'||(x.ndias>=5&&x.folego!=null&&x.folego<0.8&&x.n>=10))return 'cansando';return 'teste'}
+  return (x.lucro>0&&x.n>=30)?'venceu':'nao';
+}
+function engaj(aids){
+  var ps={},o={posts:0,cur:0,com:0,cmp:0,tot:0,ativos:0,top:null,d24:0};
+  (aids||[]).forEach(function(a){var p=ADP[a];if(p)ps[p]=1});
+  Object.keys(ps).forEach(function(p){var e=POST[p];o.posts++;if(!e)return;o.cur+=e.curtidas||0;o.com+=e.comentarios||0;o.cmp+=e.compart||0;o.tot+=e.total||0;o.d24+=e.d24||0;if(e.ativos)o.ativos++;if(!o.top||(e.total||0)>(o.top.total||0))o.top=e});
+  return o;
+}
+function prepara(){
+  POST={};ADP={};
+  if(P&&P.engaj){(P.engaj.posts||[]).forEach(function(e){POST[e.fb_post]=e});ADP=P.engaj.ad_post||{}}
+  var ET=(P&&P.etiquetas)||{};
+  PR=(P&&P.producao)||[];
+  var porAd={};PR.forEach(function(p){if(p.k&&/^ad:/.test(p.k))porAd[p.k.slice(3)]=p});
+  L=D.lista.map(function(x){
+    var y=Object.assign({},x),e=ET[x.k]||{};
+    y.area=e.area||area(x);y.mec=e.mecanica||mecanica(x);y.tema=e.tema_hl?temaUtm(e.tema_hl):temaNome(x);y.origem=e.origem||'';y.formato=e.formato||(/v[ií]deo/i.test(x.fmt||'')||x.vid?'vídeo':'imagem');y.etq=!!ET[x.k];
+    y.vida=x.ini&&x.fim?dd(x.ini,x.fim)+1:0;y.et=etapa(y,D.ate);y.eng=engaj(x.aids);
+    (x.aids||[]).forEach(function(a){if(porAd[a]){porAd[a]._rk=y;y.prod=porAd[a]}});
+    return y;
+  });
+  PR.forEach(function(p){
+    if(p._rk||p.status=='ideia'||p.status=='produzindo'||p.status=='encerrado')return;
+    L.push({k:'prod-'+p.chave,nome:p.titulo,area:p.area,fila:true,et:'fila',img:https(p.img),desc:p.nota||'',n:0,g:0,lucro:0,roas:null,vida:0,ini:'2026-12-20',fmt:p.formato||'imagem',mec:p.mecanica||'',tema:temaUtm(p.tema_hl),origem:p.origem||'',formato:p.formato||'',eng:{posts:0,tot:0},prod:p});
+  });
+  AG={};AREAS.forEach(function(a){AG[a.k]={n:0,fila:0,ar:0,v:0,g:0,r:0,l:0,venc:0}});
+  L.forEach(function(x){var o=AG[x.area];if(!o)return;o.n++;if(x.fila)o.fila++;if(x.et=='teste'||x.et=='escala'||x.et=='cansando')o.ar++;o.v+=x.n||0;o.g+=x.g||0;o.r+=x.r||0;o.l+=x.lucro||0;if(!x.fila&&x.lucro>0&&x.n>=30)o.venc++});
+  hlPrep();
+}
+/* headline por tema a partir do placar */
+function hlPrep(){
+  HLT={};var li=(P&&P.hl1&&P.hl1.linhas)||[];
+  li.forEach(function(l){
+    var m=/^(A|B|C)-([a-z]+?)(\d*)$/.exec(l.chave||'');if(!m)return;
+    var t=m[2];HLT[t]=HLT[t]||[];
+    HLT[t].push({braco:m[1],n:m[3],h:l.headline||'',vis:l.visitas||0,pg:l.pagos||0,p100:l.visitas?l.pagos/l.visitas*100:null,cort:l.estado=='cortada',estado:l.estado||''});
+  });
+}
+function melhorHl(t){
+  var xs=(HLT[t]||[]).filter(function(l){return !l.cort&&l.vis>=150&&l.h});
+  xs.sort(function(a,b){return b.p100-a.p100});
+  if(xs.length)return {h:xs[0].h,p100:xs[0].p100,vis:xs[0].vis,braco:xs[0].braco,ok:true};
+  var bs=(HLT[t]||[]).filter(function(l){return l.braco=='B'&&!l.cort&&l.h});
+  bs.sort(function(a,b){return b.vis-a.vis});
+  return {h:bs.length?bs[0].h:'',ok:false,vis:(HLT[t]||[]).reduce(function(s,l){return s+l.vis},0)};
+}
+function hlBox(t,extra){
+  var m=melhorHl(t);
+  if(!m.h)return '<div class="hlb w">1ª tela: tema <b>'+esc(TEMAS[t]||t)+'</b> · sem dados ainda'+(extra||'')+'</div>';
+  return '<div class="hlb'+(m.ok?'':' w')+'">1ª tela ('+esc(TEMAS[t]||t)+'): "'+esc(m.h)+'" '+(m.ok?'<span class="pos">· '+br(m.p100,1)+' pagos/100 visitas</span>':'<span style="color:var(--gold)">· pouca amostra ('+br(m.vis)+' visitas)</span>')+(extra||'')+'</div>';
+}
+function kpis(){
+  var t=D.tot||{},no=L.filter(function(x){return x.et=='teste'||x.et=='escala'||x.et=='cansando'}).length;
+  var cnt={};PS.forEach(function(s){cnt[s[0]]=0});PR.forEach(function(p){cnt[p.status]=(cnt[p.status]||0)+1});
+  var semV=AREAS.filter(function(a){return a.k!='outros'&&!L.some(function(x){return x.area==a.k&&!x.fila&&x.lucro>0&&x.n>=10})});
+  var bb=((P&&P.hl1&&P.hl1.bracos)||[]).filter(function(b){return /^[ABC]$/.test(b.braco)});var bA=bb.filter(function(b){return b.braco=='A'})[0],bB=bb.filter(function(b){return b.braco=='B'})[0];
+  var ger=new Date(D.gerado).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  $('sub').innerHTML='Só Estrela Guia. '+br(D.lista.length)+' criativos testados de '+fd(D.desde)+' a '+fd(D.ate)+' + '+L.filter(function(x){return x.fila}).length+' montados esperando ligar. Todas as contas somadas. Atualizado '+esc(ger)+'.';
+  $('kpis').innerHTML=[
+    ['Produção',cnt.ideia+' ideia · '+cnt.produzindo+' prod. · '+cnt.teste+' teste','validados: '+cnt.validado+' · ritmo: 1 ABO nova/dia → 1 CBO R$500/dia'],
+    ['Áreas sem validado',semV.length+' de 8',semV.map(function(a){return a.n.replace(/ \(.*/,'')}).join(', ')],
+    ['No ar agora',br(no),'Astroline: ~720 no ar'],
+    ['Headline do criativo (B) × fixa (A)',bA&&bB?br(bB.pagos_por_100,2)+' × '+br(bA.pagos_por_100,2):'–','pagos por 100 visitas da 1ª tela desde 19/12'],
+    ['Lucro líquido · todos',R(t.lucro),'ROAS líq. '+br(t.roas,2)+' · '+br(t.n)+' vendas']
+  ].map(function(x){return '<div class="kpi"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></div>'}).join('');
+}
+function med(a){a=a.filter(function(v){return v>0}).sort(function(x,y){return x-y});if(!a.length)return null;var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function ordemAreas(){return AREAS.slice().sort(function(a,b){if(a.k=='outros')return 1;if(b.k=='outros')return -1;return AG[b.k].l-AG[a.k].l||b.a-a.a})}
+function tabela(){
+  var tot=L.length;
+  var mx=Math.max.apply(null,AREAS.map(function(a){return Math.max(a.a/TA,AG[a.k].n/tot)}));
+  var h='<tr><th>Área</th><th>Astroline × nós (% dos criativos)</th><th class="r">Nossos</th><th class="r">No ar</th><th class="r">Vencedores</th><th class="r">Vendas</th><th class="r">Lucro líq.</th><th class="r">ROAS líq.</th><th>Proporção</th></tr>';
+  h+=ordemAreas().map(function(a,i){
+    var o=AG[a.k],pa=a.a/TA,pn=o.n/tot,falta=Math.round(pa*tot)-o.n,roas=o.g>0?((o.l+o.g)/o.g):null;
+    var gp=falta>0?'<span class="gap f">faltam '+falta+'</span>':'<span class="gap ok">'+(falta<0?(-falta)+' acima':'na medida')+'</span>';
+    return '<tr class="ar" data-a="'+a.k+'"><td><b>'+(i<2&&o.l>0?'★ ':'')+esc(a.n)+'</b></td>'+
+      '<td><div class="dup"><div class="a"><i style="width:'+Math.max(2,pa/mx*120)+'px"></i>'+br(pa*100,1)+'% · '+a.a+' anúncios · '+a.v+'% vídeo</div><div class="n"><i style="width:'+Math.max(2,pn/mx*120)+'px"></i>'+br(pn*100,1)+'%</div></div></td>'+
+      '<td class="r"><b>'+o.n+'</b>'+(o.fila?'<div class="nt">'+o.fila+' esperando</div>':'')+'</td><td class="r">'+o.ar+'</td><td class="r">'+o.venc+'</td><td class="r">'+br(o.v)+'</td>'+
+      '<td class="r '+(o.l>=0?'pos':'neg')+'">'+(o.g?R(o.l):'–')+'</td><td class="r">'+(roas==null?'–':br(roas,2))+'</td><td>'+gp+'</td></tr>';
+  }).join('');
+  $('tab').innerHTML=h;
+  var oa=ordemAreas();
+  $('tabnt').innerHTML='★ = as áreas mais lucrativas hoje: <b>'+esc(oa[0].n)+'</b> e <b>'+esc(oa[1].n)+'</b>. Na Astroline o volume está em Lua, Alma gêmea, Bruxa e Astrocartografia, mas os 2 anúncios mais vistos deles são da grade de data de nascimento.';
+}
+function chips(p){return '<div class="chs" data-c="'+esc(p.chave)+'">'+PS.map(function(s){return '<button type="button" class="s-'+s[0]+(p.status==s[0]?' on':'')+'" data-s="'+s[0]+'">'+s[1]+'</button>'}).join('')+'</div>'}
+function regras(p,a){
+  var vivos={};L.forEach(function(x){if(x.area==a&&!x.fila&&(x.et=='teste'||x.et=='escala'||x.et=='cansando'))vivos[x.mec]=1});
+  PR.forEach(function(o){if(o!==p&&o.area==a&&o.status=='teste'&&o.mecanica)vivos[o.mecanica]=1});
+  var novo=p.mecanica&&!vivos[p.mecanica],f=String(p.formato||''),t=temaUtm(p.tema_hl);
+  var cartas=/carta|tar[oô]/i.test((p.titulo||'')+' '+(p.nota||'')+' '+(p.mecanica||''));
+  return '<div class="ck">'+
+    '<span class="'+(p.origem?'ok':'no')+'">'+(p.origem?'✓':'✗')+' origem: '+esc(p.origem||'falta a referência')+'</span>'+
+    '<span class="'+(novo?'ok':'q')+'">'+(novo?'✓ formato novo na área':'? já tem "'+esc(p.mecanica||'')+'" no ar/teste')+'</span>'+
+    '<span class="'+(/4:5/.test(f)&&/9:16/.test(f)?'ok':'q')+'">'+(/4:5/.test(f)&&/9:16/.test(f)?'✓':'?')+' '+esc(f||'formato?')+'</span>'+
+    '<span class="'+(cartas?'ok':'q')+'">'+(cartas?'✓ tema cartas':'? colocar cartas na arte')+'</span></div>'+hlBox(t);
+}
+function itProd(p,full){
+  var im=https(p.img)||https(p.origem_img);
+  var rk=p._rk;
+  var st=rk?'<small>no ar: '+br(rk.n)+' vendas · '+R(rk.lucro)+' · ROAS '+(rk.roas==null?'–':br(rk.roas,2))+'</small>':'';
+  return '<div class="it">'+(im?'<img class="t" src="'+esc(im)+'" loading="lazy" alt="">':'')+'<div class="x"><b>'+esc(p.titulo)+'</b>'+
+    (p.nota?'<small>'+esc(p.nota)+'</small>':'')+st+(full?regras(p,p.area):(p.tema_hl?hlBox(temaUtm(p.tema_hl)):''))+chips(p)+'</div></div>';
+}
+function prod(){
+  if(!P){$('prod').innerHTML='<p class="msg">Não consegui carregar a produção (status, etiquetas, engajamento). O resto da tela segue.</p>';return}
+  $('prod').innerHTML=ordemAreas().map(function(a,i){
+    var o=AG[a.k],pa=a.a/TA,falta=Math.round(pa*L.length)-o.n,roas=o.g>0?((o.l+o.g)/o.g):null;
+    var val=L.filter(function(x){return x.area==a.k&&!x.fila&&x.lucro>0&&x.n>=10}).sort(function(x,y){return y.lucro-x.lucro});
+    var prox=PR.filter(function(p){return p.area==a.k&&(p.status=='ideia'||p.status=='produzindo')});
+    var tes=PR.filter(function(p){return p.area==a.k&&(p.status=='teste'||p.status=='validado')});
+    var enc=PR.filter(function(p){return p.area==a.k&&p.status=='encerrado'});
+    var tags=(i<2&&o.l>0?'<span class="tg g">mais lucrativa</span>':'')+(falta>5?'<span class="tg y">faltam '+falta+' p/ proporção da Astroline</span>':'')+(!val.length?'<span class="tg r">sem validado</span>':'')+(prox.length?'<span class="tg b">'+prox.length+' próximo</span>':'');
+    var imgs=a.im.map(function(n){return REF+'astroline/'+n+'.jpg'}).concat(a.br.map(function(n){return REF+'tarot-br/'+n+'.jpg'})).slice(0,8);
+    var c1='<div class="col"><h4>1 · Lá fora</h4>'+(imgs.length?'<div class="th4">'+imgs.map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" loading="lazy" alt=""></a>'}).join('')+'</div>':'')+'<p class="p">'+esc(a.fora)+'</p><p class="p"><b>Para a Estrela Guia:</b> '+esc(a.eg)+'</p></div>';
+    var c2='<div class="col"><h4>2 · Nosso validado</h4>'+(val.length?val.slice(0,4).map(function(x){return '<div class="it">'+(x.img?'<img class="t" src="'+esc(x.img)+'" loading="lazy" alt="">':'')+'<div class="x"><b>'+esc(x.nome)+'</b><small>'+br(x.n)+' vendas · <span class="pos">'+R(x.lucro)+'</span> · ROAS '+(x.roas==null?'–':br(x.roas,2))+' · '+x.vida+' d</small><small>'+esc(x.mec)+(x.eng&&x.eng.tot?' · '+br(x.eng.tot)+' interações':'')+'</small>'+hlBox(x.tema)+'</div></div>'}).join(''):'<p class="p neg">nenhum ainda</p>'+((function(){var b=L.filter(function(x){return x.area==a.k&&!x.fila&&x.g>0}).sort(function(x,y){return y.lucro-x.lucro})[0];return b?'<p class="p">melhor testado: '+esc(b.nome)+' ('+br(b.n)+' vendas, '+R(b.lucro)+')</p>':''})()))+
+      '<p class="p">vida mediana dos nossos aqui: '+br(med(L.filter(function(x){return x.area==a.k&&!x.fila}).map(function(x){return x.vida})))+' d (Astroline: 20)</p></div>';
+    var c3='<div class="col"><h4>3 · Próximo a produzir</h4>'+(prox.length?prox.map(function(p){return itProd(p,true)}).join(''):'<p class="p">nada na fila de produção</p>')+'<button type="button" class="add" data-novo="'+a.k+'">+ criativo novo nesta área</button></div>';
+    var c4='<div class="col"><h4>4 · Em teste</h4>'+(tes.length?tes.map(function(p){return itProd(p,false)}).join(''):'<p class="p">nenhum</p>')+(enc.length?'<p class="p">encerrados: '+enc.map(function(p){return esc(p.titulo)}).join(', ')+'</p>':'')+'</div>';
+    return '<details class="band" id="area-'+a.k+'"'+(a.k=='outros'?'':' open')+'><summary><h3>'+esc(a.n)+'</h3>'+tags+'<span class="sm">Astroline: '+a.a+' anúncios ('+br(pa*100,0)+'%, '+a.v+'% vídeo) · nós: '+o.n+' ('+o.ar+' no ar, '+o.fila+' esperando) · '+br(o.v)+' vendas · lucro líq. <span class="'+(o.l>=0?'pos':'neg')+'">'+(o.g?R(o.l):'–')+'</span> · ROAS '+(roas==null?'–':br(roas,2))+'</span></summary><div class="cols">'+c1+c2+c3+c4+'</div></details>';
+  }).join('');
+}
+function secHl(){
+  if(!P||!P.hl1){$('hl').innerHTML='<p class="msg">Sem dados do teste de headline.</p>';return}
+  var bb=(P.hl1.bracos||[]).filter(function(b){return /^[ABC]$/.test(b.braco)});
+  var h='<div class="kpis">'+bb.map(function(b){return '<div class="kpi"><span>Braço '+b.braco+' · '+esc(b.nome)+'</span><b>'+br(b.pagos_por_100,2)+' pagos/100</b><small>'+br(b.visitas)+' visitas · '+br(b.pagos)+' pagos · começou '+br(b.pct_comeca,1)+'%</small></div>'}).join('')+'</div>';
+  /* uso por tema: criativos no ar e em teste */
+  var uso={};L.forEach(function(x){if(x.fila||x.et=='teste'||x.et=='escala'||x.et=='cansando'){uso[x.tema]=(uso[x.tema]||0)+1}});
+  h+='<div class="tb"><table><tr><th>Tema do criativo</th><th>Headline</th><th>Braço</th><th class="r">Visitas</th><th class="r">Pagos</th><th class="r">Pagos/100</th><th>Situação</th></tr>';
+  Object.keys(TEMAS).forEach(function(t){
+    var ls=(HLT[t]||[]).slice().sort(function(a,b){return (b.p100||0)-(a.p100||0)});if(!ls.length&&!uso[t])return;
+    var mb=melhorHl(t);
+    if(!ls.length){h+='<tr><td><b>'+esc(TEMAS[t])+'</b><div class="nt">'+(uso[t]||0)+' criativos no ar/esperando</div></td><td colspan="6" class="nt">sem visitas ainda</td></tr>';return}
+    ls.forEach(function(l,i){h+='<tr>'+(i==0?'<td rowspan="'+ls.length+'"><b>'+esc(TEMAS[t])+'</b><div class="nt">'+(uso[t]||0)+' criativos no ar/esperando</div></td>':'')+'<td>'+esc(l.h)+(mb.ok&&l.h==mb.h?' <span class="tg g">melhor</span>':'')+'</td><td>'+l.braco+(l.n?l.n:'')+'</td><td class="r">'+br(l.vis)+'</td><td class="r">'+br(l.pg)+'</td><td class="r">'+(l.p100==null?'–':br(l.p100,1))+'</td><td class="nt">'+esc(l.cort?'cortada':l.vis<150?'pouca amostra':l.estado)+'</td></tr>'});
+  });
+  h+='</table></div>';
+  /* criativos cujo tema cai no "geral" mas o assunto é outro */
+  var mis=PR.filter(function(p){return p.status!='encerrado'&&p.tema_hl&&temaUtm(p.tema_hl)=='geral'&&/futuro|marido|noivo|convite|casa/.test(p.tema_hl+' '+p.titulo.toLowerCase())});
+  if(mis.length)h+='<p class="nt" style="margin-top:8px"><b style="color:var(--gold)">Atenção, continuidade:</b> '+mis.map(function(p){return esc(p.titulo)}).join(', ')+' falam de casamento/futuro marido, mas o link manda o tema "'+esc(TEMAS.geral)+'" e a 1ª tela mostra a headline geral ("'+esc(melhorHl('geral').h)+'").</p>';
+  $('hl').innerHTML=h;
+}
+function secEng(){
+  if(!P){$('eng').innerHTML='';return}
+  var xs=L.filter(function(x){return x.eng&&x.eng.tot>0}).sort(function(a,b){return b.eng.tot-a.eng.tot});
+  var esp=L.filter(function(x){return x.eng&&x.eng.posts>1&&(x.et=='teste'||x.et=='escala'||x.et=='cansando')}).sort(function(a,b){return b.eng.posts-a.eng.posts});
+  var lig=L.filter(function(x){return !x.fila&&x.eng&&x.eng.posts>0});
+  var h='<div class="kpis"><div class="kpi"><span>Criativos com post ligado</span><b>'+lig.length+' de '+D.lista.length+'</b><small>os antigos da conta do sócio não estão ligados</small></div>'+
+    '<div class="kpi"><span>No ar com engajamento espalhado</span><b>'+esp.length+'</b><small>mais de 1 post para a mesma arte</small></div>'+
+    '<div class="kpi"><span>Interações (todas)</span><b>'+br(xs.reduce(function(s,x){return s+x.eng.tot},0))+'</b><small>curtidas + comentários + compartilhamentos</small></div></div>';
+  h+='<div class="tb"><table><tr><th>Criativo</th><th>Área</th><th class="r">Curtidas</th><th class="r">Coment.</th><th class="r">Compart.</th><th class="r">Últimas 24h</th><th class="r">Posts</th><th>Post a usar</th><th class="r">Lucro líq.</th></tr>'+
+    xs.slice(0,15).map(function(x){var e=x.eng;return '<tr><td>'+esc(x.nome)+'</td><td>'+esc(AN[x.area].n.replace(/ \(.*/,''))+'</td><td class="r">'+br(e.cur)+'</td><td class="r">'+br(e.com)+'</td><td class="r">'+br(e.cmp)+'</td><td class="r">'+br(e.d24)+'</td><td class="r">'+(e.posts>1?'<span class="gap f">'+e.posts+'</span>':e.posts)+'</td><td class="nt">'+(e.top?'…'+esc(String(e.top.fb_post).slice(-12))+' ('+br(e.top.total)+')':'')+'</td><td class="r '+(x.lucro>=0?'pos':'neg')+'">'+R(x.lucro)+'</td></tr>'}).join('')+'</table></div>';
+  if(esp.length)h+='<p class="nt" style="margin-top:8px"><b style="color:var(--gold)">Concentrar:</b> '+esp.slice(0,10).map(function(x){return esc(x.nome)+' ('+x.eng.posts+' posts → usar …'+esc(String(x.eng.top?x.eng.top.fb_post:'').slice(-12))+')'}).join(' · ')+'. Ao promover ou replicar, criar o anúncio com o post de mais interações.</p>';
+  $('eng').innerHTML=h;
+}
+function ciclo(){
+  $('ciclo').innerHTML=ST.map(function(s){
+    var xs=L.filter(function(x){return x.et==s[0]}).sort(function(a,b){return (b.lucro||0)-(a.lucro||0)});
+    return '<div class="st'+(fS==s[0]?' on':'')+'" data-s="'+s[0]+'"><span class="chip s-'+s[0]+'" style="position:static;display:inline-block">'+s[1]+'</span><b>'+xs.length+'</b><p>'+s[2]+'</p><div class="ths">'+xs.slice(0,8).map(function(x){return x.img?'<img src="'+esc(x.img)+'" loading="lazy" alt="" title="'+esc(x.nome)+'">':''}).join('')+'</div></div>';
+  }).join('');
+  var venc=L.filter(function(x){return (x.et=='venceu'||x.et=='escala'||x.et=='cansando')&&x.lucro>0&&x.n>=30});
+  var mor=L.filter(function(x){return x.et=='nao'});
+  var linhas=[['Astroline: metade sai até',20,'#ffd479'],['Astroline: média',26,'#ffd479'],['Astroline: campeões',92,'#ffd479'],
+    ['Nossos vencedores (mediana)',med(venc.map(function(x){return x.vida})),'#16b06a'],['Nosso vencedor mais longo',Math.max.apply(null,[0].concat(venc.map(function(x){return x.vida}))),'#16b06a'],
+    ['Nossos que não passaram (mediana)',med(mor.map(function(x){return x.vida})),'#e6463f']];
+  $('vida').innerHTML='<b>Vida de um criativo (dias no ar)</b>'+linhas.map(function(l){return '<div class="vr"><span>'+esc(l[0])+'</span><span class="tr"><i style="width:'+Math.min(100,(l[1]||0)/92*100)+'%;background:'+l[2]+'"></i></span><b>'+br(l[1])+' d</b></div>'}).join('')+
+   '<p class="nt">Astroline sobe dezenas de criativos por dia e lança o substituto antes do antigo cansar; vencedor vira 12 a 25 cópias. Repor no ritmo da etapa "Cansando".</p>';
+}
+function bar(){
+  var b=function(v,cur,lab,k){return '<button data-k="'+k+'" data-v="'+esc(v)+'" class="'+(cur==v?'on':'')+'">'+esc(lab)+'</button>'};
+  $('bar').innerHTML='<span class="lb">Área</span>'+b('todas',fA,'Todas','a')+AREAS.map(function(a){return b(a.k,fA,a.n.replace(/ \(.*/,''),'a')}).join('')+
+   '<span class="lb">Etapa</span>'+b('todas',fS,'Todas','s')+ST.map(function(s){return b(s[0],fS,s[1],'s')}).join('')+
+   '<span class="lb">Mídia</span>'+['todos','imagem','vídeo'].map(function(f){return b(f,fM,f,'m')}).join('')+
+   '<span class="lb">Ordem</span>'+[['lucro','Lucro'],['n','Vendas'],['roas','ROAS'],['vida','Dias no ar'],['engt','Engajamento'],['ini','Mais novos']].map(function(o){return b(o[0],ord,o[1],'o')}).join('')+
+   '<input id="q" placeholder="buscar nome..." value="'+esc(q)+'">';
+  $('q').addEventListener('input',function(){q=this.value;lim=60;grid()});
+}
+function ehVid(x){return !!x.vid||/v[ií]deo/i.test(x.fmt||'')||/^vid/.test(x.k)}
+function grid(){
+  var xs=L.filter(function(x){return (fA=='todas'||x.area==fA)&&(fS=='todas'||x.et==fS)&&(fM=='todos'||(fM=='vídeo')==ehVid(x))&&(!q||String(x.nome).toLowerCase().indexOf(q.toLowerCase())>=0)});
+  xs.forEach(function(x){x.engt=x.eng?x.eng.tot:0});
+  xs.sort(function(a,b){if(ord=='ini')return String(b.ini).localeCompare(String(a.ini));return ((b[ord]==null?-1e9:b[ord])-(a[ord]==null?-1e9:a[ord]))});
+  if(!xs.length){$('grid').innerHTML='<p class="msg">Nenhum criativo com esse filtro.</p>';return}
+  var et={};ST.forEach(function(s){et[s[0]]=s[1]});
+  $('grid').innerHTML=xs.slice(0,lim).map(function(x){
+    var sp='';if(x.serie&&x.serie.length){var mx=Math.max.apply(null,[1].concat(x.serie.map(function(s){return Math.abs(s[2])})));sp='<div class="spk" title="lucro líquido por dia">'+x.serie.map(function(s){return '<i style="height:'+Math.max(2,Math.abs(s[2])/mx*30)+'px;background:'+(s[2]>=0?'#16b06a':'#e6463f')+'" title="'+esc(s[0])+': '+esc(R(s[2]))+'"></i>'}).join('')+'</div>'}
+    var m='<div class="m"><div>Vendas<b>'+br(x.n)+'</b></div><div>Lucro líq.<b class="'+((x.lucro||0)>=0?'pos':'neg')+'">'+(x.fila?'–':R(x.lucro))+'</b></div><div>ROAS líq.<b>'+(x.roas==null?'–':br(x.roas,2))+'</b></div>'+
+      '<div>Gasto<b>'+(x.fila?'–':R(x.g))+'</b></div><div>ROAS 3d<b>'+(x.roas3==null?'–':br(x.roas3,2))+'</b></div><div>Período<b>'+(x.fila?'—':fd(x.ini)+'–'+fd(x.fim))+'</b></div></div>';
+    var life=x.fila?'<div class="life">'+esc(x.desc||'')+'</div>':'<div class="life">'+x.vida+' dias no ar · '+esc((x.contas||[]).join(', '))+'<div class="tr"><i style="width:'+Math.min(100,x.vida/92*100)+'%"></i><u style="left:'+(20/92*100)+'%"></u><u style="left:99%"></u></div></div>';
+    var tg='<div class="tgs"><span>'+esc(AN[x.area].n.replace(/ \(.*/,''))+'</span><span>'+esc(x.mec||'?')+'</span><span>tema: '+esc(TEMAS[x.tema]||x.tema)+'</span><span>'+esc(x.formato||'')+'</span>'+(x.origem?'<span>origem: '+esc(x.origem)+'</span>':'')+'</div>';
+    var e=x.eng||{};var eg=e.posts?'<div class="eg">❤ <b>'+br(e.cur)+'</b> · 💬 <b>'+br(e.com)+'</b> · ↗ <b>'+br(e.cmp)+'</b> · '+e.posts+' post'+(e.posts>1?'s <span class="gap f">(concentrar)</span>':'')+'</div>':'';
+    return '<div class="c"><div class="media">'+(x.img?'<img src="'+esc(x.img)+'" loading="lazy" alt="" referrerpolicy="no-referrer">':'')+
+      '<span class="chip ar">'+esc(AN[x.area].n.replace(/ \(.*/,''))+'</span><span class="chip sg s-'+x.et+'">'+esc(et[x.et])+'</span></div>'+
+      '<div class="bd"><div class="nm">'+esc(x.nome)+'</div>'+m+life+sp+tg+eg+hlBox(x.tema)+(x.prod?'':'<button type="button" class="et" data-et="'+esc(x.k)+'">'+(x.etq?'editar etiquetas':'etiquetar')+'</button>')+'</div></div>';
+  }).join('')+(xs.length>lim?'<button class="mais" id="mais" style="grid-column:1/-1">Ver mais ('+(xs.length-lim)+')</button>':'');
+  var mm=$('mais');if(mm)mm.addEventListener('click',function(){lim+=60;grid()});
+}
+function tudo(){linha();tabela();prod();secHl();secEng();ciclo();bar();grid()}
+/* ---- gravação ---- */
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2600)}
+function post(body){return fetch(FN+'criativos-producao?k='+encodeURIComponent(K),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+function salvarStatus(ch,s){
+  var p=PR.filter(function(x){return x.chave==ch})[0];if(!p)return;var ant=p.status;p.status=s;prepara();kpis();tudo();
+  post({acao:'salvar',item:{chave:p.chave,titulo:p.titulo,area:p.area,status:s}}).then(function(j){if(!j.ok)throw new Error(j.erro||'erro');toast('Status salvo: '+p.titulo)}).catch(function(e){p.status=ant;prepara();kpis();tudo();toast('Não salvou ('+(e.message||e)+')')});
+}
+var OPA=AREAS.map(function(a){return [a.k,a.n]});
+function campo(id,lab,v,tipo,ops){
+  if(ops)return '<label>'+lab+'</label><select id="'+id+'">'+ops.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]==v?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>';
+  if(tipo=='area')return '<label>'+lab+'</label><textarea id="'+id+'" rows="2">'+esc(v||'')+'</textarea>';
+  return '<label>'+lab+'</label><input id="'+id+'" value="'+esc(v||'')+'">';
+}
+function abre(html,onsub){var f=$('fm');f.innerHTML=html+'<div class="er" id="fer"></div><div class="bt"><button type="button" class="sc" id="fcan">Cancelar</button><button type="submit" class="pr">Salvar</button></div>';$('mod').classList.add('on');
+  $('fcan').addEventListener('click',fecha);f.onsubmit=function(ev){ev.preventDefault();onsub()}}
+function fecha(){$('mod').classList.remove('on')}
+var OTEMA=[['','(pelo nome)']].concat(Object.keys(TEMAS).map(function(t){return [t,TEMAS[t]]}));
+function novo(a){
+  abre('<h3>Criativo novo</h3>'+campo('n_t','Título (o que o anúncio mostra)','')+campo('n_a','Área','' +a,null,OPA)+campo('n_o','Referência de origem (obrigatória: anúncio validado nosso ou de fora)','')+campo('n_oi','Link da imagem de origem (opcional, https)','')+campo('n_i','Link da imagem do criativo (opcional, https)','')+campo('n_m','Mecânica (ex.: cartas na mão, grade para tocar, vídeo pessoa real)','')+campo('n_f','Formato','imagem 4:5 + 9:16')+campo('n_u','Tema do link (utm_content, ex.: sente-..., volta-..., casada-..., alma-...)','')+campo('n_s','Status','ideia',null,PS)+campo('n_n','Nota','','area'),
+  function(){
+    var t=$('n_t').value.trim(),o=$('n_o').value.trim();
+    if(!t||!o){$('fer').textContent='Título e referência de origem são obrigatórios (regra: nunca do zero).';return}
+    var it={chave:'c'+Date.now().toString(36),titulo:t,area:$('n_a').value,origem:o,origem_img:https($('n_oi').value.trim())||null,img:https($('n_i').value.trim())||null,mecanica:$('n_m').value.trim(),formato:$('n_f').value.trim(),tema_hl:$('n_u').value.trim(),status:$('n_s').value,nota:$('n_n').value.trim(),por:'painel',ordem:50};
+    post({acao:'salvar',item:it}).then(function(j){if(!j.ok)throw new Error(j.erro||'erro');PR.push(j.item);P.producao=PR;fecha();prepara();kpis();tudo();toast('Criativo salvo')}).catch(function(e){$('fer').textContent='Não salvou: '+(e.message||e)});
+  });
+}
+function etiquetar(k){
+  var x=L.filter(function(y){return y.k==k})[0];if(!x)return;var e=(P.etiquetas||{})[k]||{};
+  abre('<h3>Etiquetas · '+esc(x.nome)+'</h3>'+campo('e_a','Área',x.area,null,OPA)+campo('e_m','Mecânica',x.mec)+campo('e_t','Tema / dor (escolhe a headline da 1ª tela)',e.tema_hl||'',null,OTEMA)+campo('e_f','Formato',x.formato)+campo('e_o','Origem (de onde veio)',x.origem)+campo('e_n','Nota',e.nota||'','area'),
+  function(){
+    var it={k:k,area:$('e_a').value,mecanica:$('e_m').value.trim(),tema_hl:$('e_t').value,formato:$('e_f').value.trim(),origem:$('e_o').value.trim(),nota:$('e_n').value.trim()};
+    post({acao:'etiqueta',item:it}).then(function(j){if(!j.ok)throw new Error(j.erro||'erro');P.etiquetas=P.etiquetas||{};P.etiquetas[k]=j.item;fecha();prepara();kpis();tudo();toast('Etiquetas salvas')}).catch(function(e2){$('fer').textContent='Não salvou: '+(e2.message||e2)});
+  });
+}
+$('mod').addEventListener('click',function(e){if(e.target===this)fecha()});
+$('tab').addEventListener('click',function(e){var r=e.target.closest('tr.ar');if(!r)return;var el=$('area-'+r.getAttribute('data-a'));if(el){el.open=true;el.scrollIntoView({behavior:'smooth'})}});
+$('prod').addEventListener('click',function(e){var b=e.target.closest('.chs button');if(b){var c=b.parentNode.getAttribute('data-c');salvarStatus(c,b.getAttribute('data-s'));return}var n=e.target.closest('[data-novo]');if(n)novo(n.getAttribute('data-novo'))});
+$('grid').addEventListener('click',function(e){var b=e.target.closest('[data-et]');if(b&&P)etiquetar(b.getAttribute('data-et'))});
+$('ciclo').addEventListener('click',function(e){var r=e.target.closest('.st');if(!r)return;var s=r.getAttribute('data-s');fS=fS==s?'todas':s;lim=60;ciclo();bar();grid();$('bar').scrollIntoView({behavior:'smooth'})});
+$('bar').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;var k=x.getAttribute('data-k'),v=x.getAttribute('data-v');if(k=='a')fA=v;if(k=='s')fS=v;if(k=='m')fM=v;if(k=='o')ord=v;lim=60;bar();grid()});
+/* ---- 0. LINHA DE PRODUÇÃO (v13, pedido do Othon 20/12 22h45Z/22h51Z): meta x feito por dia, estoque 3 dias adiantado, referência x nosso ---- */
+var LF='todos';
+function dISO(d){return d.toISOString().slice(0,10)}
+function addD(s,n){return dISO(new Date(Date.parse(s+'T12:00:00Z')+n*864e5))}
+function hojeBRT(){return dISO(new Date(Date.now()-3*36e5))}
+var L0='2026-12-20',L1='2027-01-19';
+function metaTeste(d){if(d<L0||d>L1)return 0;if(d<='2027-01-02')return 6;if(d<='2027-01-09')return 10;if(d<='2027-01-14')return 14;return 17}
+function metaProd(d){var s=0;if(d==L0){for(var i=0;i<=3;i++)s+=metaTeste(addD(L0,i));return s}return metaTeste(addD(d,3))}
+function serieData(md){var m=+md.slice(0,2);return (m>=11?'2026-':'2027-')+md}
+function linhaItens(){
+  return PR.filter(function(p){return p.pronto_em||p.teste_em||p._rk}).map(function(p){
+    var rk=p._rk,o={p:p,rk:rk,ref:https(p.origem_img),img:https(p.img)||(rk&&rk.img)||''};
+    o.teste=p.teste_em||(rk&&rk.ini&&rk.g>0?rk.ini:'');o.pronto=p.pronto_em||o.teste||'';
+    o.g=rk?rk.g:0;o.n=rk?rk.n:0;o.lucro=rk?rk.lucro:0;o.roas=rk?rk.roas:null;
+    o.aprov=p.aprovado_em||'';
+    if(!o.aprov&&rk&&rk.n>=3&&rk.lucro>0){var cg=0,cl=0;(rk.serie||[]).some(function(s){cg+=s[1];cl+=s[2];var cr=(cl+cg)/0.89;if(cl>0&&cr/31>=2.5){o.aprov=serieData(s[0]);return true}return false});if(!o.aprov)o.aprov=rk.fim||hojeBRT();o.auto=true}
+    o.cbo=p.cbo_em||'';
+    o.reprov=p.reprovado_em||(!o.aprov&&o.teste&&((o.g>=75&&o.n==0)||(o.g>=75&&o.lucro<0&&o.n<3))?(rk&&rk.fim)||'x':'');
+    o.est=p.status=='encerrado'&&!o.teste?'fora':o.cbo?'cbo':o.aprov?'aprov':o.reprov?'reprov':o.teste?'teste':'estoque';
+    return o;
+  });
+}
+function linhaSalvaAuto(xs){
+  xs.forEach(function(o){var p=o.p,it=null;
+    if(!p.teste_em&&o.teste){it=it||{};it.teste_em=o.teste}
+    if(o.auto&&p.status=='teste'){it=it||{};it.status='validado';it.aprovado_em=o.aprov}
+    if(!it)return;it.chave=p.chave;it.titulo=p.titulo;it.area=p.area;
+    post({acao:'salvar',item:it}).then(function(j){if(j&&j.ok&&j.item)Object.assign(p,j.item)}).catch(function(){});
+  });
+}
+function linha(){
+  if(!P){$('linha').innerHTML='<p class="msg">Não consegui carregar a linha de produção.</p>';return}
+  var xs=linhaItens(),hj=hojeBRT(),cnt=function(f){var o={};xs.forEach(function(x){var d=x[f];if(d&&d.length==10)o[d]=(o[d]||0)+1});return o};
+  var cP=cnt('pronto'),cT=cnt('teste'),cA=cnt('aprov'),cC=cnt('cbo');
+  var acc=function(c,ate){var s=0;Object.keys(c).forEach(function(d){if(d<=ate)s+=c[d]});return s};
+  var prodF=acc(cP,hj),testF=acc(cT,hj),aprF=acc(cA,hj),cboF=acc(cC,hj),rep=xs.filter(function(x){return x.est=='reprov'}).length;
+  var prodM=0,testM=0;for(var d=L0;d<=hj&&d<=L1;d=addD(d,1)){prodM+=metaProd(d);testM+=metaTeste(d)}
+  var estq=xs.filter(function(x){return x.est=='estoque'}).length;
+  var ini=(cT[hj]||0)>=metaTeste(hj)?addD(hj,1):hj,rest=estq,dias=0;
+  for(var i=0;i<60&&rest>0;i++){var m=metaTeste(addD(ini,i))||6;if(rest>=m){rest-=m;dias++}else{dias+=rest/m;rest=0}}
+  var min3=0;for(var j=0;j<3;j++)min3+=metaTeste(addD(ini,j))||6;
+  var pP=prodM?prodF/prodM:1,pT=testM?testF/testM:1,pct=Math.round((pP+pT)/2*100);
+  var cor=dias>=3?'#5be39f':dias>=2?'var(--gold)':'#ff8a84';
+  var testados=xs.filter(function(x){return x.teste}).length,taxa=testados?aprF/testados:null;
+  $('metapill').innerHTML='Linha de produção: <b style="color:'+(pct>=100?'#5be39f':pct>=85?'var(--gold)':'#ff8a84')+'">'+pct+'% da meta</b> · estoque <b style="color:'+cor+'">'+br(dias,1)+' dias</b> '+(dias>=3?'✓':'⚠');
+  $('metapill').style.display='';
+  var bar=function(v){return '<div class="lbar"><i style="width:'+Math.min(100,v*100)+'%;background:'+(v>=1?'var(--green)':v>=.85?'var(--amber)':'var(--red)')+'"></i></div>'};
+  var amanhaT=metaTeste(addD(hj,1)),amanhaP=metaProd(addD(hj,1)),faltaHj=Math.max(0,metaProd(hj)-(cP[hj]||0));
+  var h='<div class="kpis lk">'+
+   '<div class="kpi"><span>Produzidos (acumulado)</span><b>'+prodF+' <em>/ '+prodM+' meta</em></b>'+bar(pP)+'<small>'+Math.round(pP*100)+'% · hoje: '+(faltaHj?'faltam '+faltaHj:'meta batida ✓')+' · amanhã: '+amanhaP+'</small></div>'+
+   '<div class="kpi"><span>Testados na ABO (acumulado)</span><b>'+testF+' <em>/ '+testM+' meta</em></b>'+bar(pT)+'<small>'+Math.round(pT*100)+'% · amanhã testar '+amanhaT+'</small></div>'+
+   '<div class="kpi"><span>Aprovados (3 vendas com lucro)</span><b>'+aprF+' de '+testados+' <em class="'+(taxa!=null&&taxa>=.3?'pos':'')+'">'+(taxa==null?'–':Math.round(taxa*100)+'%')+'</em></b>'+bar(taxa==null?0:taxa/.3)+'<small>meta 30% · reprovados '+rep+' · CBOs abertas '+cboF+(aprF>cboF?' · <b style="color:var(--gold)">'+(aprF-cboF)+' esperando CBO</b>':'')+'</small></div>'+
+   '<div class="kpi"><span>Estoque pronto (não testado)</span><b style="color:'+cor+'">'+estq+' = '+br(dias,1)+' dias</b>'+bar(dias/3)+'<small>mínimo 3 dias ('+min3+') · nunca em cima da hora</small></div></div>';
+  /* dia a dia */
+  var linhas=[],st=0;
+  for(var d2=L0;d2<=L1;d2=addD(d2,1)){
+    var fut=d2>hj,pr=cP[d2]||0,te=cT[d2]||0;
+    st=st+(fut?metaProd(d2):pr)-(fut?metaTeste(d2):te);
+    linhas.push({d:d2,mp:metaProd(d2),pr:pr,mt:metaTeste(d2),te:te,ap:cA[d2]||0,cb:cC[d2]||0,fut:fut,st:st,min:metaTeste(addD(d2,1))+metaTeste(addD(d2,2))+metaTeste(addD(d2,3))});
+  }
+  var row=function(r){var ok=function(f,m){return r.fut?'<td class="mu">–</td>':'<td class="'+(f>=m?'pos':'neg')+'">'+f+(f>=m?' ✓':'')+'</td>'};
+    var est=r.fut?'<td class="mu">≥ '+r.min+'</td>':'<td class="'+(r.st>=r.min?'pos':'neg')+'">'+r.st+'</td>';
+    return '<tr'+(r.d==hj?' class="hj"':'')+'><td>'+(r.d==hj?'<b>Hoje '+fd(r.d)+'</b>':fd(r.d))+'</td><td class="r">'+r.mp+'</td>'+ok(r.pr,r.mp).replace('<td','<td style="text-align:right"')+'<td class="r">'+r.mt+'</td>'+ok(r.te,r.mt).replace('<td','<td style="text-align:right"')+'<td class="r">'+(r.fut?'<span class="mu">meta '+br(metaTeste(addD(r.d,-1))*.3,1)+'</span>':r.ap)+'</td><td class="r">'+(r.fut?'<span class="mu">–</span>':r.cb)+'</td>'+est.replace('<td','<td style="text-align:right"')+'</tr>'};
+  var th='<tr><th>Dia</th><th class="r">Produzir (meta)</th><th class="r">Produzido</th><th class="r">Testar (meta)</th><th class="r">Testado</th><th class="r">Aprovados</th><th class="r">CBOs</th><th class="r">Estoque ao fim</th></tr>';
+  var perto=linhas.filter(function(r){return r.d>=addD(hj,-3)&&r.d<=addD(hj,7)});
+  h+='<h3 class="lh">Dia a dia</h3><div class="tb"><table class="lt">'+th+perto.map(row).join('')+'</table></div>'+
+   '<details class="lmes"><summary>Ver o mês inteiro (20/12 → 19/01)</summary><div class="tb"><table class="lt">'+th+linhas.map(row).join('')+'</table></div></details>'+
+   '<p class="nt">Produzir hoje = o que vai para teste daqui a 3 dias. Estoque ao fim = prontos ainda não testados; precisa cobrir os 3 dias seguintes. Aprovado = 3 vendas com lucro na ABO (régua). % da meta no topo = média de produzidos e testados acumulados ÷ meta acumulada.</p>';
+  /* lado a lado */
+  var F=[['todos','Todos'],['teste','Em teste'],['aprov','Aprovados'],['cbo','Em CBO'],['estoque','Estoque'],['reprov','Reprovados']];
+  var nF={};xs.forEach(function(x){nF[x.est]=(nF[x.est]||0)+1});
+  h+='<h3 class="lh">Lado a lado: referência validada × nosso</h3><p class="nt">Gasto, vendas e lucro de cada criativo vão até ontem ('+fd(D.ate)+'); o dia de hoje entra amanhã.</p><div class="lfil">'+F.map(function(f){var n=f[0]=='todos'?xs.filter(function(x){return x.est!='fora'}).length:(nF[f[0]]||0);return '<button type="button" data-lf="'+f[0]+'" class="'+(LF==f[0]?'on':'')+'">'+f[1]+' '+n+'</button>'}).join('')+'<button type="button" class="ladd" data-novo="taro">+ criativo novo (exige referência)</button></div>';
+  var ord={teste:0,aprov:1,cbo:2,estoque:3,reprov:4,fora:5};
+  var vs=xs.filter(function(x){return x.est!='fora'&&(LF=='todos'||x.est==LF)}).sort(function(a,b){return ord[a.est]-ord[b.est]||String(b.teste).localeCompare(String(a.teste))||String(a.p.titulo).localeCompare(String(b.p.titulo))});
+  var TG={teste:['t-te','em teste'],aprov:['t-ap','aprovado · 3 vendas com lucro'],cbo:['t-cb','em CBO'],estoque:['t-es','pronto · no estoque'],reprov:['t-rp','reprovado na régua']};
+  h+='<div class="lg">'+(vs.length?vs.map(function(x){var t=TG[x.est];
+    return '<div class="lc"><div class="lado"><figure>'+(x.ref?'<a href="'+esc(x.ref)+'" target="_blank" rel="noopener"><img src="'+esc(x.ref)+'" loading="lazy" alt=""></a>':'<div class="semimg">sem imagem da referência</div>')+'<figcaption>Referência validada</figcaption></figure><figure>'+(x.img?'<a href="'+esc(x.img)+'" target="_blank" rel="noopener"><img src="'+esc(x.img)+'" loading="lazy" alt=""></a>':'<div class="semimg">sem imagem</div>')+'<figcaption>Nosso</figcaption></figure></div>'+
+     '<div class="nm">'+esc(x.p.titulo)+'</div><div class="org">origem: '+esc(x.p.origem||'— falta a referência')+'</div>'+
+     (x.teste?'<div class="lm"><span>gasto <b>'+R(x.g)+'</b></span><span>vendas <b>'+br(x.n)+'</b></span><span>lucro <b class="'+(x.lucro>=0?'pos':'neg')+'">'+R(x.lucro)+'</b></span><span>ROAS líq. <b>'+(x.roas==null?'–':br(x.roas,2))+'</b></span></div>':'')+
+     '<div class="lrod"><span class="tag '+t[0]+'">'+t[1]+'</span><span class="mu" style="font-size:11.5px">'+(x.pronto?'pronto '+fd(x.pronto):'')+(x.teste?' · teste '+fd(x.teste):'')+(x.aprov?' · aprov. '+fd(x.aprov):'')+(x.cbo?' · CBO '+fd(x.cbo):'')+'</span>'+
+     (x.est=='aprov'?'<button type="button" class="lbt" data-cbo="'+esc(x.p.chave)+'">marcar CBO aberta</button>':'')+'</div></div>'}).join(''):'<p class="msg">Nada nesse filtro.</p>')+'</div>';
+  $('linha').innerHTML=h;
+  if(!linha.salvo){linha.salvo=1;linhaSalvaAuto(xs)}
+}
+$('linha').addEventListener('click',function(e){
+  var f=e.target.closest('[data-lf]');if(f){LF=f.getAttribute('data-lf');linha();return}
+  var n=e.target.closest('[data-novo]');if(n){novo(n.getAttribute('data-novo'));return}
+  var c=e.target.closest('[data-cbo]');if(c){var p=PR.filter(function(x){return x.chave==c.getAttribute('data-cbo')})[0];if(!p)return;
+    post({acao:'salvar',item:{chave:p.chave,titulo:p.titulo,area:p.area,status:'validado',cbo_em:hojeBRT()}}).then(function(j){if(!j.ok)throw new Error(j.erro||'erro');Object.assign(p,j.item);linha();toast('CBO marcada: '+p.titulo)}).catch(function(er){toast('Não salvou ('+(er.message||er)+')')})}
+});
+
+var j1=fetch(FN+'painel-criativos-ranking?produto=eg&k='+encodeURIComponent(K)).then(function(r){return r.json()});
+var j2=fetch(FN+'criativos-producao?k='+encodeURIComponent(K)).then(function(r){return r.json()}).catch(function(){return null});
+Promise.all([j1,j2]).then(function(rs){
+  var j=rs[0];if(j.erro||!j.lista){$('sub').textContent='Não consegui carregar: '+(j.erro||'sem dados');$('grid').innerHTML='';return}
+  D=j;P=rs[1]&&!rs[1].erro?rs[1]:null;prepara();kpis();tudo();
+  if(location.hash){var el=document.querySelector(location.hash);if(el)el.scrollIntoView()}
+}).catch(function(e){$('sub').textContent='Não consegui carregar ('+(e.message||e)+'). Tente de novo em instantes.'});
+})();
+</script></body></html>
