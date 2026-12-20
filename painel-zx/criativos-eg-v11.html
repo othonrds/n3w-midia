@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Criativos · ZX Painel</title>
+<!-- Criativos v11 (20/12/2026, pedido do Othon 01h00Z): só Estrela Guia, organizada pelas ÁREAS do funil de referência Astroline
+     (estudo agent-hub astroline-estudo/criativos, 753 anúncios ativos lidos em 18/12) + ciclo de vida + histórico.
+     Dados: edge fn painel-criativos-ranking?produto=eg (cache 30 min) + 28 criativos novos da ABO 20/12 (na fila).
+     Rollback: publicar /criativos-funil-v10.html como /criativos-funil.html (é o v10 sem mudança). -->
+<style>
+:root{--bg:#0b0c10;--card:#15171d;--card2:#1b1e26;--tx:#eef0f3;--mu:#9aa3af;--ln:#272a33;--blue:#4c8dff;--green:#16b06a;--red:#e6463f;--amber:#d98a00;--gold:#ffd479;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:15px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px 14px 60px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top h1{font-size:22px;margin:0;flex:1}
+.top a{font-size:13px;color:var(--blue);text-decoration:none;border:1px solid var(--ln);background:var(--card);border-radius:999px;padding:6px 12px}
+.sub{color:var(--mu);margin:6px 0 10px;line-height:1.45;font-size:14px}
+h2{font-size:18px;margin:26px 0 4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px}.kpi b{display:block;font-size:21px}.kpi span{color:var(--mu);font-size:13px}.kpi small{display:block;color:var(--mu);font-size:12px;margin-top:3px}
+.tb{background:var(--card);border:1px solid var(--ln);border-radius:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:860px}th,td{padding:9px 10px;border-top:1px solid var(--ln);text-align:left;vertical-align:middle}
+th{color:var(--mu);font-weight:500;font-size:12.5px;border-top:0}td.r,th.r{text-align:right}
+tr.ar{cursor:pointer}tr.ar:hover td{background:var(--card2)}tr.ar.on td{background:#1f2533}
+.dup{display:flex;flex-direction:column;gap:3px;min-width:150px}.dup div{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu)}
+.dup i{display:block;height:8px;border-radius:4px}.dup .a i{background:var(--gold)}.dup .n i{background:var(--blue)}
+.gap{font-weight:600;font-size:13px}.gap.f{color:var(--amber)}.gap.ok{color:var(--green)}
+.nt{color:var(--mu);font-size:12.5px;line-height:1.4}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.ciclo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.st{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;cursor:pointer}.st.on{outline:2px solid var(--blue)}
+.st b{font-size:24px;display:block}.st .t{font-weight:700}.st p{margin:4px 0 8px;color:var(--mu);font-size:12.5px;line-height:1.35}
+.st .ths{display:flex;gap:3px;flex-wrap:wrap}.st .ths img{width:30px;height:38px;object-fit:cover;border-radius:4px;background:#000}
+.vida{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-top:10px}
+.vr{display:grid;grid-template-columns:minmax(120px,260px) 1fr 60px;gap:8px;align-items:center;font-size:13.5px;padding:4px 0}
+.vr .tr{height:12px;background:var(--ln);border-radius:6px;overflow:hidden}.vr .tr i{display:block;height:100%;border-radius:6px}.vr b{text-align:right}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--ln);margin-top:8px}
+.bar button{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.bar button.on{background:var(--blue);border-color:var(--blue);color:#fff}.bar .lb{color:var(--mu);font-size:12px;margin-left:6px}
+.bar input{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;font-size:13px;min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.media{position:relative;background:#000;aspect-ratio:4/5}.media img{width:100%;height:100%;object-fit:contain;display:block}
+.chip{position:absolute;border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:700;color:#fff}
+.chip.ar{top:8px;left:8px;background:rgba(0,0,0,.72)}.chip.sg{top:8px;right:8px}
+.s-fila{background:#6b7280}.s-teste{background:var(--blue)}.s-escala{background:var(--green)}.s-cansando{background:var(--amber)}.s-venceu{background:#7a5af8}.s-nao{background:#7f2a27}
+.bd{padding:10px 12px 12px}.nm{font-weight:700;font-size:15px;word-break:break-word}
+.m{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 8px;margin-top:8px}.m div{font-size:11.5px;color:var(--mu)}.m div b{display:block;font-size:14px;color:var(--tx)}
+.life{margin-top:9px;font-size:11.5px;color:var(--mu)}.life .tr{position:relative;height:8px;background:var(--ln);border-radius:4px;margin:4px 0 2px}
+.life .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--blue)}.life .tr u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--gold)}
+.spk{display:flex;align-items:flex-end;gap:1px;height:34px;margin-top:8px;border-top:1px dashed var(--ln);padding-top:4px}.spk i{flex:1;display:block;min-width:2px;border-radius:1px}
+.msg{padding:30px 10px;color:var(--mu)}
+details{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600}details p,details li{color:var(--mu);line-height:1.5;font-size:14px}
+.mais{display:block;margin:14px auto 0;border:1px solid var(--ln);background:transparent;color:var(--blue);border-radius:999px;padding:7px 16px;font-size:13px;cursor:pointer}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Criativos · Estrela Guia</h1><a href="/criativos-funil-v10.html" id="antiga">Tela anterior (ranking)</a></div>
+<p class="sub" id="sub">Carregando…</p>
+<div class="kpis" id="kpis"></div>
+
+<h2>1. Áreas: a Astroline × a Estrela Guia</h2>
+<p class="sub">Mesmas áreas que a Astroline usa nos anúncios. Barra amarela = % dos 753 anúncios ativos deles (18/12). Barra azul = % dos nossos criativos (testados + na fila). "Faltam" = quantos criativos a mais nós precisaríamos para ter a mesma proporção deles. Toque numa linha para ver os criativos da área.</p>
+<div class="tb"><table id="tab"></table></div>
+<p class="nt" id="tabnt"></p>
+
+<h2>2. Ciclo de vida</h2>
+<p class="sub">Onde cada criativo está hoje. Toque numa etapa para filtrar o histórico.</p>
+<div class="ciclo" id="ciclo"></div>
+<div class="vida" id="vida"></div>
+
+<h2>3. Histórico de todos os criativos</h2>
+<div class="bar" id="bar"></div>
+<div class="grid" id="grid"><p class="msg">Carregando…</p></div>
+
+<details><summary>Como ler</summary>
+<p><b>Área</b>: cada criativo é encaixado numa área da Astroline pelo nome e pela descrição (ex.: carta/tarô → Tarô; signo, mês, datas → Data de nascimento; casal, ex, alma gêmea → Alma gêmea/casal). Alguns foram encaixados à mão.</p>
+<p><b>Etapas</b>: Na fila = montado e ainda sem gasto. Em teste = no ar há pouco ou sem selo de escala. Escala = no ar e com selo "escalar". Cansando = no ar mas caiu (selo "cansou" ou últimos 3 dias bem abaixo da média). Venceu e saiu = parou depois de lucrar com 30+ vendas. Não passou = parou sem lucrar.</p>
+<p><b>Vida</b> = dias entre o primeiro e o último dia com gasto. Na Astroline: 1 de cada 4 sai até 14 dias, metade até 20, 3 de cada 4 até 31; campeões chegam a ~90 (452 anúncios que já saíram do ar). Na barrinha de cada criativo, os traços amarelos marcam 20 e 90 dias.</p>
+<p><b>Lucro líquido</b> = receita × (0,99 Mercado Pago − 10% custo) − gasto × 1,05 (contas em dólar) ou × 1,1383 (contas em real). Todas as contas somadas, inclusive a do sócio. Atualiza a cada 30 min (dados até ontem).</p>
+</details>
+</div>
+<script>
+(function(){
+var AREAS=[
+ {k:'lua',n:'Lua (signo lunar)',a:243,c:400,v:59,ex:'Cartaz no metrô/poste "A Lua sabe se foi término de verdade", cartão "chance de voltar: muito alta".'},
+ {k:'alma',n:'Alma gêmea / casal',a:139,c:146,v:36,ex:'"Você vai casar com um homem com este nome", desenho do futuro marido, filtro casal cármico/tóxico.'},
+ {k:'bruxa',n:'Bruxa',a:131,c:141,v:63,ex:'"Bruxas não escolhem o poder, o aniversário escolhe" + lista de datas; "de que família de bruxa você é?".'},
+ {k:'astro',n:'Astrocartografia (país certo)',a:99,c:149,v:68,ex:'"Qual país combina com você?" com barras de %, "97% moram no lugar errado".'},
+ {k:'mao',n:'Mão (quiromancia)',a:52,c:67,v:46,ex:'Foto real da mão com UMA linha desenhada + frase de destino ("a linha do divórcio: aos 32…").'},
+ {k:'vidas',n:'Vidas passadas',a:38,c:44,v:76,ex:'"5 sinais de que esta não é sua 1ª vida", "clique no mês e veja quem você foi".'},
+ {k:'outros',n:'Outros / amor geral',a:31,c:33,v:81,ex:'Amor + carreira, temas soltos.'},
+ {k:'taro',n:'Tarô',a:11,c:11,v:18,ex:'Carta na mão + pergunta de dor: "ele está te ignorando porque…", "quando seu ex volta?".'},
+ {k:'data',n:'Data de nascimento (grade para tocar)',a:9,c:11,v:56,ex:'"Toque na sua data de nascimento" + 12 botões. Os 2 anúncios com MAIS impressão deles (29 dias no ar).'}
+];
+var FIXO={'c1d-mao':'taro','vid-a1-rosa-mao':'alma','nome:EG 01 Calendário tarô do dia':'taro','c3-taro-mao':'mao','nome:EG 07 Saudade Lua ou Sol':'lua','l1-06-lua-ama':'lua','l3-01-quadrantes-galaxia':'data','l2-04-mapa-cruzaram':'data','l2-10-1111':'outros','l1-07-numerologia':'data','l1-05-soma-datas':'data','l1-09-medidor':'alma','l3-04-moldura-gatinho':'outros','l3-05-livro-postit':'outros','l2-01f-ligue-pontos':'outros','l2-06-mancha':'alma','l2-08-casada-palavra':'alma','l2-02-nao-faca-teste':'alma','l3-06-verde-casadas':'alma','l6-03-numero-casamento':'data','l6-08-sombras':'alma','l6-09-nao-contam':'outros','l6-07-coracao-sabe':'alma','l1-08-amor-nao-falta':'alma','l3-03-coracao-cristal':'bruxa','eg1212-10':'bruxa','eg1212-08':'taro','eg1212-11':'bruxa','v1-leticia':'outros','v1-leticia-vertical':'outros','casal-somedia-p5':'alma','eg1412-03-discos':'data','nome:MAO A · V1 vídeo concorrente':'mao'};
+function area(x){
+ if(FIXO[x.k])return FIXO[x.k];
+ var t=((x.nome||'')+' '+(x.desc||'')+' '+(x.fam||'')+' '+x.k).toLowerCase();
+ if(/vidas? passad|outra vida|regress/.test(t))return 'vidas';
+ if(/pa[ií]s|astrocart|lugar certo/.test(t))return 'astro';
+ if(/bruxa|vela|feiti|ritual|cristal/.test(t))return 'bruxa';
+ if(/\bm[aã]o\b|palma|linhas? d|quiroman|escaneie/.test(t))return 'mao';
+ if(/\blua\b|lunar/.test(t))return 'lua';
+ if(/signo|\bm[eê]s\b|anivers|nascimento|\bdatas?\b|calend|zod/.test(t))return 'data';
+ if(/carta|tar[oô]|envelope|leque|arcano|enamorad|imperatriz|embaralh|chaves|caderno/.test(t))return 'taro';
+ if(/casal|casad|casamento|alma|marido|alian|nome|letra|inicial|\bex\b|volta|reencontro|\bele\b|sente|\bama\b|amor|n[uú]mero|ta[cç]a|jantar|rosa|cora[cç]|solteira|t[eé]rmino|discos|quadrinhos/.test(t))return 'alma';
+ return 'outros';
+}
+
+var IMGB='https://raw.githubusercontent.com/othonrds/n3w-midia/daa764fcf3edb7c375bcaf58d8ed93bec412a69e/estrela-guia/2026-12-20-abo-28/thumbs/';
+var NOVOS=[['01','Lua no metrô','lua','A'],['02','Data de nascimento','data','A'],['03','Três cartas','taro','A'],['04','Ele está te ignorando','taro','A'],['05','Lua no poste','lua','B'],['06','Os Enamorados','taro','A'],['07','Chance de volta (Lua)','lua','B'],['08','Reencontro (carta)','taro','A'],['09','Tarô do dia','taro','A'],['10','Quando seu ex volta','taro','A'],['11','Nome do futuro marido','alma','A'],['12','Convite de casamento','alma','A'],['13','Relatório lunar','lua','B'],['14','Datas · folhagem','data','B'],['15','Datas · rosa horizontal','data','B'],['16','Datas · folhagem horizontal','data','B'],['17','Datas · marfim','data','B'],['18','Datas · rosa vertical','data','B'],['19','Datas · champanhe','data','B'],['20','Lua na plataforma','lua','B'],['21','Convite florido','alma','A'],['22','Seis bruxas','bruxa','C'],['23','Bruxas da floresta','bruxa','C'],['24','Doze tipos de bruxas','bruxa','C'],['25','País ideal','astro','C'],['26','Astrocartografia','astro','C'],['27','País e destino','astro','C'],['28','Vidas passadas','vidas','C']];
+var ABOD={A:'ABO A · DAW · liga 20/12',B:'ABO B · Conta B · liga 21/12',C:'ABO C · Conta B · liga 22/12'};
+var ST=[['fila','Na fila','Montados, pausados, sem gasto ainda.'],['teste','Em teste','No ar, ainda provando.'],['escala','Escala','No ar e vencendo.'],['cansando','Cansando','No ar, mas caindo. Hora de repor.'],['venceu','Venceu e saiu','Lucrou (30+ vendas) e parou.'],['nao','Não passou','Parou sem lucrar.']];
+var FN='https://cdtfglylekiyxdmrgbne.supabase.co/functions/v1/painel-criativos-ranking';
+var K='';try{K=new URLSearchParams(location.search).get('k')||localStorage.getItem('n3w-k')||''}catch(e){}
+try{if(K)document.getElementById('antiga').href='/criativos-funil-v10.html?k='+encodeURIComponent(K)}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var br=function(v,d){d=d||0;return v==null||isNaN(v)?'–':Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})};
+var R=function(v){return v==null?'–':(v<0?'−R$ ':'R$ ')+br(Math.abs(v))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var fd=function(s){return s?s.slice(8,10)+'/'+s.slice(5,7):''};
+var dd=function(a,b){return Math.round((Date.parse(b+'T12:00:00Z')-Date.parse(a+'T12:00:00Z'))/864e5)};
+var AN={};AREAS.forEach(function(a){AN[a.k]=a});
+var TA=AREAS.reduce(function(s,a){return s+a.a},0);
+var D=null,L=[],fA='todas',fS='todas',fM='todos',ord='lucro',q='',lim=60;
+
+function etapa(x,ate){
+  if(x.fila)return 'fila';
+  var ativo=x.fim&&dd(x.fim,ate)<=1;
+  if(ativo){
+    if(x.tag=='escalar')return 'escala';
+    if(x.tag=='cansou'||(x.ndias>=5&&x.folego!=null&&x.folego<0.8&&x.n>=10))return 'cansando';
+    return 'teste';
+  }
+  return (x.lucro>0&&x.n>=30)?'venceu':'nao';
+}
+function prepara(){
+  L=D.lista.map(function(x){var y=Object.assign({},x);y.area=area(x);y.vida=x.ini&&x.fim?dd(x.ini,x.fim)+1:0;y.et=etapa(y,D.ate);return y});
+  NOVOS.forEach(function(n){L.push({k:'novo-'+n[0],nome:n[0]+' · '+n[1],area:n[2],fila:true,et:'fila',img:IMGB+n[0]+'.jpg',desc:ABOD[n[3]],n:0,g:0,lucro:0,roas:null,vida:0,ini:'2026-12-20',fmt:'imagem'})});
+}
+function kpis(){
+  var t=D.tot||{},no=L.filter(function(x){return x.et=='teste'||x.et=='escala'||x.et=='cansando'}).length;
+  var fila=L.filter(function(x){return x.fila}).length;
+  var venc=L.filter(function(x){return !x.fila&&x.lucro>0&&x.n>=30});
+  var mv=med(venc.map(function(x){return x.vida}));
+  var ger=new Date(D.gerado).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  $('sub').innerHTML='Só Estrela Guia. '+br(D.lista.length)+' criativos testados de '+fd(D.desde)+' a '+fd(D.ate)+' + '+fila+' novos na fila. Todas as contas somadas. Atualizado '+esc(ger)+'.';
+  $('kpis').innerHTML=[
+    ['Criativos (testados + fila)',br(L.length),br(D.lista.length)+' testados · '+fila+' na fila'],
+    ['No ar agora',br(no),'Astroline: ~720 no ar'],
+    ['Vencedores (lucro, 30+ vendas)',br(venc.length),'vida mediana '+br(mv)+' dias (Astroline: 20; campeões ~90)'],
+    ['Lucro líquido · todos',R(t.lucro),'ROAS líq. '+br(t.roas,2)+' · '+br(t.n)+' vendas']
+  ].map(function(x){return '<div class="kpi"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+esc(x[2])+'</small></div>'}).join('');
+}
+function med(a){a=a.filter(function(v){return v>0}).sort(function(x,y){return x-y});if(!a.length)return null;var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function tabela(){
+  var tot=L.length,ag={};
+  AREAS.forEach(function(a){ag[a.k]={n:0,fila:0,ar:0,v:0,g:0,r:0,l:0,venc:0}});
+  L.forEach(function(x){var o=ag[x.area];o.n++;if(x.fila)o.fila++;if(x.et=='teste'||x.et=='escala'||x.et=='cansando')o.ar++;o.v+=x.n||0;o.g+=x.g||0;o.r+=x.r||0;o.l+=x.lucro||0;if(!x.fila&&x.lucro>0&&x.n>=30)o.venc++});
+  var mx=Math.max.apply(null,AREAS.map(function(a){return Math.max(a.a/TA,ag[a.k].n/tot)}));
+  var h='<tr><th>Área</th><th>Astroline × nós (% dos criativos)</th><th class="r">Nossos</th><th class="r">No ar</th><th class="r">Vencedores</th><th class="r">Vendas</th><th class="r">Lucro líq.</th><th class="r">ROAS líq.</th><th>Proporção</th></tr>';
+  h+=AREAS.map(function(a){
+    var o=ag[a.k],pa=a.a/TA,pn=o.n/tot,alvo=Math.round(pa*tot),falta=alvo-o.n;
+    var roas=o.g>0?((o.l+o.g)/o.g):null;
+    var gp=falta>0?'<span class="gap f">faltam '+falta+'</span>':'<span class="gap ok">'+(falta<0?(-falta)+' acima':'na medida')+'</span>';
+    return '<tr class="ar'+(fA==a.k?' on':'')+'" data-a="'+a.k+'"><td><b>'+esc(a.n)+'</b><div class="nt">'+esc(a.ex)+'</div></td>'+
+      '<td><div class="dup"><div class="a"><i style="width:'+Math.max(2,pa/mx*120)+'px"></i>'+br(pa*100,1)+'% · '+a.a+' anúncios · '+a.v+'% vídeo</div><div class="n"><i style="width:'+Math.max(2,pn/mx*120)+'px"></i>'+br(pn*100,1)+'%</div></div></td>'+
+      '<td class="r"><b>'+o.n+'</b>'+(o.fila?'<div class="nt">'+o.fila+' na fila</div>':'')+'</td><td class="r">'+o.ar+'</td><td class="r">'+o.venc+'</td><td class="r">'+br(o.v)+'</td>'+
+      '<td class="r '+(o.l>=0?'pos':'neg')+'">'+(o.g?R(o.l):'–')+'</td><td class="r">'+(roas==null?'–':br(roas,2))+'</td><td>'+gp+'</td></tr>';
+  }).join('');
+  $('tab').innerHTML=h;
+  var lead=AREAS.slice().sort(function(a,b){return ag[b.k].l-ag[a.k].l})[0];
+  $('tabnt').innerHTML='O lucro da Estrela Guia veio quase todo de <b>'+esc(lead.n)+'</b>. Na Astroline o maior volume está em Lua, Alma gêmea, Bruxa e Astrocartografia; mas os 2 anúncios com mais impressão deles são da grade "Toque na sua data de nascimento". No estudo de 18/12, Bruxa, Astrocartografia e Vidas passadas foram vistas como fora do tema cartas/amor: os 7 da ABO C (22/12) são o teste disso.';
+}
+function ciclo(){
+  $('ciclo').innerHTML=ST.map(function(s){
+    var xs=L.filter(function(x){return x.et==s[0]}).sort(function(a,b){return (b.lucro||0)-(a.lucro||0)});
+    return '<div class="st'+(fS==s[0]?' on':'')+'" data-s="'+s[0]+'"><span class="chip s-'+s[0]+'" style="position:static;display:inline-block">'+s[1]+'</span><b>'+xs.length+'</b><p>'+s[2]+'</p><div class="ths">'+xs.slice(0,8).map(function(x){return x.img?'<img src="'+esc(x.img)+'" loading="lazy" alt="" title="'+esc(x.nome)+'">':''}).join('')+'</div></div>';
+  }).join('');
+  var venc=L.filter(function(x){return x.et=='venceu'||x.et=='escala'||x.et=='cansando'}).filter(function(x){return x.lucro>0&&x.n>=30});
+  var mor=L.filter(function(x){return x.et=='nao'});
+  var linhas=[['Astroline: metade sai até',20,'#ffd479'],['Astroline: média',26,'#ffd479'],['Astroline: campeões',92,'#ffd479'],
+    ['Nossos vencedores (mediana)',med(venc.map(function(x){return x.vida})),'#16b06a'],['Nosso vencedor mais longo',Math.max.apply(null,[0].concat(venc.map(function(x){return x.vida}))),'#16b06a'],
+    ['Nossos que não passaram (mediana)',med(mor.map(function(x){return x.vida})),'#e6463f']];
+  $('vida').innerHTML='<b>Vida de um criativo (dias no ar)</b>'+linhas.map(function(l){return '<div class="vr"><span>'+esc(l[0])+'</span><span class="tr"><i style="width:'+Math.min(100,(l[1]||0)/92*100)+'%;background:'+l[2]+'"></i></span><b>'+br(l[1])+' d</b></div>'}).join('')+
+   '<p class="nt">Astroline: sobe dezenas de criativos por dia e lança o substituto antes do antigo cansar; vencedor vira 12 a 25 cópias. Repor no ritmo da etapa "Cansando".</p>';
+}
+function bar(){
+  var b=function(v,cur,lab,k){return '<button data-k="'+k+'" data-v="'+esc(v)+'" class="'+(cur==v?'on':'')+'">'+esc(lab)+'</button>'};
+  $('bar').innerHTML='<span class="lb">Área</span>'+b('todas',fA,'Todas','a')+AREAS.map(function(a){return b(a.k,fA,a.n.replace(/ \(.*/,''),'a')}).join('')+
+   '<span class="lb">Etapa</span>'+b('todas',fS,'Todas','s')+ST.map(function(s){return b(s[0],fS,s[1],'s')}).join('')+
+   '<span class="lb">Mídia</span>'+['todos','imagem','vídeo'].map(function(f){return b(f,fM,f,'m')}).join('')+
+   '<span class="lb">Ordem</span>'+[['lucro','Lucro'],['n','Vendas'],['roas','ROAS'],['vida','Dias no ar'],['ini','Mais novos']].map(function(o){return b(o[0],ord,o[1],'o')}).join('')+
+   '<input id="q" placeholder="buscar nome..." value="'+esc(q)+'">';
+  $('q').addEventListener('input',function(){q=this.value;lim=60;grid()});
+}
+function ehVid(x){return !!x.vid||/v[ií]deo/i.test(x.fmt||'')||/^vid/.test(x.k)}
+function grid(){
+  var xs=L.filter(function(x){return (fA=='todas'||x.area==fA)&&(fS=='todas'||x.et==fS)&&(fM=='todos'||(fM=='vídeo')==ehVid(x))&&(!q||String(x.nome).toLowerCase().indexOf(q.toLowerCase())>=0)});
+  xs.sort(function(a,b){if(ord=='ini')return String(b.ini).localeCompare(String(a.ini));return ((b[ord]==null?-1e9:b[ord])-(a[ord]==null?-1e9:a[ord]))});
+  if(!xs.length){$('grid').innerHTML='<p class="msg">Nenhum criativo com esse filtro.</p>';return}
+  var et={};ST.forEach(function(s){et[s[0]]=s[1]});
+  $('grid').innerHTML=xs.slice(0,lim).map(function(x){
+    var sp='';if(x.serie&&x.serie.length){var mx=Math.max.apply(null,[1].concat(x.serie.map(function(s){return Math.abs(s[2])})));sp='<div class="spk" title="lucro líquido por dia">'+x.serie.map(function(s){return '<i style="height:'+Math.max(2,Math.abs(s[2])/mx*30)+'px;background:'+(s[2]>=0?'#16b06a':'#e6463f')+'" title="'+esc(s[0])+': '+esc(R(s[2]))+'"></i>'}).join('')+'</div>'}
+    var med='<div class="m"><div>Vendas<b>'+br(x.n)+'</b></div><div>Lucro líq.<b class="'+((x.lucro||0)>=0?'pos':'neg')+'">'+(x.fila?'–':R(x.lucro))+'</b></div><div>ROAS líq.<b>'+(x.roas==null?'–':br(x.roas,2))+'</b></div>'+
+      '<div>Gasto<b>'+(x.fila?'–':R(x.g))+'</b></div><div>ROAS 3d<b>'+(x.roas3==null?'–':br(x.roas3,2))+'</b></div><div>Período<b>'+(x.fila?'—':fd(x.ini)+'–'+fd(x.fim))+'</b></div></div>';
+    var life=x.fila?'<div class="life">'+esc(x.desc||'')+'</div>':'<div class="life">'+x.vida+' dias no ar · '+esc((x.contas||[]).join(', '))+'<div class="tr"><i style="width:'+Math.min(100,x.vida/92*100)+'%"></i><u style="left:'+(20/92*100)+'%"></u><u style="left:99%"></u></div></div>';
+    return '<div class="c"><div class="media">'+(x.img?'<img src="'+esc(x.img)+'" loading="lazy" alt="" referrerpolicy="no-referrer">':'')+
+      '<span class="chip ar">'+esc(AN[x.area].n.replace(/ \(.*/,''))+'</span><span class="chip sg s-'+x.et+'">'+esc(et[x.et])+'</span></div>'+
+      '<div class="bd"><div class="nm">'+esc(x.nome)+'</div>'+med+life+sp+'</div></div>';
+  }).join('')+(xs.length>lim?'<button class="mais" id="mais" style="grid-column:1/-1">Ver mais ('+(xs.length-lim)+')</button>':'');
+  var m=$('mais');if(m)m.addEventListener('click',function(){lim+=60;grid()});
+}
+function tudo(){tabela();ciclo();bar();grid()}
+$('tab').addEventListener('click',function(e){var r=e.target.closest('tr.ar');if(!r)return;var a=r.getAttribute('data-a');fA=fA==a?'todas':a;lim=60;tudo();$('bar').scrollIntoView({behavior:'smooth'})});
+$('ciclo').addEventListener('click',function(e){var r=e.target.closest('.st');if(!r)return;var s=r.getAttribute('data-s');fS=fS==s?'todas':s;lim=60;tudo();$('bar').scrollIntoView({behavior:'smooth'})});
+$('bar').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;var k=x.getAttribute('data-k'),v=x.getAttribute('data-v');if(k=='a')fA=v;if(k=='s')fS=v;if(k=='m')fM=v;if(k=='o')ord=v;lim=60;tudo()});
+fetch(FN+'?produto=eg&k='+encodeURIComponent(K)).then(function(r){return r.json()}).then(function(j){
+  if(j.erro||!j.lista){$('sub').textContent='Não consegui carregar: '+(j.erro||'sem dados');$('grid').innerHTML='';return}
+  D=j;prepara();kpis();tudo();
+}).catch(function(e){$('sub').textContent='Não consegui carregar ('+(e.message||e)+'). Tente de novo em instantes.'});
+})();
+</script></body></html>
