@@ -1,0 +1,48 @@
+{
+ "cleanUrls": true,
+ "rewrites": [
+  {
+   "source": "/img/ilu-mulher.webp",
+   "destination": "https://d8j0ntlcm91z4.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/hf_20261212_063011_58ab2533-07e6-461d-a7ca-31cd61dc3a47_min.webp"
+  },
+  {
+   "source": "/img/ilu-caveira.webp",
+   "destination": "https://d8j0ntlcm91z4.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/hf_20261212_062944_2b7b229d-5fe1-4834-a4bc-2789942dea60_min.webp"
+  },
+  {
+   "source": "/img/ilu-fogo.webp",
+   "destination": "https://d8j0ntlcm91z4.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/hf_20261212_062908_3b5654f4-2356-44d1-9714-254584926004_min.webp"
+  },
+  {
+   "source": "/img/ilu-monstro.webp",
+   "destination": "https://d8j0ntlcm91z4.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/hf_20261212_062846_54dda3fb-2849-4dbf-99fb-e4d2c84323e9_min.webp"
+  },
+  {
+   "source": "/img/ilu-cavalo.webp",
+   "destination": "https://d8j0ntlcm91z4.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/hf_20261212_062818_f76cd501-8ace-4d90-88c9-f3edb62bce67_min.webp"
+  },
+  {
+   "source": "/img/ilu-arvore.webp",
+   "destination": "https://d8j0ntlcm91z4.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/hf_20261212_062738_a9b6860c-6d06-4b37-9dbe-5a6a7025b1bc_min.webp"
+  },
+  {
+   "source": "/img/ilu-olho.webp",
+   "destination": "https://d8j0ntlcm91z4.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/hf_20261212_062715_2b1e0558-3a79-431e-9038-1e80ee5ac206_min.webp"
+  },
+  {
+   "source": "/img/ilu-tubarao.webp",
+   "destination": "https://d8j0ntlcm91z4.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/hf_20261212_062637_bc3e8dc3-cdf0-4682-9287-ffc20177eac1_min.webp"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"cleanUrls":false,"trailingSlash":true,"headers":[{"source":"/area/sw.js","headers":[{"key":"Cache-Control","value":"no-cache"},{"key":"Service-Worker-Allowed","value":"/area/"}]},{"source":"/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex"}]}]}
