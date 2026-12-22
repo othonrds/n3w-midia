@@ -1,0 +1,62 @@
+[
+ {
+  "k": "02a-signo-noite",
+  "ori": "02 Data de nascimento rosa",
+  "desc": "Grade de signos em céu noturno (fundo trocado, signo no lugar da data)"
+ },
+ {
+  "k": "02b-mes-lavanda",
+  "ori": "02 Data de nascimento rosa",
+  "desc": "Mês de nascimento em fundo lavanda (mesma mecânica de tocar na sua data)"
+ },
+ {
+  "k": "02c-data-dele-rosa",
+  "ori": "02 Data de nascimento rosa",
+  "desc": "A data de nascimento DELE (pergunta sobre ele, mesmo layout rosa claro)"
+ },
+ {
+  "k": "02d-dia-calendario",
+  "ori": "02 Data de nascimento rosa",
+  "desc": "Dia do nascimento (1 a 31) como folha de calendário"
+ },
+ {
+  "k": "e1a-pensando-noite",
+  "ori": "E1 O que ele sente (carta)",
+  "desc": "Mesma escolha de 3 cartas, pergunta \"ele está pensando em você\", fundo azul-noite"
+ },
+ {
+  "k": "e1b-procurar-rosa",
+  "ori": "E1 O que ele sente (carta)",
+  "desc": "Escolha de 3 cartas, pergunta \"ele vai te procurar\", fundo rosa e cartas claras"
+ },
+ {
+  "k": "e1c-nao-diz-preto",
+  "ori": "E1 O que ele sente (carta)",
+  "desc": "4 cartas em fundo preto, pergunta \"o que ele não tem coragem de te dizer\""
+ },
+ {
+  "k": "k1a-solteira",
+  "ori": "K1 Você é casada? (carta)",
+  "desc": "Pergunta direta trocando o público: solteira, quando o amor chega"
+ },
+ {
+  "k": "k1b-namorando",
+  "ori": "K1 Você é casada? (carta)",
+  "desc": "Pergunta direta para quem namora, futuro dos dois, cartas roxas"
+ },
+ {
+  "k": "k1c-casada-2027-vinho",
+  "ori": "K1 Você é casada? (carta)",
+  "desc": "Mesma pergunta da K1 com 2027, fundo vinho e alianças"
+ },
+ {
+  "k": "c1a-carta-amor-enamorados",
+  "ori": "C1 Tarô do dia",
+  "desc": "Mesma carta grande com chamada, trocando O Mago por Os Enamorados e o tema para amor"
+ },
+ {
+  "k": "c1b-estrela-2027",
+  "ori": "C1 Tarô do dia",
+  "desc": "Mesma carta grande com chamada, carta A Estrela e tema 2027"
+ }
+]
