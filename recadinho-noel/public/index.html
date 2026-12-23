@@ -95,7 +95,7 @@ a.lk{display:block;text-align:center;background:#fff;border:2px solid var(--r);c
 <div class="card"><h3>O que você recebe</h3><ul class="ok"><li>O vídeo de ~1min30 com o nome dela</li><li>Carta do Papai Noel com o nome dela, pra imprimir</li><li>Certificado de criança do bem, pra imprimir</li></ul></div>
 <div class="card"><h3>Perguntas</h3>
 <details><summary>É vídeo ou só áudio?</summary><p>É vídeo: o Papai Noel na casa dele, com a voz falando o nome da sua criança.</p></details>
-<details><summary>Funciona com qualquer nome?</summary><p>O nome aparece escrito no vídeo, na carta e no certificado, seja qual for. Nos nomes mais comuns o Papai Noel também fala o nome em voz alta. Antes de pagar, a prévia avisa se o nome da sua criança será falado.</p></details>
+<details><summary>Funciona com qualquer nome?</summary><p>Funciona. Você pode gravar como se fala o nome da sua criança, e o Papai Noel fala com a mesma pronúncia. Você ouve antes de pagar. O nome também aparece escrito no vídeo, na carta e no certificado.</p></details>
 <details><summary>Em quanto tempo chega?</summary><p>Normalmente em poucos minutos, no seu e-mail.</p></details>
 <details><summary>Que dados vocês pedem da criança?</summary><p>Só o primeiro nome e as respostas do questionário. Não pedimos foto. Usamos só pra fazer o vídeo.</p></details>
 <details><summary>E se eu não gostar?</summary><p>Garantia de 7 dias: devolvemos o valor.</p></details></div>
@@ -209,23 +209,44 @@ function go(i){const v=$('nome0').value.trim();if(v)nome=v.replace(/[<>{}"]/g,''
 function back(){const cur=hist[hist.length-1];if((cur==='oferta'||cur==='pix')&&abreDesc())return;if($('quiz').classList.contains('on')&&idx>0){idx--;render();return}hist.pop();show(hist.pop()||'home')}
 function qrN(){const v=$('qr').value;$('qrn').textContent=v.length;$('qrb').textContent=v.trim()?'Continuar':'Pular'}
 function qrOk(){D.recado=$('qr').value.replace(/[<>{}"]/g,'').trim().slice(0,200);nx()}
-function qnOk(){const v=$('qn').value.trim();if(!v){$('qn').focus();return}nome=v.replace(/[<>{}"]/g,'').slice(0,24);nx()}
+function qnOk(){const v=$('qn').value.trim();if(!v){$('qn').focus();return}if(GN.rec||GN.proc)return;nome=v.replace(/[<>{}"]/g,'').slice(0,24);if(VOZ&&VOZ.s!==slug(nome))VOZ=null;
+// obrigatório (Othon, 23/12): só segue com o nome na voz do Papai Noel. Saída de emergência: se a geração falhar 3 vezes, segue quem tem nome já gravado
+if(!VOZ&&!(GN.falhas>=3&&chNome())){GN.erro=GN.esc?'Escreva como se fala o nome e toque em ouvir.':'Falta gravar o nome: toque no botão e diga “Olá, '+nome+'!”';gnTela('gnbox');$('gnbox').scrollIntoView({block:'center',behavior:'smooth'});return}gnPara();nx()}
 function render(){const q=Q[idx];mede(10+idx,'quiz '+(idx+1)+' '+(q.k||q.tipo||''));$('bar').style.width=((idx+1)/Q.length*100)+'%';$('cont').textContent=(idx+1)+'/'+Q.length;
 const t=typeof q.t==='function'?q.t(nome):q.t;let h='<h2>'+esc(t)+'</h2>'+(q.sub?'<p class="mini" style="margin-top:-8px">'+q.sub+'</p>':'');
-if(q.tipo==='nome')h+='<input type="text" id="qn" maxlength="24" value="'+esc(nome)+'"><button class="btn v" onclick="qnOk()">Continuar</button>';
+if(q.tipo==='nome')h+='<input type="text" id="qn" maxlength="24" value="'+esc(nome)+'" oninput="gnMuda()"><div id="gnbox"></div><button class="btn v" id="qnb" onclick="qnOk()">Continuar</button>';
 else if(q.tipo==='recado')h+='<p class="mini" style="margin-top:-8px;color:#7a6550">Opcional. Ele aparece escrito na carta que o Papai Noel mostra no vídeo.</p><textarea id="qr" rows="4" maxlength="200" placeholder="Ex.: Estamos muito orgulhosos de você!" oninput="qrN()" style="width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid #ead9b8;border-radius:12px;background:#fff;resize:vertical">'+esc(D.recado||'')+'</textarea><p class="mini" style="text-align:right;color:#7a6550;margin:4px 0 12px"><span id="qrn">'+(D.recado||'').length+'</span>/200</p><button class="btn v" id="qrb" onclick="qrOk()">'+(D.recado?'Continuar':'Pular')+'</button>';
 else if(q.tipo==='contato')h+='<p class="mini" style="color:#7a6550">Seu nome</p><input type="text" id="cn" maxlength="40" value="'+esc(CT.resp)+'"><p class="mini" style="color:#7a6550">Seu e-mail (o vídeo chega nele)</p><input type="email" id="ce" maxlength="120" value="'+esc(CT.email)+'" autocapitalize="off"><label style="display:flex;gap:8px;margin:14px 0;font-size:13.5px"><input type="checkbox" id="cc"> <span>Sou responsável por '+esc(nome)+' e autorizo usar o primeiro nome e as respostas só pra fazer este vídeo.</span></label><div class="err" id="err0"></div><button class="btn" onclick="contato()">Ouvir o Papai Noel</button>';
 else{const cls=q.g?'grid2':(q.chips?'chips':'');const sel=D[q.k]||(q.multi?[]:'');h+='<div class="'+cls+'">'+q.ops.map((o,i)=>'<button class="op'+((q.multi?sel.includes(o):sel===o)?' sel':'')+'" data-i="'+i+'" onclick="pick(this)">'+esc(o)+'</button>').join('')+'</div>';if(q.multi)h+='<button class="btn v" onclick="nx()">Continuar</button>'}
-$('qw').innerHTML=h;scrollTo(0,0)}
+$('qw').innerHTML=h;if(q.tipo==='nome')gnTela('gnbox');scrollTo(0,0)}
 function pick(b){const q=Q[idx],o=q.ops[+b.dataset.i];if(q.multi){const a=D[q.k]=D[q.k]||[];const i=a.indexOf(o);if(i>=0){a.splice(i,1);b.classList.remove('sel')}else{if(a.length>=q.multi){a.shift();document.querySelectorAll('.op.sel').forEach(x=>{if(!a.includes(q.ops[+x.dataset.i]))x.classList.remove('sel')})}a.push(o);b.classList.add('sel')}return}
 D[q.k]=o;document.querySelectorAll('.op').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');setTimeout(nx,250)}
 function nx(){if(idx<Q.length-1){idx++;render()}}
 function contato(){const r=$('cn').value.trim(),e=$('ce').value.trim().toLowerCase(),er=$('err0');er.style.display='block';
 if(r.length<2){er.textContent='Escreva o seu nome.';return}if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(e)){er.textContent='Confira o seu e-mail: o vídeo chega nele.';return}if(!$('cc').checked){er.textContent='Marque a autorização do responsável para continuar.';return}
 CT={resp:r,email:e};er.style.display='none';ev('Lead',{content_name:'previa'});show('previa')}
-function falado(){return !!NOMES[slug(nome)]}
+// copia de lib/nome.mjs: a previa toca o MESMO nome do video. Mudou la, mude aqui.
+const som = s => s.replace(/ph/g, 'f').replace(/th/g, 't').replace(/([^cln]|^)h/g, '$1').replace(/y/g, 'i').replace(/w/g, 'v').replace(/k/g, 'c').replace(/([aeiou])z(?=[aeiou])/g, '$1s').replace(/z$/, 's').replace(/([a-z])\1+/g, '$1');
+function umNome(s, nomes) {
+  if (!s) return '';
+  if (nomes[s]) return s;
+  if (s === 'mariah') return '';
+  const alvo = som(s);
+  return Object.keys(nomes).find(k => som(k) === alvo) || '';
+}
+function achaNome(nome, nomes = {}) {
+  const s = slug(nome), inteiro = umNome(s, nomes);
+  if (inteiro) return inteiro;
+  if (/[,.&+/]|\se\s/i.test(nome || '')) return '';
+  const p = s.split('-');
+  if (p.length < 2) return '';
+  return umNome(p.slice(0, 2).join('-'), nomes) || umNome(p[0], nomes);
+}
+function vozOk(){return VOZ&&VOZ.s===slug(nome)?VOZ:null}
+function chNome(){return achaNome(nome,NOMES)}
+function falado(){return !!(vozOk()||chNome())}
 function previa(){const f=falado();$('ptxt').textContent='Toque no vídeo: o Papai Noel lê a cartinha de '+nome+' e fala com '+(/menina/i.test(D.genero||'')?'ela':'ele')+'.';if(PV.on)pvPara();
-const av=$('avnome');if(f){av.style.display='none'}else{av.style.display='block';av.innerHTML='O nome <b>'+esc(nome)+'</b> não está na nossa lista de falas do Papai Noel. O vídeo todo é falado normalmente, mas o nome aparece <b>escrito</b> na tela, na carta e no certificado, e não em voz alta.'}
+const av=$('avnome');av.style.display='block';if(f)av.innerHTML='<div id="gnbox2"></div>';else{av.innerHTML='<p id="avtx" style="margin:0">Preparando a voz do Papai Noel para falar <b>'+esc(nome)+'</b>…</p><div id="gnbox2"></div>';gnAuto()}GN.erro='';gnTela('gnbox2');
 const c=['O Papai Noel abre a cartinha e chama '+nome+' pelo nome','Conta quem mandou o recado e fala a idade','Lembra o que '+nome+' conquistou este ano','Comenta o que '+nome+' mais gosta','Ri da travessura, com carinho','Dá a missão de Natal e se despede'];
 if(D.recado)c.push('Mostra a cartinha com as suas palavras, assinada por ele');const cr=$('previa-carta');if(cr){cr.style.display=D.recado?'block':'none';$('previa-carta-txt').textContent='“'+(D.recado||'')+'”'}
 $('cenas').innerHTML=c.map((x,i)=>'<div class="cena"><b>'+(i+1)+'</b><span>'+esc(x)+'</span></div>').join('')}
@@ -234,7 +255,40 @@ const QK={'Mamãe':'mamae','Papai':'papai','Mamãe e Papai':'mamae-e-papai','Vov
 let PV={ctx:null,src:[],t:[],on:false};
 // Prévia sincronizada: o começo é o vídeo com o som dele mesmo (boca gerada a partir daquela voz); o trecho com o nome toca sobre a cartinha em close (sem boca na tela).
 const PV_INI=0,PV_ABRE=1.8; // do vídeo só toca a risada (0–2 s); o resto é a voz original sobre a carta
-function pvPecas(){const m=/menina/i.test(D.genero||'');const u=['pv2/abre-carta.mp3',PVB+'n-'+(falado()?slug(nome):(m?'_a':'_'))+'.mp3'];if(QK[D.quem])u.push(PVB+'q-'+QK[D.quem]+'.mp3');if(D.idade&&+D.idade>=1&&+D.idade<=12)u.push(PVB+'i-'+(+D.idade)+'.mp3');return u}
+// GRAVAR O NOME (23/12, pedido do Othon): o pai diz "Olá, [nome]!", ouve na voz do Papai Noel com a pronúncia dele e segue. O áudio vai para o vídeo.
+let VOZ=null;const GN={box:'',rec:null,proc:false,a:null,erro:'',esc:false,t:null,falhas:0};
+const gnApi=async(b)=>{for(let i=0;;i++){const r=await fetch(API+'-nome',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({erro:'falha'}));if(r.status!==500||i>=2)return j;await new Promise(k=>setTimeout(k,1500*(i+1)))}};
+const gnNome=()=>(($('qn')&&$('quiz').classList.contains('on')?$('qn').value:nome)||'').replace(/[<>{}"]/g,'').trim().slice(0,24);
+const gnPode=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+function gnMuda(){if(VOZ&&VOZ.s!==slug(gnNome()))VOZ=null;GN.erro='';gnTela('gnbox')}
+function gnTela(box){if(box)GN.box=box;const e=$(GN.box);if(!e)return;const n=gnNome(),b='style="width:100%;margin:6px 0;display:flex;gap:8px;align-items:center;justify-content:center;background:#fff;color:#a3161c;border:2px solid #a3161c;border-radius:14px;padding:13px;font:inherit;font-weight:800;cursor:pointer"';let h='';
+if(slug(n).length<2){e.innerHTML='';const q=$('qnb');if(q)q.style.opacity=.45;return}
+const v=VOZ&&VOZ.s===slug(n)?VOZ:null,er=GN.erro?'<p style="color:#a3161c;font-weight:700;margin:6px 0">'+esc(GN.erro)+'</p>':'';
+if(GN.proc)h='<p class="c" style="font-weight:800;margin:8px 0">🎅 O Papai Noel está aprendendo a falar '+esc(n)+'…</p>';
+else if(GN.rec)h='<p class="c" style="font-weight:800;margin:8px 0">🔴 Gravando. Diga: “Olá, '+esc(n)+'!”</p><button type="button" '+b+' onclick="gnParaRec()">⬛ Pronto, já falei</button>';
+else if(v)h='<div style="background:#f1faf4;border:2px solid #2e8b57;border-radius:14px;padding:12px;margin:8px 0"><b>O Papai Noel já sabe falar '+esc(n)+'.</b><button type="button" '+b+' onclick="gnToca()">▶ Ouvir na voz dele</button><p class="mini" style="margin:4px 0 0">Não ficou certo? <a href="#" onclick="gnGrava();return false" style="color:#a3161c;font-weight:800">'+(gnPode()?'Gravar de novo':'Escrever como se fala')+'</a></p></div>'+er;
+else h='<div style="margin:12px 0"><p style="font-weight:800;margin:0 0 4px">Ensine o Papai Noel a falar '+esc(n)+'</p><button type="button" '+b.replace('background:#fff;color:#a3161c','background:#a3161c;color:#fff').replace('padding:13px','padding:16px')+' onclick="gnGrava()">🎙 '+(gnPode()?'Gravar como se fala o nome':'Escrever como se fala o nome')+'</button><p class="mini c" style="color:#7a6550;margin:2px 0 0">'+(gnPode()?'Diga “Olá, '+esc(n)+'!” do jeito que vocês falam em casa. O Papai Noel repete com a sua pronúncia. Usamos a gravação só para isso.':'O Papai Noel fala do jeito que você escrever.')+'</p>'+er+'</div>';
+if(GN.esc&&!GN.proc&&!GN.rec)h+='<input type="text" id="gncomo" maxlength="30" placeholder="Ex.: Cauani" style="margin-top:6px"><button type="button" '+b+' onclick="gnEscrito()">Ouvir na voz do Papai Noel</button>';
+e.innerHTML=h;const q=$('qnb');if(q&&GN.box==='gnbox'){q.style.display=GN.rec||GN.proc?'none':'block';q.style.opacity=v?1:.45}}
+function gnPara(){if(GN.a){GN.a.pause()}}
+function gnToca(){if(!VOZ)return;if(PV.on)pvPara();GN.a=GN.a||new Audio();GN.a.src=VOZ.url;return GN.a.play().catch(()=>{})}
+function gnFim(j,n,m){GN.proc=false;if(j.url){VOZ={s:slug(n),id:j.id,url:j.url};GN.erro='';GN.esc=false;mede(m,'nome na voz do Noel');if(GN.box==='gnbox2')previa();else gnTela();gnToca()}else{if(j.erro!=='audio')GN.falhas++;if(GN.falhas>=2)GN.esc=true;GN.erro=j.msg||'Não consegui agora. Tente de novo.';gnTela()}}
+async function gnGrava(){gnPara();if(PV.on)pvPara();GN.erro='';const n=gnNome();if(!gnPode()){GN.esc=true;gnTela();return}mede(60,'tocou gravar nome');
+let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){mede(62,'microfone negado');GN.esc=true;GN.erro='O celular não liberou o microfone. Escreva como se fala o nome:';gnTela();return}
+try{const pd=[],r=new MediaRecorder(st);GN.rec=r;r.ondataavailable=e=>{if(e.data&&e.data.size)pd.push(e.data)};r.onstop=async()=>{clearTimeout(GN.t);st.getTracks().forEach(t=>t.stop());GN.rec=null;GN.proc=true;gnTela();
+try{const w=await gnWav(await new Blob(pd,{type:r.mimeType}).arrayBuffer());if(!w){gnFim({msg:'Não ouvi nada. Chegue perto do microfone e tente de novo.'},n);return}gnFim(await gnApi({acao:'voz',nome:n,audio:w}),n,61)}catch(e){gnFim({},n)}};
+r.start();gnTela();GN.t=setTimeout(gnParaRec,5000)}catch(e){st.getTracks().forEach(t=>t.stop());GN.rec=null;GN.esc=true;GN.erro='Este celular não deixou gravar. Escreva como se fala o nome:';gnTela()}}
+function gnParaRec(){if(GN.rec&&GN.rec.state==='recording')GN.rec.stop()}
+async function gnEscrito(){const c=$('gncomo').value.trim(),n=gnNome();if(!c){$('gncomo').focus();return}GN.proc=true;gnTela();try{gnFim(await gnApi({acao:'escrito',nome:n,como:c}),n,63)}catch(e){gnFim({},n)}}
+// nome fora da lista gravada: o Papai Noel tenta sozinho; se não acertar, a página pede a gravação
+async function gnAuto(){const n=nome;let j={};try{j=await gnApi({acao:'auto',nome:n})}catch(e){}if(n!==nome||vozOk())return;if(j.url){VOZ={s:slug(n),id:j.id,url:j.url};previa()}else{const x=$('avtx');if(x)x.innerHTML='Este nome o Papai Noel ainda não sabe falar em voz alta. <b>Ensine para ele:</b> grave você dizendo “Olá, '+esc(n)+'!”. Sem a gravação, o nome aparece <b>escrito</b> no vídeo, na carta e no certificado.'}}
+async function gnUsa(){const v=vozOk();if(!v)return;const p=gnApi({acao:'usar',id:v.id,nome,email:CT.email}).catch(()=>{});await Promise.race([p,new Promise(k=>setTimeout(k,5000))])}
+// o áudio do celular vira WAV mono, sem o silêncio das pontas e no volume certo (base64)
+async function gnWav(ab){const C=window.AudioContext||window.webkitAudioContext;PV.ctx=PV.ctx||new C();const b=await new Promise((ok,er)=>PV.ctx.decodeAudioData(ab,ok,er));const R=24000,o=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,Math.ceil(b.duration*R),R),s=o.createBufferSource();s.buffer=b;s.connect(o.destination);s.start();
+const d=(await o.startRendering()).getChannelData(0);let mx=0;for(let i=0;i<d.length;i++)mx=Math.max(mx,Math.abs(d[i]));if(mx<0.01)return null;const th=mx*0.08;let a=0,z=d.length-1;while(a<z&&Math.abs(d[a])<th)a++;while(z>a&&Math.abs(d[z])<th)z--;a=Math.max(0,a-R*0.15|0);z=Math.min(d.length,z+R*0.25|0);if(z-a<R*0.3)return null;
+const n=z-a,v=new DataView(new ArrayBuffer(44+n*2)),t=(p,x)=>{for(let i=0;i<x.length;i++)v.setUint8(p+i,x.charCodeAt(i))};t(0,'RIFF');v.setUint32(4,36+n*2,true);t(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,R,true);v.setUint32(28,R*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);t(36,'data');v.setUint32(40,n*2,true);const g=0.9/mx;for(let i=0;i<n;i++)v.setInt16(44+i*2,d[a+i]*g*32767,true);
+const u=new Uint8Array(v.buffer);let q='';for(let i=0;i<u.length;i+=8192)q+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(q)}
+function pvPecas(){const m=/menina/i.test(D.genero||'');const u=['pv2/abre-carta.mp3',vozOk()?VOZ.url:PVB+'n-'+(chNome()||(m?'_a':'_'))+'.mp3'];if(QK[D.quem])u.push(PVB+'q-'+QK[D.quem]+'.mp3');if(D.idade&&+D.idade>=1&&+D.idade<=12)u.push(PVB+'i-'+(+D.idade)+'.mp3');return u}
 function pvCorte(b){const d=b.getChannelData(0),r=b.sampleRate,th=0.02;let a=0,z=d.length-1;while(a<d.length&&Math.abs(d[a])<th)a++;while(z>a&&Math.abs(d[z])<th)z--;return[Math.max(0,a/r-0.05),Math.min(b.duration,z/r+0.08)]}
 function pvPara(){PV.on=false;PV.src.forEach(s=>{try{s.stop()}catch(e){}});PV.src=[];PV.t.forEach(clearTimeout);PV.t=[];const v=$('pvid');v.pause();v.ontimeupdate=null;$('pvcarta').style.display='none';$('pvplay').style.display='flex';$('pvcap').style.display='none'}
 const PV_BTN='<b style="width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--r);display:flex;align-items:center;justify-content:center;font-size:30px;padding-left:6px">▶</b><span style="margin-top:10px;font-weight:800;text-shadow:0 1px 4px #000">Ouvir de novo</span>';
@@ -259,7 +313,7 @@ function salvaRecado(){if(!D.recado||!REF)return;fetch(API+'-recado',{method:'PO
 async function api(b){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});let j={};try{j=await r.json()}catch(e){}j._s=r.status;return j}
 async function apiT(b){const r=await fetch(API+'-planos',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});let j={};try{j=await r.json()}catch(e){}j._s=r.status;return j}
 async function gerarPix(){mede(45,'clicou gerar Pix');const er=$('err1'),bt=$('bpix');er.style.display='none';bt.disabled=true;const t0=bt.textContent;bt.textContent='Gerando…';
-try{if(AB)mede(PLS[PL],'clicou Pix '+PL);const j=AB?await apiT({...envio(),extra:false,pl:PL,extras:EX,ind:IND||undefined}):await api(envio());
+try{await gnUsa();if(AB)mede(PLS[PL],'clicou Pix '+PL);const j=AB?await apiT({...envio(),extra:false,pl:PL,extras:EX,ind:IND||undefined}):await api(envio());
 if(j.erro==='ind'){indOff();er.style.display='block';er.textContent=j.msg;return}
 if(j.erro){er.style.display='block';er.textContent=j.msg||'Não consegui agora. Tente de novo.';return}
 REF=j.ref;try{localStorage.setItem('noel_ref',REF)}catch(e){}guardaNome();salvaRecado();
@@ -279,10 +333,11 @@ function valesHtml(){const a=(VL||[]);if(!a.length)return '';if(a[0].de)return '
 const PXB='https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/wa-midia/noel/vozes/px1/';
 let MP={a:null,id:''};
 function guardaNome(){try{localStorage.setItem('noel_nm',JSON.stringify({r:REF,n:nome,g:D.genero||''}))}catch(e){}}
-function nmPeca(){const m=/menina/i.test(D.genero||'');return PVB+'n-'+(nome&&falado()?slug(nome):(m?'_a':'_'))+'.mp3'}
+function nmPecaV(){const m=/menina/i.test(D.genero||''),s=slug(nome);return PVB+'n-'+(NOMES[s]?s:(m?'_a':'_'))+'.mp3'} // vídeo da véspera: só nome gravado com a grafia exata
+function nmPeca(){if(vozOk())return VOZ.url;const m=/menina/i.test(D.genero||'');return PVB+'n-'+(nome&&chNome()||(m?'_a':'_'))+'.mp3'}
 function mpHtml(id,img,txt){return '<div class="mpl" id="'+id+'"'+(id==='pxv'?' style="aspect-ratio:16/8"':'')+' onclick="mpToca(\''+id+'\')"><img src="'+img+'" alt=""><div class="mb"><b>▶</b><span>'+txt+'</span></div></div>'}
 function mpPara(){if(MP.a){try{MP.a.pause()}catch(e){}MP.a.onended=null}const e=MP.id&&$(MP.id);if(e)e.querySelector('.mb').style.display='flex';MP.id=''}
-const MPP={pxv:()=>[nmPeca(),PXB+'espera-a.mp3'],bon:()=>[nmPeca(),PXB+'vespera-1.mp3']};
+const MPP={pxv:()=>[nmPeca(),PXB+'espera-a.mp3'],bon:()=>[nmPecaV(),PXB+'vespera-1.mp3']};
 function mpToca(id,auto){if(MP.id===id){mpPara();return Promise.resolve(false)}mpPara();const ps=MPP[id](),a=MP.a=MP.a||new Audio();let i=0;MP.id=id;const mb=$(id).querySelector('.mb');
 const prox=()=>{if(MP.id!==id)return;if(i>=ps.length){mpPara();mb.querySelector('span').textContent='Ouvir de novo';return}a.src=ps[i++];return a.play()};a.onended=prox;
 return Promise.resolve(prox()).then(()=>{mb.style.display='none';if(!auto||id==='pxv')mede(id==='pxv'?22:27,id==='pxv'?'tocou o recado do Pix'+(auto?' (sozinho)':''):'ouviu o trecho do bônus');return true}).catch(()=>{mpPara();return false})}

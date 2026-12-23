@@ -1,6 +1,7 @@
 // Roteiro v2 do vídeo de entrega (13/12): 8 cenas, voz "Noel Natal".
 // Regra de sincronia: toda fala toca (a) num clipe cuja boca foi gerada a partir daquele áudio, ou (b) numa cena sem boca visível. Nunca voz sobre boca que não é dela.
-import { QUEM, ORG, GOS, TRA, MIS, slug } from './roteiro.mjs';
+import { QUEM, ORG, GOS, TRA, MIS } from './roteiro.mjs';
+import { achaNome, slug } from './nome.mjs';
 const HF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38lL1t3zHzVQDjU5qT29V8iXM0u/';
 const V = 'https://cdtfglylekiyxdmrgbne.supabase.co/storage/v1/object/public/wa-midia/noel/vozes/';
 const QK = ['mamae', 'papai', 'mamae-e-papai', 'vovo-a', 'vovo-o', 'vovo-e-vovo', 'dinda', 'dindo', 'titia', 'titio', 'familia'];
@@ -17,15 +18,16 @@ export const CLIPES = {
 const ix = (arr, v) => arr.indexOf(v);
 // d: {nome, genero, quem, idade, orgulho:[], gosto:[], travessura, missao, juntos, recado}; nomes = chaves n-* gravadas (slug -> true)
 export function roteiro2(d, nomes = {}, clipes = CLIPES) {
-  const s = slug(d.nome); const menina = /menina/i.test(d.genero || '');
-  const tem = !!nomes[s] || !!d.vozNome; // vozNome: voz do nome gravada na hora
+  const s = achaNome(d.nome, nomes) || slug(d.nome); const menina = /menina/i.test(d.genero || '');
+  const tem = !!nomes[s] || !!d.vozNome; // vozNome: "Olá, [nome]!" com a pronúncia que o pai gravou (fn noel-nome)
   const q = QK[Math.max(0, ix(QUEM, d.quem))];
   const idade = Math.min(12, Math.max(1, parseInt(d.idade) || 5));
   const org = (d.orgulho || []).map(o => ix(ORG, o)).filter(i => i >= 0).slice(0, 4);
   const gos = (d.gosto || []).map(o => ix(GOS, o)).filter(i => i >= 0).slice(0, 2);
   const tra = ix(TRA, d.travessura), mis = ix(MIS, d.missao);
   const pv = k => V + 'pv2/' + k + '.mp3', ev = k => V + 'ev1/' + k + '.mp3';
-  const nOla = pv('n-' + (tem ? s : (menina ? '_a' : '_')));
+  // nunca "amiguinho": sem o nome na voz, /api/render não monta o vídeo do pedido
+  const nOla = d.vozNome || pv('n-' + s);
   const ok = k => clipes[k] && clipes[k].url;
   const seg = [];
   // 1. a cartinha chega
@@ -35,8 +37,8 @@ export function roteiro2(d, nomes = {}, clipes = CLIPES) {
   const CARTA = 'v/abre-carta.mp3';
   let idadeDita = false;
   const k1i = `c1:${s}:${q}:${idade}`, k1 = `c1:${s}:${q}`;
-  if (ok(k1i)) { seg.push({ img: 'i/1.jpg', audio: [CARTA] }, { clip: clipes[k1i].url }); idadeDita = true; }
-  else if (ok(k1)) seg.push({ img: 'i/1.jpg', audio: [CARTA] }, { clip: clipes[k1].url });
+  if (!d.vozNome && ok(k1i)) { seg.push({ img: 'i/1.jpg', audio: [CARTA] }, { clip: clipes[k1i].url }); idadeDita = true; }
+  else if (!d.vozNome && ok(k1)) seg.push({ img: 'i/1.jpg', audio: [CARTA] }, { clip: clipes[k1].url });
   else seg.push({ img: 'i/1.jpg', audio: [CARTA, nOla, pv('q-' + q)], texto: d.nome });
   // Recadinho curto (plano e-curto do teste de preço, ~30 s): abertura com o nome, a idade no Livro Mágico e a despedida. Sem conquistas, gostos, travessura, missão nem recado.
   const curto = d.pl === 'e-curto';
@@ -66,6 +68,6 @@ export function roteiro2(d, nomes = {}, clipes = CLIPES) {
   else seg.push({ img: 'i/4.jpg', silencio: 1.6 });
   const kx = 'x:' + s;
   if (ok(kx)) seg.push({ clip: clipes[kx].url, texto: 'Feliz Natal, ' + d.nome + '!', fim: true });
-  else seg.push({ img: 'i/4.jpg', sobe: true, audio: [d.vozNatal || ev('x-' + (menina ? '_a' : '_'))], texto: 'Feliz Natal, ' + d.nome + '!', fim: true, cauda: 1.2 });
+  else seg.push({ img: 'i/4.jpg', sobe: true, audio: [d.vozNatal || 'v/feliz-natal.mp3'], texto: 'Feliz Natal, ' + d.nome + '!', fim: true, cauda: 1.2 });
   return { seg, nomeNaBiblioteca: tem, curto };
 }
