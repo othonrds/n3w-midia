@@ -68,7 +68,7 @@ h1 i{font-style:italic;color:#f0c977}
 .bt span{display:inline-block;background:#f0c977;color:#1a120e;font-weight:800;font-size:36px;padding:24px 60px;border-radius:999px}`,
  `<h1>As cartas desenham o<br>rosto do <i>seu grande amor</i></h1>
  <div class="pg"><div class="nm">quem é ele?</div>${rosto}</div><div class="pc"></div>
- <img class="cd" src="${img("rws_06_Lovers.jpg")}"><div class="bt"><span>Ver o meu desenho</span></div>`)]);
+ <img class="cd" src="${img("back_purple.png")}"><div class="bt"><span>Ver o meu desenho</span></div>`)]);
 
 // ---------- prox-lua-1: cartão de reconciliação ----------
 const cartas3 = `<div class="cs">${[0, 1, 2].map(i => `<img src="${img("back_purple.png")}">`).join('')}</div>`;
