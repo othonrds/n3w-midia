@@ -38,18 +38,19 @@ p{font-size:38px;line-height:1.35;margin-top:26px;color:#3b3632}
  <div class="ph">${palm}<div class="lb">casamento<br>aos 34</div></div><div class="ft">✦ Estrela Guia · leitura da mão</div>`)]);
 
 // ---------- prox-alma-1: retrato desenhado (caderno + lápis + carta) ----------
-const rosto = `<svg viewBox="0 0 420 520" width="420" height="520" fill="none" stroke="#3a3a3a" stroke-linecap="round" stroke-linejoin="round">
- <path d="M120 210 C110 120 170 70 220 72 C290 74 330 130 318 220" stroke-width="3"/>
- <path d="M125 190 C150 150 200 140 240 150 C270 158 300 150 318 190" stroke-width="2.5" opacity=".8"/>
- <path d="M120 215 C118 300 150 370 210 395 C270 372 312 300 318 220" stroke-width="3"/>
- <path d="M160 238 C175 230 192 230 205 238 M235 238 C250 230 267 230 282 238" stroke-width="3"/>
- <path d="M168 258 C178 252 192 252 200 258 M240 258 C250 252 262 252 274 258" stroke-width="2.5"/>
- <path d="M220 260 L212 315 C218 322 230 322 236 316" stroke-width="2.5"/>
- <path d="M188 345 C205 355 238 355 254 345" stroke-width="3"/>
- <path d="M150 330 C160 360 185 380 210 385 C238 382 262 362 290 330" stroke-width="1.5" opacity=".45" stroke-dasharray="4 6"/>
- <path d="M175 395 L170 450 M255 392 L262 450" stroke-width="2.5" opacity=".6"/>
- <path d="M110 470 C150 440 200 440 210 450 C230 440 290 440 330 470" stroke-width="2" opacity=".35" stroke-dasharray="6 8"/>
- <g opacity=".55" stroke-width="1.6"><path d="M128 175 C140 120 175 95 205 92 M150 160 C165 118 200 100 240 104 M175 150 C200 118 245 112 280 128 M215 140 C245 122 290 130 310 165 M122 205 C116 180 118 160 126 145"/><path d="M196 300 C200 310 206 316 214 318 M150 290 C160 310 165 330 170 340 M292 290 C282 310 278 330 274 340"/><path d="M150 232 C170 222 195 224 206 232 M232 232 C248 222 275 222 290 232"/><path d="M190 352 C210 360 235 360 252 352"/></g><g opacity=".25" stroke-width="1.2"><path d="M130 200 l20 -20 M140 205 l25 -25 M296 200 l14 -14 M300 210 l14 -14"/></g>
+const rosto = `<svg viewBox="0 0 420 520" width="420" height="520">
+ <defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="7" stroke="#2c2c2c" stroke-width="2.4" opacity=".9"/></pattern>
+ <pattern id="h2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="9" stroke="#2c2c2c" stroke-width="1.8" opacity=".7"/></pattern>
+ <radialGradient id="fd" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".7" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <mask id="m"><rect width="420" height="520" fill="url(#fd)"/></mask></defs>
+ <g mask="url(#m)">
+  <path d="M210 70 C150 70 112 118 115 190 C116 230 122 262 132 290 C146 340 175 380 210 392 C245 380 274 340 288 290 C298 262 304 230 305 190 C308 118 270 70 210 70 Z" fill="url(#h)"/>
+  <path d="M115 190 C105 120 150 60 210 58 C280 56 318 110 308 190 C290 140 250 120 210 122 C170 120 132 140 115 190 Z" fill="url(#h2)"/>
+  <path d="M175 392 L168 460 C200 470 225 470 252 460 L245 392 Z" fill="url(#h)"/>
+  <path d="M60 520 C80 470 140 450 175 455 L245 455 C280 450 340 470 360 520 Z" fill="url(#h2)"/>
+ </g>
+ <path d="M210 70 C150 70 112 118 115 190 C116 230 122 262 132 290 C146 340 175 380 210 392 C245 380 274 340 288 290 C298 262 304 230 305 190 C308 118 270 70 210 70 Z" fill="none" stroke="#2c2c2c" stroke-width="2.2" opacity=".75" stroke-dasharray="380 60 200 40"/>
+ <text x="210" y="290" text-anchor="middle" font-family="Cormorant Garamond" font-weight="700" font-size="190" fill="#fbf7ee" opacity=".92">?</text>
 </svg>`;
 L.push(['alma1-retrato-desenhado', 'prox-alma-1', 'Meu Espelho (BR, 22 ativos) + Astroline Alma #45 "desenho do futuro marido"',
  'Caderno com o rosto dele sendo desenhado a lápis + carta Os Enamorados ao lado (formato novo: desenho)',
@@ -66,7 +67,7 @@ h1 i{font-style:italic;color:#f0c977}
 .bt{position:absolute;bottom:60px;left:0;right:0;text-align:center}
 .bt span{display:inline-block;background:#f0c977;color:#1a120e;font-weight:800;font-size:36px;padding:24px 60px;border-radius:999px}`,
  `<h1>As cartas desenham o<br>rosto do <i>seu grande amor</i></h1>
- <div class="pg"><div class="nm">ele é assim…</div>${rosto}</div><div class="pc"></div>
+ <div class="pg"><div class="nm">quem é ele?</div>${rosto}</div><div class="pc"></div>
  <img class="cd" src="${img("rws_06_Lovers.jpg")}"><div class="bt"><span>Ver o meu desenho</span></div>`)]);
 
 // ---------- prox-lua-1: cartão de reconciliação ----------
