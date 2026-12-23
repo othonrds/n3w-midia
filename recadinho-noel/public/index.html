@@ -62,7 +62,7 @@ a.lk{display:block;text-align:center;background:#fff;border:2px solid var(--r);c
 .indo{background:#fff7e6;border:2px solid var(--g);border-radius:16px;padding:14px;margin:16px 0;text-align:center;color:#5a3b00}.indo .tg{display:inline-block;background:var(--r);color:#fff;font-size:12px;font-weight:800;border-radius:20px;padding:4px 12px;letter-spacing:.4px}.indo h3{margin:8px 0 2px;font-size:21px;color:var(--r);line-height:1.2}.indo .seta{font-weight:800;font-size:17px;margin:12px 0 6px;color:#2b1a12}.indo .seta span{display:block;font-size:26px;line-height:1;animation:sb 1s ease-in-out infinite}@keyframes sb{50%{transform:translateY(5px)}}.indo ul{list-style:none;padding:0;margin:6px 0;font-size:14.5px;line-height:1.5}
 @keyframes ent{from{opacity:0;transform:translateY(14px)}}
 .spin{width:38px;height:38px;border:5px solid #eadfcb;border-top-color:var(--r);border-radius:50%;animation:g 1s linear infinite;margin:14px auto}@keyframes g{to{transform:rotate(360deg)}}
-.gnp{font-weight:800;margin:0 0 6px}.gnp span{font-size:12px;background:#a3161c;color:#fff;border-radius:20px;padding:3px 9px;margin-left:4px;vertical-align:1px}.gnr{width:44px;height:44px;margin:6px auto 10px;border:5px solid #f0d9c0;border-top-color:#a3161c;border-radius:50%;animation:gnr .9s linear infinite}@keyframes gnr{to{transform:rotate(360deg)}}
+.gnp{font-weight:800;margin:0 0 6px}.gnp span{font-size:12px;background:#a3161c;color:#fff;border-radius:20px;padding:3px 9px;margin-left:4px;vertical-align:1px}
 </style>
 <!-- aviso-protecao v1 -->
 <meta name="robots" content="noai, noimageai">
@@ -211,8 +211,9 @@ function back(){const cur=hist[hist.length-1];if((cur==='oferta'||cur==='pix')&&
 function qrN(){const v=$('qr').value;$('qrn').textContent=v.length;$('qrb').textContent=v.trim()?'Continuar':'Pular'}
 function qrOk(){D.recado=$('qr').value.replace(/[<>{}"]/g,'').trim().slice(0,200);nx()}
 function qnOk(){const v=$('qn').value.trim();if(!v){$('qn').focus();return}if(GN.rec||GN.proc)return;nome=v.replace(/[<>{}"]/g,'').slice(0,24);if(VOZ&&VOZ.s!==slug(nome))VOZ=null;
-// obrigatório (Othon, 23/12): só segue com o nome na voz do Papai Noel. Saída de emergência: se a geração falhar 3 vezes, segue quem tem nome já gravado
-if(!VOZ&&!(GN.falhas>=3&&chNome())){GN.erro=GN.esc?'Escreva como se fala o nome e toque em ouvir.':'Falta gravar: toque no botão e diga “Olá, '+nome+'!”';gnTela('gnbox');$('gnbox').scrollIntoView({block:'center',behavior:'smooth'});return}gnPara();nx()}
+// obrigatório (Othon, 23/12): grava (ou escreve) como se fala e segue. A voz do Papai Noel é feita em segundo plano enquanto a família responde o quiz
+if(GN.esc&&!GN.g&&$('gncomo')&&$('gncomo').value.trim())gnEscrito();
+if(!GN.g&&!VOZ){GN.erro=GN.esc?'Escreva como se fala o nome.':'Falta gravar: toque no botão e diga “Olá, '+nome+'!”';gnTela('gnbox');$('gnbox').scrollIntoView({block:'center',behavior:'smooth'});return}gnEnvia();nx()}
 function render(){const q=Q[idx];mede(10+idx,'quiz '+(idx+1)+' '+(q.k||q.tipo||''));$('bar').style.width=((idx+1)/Q.length*100)+'%';$('cont').textContent=(idx+1)+'/'+Q.length;
 const t=typeof q.t==='function'?q.t(nome):q.t;let h='<h2>'+esc(t)+'</h2>'+(q.sub?'<p class="mini" style="margin-top:-8px">'+q.sub+'</p>':'');
 if(q.tipo==='nome')h+='<p class="gnp">1. Escreva o nome</p><input type="text" id="qn" maxlength="24" value="'+esc(nome)+'" oninput="gnMuda()"><div id="gnbox"></div><button class="btn v" id="qnb" onclick="qnOk()">Continuar</button>';
@@ -247,7 +248,8 @@ function vozOk(){return VOZ&&VOZ.s===slug(nome)?VOZ:null}
 function chNome(){return achaNome(nome,NOMES)}
 function falado(){return !!(vozOk()||chNome())}
 function previa(){const f=falado();$('ptxt').textContent='Toque no vídeo: o Papai Noel lê a cartinha de '+nome+' e fala com '+(/menina/i.test(D.genero||'')?'ela':'ele')+'.';if(PV.on)pvPara();
-const av=$('avnome');av.style.display='block';if(f)av.innerHTML='<div id="gnbox2"></div>';else{av.innerHTML='<p id="avtx" style="margin:0">Preparando a voz do Papai Noel para falar <b>'+esc(nome)+'</b>…</p><div id="gnbox2"></div>';gnAuto()}GN.erro='';gnTela('gnbox2');
+// nada de ouvir nome aqui: só aparece um pedido se não existir nenhuma voz com o nome (gravação e leitura falharam)
+$('avnome').style.display='none';if(!f)gnFalta();
 const c=['O Papai Noel abre a cartinha e chama '+nome+' pelo nome','Conta quem mandou o recado e fala a idade','Lembra o que '+nome+' conquistou este ano','Comenta o que '+nome+' mais gosta','Ri da travessura, com carinho','Dá a missão de Natal e se despede'];
 if(D.recado)c.push('Mostra a cartinha com as suas palavras, assinada por ele');const cr=$('previa-carta');if(cr){cr.style.display=D.recado?'block':'none';$('previa-carta-txt').textContent='“'+(D.recado||'')+'”'}
 $('cenas').innerHTML=c.map((x,i)=>'<div class="cena"><b>'+(i+1)+'</b><span>'+esc(x)+'</span></div>').join('')}
@@ -256,36 +258,39 @@ const QK={'Mamãe':'mamae','Papai':'papai','Mamãe e Papai':'mamae-e-papai','Vov
 let PV={ctx:null,src:[],t:[],on:false};
 // Prévia sincronizada: o começo é o vídeo com o som dele mesmo (boca gerada a partir daquela voz); o trecho com o nome toca sobre a cartinha em close (sem boca na tela).
 const PV_INI=0,PV_ABRE=1.8; // do vídeo só toca a risada (0–2 s); o resto é a voz original sobre a carta
-// GRAVAR O NOME (23/12, pedido do Othon): o pai diz "Olá, [nome]!", ouve na voz do Papai Noel com a pronúncia dele e segue. O áudio vai para o vídeo.
-let VOZ=null;const GN={box:'',rec:null,proc:false,a:null,erro:'',esc:false,t:null,falhas:0};
+// GRAVAR O NOME (23/12, pedido do Othon): o pai diz "Olá, [nome]!", vê "Áudio salvo" e segue, sem etapa de ouvir. O som vai para a prévia e o vídeo.
+let VOZ=null;const GN={box:'',rec:null,proc:false,g:null,job:null,feito:'',erro:'',esc:false,t:null};
 const gnApi=async(b)=>{for(let i=0;;i++){const r=await fetch(API+'-nome',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({erro:'falha'}));if(r.status!==500||i>=2)return j;await new Promise(k=>setTimeout(k,1500*(i+1)))}};
 const gnNome=()=>(($('qn')&&$('quiz').classList.contains('on')?$('qn').value:nome)||'').replace(/[<>{}"]/g,'').trim().slice(0,24);
 const gnPode=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
-function gnMuda(){if(VOZ&&VOZ.s!==slug(gnNome()))VOZ=null;GN.erro='';gnTela('gnbox')}
+function gnMuda(){GN.erro='';gnTela('gnbox')}
 function gnTela(box){if(box)GN.box=box;const e=$(GN.box);if(!e)return;const n=gnNome(),b='style="width:100%;margin:6px 0;display:flex;gap:8px;align-items:center;justify-content:center;background:#fff;color:#a3161c;border:2px solid #a3161c;border-radius:14px;padding:13px;font:inherit;font-weight:800;cursor:pointer"';let h='';
 if(slug(n).length<2){e.innerHTML='';const q=$('qnb');if(q)q.style.opacity=.45;return}
-const v=VOZ&&VOZ.s===slug(n)?VOZ:null,er=GN.erro?'<p style="color:#a3161c;font-weight:700;margin:6px 0">'+esc(GN.erro)+'</p>':'';
-if(GN.proc)h='<div class="c" role="status" style="background:#fff7e6;border:2px solid #efd9a6;border-radius:14px;padding:14px;margin:12px 0"><div class="gnr"></div><b>O Papai Noel está aprendendo a falar '+esc(n)+'…</b><p class="mini" style="margin:4px 0 0">Leva uns 5 segundos. Aumente o som.</p></div>';
-else if(GN.rec)h='<p class="c" style="font-weight:800;margin:8px 0">🔴 Gravando. Diga: “Olá, '+esc(n)+'!”</p><button type="button" '+b+' onclick="gnSolta();gnParaRec()">⬛ Pronto, já falei</button>';
-else if(v)h='<div style="background:#f1faf4;border:2px solid #2e8b57;border-radius:14px;padding:12px;margin:8px 0"><b>🎅 Ouça o Papai Noel falando '+esc(n)+'</b><button type="button" '+b+' onclick="gnToca()">▶ Ouvir de novo</button><p class="mini" style="margin:4px 0 0">Não ficou certo? <a href="#" onclick="gnGrava();return false" style="color:#a3161c;font-weight:800">'+(gnPode()?'Gravar de novo':'Escrever como se fala')+'</a>'+(gnPode()?' ou <a href="#" onclick="gnEsc();return false" style="color:#a3161c;font-weight:800">escrever como se fala</a>':'')+'</p></div>'+er;
-else h='<div style="margin:12px 0">'+(GN.box==='gnbox'?'<p class="gnp">2. Agora '+(gnPode()?'grave':'escreva')+' como se fala <span>obrigatório</span></p>':'<p style="font-weight:800;margin:0 0 4px">Ensine o Papai Noel a falar '+esc(n)+'</p>')+'<button type="button" '+b.replace('background:#fff;color:#a3161c','background:#a3161c;color:#fff').replace('padding:13px','padding:16px')+' onclick="gnGrava()">🎙 '+(gnPode()?'Gravar como se fala o nome':'Escrever como se fala o nome')+'</button><p class="mini c" style="color:#7a6550;margin:2px 0 0">'+(gnPode()?'Diga “Olá, '+esc(n)+'!” do jeito que vocês falam em casa. Em seguida você ouve o Papai Noel falando. Usamos a gravação só para isso.'+(GN.esc?'':'<br><a href="#" onclick="gnEsc();return false" style="color:#a3161c;font-weight:800">Prefiro escrever como se fala</a>'):'O Papai Noel fala do jeito que você escrever.')+'</p>'+er+'</div>';
-if(GN.esc&&!GN.proc&&!GN.rec)h+='<input type="text" id="gncomo" maxlength="30" placeholder="Ex.: Kauany se fala Cauâni" style="margin-top:6px"><button type="button" '+b+' onclick="gnEscrito()">Ouvir na voz do Papai Noel</button>';
+const v=GN.g,er=GN.erro?'<p style="color:#a3161c;font-weight:700;margin:6px 0">'+esc(GN.erro)+'</p>':'',lk='style="color:#a3161c;font-weight:800"';
+if(GN.proc)h='<p class="c" role="status" style="font-weight:800;margin:14px 0">Salvando…</p>';
+else if(GN.rec)h='<p class="c" style="font-weight:800;margin:8px 0">🔴 Gravando. Diga: “Olá, '+esc(n)+'!”</p><button type="button" '+b+' onclick="gnParaRec()">⬛ Pronto, já falei</button>';
+else if(v)h='<div role="status" style="background:#f1faf4;border:2px solid #2e8b57;border-radius:14px;padding:12px;margin:12px 0"><b>✅ '+(v.audio?'Áudio salvo':'Salvo: '+esc(v.como))+'</b><p class="mini" style="margin:4px 0 0">O Papai Noel vai falar o nome desse jeito no vídeo. <a href="#" onclick="'+(v.audio?'gnGrava()':'gnEsc()')+';return false" '+lk+'>'+(v.audio?'Gravar de novo':'Mudar')+'</a></p></div>'+er;
+else h='<div style="margin:12px 0">'+(GN.box==='gnbox'?'<p class="gnp">2. Agora '+(gnPode()?'grave':'escreva')+' como se fala <span>obrigatório</span></p>':'<p style="font-weight:800;margin:0 0 4px">Ensine o Papai Noel a falar '+esc(n)+'</p>')+(gnPode()?'<button type="button" '+b.replace('background:#fff;color:#a3161c','background:#a3161c;color:#fff').replace('padding:13px','padding:16px')+' onclick="gnGrava()">🎙 Gravar como se fala o nome</button><p class="mini c" style="color:#7a6550;margin:2px 0 0">Diga “Olá, '+esc(n)+'!” do jeito que vocês falam em casa. O Papai Noel vai falar igual no vídeo.'+(GN.esc?'':'<br><a href="#" onclick="gnEsc();return false" '+lk+'>Prefiro escrever como se fala</a>')+'</p>':'')+er+'</div>';
+if(!v&&!GN.proc&&!GN.rec&&(GN.esc||!gnPode()))h+='<input type="text" id="gncomo" maxlength="30" placeholder="Ex.: Kauany se fala Cauâni" style="margin-top:6px"><button type="button" '+b+' onclick="gnEscrito()">Salvar</button>';
 e.innerHTML=h;const q=$('qnb');if(q&&GN.box==='gnbox'){q.style.display=GN.rec||GN.proc?'none':'block';q.style.opacity=v?1:.45}}
-function gnEsc(){gnPara();GN.esc=true;gnTela();const c=$('gncomo');if(c)c.focus()}
-function gnPara(){if(GN.a){GN.a.pause()}}
-function gnToca(){if(!VOZ)return;if(PV.on)pvPara();GN.a=GN.a||new Audio();GN.a.src=VOZ.url;return GN.a.play().catch(()=>{})}
-function gnFim(j,n,m){GN.proc=false;if(j.url){VOZ={s:slug(n),id:j.id,url:j.url};GN.erro='';GN.esc=false;mede(m,'nome na voz do Noel');if(GN.box==='gnbox2')previa();else gnTela();gnToca()}else{if(j.erro!=='audio')GN.falhas++;if(GN.falhas>=2)GN.esc=true;GN.erro=j.msg||'Não consegui agora. Tente de novo.';gnTela()}}
-async function gnGrava(){gnSolta();if(PV.on)pvPara();GN.erro='';const n=gnNome();if(!gnPode()){GN.esc=true;gnTela();return}mede(60,'tocou gravar nome');
+function gnEsc(){GN.esc=true;GN.g=null;GN.erro='';gnTela();const c=$('gncomo');if(c)c.focus()}
+function gnSalva(g,m){GN.g=g;GN.erro='';GN.proc=false;mede(m,g.audio?'gravou o nome':'escreveu como se fala');if(GN.box==='gnbox2'){gnEnvia();$('avnome').style.display='none'}else gnTela()}
+async function gnGrava(){if(PV.on)pvPara();GN.erro='';if(!gnPode()){gnEsc();return}mede(60,'tocou gravar nome');
 let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){mede(62,'microfone negado');GN.esc=true;GN.erro='O celular não liberou o microfone. Escreva como se fala o nome:';gnTela();return}
-try{const pd=[],r=new MediaRecorder(st);GN.rec=r;r.ondataavailable=e=>{if(e.data&&e.data.size)pd.push(e.data)};r.onstop=async()=>{clearTimeout(GN.t);st.getTracks().forEach(t=>t.stop());GN.rec=null;GN.proc=true;gnTela();
-try{const w=await gnWav(await new Blob(pd,{type:r.mimeType}).arrayBuffer());if(!w){gnFim({msg:'Não ouvi nada. Chegue perto do microfone e tente de novo.'},n);return}gnFim(await gnApi({acao:'voz',nome:n,audio:w}),n,61)}catch(e){gnFim({},n)}};
+try{const pd=[],r=new MediaRecorder(st);GN.rec=r;r.ondataavailable=e=>{if(e.data&&e.data.size)pd.push(e.data)};r.onstop=async()=>{clearTimeout(GN.t);st.getTracks().forEach(t=>t.stop());GN.rec=null;GN.proc=true;gnTela();let w=null;
+try{w=await gnWav(await new Blob(pd,{type:r.mimeType}).arrayBuffer())}catch(e){}
+if(w)gnSalva({audio:w},61);else{GN.proc=false;GN.g=null;GN.erro='Não ouvi nada. Chegue perto do microfone e tente de novo.';gnTela()}};
 r.start();gnTela();GN.t=setTimeout(gnParaRec,5000)}catch(e){st.getTracks().forEach(t=>t.stop());GN.rec=null;GN.esc=true;GN.erro='Este celular não deixou gravar. Escreva como se fala o nome:';gnTela()}}
-function gnSolta(){GN.a=GN.a||new Audio();GN.a.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';GN.a.play().catch(()=>{})}
 function gnParaRec(){if(GN.rec&&GN.rec.state==='recording')GN.rec.stop()}
-async function gnEscrito(){const c=$('gncomo').value.trim(),n=gnNome();if(!c){$('gncomo').focus();return}gnSolta();GN.proc=true;gnTela();try{gnFim(await gnApi({acao:'escrito',nome:n,como:c}),n,63)}catch(e){gnFim({},n)}}
-// nome fora da lista gravada: o Papai Noel tenta sozinho; se não acertar, a página pede a gravação
-async function gnAuto(){const n=nome;let j={};try{j=await gnApi({acao:'auto',nome:n})}catch(e){}if(n!==nome||vozOk())return;if(j.url){VOZ={s:slug(n),id:j.id,url:j.url};previa()}else{const x=$('avtx');if(x)x.innerHTML='Este nome o Papai Noel ainda não sabe falar em voz alta. <b>Ensine para ele:</b> grave você dizendo “Olá, '+esc(n)+'!”. Sem a gravação, o nome aparece <b>escrito</b> no vídeo, na carta e no certificado.'}}
-async function gnUsa(){const v=vozOk();if(!v)return;const p=gnApi({acao:'usar',id:v.id,nome,email:CT.email}).catch(()=>{});await Promise.race([p,new Promise(k=>setTimeout(k,5000))])}
+function gnEscrito(){const c=$('gncomo').value.replace(/[<>{}"]/g,'').trim();if(!c){$('gncomo').focus();return}gnSalva({como:c},63)}
+// faz a voz do nome em segundo plano: a gravação dela; se não der para entender, o Papai Noel lê o nome escrito
+function gnEnvia(){const g=GN.g,n=nome;if(!g||(GN.feito&&GN.feito.g===g&&GN.feito.n===n))return;const f=GN.feito={g,n};VOZ=null;
+GN.job=(async()=>{for(const c of [g.audio?{acao:'voz',nome:n,audio:g.audio}:{acao:'escrito',nome:n,como:g.como},{acao:'auto',nome:n}]){let j={};try{j=await gnApi(c)}catch(e){}if(GN.feito!==f)return;if(j.url){VOZ={s:slug(n),id:j.id,url:j.url};return}}})();return GN.job}
+const gnEspera=ms=>Promise.race([Promise.resolve(GN.job),new Promise(k=>setTimeout(k,ms))]);
+async function gnFalta(){const n=nome;await GN.job;if(n!==nome||falado())return;if(!GN.job)await gnAuto();if(n!==nome||falado())return;const av=$('avnome');av.innerHTML='<div id="gnbox2"></div>';av.style.display='block';GN.g=null;GN.erro='';gnTela('gnbox2')}
+// sem gravação e fora da lista: o Papai Noel tenta ler o nome sozinho
+async function gnAuto(){const n=nome;let j={};try{j=await gnApi({acao:'auto',nome:n})}catch(e){}if(n===nome&&!vozOk()&&j.url)VOZ={s:slug(n),id:j.id,url:j.url}}
+async function gnUsa(){if(!vozOk())await gnEspera(8000);const v=vozOk();if(!v)return;const p=gnApi({acao:'usar',id:v.id,nome,email:CT.email}).catch(()=>{});await Promise.race([p,new Promise(k=>setTimeout(k,5000))])}
 // o áudio do celular vira WAV mono, sem o silêncio das pontas e no volume certo (base64)
 async function gnWav(ab){const C=window.AudioContext||window.webkitAudioContext;PV.ctx=PV.ctx||new C();const b=await new Promise((ok,er)=>PV.ctx.decodeAudioData(ab,ok,er));const R=24000,o=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,Math.ceil(b.duration*R),R),s=o.createBufferSource();s.buffer=b;s.connect(o.destination);s.start();
 const d=(await o.startRendering()).getChannelData(0);let mx=0;for(let i=0;i<d.length;i++)mx=Math.max(mx,Math.abs(d[i]));if(mx<0.01)return null;const th=mx*0.08;let a=0,z=d.length-1;while(a<z&&Math.abs(d[a])<th)a++;while(z>a&&Math.abs(d[z])<th)z--;a=Math.max(0,a-R*0.15|0);z=Math.min(d.length,z+R*0.25|0);if(z-a<R*0.3)return null;
@@ -302,7 +307,7 @@ async function tocar(){if(PV.on){pvPara();return}mede(31,'tocou a prévia');PV.o
 const v=$('pvid'),pl=$('pvplay');pl.innerHTML='<span style="font-weight:800;text-shadow:0 1px 4px #000">Carregando…</span>';
 try{PV.ctx=PV.ctx||new (window.AudioContext||window.webkitAudioContext)();if(PV.ctx.state==='suspended')await PV.ctx.resume();
 v.muted=false;v.currentTime=PV_INI;const pr=v.play();
-const bufs=await Promise.all(pvPecas().map(u=>fetch(u).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,er)=>PV.ctx.decodeAudioData(a,ok,er)))));
+if(!vozOk())await gnEspera(8000);const bufs=await Promise.all(pvPecas().map(u=>fetch(u).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,er)=>PV.ctx.decodeAudioData(a,ok,er)))));
 await pr;if(!PV.on)return;pl.style.display='none';mede(32,'prévia começou a tocar');
 let feito=false;const vai=()=>{if(feito)return;feito=true;pvCarta(bufs)};
 v.ontimeupdate=()=>{if(v.currentTime>=PV_ABRE)vai()};v.onended=vai;if(v.currentTime>=PV_ABRE)vai();
