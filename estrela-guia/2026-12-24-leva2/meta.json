@@ -1,0 +1,23 @@
+[
+ {
+  "k": "mao1-linha-casamento",
+  "ori": "prox-mao-1",
+  "ref": "Astroline Mão #20 \"a linha do divórcio\" + nosso funil que lê a mão",
+  "desc": "Editorial branco: \"A linha do casamento\" com a palma desenhada e 1 linha vermelha marcada (formato novo: mão)",
+  "fam": "outros"
+ },
+ {
+  "k": "alma1-retrato-desenhado",
+  "ori": "prox-alma-1",
+  "ref": "Meu Espelho (BR, 22 ativos) + Astroline Alma #45 \"desenho do futuro marido\"",
+  "desc": "Caderno com o rosto dele sendo desenhado a lápis + carta Os Enamorados ao lado (formato novo: desenho)",
+  "fam": "alma"
+ },
+ {
+  "k": "lua1-cartao-volta",
+  "ori": "prox-lua-1",
+  "ref": "Astroline Lua #46 (cartão de reconciliação) + nosso 07",
+  "desc": "Cartão-resultado \"Término de verdade ou só um tempo?\" com medidor \"chance de volta: MUITO ALTA\" e 3 cartas (formato novo: cartão resultado)",
+  "fam": "volta"
+ }
+]
