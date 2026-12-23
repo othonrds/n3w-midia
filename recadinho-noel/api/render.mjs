@@ -69,6 +69,7 @@ export default async function handler(req, res) {
       const ini = await chamar({ acao: 'ini', id: rid }, FN2);
       if (ini.status !== 200 || !ini.j) return res.status(200).json({ erro: 'ini', status: ini.status, t: ini.t.slice(0, 200) });
       const { nomes, get, bin } = await preparo();
+      if (/^NO/.test(rid)) Object.assign(ini.j.dados, await vozDoNome(rid, ini.j.dados.nome));
       const tmp = '/tmp/x_' + rid;
       const v = await renderVideo2({ dados: ini.j.dados, nomes, get, ffmpeg: bin, tmp });
       const cf = await confereVideo({ arquivo: v.arquivo, id: rid, dados: ini.j.dados, falado: v.nomeNaBiblioteca, bin, tmp });
