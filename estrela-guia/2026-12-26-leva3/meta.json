@@ -1,0 +1,74 @@
+[
+ {
+  "k": "lv3-notif",
+  "titulo": "Notificação dele na tela",
+  "origem": "08 Reencontro + 10 Quando seu ex volta",
+  "desc": "Tela de bloqueio do celular com notificação \"Ele: oi… ainda pensa em mim?\" (formato novo: print de celular)",
+  "fam": "outros",
+  "conta": "ZX01"
+ },
+ {
+  "k": "lv3-embarque",
+  "titulo": "Cartão de embarque: reencontro",
+  "origem": "10 Quando seu ex volta + 07 Chance de volta",
+  "desc": "Bilhete de embarque \"Destino: reencontro\" com data prevista e as cartas como portão (formato novo: bilhete)",
+  "fam": "outros",
+  "conta": "Conta B"
+ },
+ {
+  "k": "lv3-sinais",
+  "titulo": "5 sinais de que ele pensa em você",
+  "origem": "E1 O que ele sente + 04 Ele está te ignorando",
+  "desc": "Lista de 5 sinais com caixinhas marcadas à mão e 3 cartas no rodapé (formato novo: checklist)",
+  "fam": "cartas",
+  "conta": "ZX01"
+ },
+ {
+  "k": "lv3-bilhete",
+  "titulo": "A carta que ele nunca te mandou",
+  "origem": "E1 O que ele sente + 04 Ele está te ignorando porque…",
+  "desc": "Carta escrita à mão, com trechos riscados, e uma carta de tarô por cima (formato novo: bilhete manuscrito)",
+  "fam": "cartas",
+  "conta": "BM V2"
+ },
+ {
+  "k": "lv3-compat",
+  "titulo": "Compatibilidade: você + ele",
+  "origem": "11 Nome do futuro marido + K1 casada",
+  "desc": "Duas iniciais e um anel de compatibilidade de 87% (formato novo: medidor de casal)",
+  "fam": "casar",
+  "conta": "ZX01"
+ },
+ {
+  "k": "lv3-roleta",
+  "titulo": "Roleta: a inicial do futuro marido",
+  "origem": "11 Nome do futuro marido + 12 Convite de casamento",
+  "desc": "Roda com 12 letras e ponteiro parando numa delas (formato novo: roleta)",
+  "fam": "casar",
+  "conta": "Conta B"
+ },
+ {
+  "k": "lv3-envelope",
+  "titulo": "Seu convite chegou (envelope lacrado)",
+  "origem": "12 Convite de casamento + 21 Convite florido",
+  "desc": "Envelope fechado com lacre de cera: \"abra e veja com quem você casa\" (formato novo: envelope, não o convite aberto)",
+  "fam": "casar",
+  "conta": "BM V2"
+ },
+ {
+  "k": "lv3-jornal",
+  "titulo": "Jornal: manchete do seu 2027",
+  "origem": "C1 Tarô do dia + 13 Relatório lunar",
+  "desc": "Capa de jornal \"Edição 2027\" com a manchete do amor e a carta do ano (formato novo: jornal)",
+  "fam": "outros",
+  "conta": "Conta B"
+ },
+ {
+  "k": "lv3-notas",
+  "titulo": "Bloco de notas: o que vem em 2027",
+  "origem": "C1 Tarô do dia + 13 Relatório lunar + 02 Data rosa",
+  "desc": "Print do app de notas com a lista \"2027\" marcada pelas cartas (formato novo: notas do celular)",
+  "fam": "outros",
+  "conta": "BM V2"
+ }
+]

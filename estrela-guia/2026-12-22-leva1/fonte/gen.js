@@ -1,4 +1,4 @@
-// Gera a leva 1 (22/12) de variações das vencedoras de menor CPA: 02 data rosa, E1, K1, C1. 1080x1350.
+// Gera a leva 1 (22/12) de variações das vencedoras: 02 data rosa, E1, K1, C1. 1080x1350.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const R = 'file:///tmp/ref/';
@@ -17,7 +17,7 @@ const grid = (items, pill) => `<div class="grid">${items.map(pill).join('')}</di
 const cartas = (img, n, w) => `<div class="cards">${Array.from({ length: n }, (_, i) => `<div class="c"><img src="${R}${img}" style="width:${w}px"><div class="num">${i + 1}</div></div>`).join('')}</div>`;
 
 const L = [];
-// ---------- 02 Data de nascimento (CPA ABO R$11) ----------
+// ---------- 02 Data de nascimento ----------
 L.push(['02a-signo-noite', '02 Data de nascimento rosa', 'Grade de signos em céu noturno (fundo trocado, signo no lugar da data)', base(`
 body{background:radial-gradient(circle at 50% 10%,#2a2f5e 0,#0f1230 60%,#080a1e 100%);color:#f3e7c9}
 .st{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:57px 61px;opacity:.18}
@@ -49,7 +49,7 @@ p{text-align:center;font-size:36px;margin-bottom:46px;opacity:.8}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
 .grid div{aspect-ratio:1;border-radius:50%;border:2px solid #d9c6ad;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond';font-size:40px;font-weight:700}`,
 `<h1>Toque no dia<br>em que você nasceu</h1><p>cada dia tem uma carta do amor</p><div class="cal"><div class="t">O DIA DO SEU NASCIMENTO</div>${grid(Array.from({ length: 31 }, (_, i) => i + 1), d => `<div>${d}</div>`)}</div>`)]);
-// ---------- E1 O que ele sente (CPA R$21,38) ----------
+// ---------- E1 O que ele sente ----------
 const e1css = (bg, cor, h) => `body{background:${bg};color:${cor};text-align:center}
 .brand{margin-top:70px}h1{font-weight:900;font-size:${h}px;line-height:1.12;text-transform:uppercase;margin:34px 56px 60px}
 .cards{display:flex;justify-content:center;gap:36px}.c{display:flex;flex-direction:column;align-items:center;gap:22px}
@@ -60,14 +60,14 @@ L.push(['e1b-procurar-rosa', 'E1 O que ele sente (carta)', 'Escolha de 3 cartas,
   `<div class="brand">✦ Estrela Guia</div><h1>Escolha uma carta<br>e veja se ele vai<br>te procurar</h1>${cartas('back_cream.png', 3, 270)}<div class="foot"><span class="btn">Faça o teste</span></div>`)]);
 L.push(['e1c-nao-diz-preto', 'E1 O que ele sente (carta)', '4 cartas em fundo preto, pergunta "o que ele não tem coragem de te dizer"', base(e1css('#0d0b10', '#fff', 60) + '.btn{background:#fff;color:#0d0b10}.cards{gap:22px}',
   `<div class="brand">✦ Estrela Guia</div><h1>Escolha uma carta<br>e descubra o que ele<br>não tem coragem<br>de te dizer</h1>${cartas('back_purple.png', 4, 215)}<div class="foot"><span class="btn">Faça o teste</span></div>`)]);
-// ---------- K1 Você é casada? (CPA R$25,34) ----------
+// ---------- K1 Você é casada? ----------
 L.push(['k1a-solteira', 'K1 Você é casada? (carta)', 'Pergunta direta trocando o público: solteira, quando o amor chega', base(e1css('#fff', '#111', 62) + '.btn{background:#111;color:#fff}',
   `<div class="brand">✦ Estrela Guia</div><h1>É solteira? Escolha<br>uma carta e veja<br>quando o amor chega</h1>${cartas('back_cream.png', 3, 270)}<div class="foot"><span class="btn">Faça o teste</span></div>`)]);
 L.push(['k1b-namorando', 'K1 Você é casada? (carta)', 'Pergunta direta para quem namora, futuro dos dois, cartas roxas', base(e1css('#f3efe8', '#1d1530', 62) + '.btn{background:#1d1530;color:#fff}',
   `<div class="brand">✦ Estrela Guia</div><h1>Namorando? Escolha<br>uma carta e veja o<br>futuro de vocês dois</h1>${cartas('back_purple.png', 3, 270)}<div class="foot"><span class="btn">Faça o teste</span></div>`)]);
 L.push(['k1c-casada-2027-vinho', 'K1 Você é casada? (carta)', 'Mesma pergunta da K1 com 2027, fundo vinho e alianças', base(e1css('linear-gradient(180deg,#5b1626,#33080f)', '#fbeee6', 58) + '.btn{background:#f0cf7a;color:#33080f}.r{width:230px;margin:-20px 0 30px}h1{margin-bottom:20px}',
   `<div class="brand">✦ Estrela Guia</div><h1>É casada? Escolha uma<br>carta e veja o que 2027<br>reserva pro seu casamento</h1><img class="r" src="${R}rings.png">${cartas('back_cream.png', 3, 245)}<div class="foot" style="margin-top:50px"><span class="btn">Faça o teste</span></div>`)]);
-// ---------- C1 Tarô do dia (CPA R$25,05) ----------
+// ---------- C1 Tarô do dia ----------
 const c1 = (card, tit, sub, bg) => base(`body{background:${bg};display:flex;align-items:center;justify-content:center}
 .card{position:relative;width:820px;height:1300px;border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .card img{width:100%;height:100%;object-fit:cover}
